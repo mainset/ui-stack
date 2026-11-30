@@ -142,18 +142,21 @@ that uses it.
 
 ### Control (buttons, inputs, textareas, selects)
 
-| Token                                                                            | Default                                               |
-| -------------------------------------------------------------------------------- | ----------------------------------------------------- |
-| `--ms-control-radius`                                                            | `var(--ms-border-radius-sm)`                          |
-| `--ms-control-gap`                                                               | `var(--ms-spacing-scale-element-base)` (icon ↔ label) |
-| `--ms-control-height-{size}`                                                     | xs 24px · sm 28 · base 32 · lg 40 · xl 48             |
-| `--ms-control-padding-inline-{size}`                                             | from the spacing scales                               |
-| `--ms-control-font-size-{size}`, `-line-height-{size}`, `-letter-spacing-{size}` | from the typography tokens                            |
+| Token                                                                            | Default                                                                                      |
+| -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `--ms-control-radius`                                                            | `var(--ms-border-radius-sm)`                                                                 |
+| `--ms-control-gap`                                                               | `var(--ms-spacing-scale-element-base)` (icon ↔ label)                                        |
+| `--ms-control-border-width`                                                      | `var(--ms-border-width-base)` (counted into the padding)                                     |
+| `--ms-control-padding-block-{size}`                                              | xs 4px · sm 6 · base 10 · lg 12 · xl 14                                                      |
+| `--ms-control-padding-inline-{size}`                                             | xs 8px · sm 12 · base 16 · lg 20 · xl 24                                                     |
+| `--ms-control-height-{size}`                                                     | derived, don't set: line box + 2 × padding-block → xs 24px · sm 32 · base 40 · lg 48 · xl 56 |
+| `--ms-control-font-size-{size}`, `-line-height-{size}`, `-letter-spacing-{size}` | from the typography tokens                                                                   |
 
 ### Button
 
 | Token                        | Default                              | Note                                      |
 | ---------------------------- | ------------------------------------ | ----------------------------------------- |
+| `--ms-button-font-weight`    | `var(--ms-font-weight-medium)`       | label weight                              |
 | `--ms-button-press-offset`   | 1px                                  | how far a pressed button moves down       |
 | `--ms-button-press-scale`    | 0.98                                 | how much it shrinks (1: no shrink)        |
 | `--ms-button-edge-shadow`    | inset 1px lower edge, black 14%      | solid buttons at rest (sit a hair raised) |

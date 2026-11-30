@@ -1,13 +1,20 @@
 @use '../../styles/options';
 @use './control.variables' as controlVars;
 
-// Theme layer (mainset look) on top of `control-normalize.scss`
+// Theme layer (mainset look) on top of `control-normalize.scss`: typography, radius, and the
+// outer size the typography makes (`--ms-control-height`: line box + block padding)
 $control: controlVars.$class-selector;
 
 #{options.where($control)} {
   --ms-control-font-size: var(--ms-control-font-size-base);
   --ms-control-line-height: var(--ms-control-line-height-base);
   --ms-control-letter-spacing: var(--ms-control-letter-spacing-base);
+  --ms-control-line-box: calc(
+    var(--ms-control-font-size) * var(--ms-control-line-height)
+  );
+  --ms-control-height: calc(
+    var(--ms-control-line-box) + 2 * var(--ms-control-padding-block)
+  );
 
   // NOTE: hands the radius to `.ms-surface` on the same element (equal specificity, so a
   // shared variable keeps the result independent of which stylesheet loads first)
@@ -31,7 +38,7 @@ $control: controlVars.$class-selector;
   }
 }
 
-// Typography of each size (the geometry is in `control-normalize.scss`)
+// Typography of each size (the padding is in `control-normalize.scss`)
 @include options.each-class(controlVars.$base-class, 'ctlSize') using
   ($size, $value) {
   --ms-control-font-size: var(--ms-control-font-size-#{$size});
