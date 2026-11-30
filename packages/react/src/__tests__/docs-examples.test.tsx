@@ -37,7 +37,7 @@ import { Section } from '../elements/Section/index.mjs';
 import { Skeleton } from '../elements/Skeleton/index.mjs';
 import { Stack } from '../elements/Stack/index.mjs';
 import { Table } from '../elements/Table/index.mjs';
-import { Heading, Text } from '../elements/Typography/index.mjs';
+import { Heading, TextSection } from '../elements/Typography/index.mjs';
 import { VisuallyHidden } from '../elements/VisuallyHidden/index.mjs';
 import { useActiveSectionId, useFormHandler } from '../hooks/index.mjs';
 
@@ -407,15 +407,20 @@ function Contents() {
 it('the landing-page examples compile and render', () => {
   const markup = renderToStaticMarkup(
     <MainSetProvider>
-      <Text txtAs="p" txtVariant="overline" txtColor="primary">
+      <TextSection txtAs="p" txtVariant="overline" txtColor="primary">
         Products
-      </Text>
+      </TextSection>
       <Heading hAs="h2" txtSize="display-sm" txtWrap="balance">
         Find any document
       </Heading>
-      <Text txtAs="p" txtVariant="lead" txtColor="muted" txtWrap="pretty">
+      <TextSection
+        txtAs="p"
+        txtVariant="lead"
+        txtColor="muted"
+        txtWrap="pretty"
+      >
         …
-      </Text>
+      </TextSection>
       <Button
         btnAs={RouterLink}
         to="/docninja"
@@ -451,9 +456,9 @@ it('the landing-page examples compile and render', () => {
             DocNinja
           </Link>
         </Heading>
-        <Text txtAs="p" txtColor="muted">
+        <TextSection txtAs="p" txtColor="muted">
           Offline search through your documents.
-        </Text>
+        </TextSection>
       </CardBasic>
       <Animate anmSlide="up" anmFade={false}>
         <Heading hAs="h1" txtSize="display-base">
@@ -488,9 +493,9 @@ it('the code, prose, disclosure and nav list examples compile and render', () =>
   const markdownHtml = '<h2>Install</h2>';
   const markup = renderToStaticMarkup(
     <>
-      <Text txtAs="p">
+      <TextSection txtAs="p">
         Run <Code>pnpm build</Code>, or press <KeyboardKey>⌘K</KeyboardKey>.
-      </Text>
+      </TextSection>
       <Prose
         prsAs="article"
         dangerouslySetInnerHTML={{ __html: markdownHtml }}

@@ -6,7 +6,7 @@ import { Code } from '../Code/index.mjs';
 import { KeyboardKey } from '../KeyboardKey/index.mjs';
 import { Link } from '../Link/index.mjs';
 import { Prose } from '../Prose/index.mjs';
-import { Text, TextSection } from '../Typography/index.mjs';
+import { TextSection } from '../Typography/index.mjs';
 
 const html = (element: React.ReactElement) => renderToStaticMarkup(element);
 
@@ -17,22 +17,22 @@ function RouterLink({
   return <a href={to} {...props} />;
 }
 
-describe('Text', () => {
+describe('TextSection', () => {
   it('renders a span by default, any text tag with txtAs', () => {
-    expect(html(<Text>hi</Text>)).toBe('<span class="ms-text">hi</span>');
-    expect(html(<Text txtAs="small" txtSize="xs" txtColor="muted" />)).toBe(
+    expect(html(<TextSection>hi</TextSection>)).toBe(
+      '<span class="ms-text">hi</span>',
+    );
+    expect(
+      html(<TextSection txtAs="small" txtSize="xs" txtColor="muted" />),
+    ).toBe(
       '<small class="ms-text ms-text--color-muted ms-text--size-xs"></small>',
     );
   });
 
   it('takes a size per breakpoint', () => {
-    expect(html(<Text txtSize={{ base: 'base', md: 'lg' }} />)).toBe(
+    expect(html(<TextSection txtSize={{ base: 'base', md: 'lg' }} />)).toBe(
       '<span class="ms-text ms-text--size-base ms-text--size-lg@md"></span>',
     );
-  });
-
-  it('TextSection is the same component', () => {
-    expect(TextSection).toBe(Text);
   });
 });
 

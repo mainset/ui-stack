@@ -8,7 +8,7 @@ type CodeProps = React.ComponentPropsWithRef<'code'>;
 /**
  * A code span in running text (`ms-code`), sized to the text around it.
  *
- * @example <Text>Run <Code>pnpm build</Code> first.</Text>
+ * @example <TextSection>Run <Code>pnpm build</Code> first.</TextSection>
  */
 function Code({ className, ...props }: CodeProps): React.ReactElement {
   return React.createElement('code', {

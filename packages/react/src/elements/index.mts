@@ -54,7 +54,7 @@ export type {
   TableSectionProps,
   TableSortableHeaderCellProps,
 } from './Table/index.mjs';
-export { Heading, Paragraph, Text, TextSection } from './Typography/index.mjs';
+export { Heading, Paragraph, TextSection } from './Typography/index.mjs';
 export { VisuallyHidden } from './VisuallyHidden/index.mjs';
 // utils
 export { createClassNamedRC } from './utils/index.mjs';

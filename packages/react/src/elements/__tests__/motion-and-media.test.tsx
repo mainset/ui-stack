@@ -13,7 +13,7 @@ import { CardBasic } from '../CardBasic/index.mjs';
 import { IconTile } from '../IconTile/index.mjs';
 import { Link } from '../Link/index.mjs';
 import { ListBasic } from '../ListBasic/index.mjs';
-import { Heading, Text } from '../Typography/index.mjs';
+import { Heading, TextSection } from '../Typography/index.mjs';
 
 const html = (element: React.ReactElement) => renderToStaticMarkup(element);
 const classes = (markup: string) =>
@@ -40,7 +40,7 @@ describe('typography', () => {
     expect(
       classes(
         html(
-          <Text
+          <TextSection
             txtAs="p"
             txtVariant="overline"
             txtColor="primary"
@@ -58,10 +58,10 @@ describe('typography', () => {
         'ms-text--leading-relaxed',
       ].sort(),
     );
-    expect(html(<Text txtColor="subtle">meta</Text>)).toContain(
+    expect(html(<TextSection txtColor="subtle">meta</TextSection>)).toContain(
       'ms-text--color-subtle',
     );
-    expect(html(<Text txtVariant="data">v0.2.0</Text>)).toContain(
+    expect(html(<TextSection txtVariant="data">v0.2.0</TextSection>)).toContain(
       'ms-text--variant-data',
     );
   });
@@ -71,7 +71,7 @@ describe('hover props', () => {
   it('add only their classes, never reach the DOM', () => {
     const box = html(
       <Box hvrIsGroup hvrEffect="lift">
-        <Text hvrEffect="nudge-end">→</Text>
+        <TextSection hvrEffect="nudge-end">→</TextSection>
       </Box>,
     );
 
