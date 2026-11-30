@@ -175,6 +175,18 @@ that uses it.
 | `--ms-surface-radius`            | unset → `--ms-border-radius-sm`              | set by `.ms-control`; set it on a surface to change its radius                      |
 | `--ms-surface-rest-border-color` | `var(--ms-color-border-default)`, per scheme | outlined + `--hover-border` at rest: a neutral line that turns to the tone on hover |
 
+### Card
+
+| Token                    | Default                                       | Scope      |
+| ------------------------ | --------------------------------------------- | ---------- |
+| `--ms-card-padding`      | `var(--ms-spacing-scale-component-lg)` (24px) | global     |
+| `--ms-card-radius`       | `var(--ms-border-radius-base)` (12px)         | global     |
+| `--ms-card-border-width` | `var(--ms-border-width-base)`                 | global     |
+| `--ms-card-background`   | `var(--ms-color-bg-surface)`                  | per scheme |
+| `--ms-card-border-color` | `var(--ms-color-border-subtle)`               | per scheme |
+
+A surface variant on the card (`ms-surface--variant-*`) paints it in the tone instead.
+
 ### Input (inputs, textareas, selects): per scheme
 
 Declared on every theme root, because they point at scheme colors: override them with the
@@ -383,6 +395,7 @@ A selected row reads `--ms-tone-subtle` directly, so `ms-tone-*` on the table or
 | `--ms-icon-tile-radius` / `-border-width`              | `--ms-border-radius-base` / base width | global              |
 | `--ms-icon-tile-outlined-background` / `-border-color` | `bg-subtle` / `border-subtle`          | per scheme          |
 | `--ms-list-item-gap` / `-icon-size` / `-icon-line`     | element-xl / 1em / 1.5em               | global              |
+| `--ms-list-indent` / `-gap`                            | component-lg / element-lg              | global              |
 | `--ms-link-stretched-radius`                           | `var(--ms-border-radius-lg)`           | global              |
 | `--ms-menu-item-indicator-size` / `-color`             | 1rem / `var(--ms-tone-text)`           | global / per scheme |
 | `--ms-disclosure-duration`                             | `var(--ms-duration-slow)`              | global              |
