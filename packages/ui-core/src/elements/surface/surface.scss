@@ -27,6 +27,11 @@ $surface: surfaceVars.$class-selector;
     background-color, border-color, color, box-shadow, opacity, transform;
 }
 
+// NOTE: on every theme root: it points at a scheme color
+:where(:root, [data-theme]) {
+  --ms-surface-rest-border-color: var(--ms-color-border-default);
+}
+
 // NOTE: `--ms-surface-radius` is handed over by composites on the same element (e.g. `.ms-control`),
 // so the result doesn't depend on which stylesheet a bundler loads first
 #{options.where($surface)} {
@@ -64,6 +69,12 @@ $surface: surfaceVars.$class-selector;
 
 // --- Hover interaction modifiers (opt-in) ---
 $hover-bg: '#{$surface}--hover-bg, #{$surface}--hover-all';
+
+// `hover-border` on an outlined surface: a neutral line at rest that turns to the tone on hover
+// (chips, filters, secondary actions). `hover-all` keeps the tone border at rest.
+#{options.where('#{$surface}--hover-border#{$surface}--variant-outlined')} {
+  border-color: var(--ms-surface-rest-border-color);
+}
 
 // `any-hover`: some input can hover (a touchscreen laptop with a mouse reports `hover: none` as
 // its primary pointer); phones have none, so taps leave no sticky hover
