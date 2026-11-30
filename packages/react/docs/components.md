@@ -71,7 +71,7 @@ gutters) > `Stack` (the gap between children).
 | Component     | Props                                                         | Notes                                                 |
 | ------------- | ------------------------------------------------------------- | ----------------------------------------------------- |
 | `Heading`     | `hAs` (`h1`–`h6`, default `h1`), `txt*`                       | the level sets a default size; `txtSize` overrides it |
-| `Text`        | `txtAs` (span, p, small, strong, code…), `txt*`, spacing      | `TextSection` is an alias                             |
+| `TextSection` | `txtAs` (span, p, small, strong, code…), `txt*`, spacing      | not `Text`: that name is the DOM's `Text` node global |
 | `Paragraph`   | `txt*`, spacing                                               | a `<p>`                                               |
 | `Link`        | `lnkAs`, `lnkUnderline` (`always` · `hover` · `none`), `txt*` | current tone's text color                             |
 | `Code`        | `<code>` props                                                | a code span in running text (`ms-code`)               |
@@ -82,7 +82,7 @@ gutters) > `Stack` (the gap between children).
 <Heading hAs="h1" txtSize="lg">Settings</Heading> {/* the page's h1, toolbar-sized */}
 ```
 
-`txt*` props (on `Heading`, `Text`, `Paragraph`, `Link`): `txtSize` (`xxs`–`xxl`, fluid
+`txt*` props (on `Heading`, `TextSection`, `Paragraph`, `Link`): `txtSize` (`xxs`–`xxl`, fluid
 `display-sm` / `display-base` / `display-lg` for headlines; responsive: `{ base: 'base', md: 'lg' }`), `txtWeight` (`normal` `medium`
 `semibold` `bold`…), `txtLeading` (`tight` · `relaxed`), `txtWrap` (`balance` · `pretty` ·
 `nowrap`), `txtVariant` (`overline`: the label above a heading · `lead`: the intro under it · `data`: mono, tabular digits for versions, sizes, scores),
@@ -90,13 +90,13 @@ gutters) > `Stack` (the gap between children).
 `txtTransform`, `txtIsTruncated`. See [ui-core Text](../../ui-core/docs/elements.md#text).
 
 ```tsx
-<Text txtAs="p" txtVariant="overline" txtColor="primary">Products</Text>
+<TextSection txtAs="p" txtVariant="overline" txtColor="primary">Products</TextSection>
 <Heading hAs="h2" txtSize="display-sm" txtWrap="balance">Find any document</Heading>
-<Text txtAs="p" txtVariant="lead" txtColor="muted" txtWrap="pretty">…</Text>
+<TextSection txtAs="p" txtVariant="lead" txtColor="muted" txtWrap="pretty">…</TextSection>
 ```
 
 ```tsx
-<Text txtAs="p">Run <Code>pnpm build</Code>, or press <KeyboardKey>⌘K</KeyboardKey>.</Text>
+<TextSection txtAs="p">Run <Code>pnpm build</Code>, or press <KeyboardKey>⌘K</KeyboardKey>.</TextSection>
 <Prose prsAs="article" dangerouslySetInnerHTML={{ __html: markdownHtml }} />
 ```
 
@@ -315,9 +315,9 @@ nudges the icon.
       DocNinja
     </Link>
   </Heading>
-  <Text txtAs="p" txtColor="muted">
+  <TextSection txtAs="p" txtColor="muted">
     Offline search through your documents.
-  </Text>
+  </TextSection>
 </CardBasic>
 ```
 
@@ -325,7 +325,7 @@ nudges the icon.
 
 ### Hover effects (`hvr*`)
 
-On `Box`, `Stack`, `Text`, `Link`, `Surface`, `CardBasic`, `Badge`, `Button`: `hvrEffect`
+On `Box`, `Stack`, `TextSection`, `Link`, `Surface`, `CardBasic`, `Badge`, `Button`: `hvrEffect`
 (`lift` · `zoom` · `nudge-end` · `nudge-up-end`) and `hvrIsGroup` (hovering it, or focusing it
 with the keyboard, plays its descendants' effects). Motion only, for pointers that can hover,
 never under `prefers-reduced-motion`. For an icon from an icon library, use
