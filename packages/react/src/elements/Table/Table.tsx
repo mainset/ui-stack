@@ -2,12 +2,14 @@ import type {
   TableCellStyleProps,
   TableSortDirection,
   TableStyleProps,
+  TableWrapperStyleProps,
 } from '@mainset/ui-core';
 import {
   TABLE_CELL__CLASS_NAME_CONFIG,
   TABLE_WRAPPER__CLASS_NAME_CONFIG,
   TABLE__CLASS_NAME_CONFIG,
   cnx,
+  composeClassNames,
   extractClassNamesFromProps,
 } from '@mainset/ui-core';
 import React from 'react';
@@ -17,7 +19,8 @@ import { splitStyleProps } from '../utils/index.mjs';
 const { baseClass: TABLE } = TABLE__CLASS_NAME_CONFIG;
 
 type TableProps = React.ComponentPropsWithRef<'table'> &
-  TableStyleProps & {
+  TableStyleProps &
+  TableWrapperStyleProps & {
     /**
      * Props of the wrapper that scrolls a wide table, e.g. a `style={{ maxBlockSize }}` for
      * `tblIsStickyHeader`, or `tabIndex={0}` + `role="region"` + `aria-label` so keyboard users
@@ -33,7 +36,7 @@ type TableProps = React.ComponentPropsWithRef<'table'> &
  * sort state is yours).
  *
  * @example
- * <Table tblIsHoverable>
+ * <Table tblIsFramed tblIsHoverable>
  *   <Table.Head>
  *     <Table.Row>
  *       <Table.SortableHeaderCell tblSortDirection="ascending" tblOnSort={sortByName}>
@@ -45,7 +48,13 @@ type TableProps = React.ComponentPropsWithRef<'table'> &
  *   <Table.Body>…</Table.Body>
  * </Table>
  */
-function Table({ tblWrapperProps, className, children, ...props }: TableProps) {
+function Table({
+  tblIsFramed,
+  tblWrapperProps,
+  className,
+  children,
+  ...props
+}: TableProps) {
   const [classNames, tableProps, style] = splitStyleProps(
     [TABLE__CLASS_NAME_CONFIG],
     props,
@@ -56,7 +65,7 @@ function Table({ tblWrapperProps, className, children, ...props }: TableProps) {
       {...tblWrapperProps}
       className={cnx(
         tblWrapperProps?.className,
-        TABLE_WRAPPER__CLASS_NAME_CONFIG.baseClass,
+        composeClassNames([TABLE_WRAPPER__CLASS_NAME_CONFIG], { tblIsFramed }),
       )}
     >
       <table

@@ -562,7 +562,7 @@ in `containers` (it keeps the state of its picture).
 ```
 
 Props: `tblSize` (`sm` · `base` · `lg`), `tblIsStriped`, `tblIsHoverable`, `tblIsBordered`,
-`tblIsStickyHeader`, `tblWrapperProps` (the scrolling wrapper: a `style={{ maxBlockSize }}` for
+`tblIsFramed` (a rounded frame, lines between rows only), `tblIsStickyHeader`, `tblWrapperProps` (the scrolling wrapper: a `style={{ maxBlockSize }}` for
 the sticky header, `tabIndex={0}` + `role="region"` + `aria-label` so a keyboard can scroll it);
 everything else goes to the `table`. Parts: `Caption`, `Head`, `Body`, `Foot`, `Row`
 (`tblIsSelected`), `HeaderCell` (`scope="col"` by default) and `Cell` (`tblAlign`).

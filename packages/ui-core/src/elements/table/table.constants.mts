@@ -58,7 +58,14 @@ const TABLE_CELL__CLASS_NAME_CONFIG = {
 /** Scrolls a table wider (or, with a max block size, taller) than its container */
 const TABLE_WRAPPER__CLASS_NAME_CONFIG = {
   baseClass: 'ms-table-wrapper',
-  classNameDefinitionByPropName: {},
+  classNameDefinitionByPropName: {
+    // boolean
+    // a rounded frame around the table, lines between rows only (its overflow clips the corners)
+    tblIsFramed: {
+      modifier: 'framed',
+      options: [true, false],
+    },
+  },
 } as const satisfies ClassNameFromPropConfig;
 
 export {

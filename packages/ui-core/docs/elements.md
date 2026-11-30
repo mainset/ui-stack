@@ -728,6 +728,8 @@ Decorative: the text beside it carries the meaning.
 The wrapper scrolls a table wider than its container (and, with a `max-block-size`, taller: then
 `ms-table--sticky-header` keeps the header row in view). Modifiers: `--size-{sm|base|lg}`
 (density), `--striped`, `--hoverable`, `--bordered` (a frame and lines between columns).
+`ms-table-wrapper--framed` puts a rounded frame on the wrapper instead (lines between rows only;
+the wrapper's overflow clips the header's corners).
 `ms-table__cell--align-{start|center|end}` aligns a column; numbers use tabular figures.
 A selected row is `tr[aria-selected="true"]`, in the current tone.
 

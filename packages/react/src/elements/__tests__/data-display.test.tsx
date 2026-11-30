@@ -43,6 +43,13 @@ describe('Table', () => {
     );
   });
 
+  it('the frame goes on the wrapper, never onto the table', () => {
+    expect(html(<Table tblIsFramed />)).toBe(
+      '<div class="ms-table-wrapper ms-table-wrapper--framed">' +
+        '<table class="ms-table ms-table--size-base"></table></div>',
+    );
+  });
+
   it('header cells are column headers by default', () => {
     expect(html(<Table.HeaderCell>Name</Table.HeaderCell>)).toBe(
       '<th scope="col" class="ms-table__cell">Name</th>',

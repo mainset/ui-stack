@@ -1,6 +1,7 @@
 import type { ExtractClassNameFromPropOptions } from '../../utils/index.mjs';
 import {
   TABLE_CELL__CLASS_NAME_CONFIG,
+  TABLE_WRAPPER__CLASS_NAME_CONFIG,
   TABLE__CLASS_NAME_CONFIG,
 } from './table.constants.mjs';
 
@@ -29,7 +30,21 @@ interface TableCellStyleProps {
   > | null;
 }
 
+interface TableWrapperStyleProps {
+  // boolean
+  /** A rounded frame around the table, with lines between rows only */
+  tblIsFramed?: ExtractClassNameFromPropOptions<
+    typeof TABLE_WRAPPER__CLASS_NAME_CONFIG,
+    'tblIsFramed'
+  > | null;
+}
+
 /** `aria-sort` of a sortable column header */
 type TableSortDirection = 'ascending' | 'descending';
 
-export type { TableCellStyleProps, TableSortDirection, TableStyleProps };
+export type {
+  TableCellStyleProps,
+  TableSortDirection,
+  TableStyleProps,
+  TableWrapperStyleProps,
+};

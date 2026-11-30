@@ -1444,7 +1444,16 @@ $class-name-config-map: (
   ),
   'ms-table-wrapper': (
     'composed': false,
-    'props': (),
+    'props': (
+      'tblIsFramed': (
+        'modifier': 'framed',
+        'options': (
+          true,
+          false,
+        ),
+        'responsive': false,
+      ),
+    ),
   ),
   'ms-table': (
     'composed': false,

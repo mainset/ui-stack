@@ -52,6 +52,12 @@ $line: var(--ms-table-border-width) solid var(--ms-table-border-color);
   background-color: var(--ms-tone-subtle);
 }
 
+// Framed: a rounded frame on the wrapper (which clips the cells' corners), rows lines only
+#{options.where('.ms-table-wrapper--framed')} {
+  border: $line;
+  border-radius: var(--ms-table-radius);
+}
+
 // Bordered: a frame, and a line between columns too
 #{options.where('#{$table}--bordered')} {
   border: $line;

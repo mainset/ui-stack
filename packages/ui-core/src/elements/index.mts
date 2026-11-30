@@ -124,6 +124,7 @@ export type {
   TableCellStyleProps,
   TableSortDirection,
   TableStyleProps,
+  TableWrapperStyleProps,
 } from './table/index.mjs';
 export { TOOLTIP__CLASS_NAME_CONFIG } from './tooltip/index.mjs';
 export { TOAST__CLASS_NAME_CONFIG } from './toast/index.mjs';
