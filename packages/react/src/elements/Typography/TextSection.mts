@@ -17,7 +17,6 @@ type TextSectionElementType =
   | 'em'
   | 'small'
   | 'code'
-  | 'kbd'
   | 'mark'
   | 'time'
   | 'abbr'
@@ -34,6 +33,7 @@ type TextSectionProps<C extends TextSectionElementType = 'span'> =
 
 /**
  * Text with the `txt*` utilities (size, weight, color, align…) and spacing, on any text tag.
+ * A keyboard key or shortcut is `KeyboardKey`, not a `txtAs` tag.
  *
  * @example <TextSection txtAs="small" txtSize="xs" txtColor="muted">Updated 2 min ago</TextSection>
  */

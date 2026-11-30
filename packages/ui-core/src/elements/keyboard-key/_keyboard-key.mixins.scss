@@ -1,4 +1,4 @@
-// The look of a key, shared with `ms-prose` (whose `<kbd>` carries no class).
+// The look of a keyboard key, shared with `ms-prose` (whose keyboard keys, `<kbd>`, carry no class).
 // NOTE: no CSS output of its own, so a stylesheet using it doesn't repeat the tokens
 @mixin normalize {
   display: inline-block;

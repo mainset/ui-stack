@@ -278,7 +278,7 @@ broken over lines; one element per key of a combination
 
 Rich text whose markup has no classes (rendered markdown, a CMS): an even flow of blocks
 (`--ms-prose-flow-space`), headings set apart from the section above, lists, quotes, rules,
-images, and inline `code`, `kbd` and links in the `ms-code`, `ms-keyboard-key` and `ms-link` look. Only
+images, and inline code, keyboard keys (`<kbd>`) and links in the `ms-code`, `ms-keyboard-key` and `ms-link` look. Only
 class-less lists and links are styled, so a component inside (`ms-table`, `ms-pagination`, a
 live example) keeps its own look.
 
