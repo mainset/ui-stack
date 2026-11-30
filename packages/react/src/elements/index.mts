@@ -14,6 +14,7 @@ export { Badge } from './Badge/index.mjs';
 export { Box } from './Box/index.mjs';
 export { ButtonBasic } from './ButtonBasic/index.mjs';
 export { CardBasic } from './CardBasic/index.mjs';
+export type { CardBasicProps } from './CardBasic/index.mjs';
 export { Checkbox, Radio, Switch } from './Choice/index.mjs';
 export { Code } from './Code/index.mjs';
 export type { CodeProps } from './Code/index.mjs';

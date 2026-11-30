@@ -1,0 +1,20 @@
+// Component tokens: data read by both layers, overridable like every token
+@forward './card.tokens';
+@use '../../styles/options';
+
+// Normalize layer: a padded box with a border reserved, so a toned card (a surface variant on the
+// same element) and a plain one are the same size
+$card: '.ms-card';
+
+#{options.where($card)} {
+  box-sizing: border-box;
+  padding: var(--ms-card-padding);
+  border: var(--ms-card-border-width) solid transparent;
+}
+
+// Flush: the content (a table, an accordion, a list of rows) reaches the edges, clipped to the
+// rounded corners
+#{options.where('#{$card}--flush')} {
+  padding: 0;
+  overflow: hidden;
+}

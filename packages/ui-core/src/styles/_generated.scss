@@ -751,6 +751,19 @@ $class-name-config-map: (
       ),
     ),
   ),
+  'ms-card': (
+    'composed': false,
+    'props': (
+      'crdIsFlush': (
+        'modifier': 'flush',
+        'options': (
+          true,
+          false,
+        ),
+        'responsive': false,
+      ),
+    ),
+  ),
   'ms-checkbox': (
     'composed': false,
     'props': (),

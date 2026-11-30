@@ -1,0 +1,12 @@
+// Component tokens (Tier 3) of cards
+:where(:root) {
+  --ms-card-padding: var(--ms-spacing-scale-component-lg);
+  --ms-card-radius: var(--ms-border-radius-base);
+  --ms-card-border-width: var(--ms-border-width-base);
+}
+
+// NOTE: on every theme root: they point at scheme colors
+:where(:root, [data-theme]) {
+  --ms-card-background: var(--ms-color-bg-surface);
+  --ms-card-border-color: var(--ms-color-border-subtle);
+}

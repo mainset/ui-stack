@@ -269,7 +269,7 @@ function KitControls() {
 | `Alert`                         | `srfTheme` (default `info`), `srfVariant` (default `soft`), `alrtTitle`, `alrtIcon`, `alrtActions`, `alrtOnDismiss`, `alrtDismissLabel`, `alrtAs` | `role="alert"` for `error` / `warning`, `status` otherwise |
 | `Spinner`                       | `spnSize`, `spnLabel` (default "Loading")                                                                                                         | `role="status"`; in the current text color                 |
 | `VisuallyHidden`                | `vhAs`, `vhIsFocusable`                                                                                                                           | `vhIsFocusable` for skip links                             |
-| `Badge`, `CardBasic`, `Surface` | `srf*`, `bgColor`, `brd*`, `hvr*`; `Badge` `bdgSize` (`sm` · `base`); `CardBasic` `crdIsInteractive`                                              | tone × variant containers                                  |
+| `Badge`, `CardBasic`, `Surface` | `srf*`, `bgColor`, `brd*`, `hvr*`; `Badge` `bdgSize` (`sm` · `base`); `CardBasic` `crdIsFlush`, `crdIsInteractive`                                | tone × variant containers                                  |
 | `IconTile`                      | `ictVariant` (`outlined` default · `soft` · `solid`), `ictShape` (`square` · `circle`), `ictSize` (`sm` · `base` · `lg`), `ictTheme`              | an icon on a small tile, decorative (`aria-hidden`)        |
 
 ```tsx
@@ -288,6 +288,22 @@ function KitControls() {
 </Alert>
 ```
 
+### Cards
+
+`CardBasic` is a card out of the box (`ms-card`): surface background, a subtle hairline, card
+radius and padding, no props needed. `crdIsFlush` drops the padding for a table, an accordion or
+rows that reach the edges; `srfTheme` + `srfVariant` paint a toned card instead.
+
+```tsx
+<CardBasic>
+  <Heading hAs="h3" txtSize="base">Works offline</Heading>
+</CardBasic>
+
+<CardBasic crdIsFlush>
+  <Accordion>…</Accordion>
+</CardBasic>
+```
+
 ### Interactive cards
 
 `crdIsInteractive` makes the whole card the click target of one `<Link lnkIsStretched>` inside
@@ -296,12 +312,7 @@ around the card. The card is a hover group too: `hvrEffect` on it lifts it, on a
 nudges the icon.
 
 ```tsx
-<CardBasic
-  srfVariant="outlined"
-  srfHover="border"
-  crdIsInteractive
-  hvrEffect="lift"
->
+<CardBasic srfHover="border" crdIsInteractive hvrEffect="lift">
   <IconTile>
     <Search />
   </IconTile>

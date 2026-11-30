@@ -17,6 +17,8 @@ export { BORDER__CLASS_NAME_CONFIG } from './border/index.mjs';
 export type { BorderStyleProps } from './border/index.mjs';
 export { BUTTON__CLASS_NAME_CONFIG } from './button/index.mjs';
 export type { ButtonStyleProps } from './button/index.mjs';
+export { CARD__CLASS_NAME_CONFIG } from './card/index.mjs';
+export type { CardStyleProps } from './card/index.mjs';
 export {
   CHECKBOX__CLASS_NAME_CONFIG,
   CHECKBOX_ICON__SVG,

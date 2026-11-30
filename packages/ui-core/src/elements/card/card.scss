@@ -1,0 +1,27 @@
+@use '../../styles/options';
+
+// Theme layer (mainset look) on top of `card-normalize.scss`: a raised panel on the page, a
+// hairline around it, rounder than the controls inside (12px around 8px)
+$card: '.ms-card';
+
+// NOTE: after `surface.scss` (card.constants.mts and index.scss import it first), so this radius
+// wins over `.ms-surface`'s on the same element. Not handed over through `--ms-surface-radius`:
+// that variable inherits, and every surface inside the card (a badge, a chip) would take it.
+#{options.where($card)} {
+  border-radius: var(--ms-card-radius);
+}
+
+// The neutral card, unless a surface variant paints it in a tone instead
+// NOTE: chained `:not()`s, a selector list inside `:not()` needs Firefox 84
+#{options.where('#{$card}:not(.ms-surface--variant-solid):not(.ms-surface--variant-soft):not(.ms-surface--variant-outlined):not(.ms-surface--variant-ghost)')} {
+  border-color: var(--ms-card-border-color);
+  background-color: var(--ms-card-background);
+}
+
+// `srfHover="border"` / `"all"` on a neutral card: the hairline turns to the tone on hover, as on
+// an outlined surface (repeated here, the card's own border color above loads later)
+@media (any-hover: hover) {
+  #{options.where('#{$card}.ms-surface--hover-border:hover, #{$card}.ms-surface--hover-all:hover')} {
+    border-color: var(--ms-tone-border);
+  }
+}
