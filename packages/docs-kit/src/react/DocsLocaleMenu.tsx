@@ -2,7 +2,7 @@
 
 import { Button } from '@mainset/react/components';
 import { Menu } from '@mainset/react/containers';
-import { Text } from '@mainset/react/elements';
+import { TextSection } from '@mainset/react/elements';
 import React from 'react';
 import { useLocation, useNavigate } from 'react-router';
 
@@ -28,9 +28,9 @@ function DocsLocaleMenu() {
           btnIconStart={<GlobeIcon />}
           aria-label={`${ui.language}: ${site.locales[locale].label}`}
         >
-          <Text txtSize="sm" txtWeight="medium">
+          <TextSection txtSize="sm" txtWeight="medium">
             {locale.toUpperCase()}
-          </Text>
+          </TextSection>
         </Button>
       </Menu.Trigger>
       <Menu.List aria-label={ui.language}>

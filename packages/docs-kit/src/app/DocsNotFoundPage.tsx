@@ -1,7 +1,12 @@
 'use client';
 
 import { Button } from '@mainset/react/components';
-import { Container, Heading, Stack, Text } from '@mainset/react/elements';
+import {
+  Container,
+  Heading,
+  Stack,
+  TextSection,
+} from '@mainset/react/elements';
 import React from 'react';
 import { Link } from 'react-router';
 
@@ -26,15 +31,15 @@ function DocsNotFoundPage() {
       <DocsCenteredMain>
         <Container ctnSize="sm">
           <Stack layAlign="center" layGapSize="base">
-            <Text txtAs="p" txtVariant="overline" txtColor="primary">
+            <TextSection txtAs="p" txtVariant="overline" txtColor="primary">
               404
-            </Text>
+            </TextSection>
             <Heading hAs="h1" txtSize="display-sm" txtAlign="center">
               {ui.notFoundTitle}
             </Heading>
-            <Text txtAs="p" txtColor="muted" txtAlign="center">
+            <TextSection txtAs="p" txtColor="muted" txtAlign="center">
               {ui.notFoundText}
-            </Text>
+            </TextSection>
             <Button
               btnAs={Link}
               to={localeHomePath(site, locale)}

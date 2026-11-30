@@ -8,8 +8,8 @@ import {
   Heading,
   Hr,
   Stack,
-  Text,
   Link as TextLink,
+  TextSection,
 } from '@mainset/react/elements';
 import { spacingRecipe } from '@mainset/ui-core';
 import React from 'react';
@@ -43,9 +43,9 @@ function PagerCard({ to, rel, direction, title }: PagerCardProps) {
       crdIsInteractive
     >
       <Stack layGapSize="xs" layAlign={isNext ? 'flex-end' : 'flex-start'}>
-        <Text txtSize="sm" txtColor="muted">
+        <TextSection txtSize="sm" txtColor="muted">
           {direction}
-        </Text>
+        </TextSection>
         <TextLink
           lnkAs={Link}
           to={to}
@@ -140,9 +140,14 @@ function DocsPageView() {
           {title}
         </Heading>
         {frontmatter.description && (
-          <Text txtAs="p" txtVariant="lead" txtColor="muted" txtWrap="pretty">
+          <TextSection
+            txtAs="p"
+            txtVariant="lead"
+            txtColor="muted"
+            txtWrap="pretty"
+          >
             {frontmatter.description}
-          </Text>
+          </TextSection>
         )}
       </Stack>
 
