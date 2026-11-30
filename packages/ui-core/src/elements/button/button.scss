@@ -14,10 +14,15 @@ $pressed: '#{$button}:active:not(:disabled):not([aria-disabled="true"]):not(#{$b
 // moves down, shrinks a touch and its edge turns into an inner shadow. Set the offset to 0 and the
 // scale to 1 for a flat press.
 :where(:root) {
+  --ms-button-font-weight: var(--ms-font-weight-medium);
   --ms-button-press-offset: 0.0625rem; // 1px
   --ms-button-press-scale: 0.98;
   --ms-button-edge-shadow: inset 0 -0.0625rem 0 0 rgb(0 0 0 / 14%);
   --ms-button-pressed-shadow: inset 0 0.0625rem 0.125rem 0 rgb(0 0 0 / 22%);
+}
+
+#{options.where($button)} {
+  font-weight: var(--ms-button-font-weight);
 }
 
 #{options.where('#{$button}#{$surface}--variant-solid')} {

@@ -150,7 +150,8 @@ Scheme-independent tokens (fonts, radius, spacing, motion, control sizes) can si
   --ms-font-family-text-sans: 'Inter', system-ui, sans-serif;
   --ms-border-radius-sm: 0.5rem;
   --ms-control-radius: var(--ms-border-radius-pill); /* pill buttons / inputs */
-  --ms-control-height-base: 2.25rem;
+  /* controls are as tall as their text + block padding: base 20px + 2 × 8px = 36px */
+  --ms-control-padding-block-base: var(--ms-spacing-scale-element-lg);
 }
 ```
 

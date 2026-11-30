@@ -6,8 +6,9 @@
   letter-spacing: 0.1em;
 }
 
-// The `‹` `›` glyphs of previous / next (mirrored by the browser in RTL text)
+// The `‹` `›` glyphs of previous / next (mirrored by the browser in RTL text): larger than the
+// label, in the button's own line box, so they never make the button taller than a page number
 #{options.where('.ms-pagination__arrow')} {
   font-size: 1.5em;
-  line-height: 1;
+  line-height: var(--ms-control-line-box);
 }

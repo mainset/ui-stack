@@ -39,10 +39,6 @@ $fields: ':is(input, textarea, select)#{options.where($input)}';
   background-color: var(--ms-input-background-readonly);
 }
 
-textarea#{options.where($input)} {
-  padding-block: var(--ms-spacing-scale-element-lg);
-}
-
 // The chevron: a rotated corner in the muted text color
 #{options.where($select)} {
   color: var(--ms-color-text-muted);
