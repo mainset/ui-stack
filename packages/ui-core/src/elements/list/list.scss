@@ -5,3 +5,9 @@
 #{options.where('#{vars.$class-selector}__item-icon')} {
   color: var(--ms-tone-text);
 }
+
+// Bullets and numbers take the tone, the text keeps its own color
+// NOTE: the pseudo-element outside `:where()`, which takes no pseudo-elements
+#{options.where('#{vars.$class-selector}--list-style-ordered > li, #{vars.$class-selector}--list-style-unordered > li')}::marker {
+  color: var(--ms-tone-text);
+}

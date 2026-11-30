@@ -159,6 +159,20 @@ text wraps beside it. The icon takes the tone's text color.
 Customize: `--ms-list-item-gap`, `--ms-list-item-icon-size` (1em), `--ms-list-item-icon-line`
 (the first line's height, `1.5em`: match it to the text's line height).
 
+### Bulleted and numbered list
+
+`lstStyle` `unordered` (bullets) or `ordered` (numbers): the items stacked, the markers in the
+tone's text color, the text in its own.
+
+```html
+<ul class="ms-list ms-list--list-style-unordered">
+  <li>Nothing leaves the device</li>
+  <li>No account needed</li>
+</ul>
+```
+
+Customize: `--ms-list-indent` (room for the markers), `--ms-list-gap` (between items).
+
 ### Aspect ratio
 
 A box of a fixed ratio whose single media child fills it, so the page doesn't shift while the

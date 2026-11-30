@@ -17,11 +17,8 @@ const LIST__CLASS_NAME_CONFIG = {
     },
     lstStyle: {
       modifier: 'list-style',
-      options: [
-        'unstyled',
-        'ordered',
-        // 'unordered'
-      ],
+      // `ordered` / `unordered`: numbers / bullets in the tone, items stacked
+      options: ['unstyled', 'ordered', 'unordered'],
       defaultValue: 'unstyled',
     },
     lstJustify: {

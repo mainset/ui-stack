@@ -7,8 +7,12 @@ $direction-map: (
 $style-map: (
   unstyled: none,
   ordered: decimal,
+  unordered: disc,
 );
 $justify-map: (
   center: center,
   end: flex-end,
 );
+
+// The styles that show markers
+$marked-selector: '#{$class-selector}--list-style-ordered, #{$class-selector}--list-style-unordered';

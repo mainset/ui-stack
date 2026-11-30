@@ -11,6 +11,16 @@
   padding: 0;
 }
 
+// A marked list: a block (a flex item shows no marker), with room for the markers outside
+#{options.where(vars.$marked-selector)} {
+  display: block;
+  padding-inline-start: var(--ms-list-indent);
+}
+
+#{options.where('#{vars.$class-selector}--list-style-ordered > li + li, #{vars.$class-selector}--list-style-unordered > li + li')} {
+  margin-block-start: var(--ms-list-gap);
+}
+
 // Elements
 #{options.where('#{vars.$class-selector}__space-between')} {
   margin: auto;
