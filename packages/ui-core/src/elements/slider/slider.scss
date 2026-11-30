@@ -1,0 +1,59 @@
+@use '../../styles/options';
+@use './slider.variables' as sliderVars;
+
+// Theme layer (mainset look) on top of `slider-normalize.scss`: a quiet rounded track, filled and
+// knobbed in the current tone (`ms-tone-*` on any ancestor re-colors it)
+// NOTE: each vendor pseudo-element in its own rule: a selector list with an unknown one is dropped
+$slider: sliderVars.$class-selector;
+$input: '#{$slider}__input';
+$motion: var(--ms-duration-fast) var(--ms-easing-standard);
+
+#{options.where('#{$slider}__track')} {
+  border-radius: var(--ms-border-radius-pill);
+  background-color: var(--ms-slider-track-color);
+}
+
+#{options.where('#{$slider}__fill')} {
+  background-color: var(--ms-tone-solid);
+}
+
+@mixin thumb {
+  border: var(--ms-slider-thumb-border-width) solid var(--ms-tone-on-solid);
+  border-radius: 50%;
+  background-color: var(--ms-tone-solid);
+  box-shadow: var(--ms-slider-thumb-shadow);
+  transition: box-shadow $motion;
+}
+
+@mixin focused-thumb {
+  box-shadow:
+    var(--ms-slider-thumb-shadow),
+    0 0 0 var(--ms-focus-ring-width) var(--ms-color-focus-ring);
+}
+
+input#{options.where($input)}::-webkit-slider-thumb {
+  @include thumb;
+}
+
+input#{options.where($input)}::-moz-range-thumb {
+  @include thumb;
+}
+
+// The focus ring goes around the thumb, not the whole input
+// NOTE: separate rules: a browser without `:focus-visible` drops them all and keeps its own ring
+input#{options.where($input)}:focus-visible {
+  outline: 0;
+}
+
+input#{options.where($input)}:focus-visible::-webkit-slider-thumb {
+  @include focused-thumb;
+}
+
+input#{options.where($input)}:focus-visible::-moz-range-thumb {
+  @include focused-thumb;
+}
+
+input#{options.where($input)}:where(:disabled),
+input#{options.where($input)}:where(:disabled) + #{$slider}__track {
+  opacity: var(--ms-opacity-disabled);
+}

@@ -1,0 +1,79 @@
+// Component tokens: data read by both layers, overridable like every token
+@forward './slider.tokens';
+@use '../../styles/options';
+@use './slider.variables' as sliderVars;
+
+// Normalize layer: the input and the drawn track share one grid cell; the input is on top (its own
+// track transparent), the drawn track below it (`z-index: -1` inside the slider's own stacking
+// context). The fill ends under the thumb's center: half a thumb + the progress of the rest.
+// NOTE: each vendor pseudo-element in its own rule: a selector list with an unknown one is dropped
+$slider: sliderVars.$class-selector;
+$input: '#{$slider}__input';
+
+#{options.where($slider)} {
+  --ms-slider-progress: 0;
+
+  display: grid;
+  align-items: center;
+  isolation: isolate;
+  inline-size: 100%;
+}
+
+#{options.where('#{$slider} > *')} {
+  grid-area: 1 / 1;
+}
+
+input#{options.where($input)} {
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: var(--ms-slider-thumb-size);
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+}
+
+input#{options.where($input)}:where(:disabled) {
+  cursor: not-allowed;
+}
+
+// The native tracks: as tall as the thumb (so it centers without offsets), transparent
+input#{options.where($input)}::-webkit-slider-runnable-track {
+  block-size: var(--ms-slider-thumb-size);
+  background: transparent;
+}
+
+input#{options.where($input)}::-moz-range-track {
+  block-size: var(--ms-slider-thumb-size);
+  background: transparent;
+}
+
+input#{options.where($input)}::-webkit-slider-thumb {
+  box-sizing: border-box;
+  inline-size: var(--ms-slider-thumb-size);
+  block-size: var(--ms-slider-thumb-size);
+  appearance: none;
+}
+
+input#{options.where($input)}::-moz-range-thumb {
+  box-sizing: border-box;
+  inline-size: var(--ms-slider-thumb-size);
+  block-size: var(--ms-slider-thumb-size);
+}
+
+#{options.where('#{$slider}__track')} {
+  z-index: -1;
+  overflow: hidden;
+  block-size: var(--ms-slider-track-height);
+  pointer-events: none;
+}
+
+// NOTE: the thumb's center travels the width less one thumb
+$fill-run: '(100% - var(--ms-slider-thumb-size)) * var(--ms-slider-progress)';
+
+#{options.where('#{$slider}__fill')} {
+  display: block;
+  inline-size: calc(var(--ms-slider-thumb-size) / 2 + #{$fill-run});
+  block-size: 100%;
+}

@@ -39,6 +39,7 @@ Steps: `25 50 100 200 300 400 450 500 600 700 800 900 950`.
 | `--ms-color-bg-surface`     | white              | gray-900           | cards, popovers                                           |
 | `--ms-color-bg-subtle`      | gray-50            | gray-800           | quiet fills                                               |
 | `--ms-color-bg-sunken`      | gray-50            | gray-950           | a well recessed into a surface (segmented tracks, insets) |
+| `--ms-color-bg-raised`      | white              | gray-800           | raised above a surface (a selected segment)               |
 | `--ms-color-text-base`      | gray-800           | gray-100           | body text                                                 |
 | `--ms-color-text-muted`     | gray-600           | gray-400           | secondary text                                            |
 | `--ms-color-text-subtle`    | gray-500           | gray-450           | captions, meta (still AA)                                 |
@@ -201,6 +202,34 @@ Checked colors follow the current tone (`--ms-tone-solid`, `--ms-tone-on-solid`)
 | `--ms-choice-border-color`         | `var(--ms-color-border-strong)`                           | per scheme |
 | `--ms-switch-track-color`          | `var(--ms-color-border-strong)`                           | per scheme |
 | `--ms-switch-thumb-color`          | `var(--ms-tone-on-solid)` (light in both states)          | per scheme |
+
+### Segmented control
+
+| Token                                                | Default                                             | Scope      |
+| ---------------------------------------------------- | --------------------------------------------------- | ---------- |
+| `--ms-segmented-control-padding`                     | `var(--ms-spacing-scale-element-sm)` (track ↔ item) | global     |
+| `--ms-segmented-control-border-width`                | `var(--ms-border-width-base)`                       | global     |
+| `--ms-segmented-control-radius`                      | `var(--ms-control-radius)`                          | global     |
+| `--ms-segmented-control-item-radius`                 | radius − padding − border (concentric)              | global     |
+| `--ms-segmented-control-item-font-weight`            | `var(--ms-font-weight-medium)`                      | global     |
+| `--ms-segmented-control-item-selected-shadow`        | `var(--ms-shadow-xs)`                               | global     |
+| `--ms-segmented-control-background`                  | `var(--ms-color-bg-sunken)`                         | per scheme |
+| `--ms-segmented-control-border-color`                | `var(--ms-color-border-subtle)`                     | per scheme |
+| `--ms-segmented-control-item-color` / `-color-hover` | `text-muted` / `text-base`                          | per scheme |
+| `--ms-segmented-control-item-selected-background`    | `var(--ms-color-bg-raised)`                         | per scheme |
+| `--ms-segmented-control-item-selected-border-color`  | `var(--ms-color-border-subtle)`                     | per scheme |
+| `--ms-segmented-control-item-selected-color`         | `var(--ms-color-text-base)`                         | per scheme |
+
+### Slider
+
+| Token                            | Default                          | Scope      |
+| -------------------------------- | -------------------------------- | ---------- |
+| `--ms-slider-progress`           | 0 (set by the page: 0…1)         | element    |
+| `--ms-slider-track-height`       | 0.375rem (6px)                   | global     |
+| `--ms-slider-thumb-size`         | 1rem (16px)                      | global     |
+| `--ms-slider-thumb-border-width` | `var(--ms-border-width-lg)`      | global     |
+| `--ms-slider-thumb-shadow`       | `var(--ms-shadow-sm)`            | global     |
+| `--ms-slider-track-color`        | `var(--ms-color-border-default)` | per scheme |
 
 ### Spinner
 

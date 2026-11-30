@@ -374,6 +374,81 @@ inputRecipe({ ctlSize: 'lg' }); // → "ms-control ms-control--size-lg ms-input"
   end in LTR and RTL sections alike.
 - Indeterminate: set the DOM property `input.indeterminate = true` (React: `chkIsIndeterminate`).
 
+### Segmented control
+
+One choice out of a few, as segments on a recessed track. It is a group of native radios, so it
+submits and resets with its form and works without JS. Arrow keys move the choice (mirrored in
+RTL sections), and Tab enters the group once.
+
+```html
+<div
+  class="ms-segmented-control ms-segmented-control--size-base"
+  role="radiogroup"
+  aria-label="Accent"
+>
+  <label class="ms-segmented-control__item">
+    <input
+      type="radio"
+      class="ms-segmented-control__input"
+      name="accent"
+      value="violet"
+      checked
+    />
+    <span class="ms-segmented-control__label">Violet</span>
+  </label>
+  <label class="ms-segmented-control__item">
+    <input
+      type="radio"
+      class="ms-segmented-control__input"
+      name="accent"
+      value="orange"
+    />
+    <span class="ms-segmented-control__label">Orange</span>
+  </label>
+</div>
+```
+
+- `--size-{sm|base|lg}` (`sgcSize`): as tall as a control of that size (32 / 40 / 48px); the
+  track's padding and border come off the segments.
+- `--full-width` (`sgcIsFullWidth`): the track fills its container, the segments share it.
+- The radio is hidden but stays focusable; its label shows the focus ring. Segment corners are
+  concentric with the track (`--ms-segmented-control-item-radius`).
+
+### Slider
+
+A native range input (keyboard, touch and assistive tech for free) on a drawn track, filled in
+the current tone. The browser moves the thumb; the page sets `--ms-slider-progress` (0…1) on
+the wrapper as the value changes (`sliderProgress(value, min, max)` computes it).
+
+```html
+<span class="ms-slider" style="--ms-slider-progress: 0.5">
+  <input
+    type="range"
+    class="ms-slider__input"
+    min="2"
+    max="16"
+    value="9"
+    aria-label="Corner radius"
+  />
+  <span class="ms-slider__track" aria-hidden="true">
+    <span class="ms-slider__fill"></span>
+  </span>
+</span>
+<script>
+  // plain HTML: keep the fill in step with the thumb
+  input.addEventListener('input', () =>
+    slider.style.setProperty(
+      '--ms-slider-progress',
+      (input.value - input.min) / (input.max - input.min),
+    ),
+  );
+</script>
+```
+
+- The fill is a span growing from the inline start, so it follows the `dir` of its section (a
+  gradient `to right` couldn't).
+- The thumb gets the focus ring; a disabled input dims the track too.
+
 ### Label and field
 
 ```html

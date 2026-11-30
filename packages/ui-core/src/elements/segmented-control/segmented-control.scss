@@ -1,0 +1,66 @@
+@use '../../styles/options';
+@use './segmented-control.variables' as sgcVars;
+
+// Theme layer (mainset look) on top of `segmented-control-normalize.scss`: a recessed track, quiet
+// segments, the selected one raised on it
+$sgc: sgcVars.$class-selector;
+$input: '#{$sgc}__input';
+$label: '#{$sgc}__label';
+$motion: var(--ms-duration-fast) var(--ms-easing-standard);
+
+#{options.where($sgc)} {
+  --ms-segmented-control-font-size: var(--ms-control-font-size-base);
+  --ms-segmented-control-line-height: var(--ms-control-line-height-base);
+  --ms-segmented-control-letter-spacing: var(--ms-control-letter-spacing-base);
+
+  font-size: var(--ms-segmented-control-font-size);
+  letter-spacing: var(--ms-segmented-control-letter-spacing);
+  line-height: var(--ms-segmented-control-line-height);
+  background-color: var(--ms-segmented-control-background);
+  border-color: var(--ms-segmented-control-border-color);
+  border-radius: var(--ms-segmented-control-radius);
+}
+
+@include options.each-class(sgcVars.$base-class, 'sgcSize') using
+  ($size, $value) {
+  --ms-segmented-control-font-size: var(--ms-control-font-size-#{$size});
+  --ms-segmented-control-line-height: var(--ms-control-line-height-#{$size});
+  --ms-segmented-control-letter-spacing: var(
+    --ms-control-letter-spacing-#{$size}
+  );
+}
+
+#{options.where($label)} {
+  font-weight: var(--ms-segmented-control-item-font-weight);
+  color: var(--ms-segmented-control-item-color);
+  border-radius: var(--ms-segmented-control-item-radius);
+  transition:
+    color $motion,
+    background-color $motion,
+    border-color $motion,
+    box-shadow $motion;
+}
+
+@media (any-hover: hover) {
+  #{options.where('#{$input}:not(:checked):not(:disabled) + #{$label}:hover')} {
+    color: var(--ms-segmented-control-item-color-hover);
+  }
+}
+
+#{options.where('#{$input}:checked + #{$label}')} {
+  color: var(--ms-segmented-control-item-selected-color);
+  background-color: var(--ms-segmented-control-item-selected-background);
+  border-color: var(--ms-segmented-control-item-selected-border-color);
+  box-shadow: var(--ms-segmented-control-item-selected-shadow);
+}
+
+// The hidden radio has the focus; its label shows the ring
+// NOTE: its own rule: a browser without `:focus-visible` drops a selector list using it
+#{options.where('#{$input}:focus-visible + #{$label}')} {
+  outline: var(--ms-focus-ring-width) solid var(--ms-color-focus-ring);
+  outline-offset: var(--ms-focus-ring-offset);
+}
+
+#{options.where('#{$input}:disabled + #{$label}')} {
+  opacity: var(--ms-opacity-disabled);
+}

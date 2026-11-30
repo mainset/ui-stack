@@ -1,0 +1,12 @@
+// Component tokens (Tier 3) of sliders
+:where(:root) {
+  --ms-slider-track-height: 0.375rem; // 6px
+  --ms-slider-thumb-size: 1rem; // 16px
+  --ms-slider-thumb-border-width: var(--ms-border-width-lg);
+  --ms-slider-thumb-shadow: var(--ms-shadow-sm);
+}
+
+// NOTE: on every theme root: they point at scheme colors
+:where(:root, [data-theme]) {
+  --ms-slider-track-color: var(--ms-color-border-default);
+}
