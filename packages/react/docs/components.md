@@ -135,14 +135,16 @@ gutters) > `Stack` (the gap between children).
 
 ## Forms
 
-| Component                       | From         | Props                                                                                    |
-| ------------------------------- | ------------ | ---------------------------------------------------------------------------------------- |
-| `Input`                         | `elements`   | `ctlSize`, `type` (text-like types), native attributes                                   |
-| `Textarea`                      | `elements`   | `ctlSize`, `rows` (default 3)                                                            |
-| `Select`                        | `elements`   | `ctlSize`, `<option>` children; `className` on the select                                |
-| `Checkbox` / `Radio` / `Switch` | `elements`   | native attributes; `children` become the label; `Checkbox` also `chkIsIndeterminate`     |
-| `Label`                         | `elements`   | `lblIsRequired`                                                                          |
-| `Field`                         | `components` | `fldLabel`, `fldHint`, `fldError`, `fldIsRequired`, `fldControlId`; one control as child |
+| Component                       | From         | Props                                                                                        |
+| ------------------------------- | ------------ | -------------------------------------------------------------------------------------------- |
+| `Input`                         | `elements`   | `ctlSize`, `type` (text-like types), native attributes                                       |
+| `Textarea`                      | `elements`   | `ctlSize`, `rows` (default 3)                                                                |
+| `Select`                        | `elements`   | `ctlSize`, `<option>` children; `className` on the select                                    |
+| `Checkbox` / `Radio` / `Switch` | `elements`   | native attributes; `children` become the label; `Checkbox` also `chkIsIndeterminate`         |
+| `Label`                         | `elements`   | `lblIsRequired`                                                                              |
+| `Field`                         | `components` | `fldLabel`, `fldHint`, `fldError`, `fldIsRequired`, `fldControlId`; one control as child     |
+| `SegmentedControl`              | `components` | `sgcOptions`, `sgcValue`, `sgcOnChange` (controlled), `sgcName`, `sgcSize`, `sgcIsFullWidth` |
+| `Slider`                        | `elements`   | `value` (controlled), `min` (0), `max` (100), `onChange`, native range attributes            |
 
 `Field` gives its control the `id`, `aria-describedby` (hint + error), `aria-invalid` and
 `required`; the control stays uncontrolled:
@@ -212,6 +214,50 @@ fields, switches and labels inside, on an LTR page too.
 
 Checked colors follow the tone: `<Box className={toneRecipe('success')}>` around a group, or
 `ms-tone-*` on any ancestor.
+
+### Segmented control and slider
+
+Both are controlled: the value lives with you, they draw it and report changes. Neither keeps
+state of its own.
+
+```tsx
+import { SegmentedControl } from '@mainset/react/components';
+import { Slider } from '@mainset/react/elements';
+
+type Accent = 'violet' | 'orange';
+
+function KitControls() {
+  const [accent, setAccent] = React.useState<Accent>('violet');
+  const [radius, setRadius] = React.useState(8);
+
+  return (
+    <>
+      <SegmentedControl<Accent>
+        aria-label="Accent"
+        sgcOptions={[
+          { value: 'violet', label: 'Violet' },
+          { value: 'orange', label: 'Orange' },
+        ]}
+        sgcValue={accent}
+        sgcOnChange={setAccent}
+      />
+      <Slider
+        aria-label="Corner radius"
+        min={2}
+        max={16}
+        value={radius}
+        onChange={(event) => setRadius(event.target.valueAsNumber)}
+      />
+    </>
+  );
+}
+```
+
+- `SegmentedControl` is a `radiogroup` of native radios: arrow keys move the choice (mirrored in
+  RTL), Tab enters the group once, and inside a form it submits as `sgcName`. It is as tall as a
+  `Button` of the same size, so it lines up in toolbars.
+- `Slider` is a native range input. Its fill is drawn from `value` and grows from the inline
+  start, so it follows the section's direction.
 
 ## Feedback and accessibility
 

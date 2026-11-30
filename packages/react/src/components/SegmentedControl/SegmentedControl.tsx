@@ -1,0 +1,87 @@
+'use client';
+
+import type { SegmentedControlStyleProps } from '@mainset/ui-core';
+import {
+  SEGMENTED_CONTROL__CLASS_NAME_CONFIG,
+  cnx,
+  extractClassNamesFromProps,
+} from '@mainset/ui-core';
+import React from 'react';
+
+const { baseClass: SEGMENTED_CONTROL } = SEGMENTED_CONTROL__CLASS_NAME_CONFIG;
+
+type SegmentedControlOption<V extends string> = {
+  value: V;
+  label: React.ReactNode;
+  isDisabled?: boolean;
+};
+
+type SegmentedControlProps<V extends string> = Omit<
+  React.ComponentPropsWithRef<'div'>,
+  'onChange' | 'defaultValue'
+> &
+  SegmentedControlStyleProps & {
+    sgcOptions: readonly SegmentedControlOption<V>[];
+    /** The selected option (controlled: the value lives with you) */
+    sgcValue: V;
+    sgcOnChange: (value: V) => void;
+    /** The radios' `name`, the field it submits as in a form (default: generated) */
+    sgcName?: string;
+  };
+
+/**
+ * One choice out of a few, as segments on a recessed track: a `radiogroup` of native radios, so
+ * arrow keys move the choice (mirrored in RTL sections), Tab enters the group once, and it
+ * submits with its form under `sgcName`. Controlled: it renders `sgcValue` and reports a new
+ * choice through `sgcOnChange`, keeping no state of its own. Name the group with `aria-label`.
+ *
+ * @example
+ * <SegmentedControl
+ *   aria-label="Accent"
+ *   sgcOptions={[{ value: 'violet', label: 'Violet' }, { value: 'orange', label: 'Orange' }]}
+ *   sgcValue={accent}
+ *   sgcOnChange={setAccent}
+ * />
+ */
+function SegmentedControl<V extends string>({
+  sgcOptions,
+  sgcValue,
+  sgcOnChange,
+  sgcName,
+
+  className,
+  ...props
+}: SegmentedControlProps<V>) {
+  const generatedName = React.useId();
+  const name = sgcName ?? generatedName;
+  const [classNames, restProps] = extractClassNamesFromProps(
+    [SEGMENTED_CONTROL__CLASS_NAME_CONFIG],
+    props,
+  );
+
+  return (
+    <div
+      role="radiogroup"
+      className={cnx(className, classNames)}
+      {...restProps}
+    >
+      {sgcOptions.map((option) => (
+        <label key={option.value} className={`${SEGMENTED_CONTROL}__item`}>
+          <input
+            type="radio"
+            className={`${SEGMENTED_CONTROL}__input`}
+            name={name}
+            value={option.value}
+            checked={option.value === sgcValue}
+            disabled={option.isDisabled}
+            onChange={() => sgcOnChange(option.value)}
+          />
+          <span className={`${SEGMENTED_CONTROL}__label`}>{option.label}</span>
+        </label>
+      ))}
+    </div>
+  );
+}
+
+export { SegmentedControl };
+export type { SegmentedControlOption, SegmentedControlProps };

@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { Field } from '../../components/Field/index.mjs';
 import { Checkbox, Radio, Switch } from '../Choice/index.mjs';
 import { Input, Select, Textarea } from '../Input/index.mjs';
+import { Slider } from '../Slider/index.mjs';
 
 const html = (element: React.ReactElement) => renderToStaticMarkup(element);
 
@@ -111,5 +112,36 @@ describe('Field', () => {
     expect(markup).toContain(`id="${id}"`);
     expect(markup).toContain('aria-describedby="extra"');
     expect(markup).not.toContain('aria-invalid');
+  });
+});
+
+describe('Slider', () => {
+  it('is a native range on a drawn track, filled to its value', () => {
+    expect(
+      html(
+        <Slider
+          aria-label="Corner radius"
+          min={2}
+          max={16}
+          value={9}
+          onChange={() => undefined}
+        />,
+      ),
+    ).toBe(
+      '<span class="ms-slider" style="--ms-slider-progress:0.5">' +
+        '<input type="range" class="ms-slider__input" min="2" max="16" aria-label="Corner radius" value="9"/>' +
+        '<span class="ms-slider__track" aria-hidden="true"><span class="ms-slider__fill"></span></span>' +
+        '</span>',
+    );
+  });
+
+  it('the fill follows the value, clamped to the range', () => {
+    const progress = (value: number) =>
+      html(<Slider value={value} onChange={() => undefined} />).match(
+        /--ms-slider-progress:([\d.]+)/,
+      )?.[1];
+
+    expect(progress(25)).toBe('0.25');
+    expect(progress(140)).toBe('1');
   });
 });

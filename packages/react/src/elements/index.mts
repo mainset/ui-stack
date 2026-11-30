@@ -38,6 +38,8 @@ export type { ProseElementType, ProseProps } from './Prose/index.mjs';
 export { Section } from './Section/index.mjs';
 export { Skeleton } from './Skeleton/index.mjs';
 export type { SkeletonProps } from './Skeleton/index.mjs';
+export { Slider } from './Slider/index.mjs';
+export type { SliderProps } from './Slider/index.mjs';
 export { Spacing } from './Spacing/index.mjs';
 export { Spinner } from './Spinner/index.mjs';
 export { Cluster, HStack, Stack } from './Stack/index.mjs';

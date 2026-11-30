@@ -32,3 +32,8 @@ export type {
 } from './NavList/index.mjs';
 export { Pagination } from './Pagination/index.mjs';
 export type { PaginationProps } from './Pagination/index.mjs';
+export { SegmentedControl } from './SegmentedControl/index.mjs';
+export type {
+  SegmentedControlOption,
+  SegmentedControlProps,
+} from './SegmentedControl/index.mjs';
