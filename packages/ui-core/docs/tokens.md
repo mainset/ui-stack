@@ -164,9 +164,10 @@ that uses it.
 
 ### Surface
 
-| Token                 | Default                         | Note                                                           |
-| --------------------- | ------------------------------- | -------------------------------------------------------------- |
-| `--ms-surface-radius` | unset → `--ms-border-radius-sm` | set by `.ms-control`; set it on a surface to change its radius |
+| Token                            | Default                                      | Note                                                                                |
+| -------------------------------- | -------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `--ms-surface-radius`            | unset → `--ms-border-radius-sm`              | set by `.ms-control`; set it on a surface to change its radius                      |
+| `--ms-surface-rest-border-color` | `var(--ms-color-border-default)`, per scheme | outlined + `--hover-border` at rest: a neutral line that turns to the tone on hover |
 
 ### Input (inputs, textareas, selects): per scheme
 
@@ -188,16 +189,18 @@ Focus uses `--ms-color-focus-ring`, the invalid state `--ms-color-error-border`.
 Checked colors follow the current tone (`--ms-tone-solid`, `--ms-tone-on-solid`), so
 `.ms-tone-success` on a wrapper re-colors them.
 
-| Token                      | Default                         | Scope      |
-| -------------------------- | ------------------------------- | ---------- |
-| `--ms-choice-size`         | 1rem (checkbox / radio box)     | global     |
-| `--ms-switch-width`        | 2.25rem                         | global     |
-| `--ms-switch-height`       | 1.25rem                         | global     |
-| `--ms-switch-thumb-offset` | 0.1875rem (track ↔ thumb gap)   | global     |
-| `--ms-switch-thumb-size`   | height − 2 × offset             | global     |
-| `--ms-choice-border-color` | `var(--ms-color-border-strong)` | per scheme |
-| `--ms-switch-track-color`  | `var(--ms-color-border-strong)` | per scheme |
-| `--ms-switch-thumb-color`  | `var(--ms-color-bg-surface)`    | per scheme |
+| Token                              | Default                                                   | Scope      |
+| ---------------------------------- | --------------------------------------------------------- | ---------- |
+| `--ms-choice-size`                 | 1rem (checkbox / radio box)                               | global     |
+| `--ms-switch-width`                | 2.75rem (44px)                                            | global     |
+| `--ms-switch-height`               | 1.5rem (24px)                                             | global     |
+| `--ms-switch-thumb-offset`         | 0.125rem (track ↔ thumb gap)                              | global     |
+| `--ms-switch-thumb-size`           | height − 2 × offset                                       | global     |
+| `--ms-switch-thumb-shadow`         | `var(--ms-shadow-xs)`                                     | global     |
+| `--ms-switch-duration` / `-easing` | `var(--ms-duration-base)` / `var(--ms-easing-emphasized)` | global     |
+| `--ms-choice-border-color`         | `var(--ms-color-border-strong)`                           | per scheme |
+| `--ms-switch-track-color`          | `var(--ms-color-border-strong)`                           | per scheme |
+| `--ms-switch-thumb-color`          | `var(--ms-tone-on-solid)` (light in both states)          | per scheme |
 
 ### Spinner
 
@@ -290,7 +293,7 @@ Colors come from the surface + tone of the alert.
 | --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------- |
 | `--ms-table-cell-padding-block-{size}` / `-inline-{size}` | sm `element-sm` / `element-lg` · base `element-lg` / `element-xl` · lg `element-xl` / `component-xs` | global     |
 | `--ms-table-border-width`                                 | `var(--ms-border-width-base)`                                                                        | global     |
-| `--ms-table-radius`                                       | `var(--ms-border-radius-base)` (`--bordered`)                                                        | global     |
+| `--ms-table-radius`                                       | `var(--ms-border-radius-base)` (`--bordered`, `ms-table-wrapper--framed`)                            | global     |
 | `--ms-table-sort-icon-size`                               | 0.5em                                                                                                | global     |
 | `--ms-table-border-color`                                 | `var(--ms-color-border-subtle)`                                                                      | per scheme |
 | `--ms-table-header-background`                            | `var(--ms-color-bg-surface)` (opaque, for sticky)                                                    | per scheme |

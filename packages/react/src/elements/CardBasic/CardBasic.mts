@@ -17,7 +17,7 @@ const PROPS__BY_CARD_SIZE = {
   base: {
     spcType: 'p',
     spcScale: 'component',
-    spcSize: 'xl',
+    spcSize: 'lg',
   },
 } as const;
 
@@ -38,6 +38,8 @@ const CardBasic: React.FC<CardBasicProps> = ({
         crdIsInteractive && 'ms-link-area',
       ),
       hvrIsGroup: crdIsInteractive || undefined,
+      // a card is rounder than the controls inside it (12px around 8px)
+      brdRadius: 'base',
       ...props,
     },
     children,

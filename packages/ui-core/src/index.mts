@@ -109,6 +109,7 @@ export type {
   OverlayStyleProps,
   TabsStyleProps,
   TableStyleProps,
+  TableWrapperStyleProps,
   TableCellStyleProps,
   TableSortDirection,
   AvatarStyleProps,
