@@ -74,9 +74,9 @@ precomputed, so **override every role you want changed**, in each scheme:
 [data-theme='system'] {
   --ms-color-primary-solid: #0f766e;
   --ms-color-primary-solid-hover: #0a5e57;
-  --ms-color-primary-on-solid: #fbfaf8;
-  --ms-color-primary-subtle: #e4ece9;
-  --ms-color-primary-subtle-hover: #d2e1dd;
+  --ms-color-primary-on-solid: #faf9fd;
+  --ms-color-primary-subtle: #e3eced;
+  --ms-color-primary-subtle-hover: #d1e1e0;
   --ms-color-primary-border: #0f766e;
   --ms-color-primary-text: #0f766e;
 }
@@ -84,11 +84,11 @@ precomputed, so **override every role you want changed**, in each scheme:
 [data-theme='dark'] {
   --ms-color-primary-solid: #0f766e;
   --ms-color-primary-solid-hover: #428a82;
-  --ms-color-primary-on-solid: #fbfaf8;
-  --ms-color-primary-subtle: #0f1815;
-  --ms-color-primary-subtle-hover: #12221f;
-  --ms-color-primary-border: #287e76;
-  --ms-color-primary-text: #5e9992;
+  --ms-color-primary-on-solid: #faf9fd;
+  --ms-color-primary-subtle: #0d181a;
+  --ms-color-primary-subtle-hover: #102223;
+  --ms-color-primary-border: #267d75;
+  --ms-color-primary-text: #5c9992;
 }
 
 @media (prefers-color-scheme: dark) {

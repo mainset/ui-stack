@@ -53,8 +53,9 @@ const SCALE_RAMP__TOKENS = {
  * Generated in OKLCH and emitted as `rgb()` (the 2021 browser baseline has no `oklch()`).
  */
 const SCALE__SOURCES = {
-  // neutrals: warm paper → warm charcoal, a faint hue so surfaces never read cold
-  gray: { hue: 75, chroma: 0.011 },
+  // neutrals: violet-tinted grays at the brand's hue (#8b14fd, 297.5°), a faint tint that keeps
+  // surfaces in the brand's family; chroma 0.016 at the peak, ~0.007 at the darkest step
+  gray: { hue: 297.5, chroma: 0.016 },
   // violet-tinted neutral: the `secondary` tone's calm ink
   ink: { hue: 300, chroma: 0.07 },
   // brand: #8b14fd exactly at step 500, its hue and chroma carried across the scale
@@ -189,10 +190,13 @@ const TONE__TOKENS = {
 /** Neutral semantic tokens that are not tone-shaped (page, text, borders, focus) */
 const SCHEME__TOKENS = {
   light: {
-    // warm paper, as close to white as a tint can be; cards and popovers stay white on it
+    // as close to white as a tint can be; cards and popovers stay white on it
     'bg-canvas': 'gray-25',
     'bg-surface': 'white',
     'bg-subtle': 'gray-50',
+    // a well recessed into a surface (segmented tracks, code panels), outlined by a border;
+    // light keeps it at gray-50 so every text color stays AA on it
+    'bg-sunken': 'gray-50',
     'text-base': 'gray-800',
     'text-muted': 'gray-600',
     'text-subtle': 'gray-500',
@@ -207,6 +211,7 @@ const SCHEME__TOKENS = {
     'bg-canvas': 'gray-950',
     'bg-surface': 'gray-900',
     'bg-subtle': 'gray-800',
+    'bg-sunken': 'gray-950',
     'text-base': 'gray-100',
     'text-muted': 'gray-400',
     'text-subtle': 'gray-450',

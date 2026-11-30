@@ -50,6 +50,7 @@ function contrastPairs(): ContrastPair[] {
       'bg-canvas': paletteColor(neutrals['bg-canvas']),
       'bg-surface': paletteColor(neutrals['bg-surface']),
       'bg-subtle': paletteColor(neutrals['bg-subtle']),
+      'bg-sunken': paletteColor(neutrals['bg-sunken']),
     };
     const add = (
       pair: Omit<ContrastPair, 'scheme' | 'wcag' | 'apca'> & {
