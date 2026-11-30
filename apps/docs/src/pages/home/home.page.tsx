@@ -12,7 +12,7 @@ import {
   HStack,
   Heading,
   Stack,
-  Text,
+  TextSection,
 } from '@mainset/react/elements';
 import React from 'react';
 import { Link } from 'react-router';
@@ -33,9 +33,9 @@ function HomePage() {
       <DocsCenteredMain>
         <Container ctnSize="base">
           <Stack layAlign="center" layGapSize="lg">
-            <Text txtAs="p" txtVariant="overline" txtColor="primary">
+            <TextSection txtAs="p" txtVariant="overline" txtColor="primary">
               {t('home.overline')}
-            </Text>
+            </TextSection>
             <Heading
               hAs="h1"
               txtSize="display-base"
@@ -44,7 +44,7 @@ function HomePage() {
             >
               {t('home.title')}
             </Heading>
-            <Text
+            <TextSection
               txtAs="p"
               txtVariant="lead"
               txtColor="muted"
@@ -52,7 +52,7 @@ function HomePage() {
               txtWrap="pretty"
             >
               {t('home.lead')}
-            </Text>
+            </TextSection>
 
             <HStack layGapSize="sm" flxWrap="wrap" layJustify="center">
               {firstSection && (

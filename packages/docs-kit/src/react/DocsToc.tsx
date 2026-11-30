@@ -1,7 +1,7 @@
 'use client';
 
 import { Disclosure, NavList } from '@mainset/react/components';
-import { HStack, Heading, Stack, Text } from '@mainset/react/elements';
+import { HStack, Heading, Stack, TextSection } from '@mainset/react/elements';
 import React from 'react';
 
 import type { DocsHeading } from '../core/docs.types.mjs';
@@ -106,11 +106,11 @@ function DocsTocDisclosure({ headings, activeHeadingId, label }: DocsTocProps) {
             layGapSize="xs"
             className="msd-toc-disclosure__summary"
           >
-            <Text txtWeight="semibold">{label}</Text>
+            <TextSection txtWeight="semibold">{label}</TextSection>
             {activeHeading && (
-              <Text txtColor="muted" txtIsTruncated>
+              <TextSection txtColor="muted" txtIsTruncated>
                 {activeHeading.text}
-              </Text>
+              </TextSection>
             )}
           </HStack>
         }

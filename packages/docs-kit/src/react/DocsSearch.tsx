@@ -2,7 +2,7 @@
 
 import { Button } from '@mainset/react/components';
 import { Dialog } from '@mainset/react/containers';
-import { Input, KeyboardKey, Text } from '@mainset/react/elements';
+import { Input, KeyboardKey, TextSection } from '@mainset/react/elements';
 import { useIsClient } from '@mainset/react/hooks';
 import React from 'react';
 import { useNavigate } from 'react-router';
@@ -230,9 +230,9 @@ function DocsSearch() {
                 onClick={() => openResult(entry)}
                 onMouseMove={() => setActiveIndex(index)}
               >
-                <Text txtColor="base" txtWeight="medium">
+                <TextSection txtColor="base" txtWeight="medium">
                   {entry.isHeading && (
-                    <Text
+                    <TextSection
                       txtColor="subtle"
                       spcType="me"
                       spcScale="element"
@@ -240,19 +240,19 @@ function DocsSearch() {
                       aria-hidden="true"
                     >
                       #
-                    </Text>
+                    </TextSection>
                   )}
                   {entry.title}
-                </Text>
-                <Text txtSize="xs" txtColor="muted">
+                </TextSection>
+                <TextSection txtSize="xs" txtColor="muted">
                   {entry.context}
-                </Text>
+                </TextSection>
               </li>
             ))}
           </ul>
 
           {query.trim() && results.length === 0 && (
-            <Text
+            <TextSection
               txtAs="p"
               txtSize="sm"
               txtColor="muted"
@@ -263,10 +263,10 @@ function DocsSearch() {
               role="status"
             >
               {ui.searchNoResults}
-            </Text>
+            </TextSection>
           )}
           {!query.trim() && (
-            <Text
+            <TextSection
               txtAs="p"
               txtSize="sm"
               txtColor="muted"
@@ -276,7 +276,7 @@ function DocsSearch() {
               spcSize="lg"
             >
               {ui.searchHint}
-            </Text>
+            </TextSection>
           )}
         </Dialog.Body>
       </Dialog>
