@@ -6,17 +6,18 @@ import {
 } from '@mainset/ui-core';
 import React from 'react';
 
-import type { SurfaceProps } from '../Surface/index.mjs';
+import type { SurfaceElementType, SurfaceProps } from '../Surface/index.mjs';
 import { Surface } from '../Surface/index.mjs';
 
-interface CardBasicProps
-  extends React.HTMLAttributes<HTMLDivElement>, SurfaceProps, CardStyleProps {
-  /**
-   * The whole card is a link: put one `<Link lnkIsStretched>` inside (its title, usually). The card
-   * is also a hover group, so `hvrEffect` on it or inside it (an arrow) plays on hover.
-   */
-  crdIsInteractive?: boolean;
-}
+// `srfAs="li"` for a card in a list, `srfAs="nav"`, `srfAs="article"`…
+type CardBasicProps<C extends SurfaceElementType = 'div'> = SurfaceProps<C> &
+  CardStyleProps & {
+    /**
+     * The whole card is a link: put one `<Link lnkIsStretched>` inside (its title, usually). The
+     * card is also a hover group, so `hvrEffect` on it or inside it (an arrow) plays on hover.
+     */
+    crdIsInteractive?: boolean;
+  };
 
 /**
  * A card (`ms-card`): surface background, a subtle hairline, card radius and padding, out of the
@@ -24,14 +25,14 @@ interface CardBasicProps
  * A tone and a variant (`srfTheme`, `srfVariant`) paint a toned card instead; `srfHover="border"`
  * turns the hairline to the tone on hover.
  */
-const CardBasic: React.FC<CardBasicProps> = ({
+function CardBasic<C extends SurfaceElementType = 'div'>({
   crdIsInteractive,
 
   children,
   className,
 
   ...props
-}) => {
+}: CardBasicProps<C>) {
   const [cardClassNames, surfaceProps] = extractClassNamesFromProps(
     [CARD__CLASS_NAME_CONFIG],
     props,
@@ -50,7 +51,7 @@ const CardBasic: React.FC<CardBasicProps> = ({
     },
     children,
   );
-};
+}
 
 export { CardBasic };
 export type { CardBasicProps };

@@ -111,6 +111,15 @@ describe('cards and links', () => {
     );
   });
 
+  it('a card renders as any surface tag: an item of a list, a nav', () => {
+    expect(html(<CardBasic srfAs="li" crdIsFlush />)).toMatch(
+      /^<li class="ms-card ms-card--flush /,
+    );
+    expect(html(<CardBasic srfAs="nav" aria-label="Contents" />)).toMatch(
+      /^<nav /,
+    );
+  });
+
   it('a tone and a variant paint a toned card', () => {
     const card = html(<CardBasic srfTheme="success" srfVariant="soft" />);
 

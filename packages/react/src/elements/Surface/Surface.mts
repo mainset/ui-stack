@@ -21,6 +21,7 @@ type SurfaceElementType =
   | 'section'
   | 'article'
   | 'aside'
+  | 'nav'
   | 'header'
   | 'footer'
   | 'li'
