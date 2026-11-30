@@ -3,7 +3,12 @@
 ## Example
 
 ```html preview
-<div class="ms-table-wrapper" tabindex="0" role="region" aria-label="Invoices">
+<div
+  class="ms-table-wrapper ms-table-wrapper--framed"
+  tabindex="0"
+  role="region"
+  aria-label="Invoices"
+>
   <table class="ms-table ms-table--hoverable ms-table--size-sm">
     <thead>
       <tr>
@@ -69,6 +74,8 @@
 The wrapper scrolls a table wider than its container (and, with a `max-block-size`, taller: then
 `ms-table--sticky-header` keeps the header row in view). Modifiers: `--size-{sm|base|lg}`
 (density), `--striped`, `--hoverable`, `--bordered` (a frame and lines between columns).
+`ms-table-wrapper--framed` (`tblIsFramed`) puts a rounded frame on the wrapper instead (lines
+between rows only; the wrapper's overflow clips the header's corners).
 `ms-table__cell--align-{start|center|end}` aligns a column; numbers use tabular figures.
 A selected row is `tr[aria-selected="true"]`, in the current tone.
 

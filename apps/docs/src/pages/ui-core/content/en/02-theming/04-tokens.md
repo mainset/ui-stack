@@ -24,35 +24,37 @@ The four scales are generated in OKLCH from one lightness ramp (so step N contra
 every hue) and emitted as `rgb()`; see [Maintaining tokens](../02-theming/maintaining-tokens.md#the-palette-generator).
 Steps: `25 50 100 200 300 400 450 500 600 700 800 900 950`.
 
-| Token                           | Value                                                         |
-| ------------------------------- | ------------------------------------------------------------- |
-| `--ms-palette-white` / `-black` | `rgb(255 255 255)` / `rgb(0 0 0)`                             |
-| `--ms-palette-gray-{step}`      | warm neutral (hue 75°): warm paper (25) → warm charcoal (950) |
-| `--ms-palette-ink-{step}`       | violet-tinted neutral: the `secondary` tone                   |
-| `--ms-palette-violet-{step}`    | the brand scale, `#8b14fd` exactly at 500                     |
-| `--ms-palette-orange-{step}`    | the warm accent: the `tertiary` tone                          |
-| `--ms-palette-red-600`          | `rgb(215 34 38)`                                              |
-| `--ms-palette-blue-600`         | `rgb(37 99 235)`                                              |
-| `--ms-palette-green-600`        | `rgb(22 163 74)`                                              |
-| `--ms-palette-yellow-500`       | `rgb(234 179 8)`                                              |
+| Token                           | Value                                                                               |
+| ------------------------------- | ----------------------------------------------------------------------------------- |
+| `--ms-palette-white` / `-black` | `rgb(255 255 255)` / `rgb(0 0 0)`                                                   |
+| `--ms-palette-gray-{step}`      | violet-tinted neutral at the brand hue (297.5°): near white (25) → near black (950) |
+| `--ms-palette-ink-{step}`       | violet-tinted neutral: the `secondary` tone                                         |
+| `--ms-palette-violet-{step}`    | the brand scale, `#8b14fd` exactly at 500                                           |
+| `--ms-palette-orange-{step}`    | the warm accent: the `tertiary` tone                                                |
+| `--ms-palette-red-600`          | `rgb(215 34 38)`                                                                    |
+| `--ms-palette-blue-600`         | `rgb(37 99 235)`                                                                    |
+| `--ms-palette-green-600`        | `rgb(22 163 74)`                                                                    |
+| `--ms-palette-yellow-500`       | `rgb(234 179 8)`                                                                    |
 
 ### Neutral semantic tokens: per scheme
 
-| Token                       | Light              | Dark               | Used for                                                           |
-| --------------------------- | ------------------ | ------------------ | ------------------------------------------------------------------ |
-| `--ms-color-bg-canvas`      | gray-25            | gray-950           | page / theme-root background (light: warm paper, a hair off white) |
-| `--ms-color-bg-surface`     | white              | gray-900           | cards, popovers                                                    |
-| `--ms-color-bg-subtle`      | gray-50            | gray-800           | quiet fills                                                        |
-| `--ms-color-text-base`      | gray-800           | gray-100           | body text                                                          |
-| `--ms-color-text-muted`     | gray-600           | gray-400           | secondary text                                                     |
-| `--ms-color-text-subtle`    | gray-500           | gray-450           | captions, meta (still AA)                                          |
-| `--ms-color-text-disabled`  | gray-400           | gray-600           |                                                                    |
-| `--ms-color-text-inverse`   | gray-50            | gray-900           | text on inverted fills                                             |
-| `--ms-color-border-subtle`  | gray-200           | gray-800           | dividers                                                           |
-| `--ms-color-border-default` | gray-300           | gray-700           | inputs, cards                                                      |
-| `--ms-color-border-strong`  | gray-500           | gray-500           |                                                                    |
-| `--ms-color-focus-ring`     | violet-500         | violet-400         | `:focus-visible` outline                                           |
-| `--ms-shadow-color`         | `rgb(8 7 6 / 10%)` | `rgb(0 0 0 / 50%)` | used by `--ms-shadow-*`                                            |
+| Token                       | Light              | Dark               | Used for                                                  |
+| --------------------------- | ------------------ | ------------------ | --------------------------------------------------------- |
+| `--ms-color-bg-canvas`      | gray-25            | gray-950           | page / theme-root background (light: a hair off white)    |
+| `--ms-color-bg-surface`     | white              | gray-900           | cards, popovers                                           |
+| `--ms-color-bg-subtle`      | gray-50            | gray-800           | quiet fills                                               |
+| `--ms-color-bg-sunken`      | gray-50            | gray-950           | a well recessed into a surface (segmented tracks, insets) |
+| `--ms-color-bg-raised`      | white              | gray-800           | raised above a surface (a selected segment)               |
+| `--ms-color-text-base`      | gray-800           | gray-100           | body text                                                 |
+| `--ms-color-text-muted`     | gray-600           | gray-400           | secondary text                                            |
+| `--ms-color-text-subtle`    | gray-500           | gray-450           | captions, meta (still AA)                                 |
+| `--ms-color-text-disabled`  | gray-400           | gray-600           |                                                           |
+| `--ms-color-text-inverse`   | gray-50            | gray-900           | text on inverted fills                                    |
+| `--ms-color-border-subtle`  | gray-200           | gray-800           | dividers                                                  |
+| `--ms-color-border-default` | gray-300           | gray-700           | inputs, cards                                             |
+| `--ms-color-border-strong`  | gray-500           | gray-500           |                                                           |
+| `--ms-color-focus-ring`     | violet-500         | violet-400         | `:focus-visible` outline                                  |
+| `--ms-shadow-color`         | `rgb(8 7 6 / 10%)` | `rgb(0 0 0 / 50%)` | used by `--ms-shadow-*`                                   |
 
 ### Tone roles: per scheme
 
@@ -146,18 +148,21 @@ that uses it.
 
 ### Control (buttons, inputs, textareas, selects)
 
-| Token                                                                            | Default                                               |
-| -------------------------------------------------------------------------------- | ----------------------------------------------------- |
-| `--ms-control-radius`                                                            | `var(--ms-border-radius-sm)`                          |
-| `--ms-control-gap`                                                               | `var(--ms-spacing-scale-element-base)` (icon ↔ label) |
-| `--ms-control-height-{size}`                                                     | xs 24px · sm 28 · base 32 · lg 40 · xl 48             |
-| `--ms-control-padding-inline-{size}`                                             | from the spacing scales                               |
-| `--ms-control-font-size-{size}`, `-line-height-{size}`, `-letter-spacing-{size}` | from the typography tokens                            |
+| Token                                                                            | Default                                                                                      |
+| -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `--ms-control-radius`                                                            | `var(--ms-border-radius-sm)`                                                                 |
+| `--ms-control-gap`                                                               | `var(--ms-spacing-scale-element-base)` (icon ↔ label)                                        |
+| `--ms-control-border-width`                                                      | `var(--ms-border-width-base)` (counted into the padding)                                     |
+| `--ms-control-padding-block-{size}`                                              | xs 4px · sm 6 · base 10 · lg 12 · xl 14                                                      |
+| `--ms-control-padding-inline-{size}`                                             | xs 8px · sm 12 · base 16 · lg 20 · xl 24                                                     |
+| `--ms-control-height-{size}`                                                     | derived, don't set: line box + 2 × padding-block → xs 24px · sm 32 · base 40 · lg 48 · xl 56 |
+| `--ms-control-font-size-{size}`, `-line-height-{size}`, `-letter-spacing-{size}` | from the typography tokens                                                                   |
 
 ### Button
 
 | Token                        | Default                              | Note                                      |
 | ---------------------------- | ------------------------------------ | ----------------------------------------- |
+| `--ms-button-font-weight`    | `var(--ms-font-weight-medium)`       | label weight                              |
 | `--ms-button-press-offset`   | 1px                                  | how far a pressed button moves down       |
 | `--ms-button-press-scale`    | 0.98                                 | how much it shrinks (1: no shrink)        |
 | `--ms-button-edge-shadow`    | inset 1px lower edge, black 14%      | solid buttons at rest (sit a hair raised) |
@@ -165,9 +170,10 @@ that uses it.
 
 ### Surface
 
-| Token                 | Default                         | Note                                                           |
-| --------------------- | ------------------------------- | -------------------------------------------------------------- |
-| `--ms-surface-radius` | unset → `--ms-border-radius-sm` | set by `.ms-control`; set it on a surface to change its radius |
+| Token                            | Default                                      | Note                                                                                |
+| -------------------------------- | -------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `--ms-surface-radius`            | unset → `--ms-border-radius-sm`              | set by `.ms-control`; set it on a surface to change its radius                      |
+| `--ms-surface-rest-border-color` | `var(--ms-color-border-default)`, per scheme | outlined + `--hover-border` at rest: a neutral line that turns to the tone on hover |
 
 ### Input (inputs, textareas, selects): per scheme
 
@@ -189,16 +195,46 @@ Focus uses `--ms-color-focus-ring`, the invalid state `--ms-color-error-border`.
 Checked colors follow the current tone (`--ms-tone-solid`, `--ms-tone-on-solid`), so
 `.ms-tone-success` on a wrapper re-colors them.
 
-| Token                      | Default                         | Scope      |
-| -------------------------- | ------------------------------- | ---------- |
-| `--ms-choice-size`         | 1rem (checkbox / radio box)     | global     |
-| `--ms-switch-width`        | 2.25rem                         | global     |
-| `--ms-switch-height`       | 1.25rem                         | global     |
-| `--ms-switch-thumb-offset` | 0.1875rem (track ↔ thumb gap)   | global     |
-| `--ms-switch-thumb-size`   | height − 2 × offset             | global     |
-| `--ms-choice-border-color` | `var(--ms-color-border-strong)` | per scheme |
-| `--ms-switch-track-color`  | `var(--ms-color-border-strong)` | per scheme |
-| `--ms-switch-thumb-color`  | `var(--ms-color-bg-surface)`    | per scheme |
+| Token                              | Default                                                   | Scope      |
+| ---------------------------------- | --------------------------------------------------------- | ---------- |
+| `--ms-choice-size`                 | 1rem (checkbox / radio box)                               | global     |
+| `--ms-switch-width`                | 2.75rem (44px)                                            | global     |
+| `--ms-switch-height`               | 1.5rem (24px)                                             | global     |
+| `--ms-switch-thumb-offset`         | 0.125rem (track ↔ thumb gap)                              | global     |
+| `--ms-switch-thumb-size`           | height − 2 × offset                                       | global     |
+| `--ms-switch-thumb-shadow`         | `var(--ms-shadow-xs)`                                     | global     |
+| `--ms-switch-duration` / `-easing` | `var(--ms-duration-base)` / `var(--ms-easing-emphasized)` | global     |
+| `--ms-choice-border-color`         | `var(--ms-color-border-strong)`                           | per scheme |
+| `--ms-switch-track-color`          | `var(--ms-color-border-strong)`                           | per scheme |
+| `--ms-switch-thumb-color`          | `var(--ms-tone-on-solid)` (light in both states)          | per scheme |
+
+### Segmented control
+
+| Token                                                | Default                                             | Scope      |
+| ---------------------------------------------------- | --------------------------------------------------- | ---------- |
+| `--ms-segmented-control-padding`                     | `var(--ms-spacing-scale-element-sm)` (track ↔ item) | global     |
+| `--ms-segmented-control-border-width`                | `var(--ms-border-width-base)`                       | global     |
+| `--ms-segmented-control-radius`                      | `var(--ms-control-radius)`                          | global     |
+| `--ms-segmented-control-item-radius`                 | radius − padding − border (concentric)              | global     |
+| `--ms-segmented-control-item-font-weight`            | `var(--ms-font-weight-medium)`                      | global     |
+| `--ms-segmented-control-item-selected-shadow`        | `var(--ms-shadow-xs)`                               | global     |
+| `--ms-segmented-control-background`                  | `var(--ms-color-bg-sunken)`                         | per scheme |
+| `--ms-segmented-control-border-color`                | `var(--ms-color-border-subtle)`                     | per scheme |
+| `--ms-segmented-control-item-color` / `-color-hover` | `text-muted` / `text-base`                          | per scheme |
+| `--ms-segmented-control-item-selected-background`    | `var(--ms-color-bg-raised)`                         | per scheme |
+| `--ms-segmented-control-item-selected-border-color`  | `var(--ms-color-border-subtle)`                     | per scheme |
+| `--ms-segmented-control-item-selected-color`         | `var(--ms-color-text-base)`                         | per scheme |
+
+### Slider
+
+| Token                            | Default                          | Scope      |
+| -------------------------------- | -------------------------------- | ---------- |
+| `--ms-slider-progress`           | 0 (set by the page: 0…1)         | element    |
+| `--ms-slider-track-height`       | 0.375rem (6px)                   | global     |
+| `--ms-slider-thumb-size`         | 1rem (16px)                      | global     |
+| `--ms-slider-thumb-border-width` | `var(--ms-border-width-lg)`      | global     |
+| `--ms-slider-thumb-shadow`       | `var(--ms-shadow-sm)`            | global     |
+| `--ms-slider-track-color`        | `var(--ms-color-border-default)` | per scheme |
 
 ### Spinner
 
@@ -291,7 +327,7 @@ Colors come from the surface + tone of the alert.
 | --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------- |
 | `--ms-table-cell-padding-block-{size}` / `-inline-{size}` | sm `element-sm` / `element-lg` · base `element-lg` / `element-xl` · lg `element-xl` / `component-xs` | global     |
 | `--ms-table-border-width`                                 | `var(--ms-border-width-base)`                                                                        | global     |
-| `--ms-table-radius`                                       | `var(--ms-border-radius-base)` (`--bordered`)                                                        | global     |
+| `--ms-table-radius`                                       | `var(--ms-border-radius-base)` (`--bordered`, `ms-table-wrapper--framed`)                            | global     |
 | `--ms-table-sort-icon-size`                               | 0.5em                                                                                                | global     |
 | `--ms-table-border-color`                                 | `var(--ms-color-border-subtle)`                                                                      | per scheme |
 | `--ms-table-header-background`                            | `var(--ms-color-bg-surface)` (opaque, for sticky)                                                    | per scheme |
