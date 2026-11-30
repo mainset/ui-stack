@@ -1,7 +1,7 @@
 # Button
 
 A button is three classes working together: a **surface** (tone × variant: its colors), a
-**control** (its height and padding, shared with inputs) and the **button** mechanics. The
+**control** (its padding and type size, which make its height, shared with inputs) and the **button** mechanics. The
 recipe puts them together, so one call gives the whole class string.
 
 ## Variants

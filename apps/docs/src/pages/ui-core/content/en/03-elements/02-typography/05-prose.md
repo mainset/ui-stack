@@ -31,7 +31,7 @@
 - an even flow of blocks (`--ms-prose-flow-space`)
 - headings set apart from the section above
 - lists, quotes, rules and images
-- inline `code`, `kbd` and links in the `ms-code`, `ms-keyboard-key` and `ms-link` look
+- inline code, keyboard keys (`<kbd>`) and links in the `ms-code`, `ms-keyboard-key` and `ms-link` look
 
 Only class-less lists and links are styled, so a component inside (an `ms-table`, a live
 example) keeps its own look. This page's text is an `ms-prose`.
