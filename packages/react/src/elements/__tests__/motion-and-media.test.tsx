@@ -102,6 +102,23 @@ describe('hover props', () => {
 });
 
 describe('cards and links', () => {
+  it('a card is a neutral panel out of the box; flush drops its padding', () => {
+    expect(html(<CardBasic>Hi</CardBasic>)).toBe(
+      '<div class="ms-card ms-background ms-border ms-surface">Hi</div>',
+    );
+    expect(html(<CardBasic crdIsFlush />)).toBe(
+      '<div class="ms-card ms-card--flush ms-background ms-border ms-surface"></div>',
+    );
+  });
+
+  it('a tone and a variant paint a toned card', () => {
+    const card = html(<CardBasic srfTheme="success" srfVariant="soft" />);
+
+    expect(card).toContain('ms-card');
+    expect(card).toContain('ms-surface--variant-soft');
+    expect(card).toContain('ms-tone-success');
+  });
+
   it('an interactive card is a link area and a hover group', () => {
     const card = html(
       <CardBasic crdIsInteractive srfVariant="outlined">

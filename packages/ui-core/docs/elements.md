@@ -140,6 +140,36 @@ Auto-fit columns by default; equal columns with `grdColumns`.
 | item `grdColSpan` (responsive) | 1–12                                      |
 | item `grdIsFullRow`            | spans the whole row                       |
 
+### Card
+
+A panel on the page, ready as is: surface background, a subtle hairline, a radius rounder than
+the controls inside it (12px around 8px) and component padding. Combine it with `ms-surface` to
+use tones, hover and the background / border utilities on it.
+
+```html
+<div class="ms-card ms-surface">…</div>
+
+<!-- flush: a table, an accordion or rows reach the edges, clipped to the corners -->
+<div class="ms-card ms-card--flush ms-surface">
+  <table class="ms-table">
+    …
+  </table>
+</div>
+
+<!-- toned: a surface variant paints the card instead of the neutral look -->
+<div class="ms-card ms-surface ms-surface--variant-soft ms-tone-success">…</div>
+
+<!-- interactive: the hairline turns to the tone on hover -->
+<div class="ms-card ms-surface ms-surface--hover-border">…</div>
+```
+
+| Prop         | Values                                             |
+| ------------ | -------------------------------------------------- |
+| `crdIsFlush` | no padding, content clipped to the rounded corners |
+
+Customize: `--ms-card-padding`, `--ms-card-radius`, `--ms-card-border-width`,
+`--ms-card-background`, `--ms-card-border-color` (see [tokens](./tokens.md#card)).
+
 ### List item with an icon
 
 A row with a leading icon (a check mark, a feature icon) that stays on the first line while the

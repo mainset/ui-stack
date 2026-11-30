@@ -62,6 +62,14 @@ describe('bundles', () => {
         ),
     ).toEqual([]);
   });
+
+  it('the card comes after the surface, so its radius wins on an element that is both', () => {
+    const bundle = readBundle('index');
+
+    expect(bundle.indexOf("@use '../elements/card/card'")).toBeGreaterThan(
+      bundle.indexOf("@use '../elements/surface/surface'"),
+    );
+  });
 });
 
 describe('layers', () => {

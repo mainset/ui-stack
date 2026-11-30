@@ -436,12 +436,7 @@ it('the landing-page examples compile and render', () => {
       >
         Explore DocNinja
       </Button>
-      <CardBasic
-        srfVariant="outlined"
-        srfHover="border"
-        crdIsInteractive
-        hvrEffect="lift"
-      >
+      <CardBasic srfHover="border" crdIsInteractive hvrEffect="lift">
         <IconTile>
           <SearchIcon />
         </IconTile>

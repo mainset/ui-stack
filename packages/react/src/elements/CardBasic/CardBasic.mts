@@ -1,11 +1,16 @@
-import { cnx, spacingRecipe } from '@mainset/ui-core';
+import type { CardStyleProps } from '@mainset/ui-core';
+import {
+  CARD__CLASS_NAME_CONFIG,
+  cnx,
+  extractClassNamesFromProps,
+} from '@mainset/ui-core';
 import React from 'react';
 
 import type { SurfaceProps } from '../Surface/index.mjs';
 import { Surface } from '../Surface/index.mjs';
 
 interface CardBasicProps
-  extends React.HTMLAttributes<HTMLDivElement>, SurfaceProps {
+  extends React.HTMLAttributes<HTMLDivElement>, SurfaceProps, CardStyleProps {
   /**
    * The whole card is a link: put one `<Link lnkIsStretched>` inside (its title, usually). The card
    * is also a hover group, so `hvrEffect` on it or inside it (an arrow) plays on hover.
@@ -13,14 +18,12 @@ interface CardBasicProps
   crdIsInteractive?: boolean;
 }
 
-const PROPS__BY_CARD_SIZE = {
-  base: {
-    spcType: 'p',
-    spcScale: 'component',
-    spcSize: 'lg',
-  },
-} as const;
-
+/**
+ * A card (`ms-card`): surface background, a subtle hairline, card radius and padding, out of the
+ * box. `crdIsFlush` drops the padding for a table, an accordion or rows that reach the edges.
+ * A tone and a variant (`srfTheme`, `srfVariant`) paint a toned card instead; `srfHover="border"`
+ * turns the hairline to the tone on hover.
+ */
 const CardBasic: React.FC<CardBasicProps> = ({
   crdIsInteractive,
 
@@ -29,21 +32,25 @@ const CardBasic: React.FC<CardBasicProps> = ({
 
   ...props
 }) => {
+  const [cardClassNames, surfaceProps] = extractClassNamesFromProps(
+    [CARD__CLASS_NAME_CONFIG],
+    props,
+  );
+
   return React.createElement(
     Surface,
     {
       className: cnx(
         className,
-        spacingRecipe(PROPS__BY_CARD_SIZE.base),
+        cardClassNames,
         crdIsInteractive && 'ms-link-area',
       ),
       hvrIsGroup: crdIsInteractive || undefined,
-      // a card is rounder than the controls inside it (12px around 8px)
-      brdRadius: 'base',
-      ...props,
+      ...surfaceProps,
     },
     children,
   );
 };
 
 export { CardBasic };
+export type { CardBasicProps };

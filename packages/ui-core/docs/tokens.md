@@ -170,6 +170,18 @@ that uses it.
 | `--ms-surface-radius`            | unset → `--ms-border-radius-sm`              | set by `.ms-control`; set it on a surface to change its radius                      |
 | `--ms-surface-rest-border-color` | `var(--ms-color-border-default)`, per scheme | outlined + `--hover-border` at rest: a neutral line that turns to the tone on hover |
 
+### Card
+
+| Token                    | Default                                       | Scope      |
+| ------------------------ | --------------------------------------------- | ---------- |
+| `--ms-card-padding`      | `var(--ms-spacing-scale-component-lg)` (24px) | global     |
+| `--ms-card-radius`       | `var(--ms-border-radius-base)` (12px)         | global     |
+| `--ms-card-border-width` | `var(--ms-border-width-base)`                 | global     |
+| `--ms-card-background`   | `var(--ms-color-bg-surface)`                  | per scheme |
+| `--ms-card-border-color` | `var(--ms-color-border-subtle)`               | per scheme |
+
+A surface variant on the card (`ms-surface--variant-*`) paints it in the tone instead.
+
 ### Input (inputs, textareas, selects): per scheme
 
 Declared on every theme root, because they point at scheme colors: override them with the
