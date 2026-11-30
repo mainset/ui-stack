@@ -1,17 +1,24 @@
 // Component tokens (Tier 3) of checkboxes, radios and switches
 :where(:root) {
   --ms-choice-size: 1rem;
-  --ms-switch-width: 2.25rem;
-  --ms-switch-height: 1.25rem;
-  --ms-switch-thumb-offset: 0.1875rem;
+  --ms-switch-width: 2.75rem; // 44px
+  --ms-switch-height: 1.5rem; // 24px
+  --ms-switch-thumb-offset: 0.125rem; // 2px: a 20px thumb
   --ms-switch-thumb-size: calc(
     var(--ms-switch-height) - 2 * var(--ms-switch-thumb-offset)
   );
+  --ms-switch-thumb-shadow: var(--ms-shadow-xs);
+
+  // the thumb slides with a soft, springy landing
+  --ms-switch-duration: var(--ms-duration-base);
+  --ms-switch-easing: var(--ms-easing-emphasized);
 }
 
 // NOTE: scheme colors, so declared on every theme root (see `_input.tokens.scss`)
 :where(:root, [data-theme]) {
   --ms-choice-border-color: var(--ms-color-border-strong);
   --ms-switch-track-color: var(--ms-color-border-strong);
-  --ms-switch-thumb-color: var(--ms-color-bg-surface);
+
+  // light in both states and both schemes (the tone's on-solid), so it reads as one physical knob
+  --ms-switch-thumb-color: var(--ms-tone-on-solid);
 }
