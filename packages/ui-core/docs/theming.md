@@ -14,7 +14,7 @@ Tier 2  semantic       --ms-color-bg-canvas, --ms-color-text-muted     meaning, 
           │
         current tone   --ms-tone-solid, --ms-tone-subtle, …            inherited; `.ms-tone-*` re-points it
           │
-Tier 3  component      --ms-control-height-base, --ms-control-radius   sizing knobs of shared primitives
+Tier 3  component      --ms-control-radius, --ms-button-font-weight    sizing knobs of shared primitives
           │
         elements       .ms-surface { background: var(--ms-tone-solid) } …
 ```

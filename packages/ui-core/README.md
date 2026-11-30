@@ -120,7 +120,7 @@ custom properties instead (e.g. `.ms-control` sets `--ms-surface-radius` for `.m
 | 1. Palette   | `--ms-palette-*`           | `--ms-palette-violet-500`                       |
 | 2. Semantic  | `--ms-color-*`             | `--ms-color-text-muted`, `--ms-color-bg-canvas` |
 | 2. Tone      | `--ms-color-{tone}-{role}` | `--ms-color-error-subtle`                       |
-| 3. Component | `--ms-{component}-*`       | `--ms-control-height-base`                      |
+| 3. Component | `--ms-{component}-*`       | `--ms-control-padding-block-base`               |
 
 Other families: `--ms-font-*`, `--ms-border-radius-*`, `--ms-border-width-*`,
 `--ms-shadow-*`, `--ms-z-index-*`, `--ms-duration-*` / `--ms-easing-*` (0 under
