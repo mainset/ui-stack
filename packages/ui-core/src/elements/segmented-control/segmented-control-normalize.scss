@@ -1,0 +1,81 @@
+// Component tokens: data read by both layers, overridable like every token
+@forward './segmented-control.tokens';
+@use '../../styles/options';
+@use './segmented-control.variables' as sgcVars;
+
+// Normalize layer: a track of segments, each a label holding a native radio (hidden, still
+// focusable and announced) and the visible text. The whole control is as tall as a control of the
+// same size: a segment's block padding is the control's minus the track's padding and the borders
+// (the track's and its own, reserved so selecting never shifts layout).
+$sgc: sgcVars.$class-selector;
+$borders: 'var(--ms-segmented-control-padding) - 2 * var(--ms-segmented-control-border-width)';
+
+#{options.where($sgc)} {
+  --ms-segmented-control-padding-block: var(--ms-control-padding-block-base);
+  --ms-segmented-control-padding-inline: var(--ms-control-padding-inline-base);
+
+  box-sizing: border-box;
+  display: inline-flex;
+  gap: var(--ms-segmented-control-padding);
+  padding: var(--ms-segmented-control-padding);
+  border: var(--ms-segmented-control-border-width) solid transparent;
+  vertical-align: middle;
+}
+
+@include options.each-class(sgcVars.$base-class, 'sgcSize') using
+  ($size, $value) {
+  --ms-segmented-control-padding-block: var(
+    --ms-control-padding-block-#{$size}
+  );
+  --ms-segmented-control-padding-inline: var(
+    --ms-control-padding-inline-#{$size}
+  );
+}
+
+#{options.where('#{$sgc}--full-width')} {
+  display: flex;
+}
+
+#{options.where('#{$sgc}--full-width > #{$sgc}__item')} {
+  flex-grow: 1;
+  flex-basis: 0;
+}
+
+#{options.where('#{$sgc}__item')} {
+  position: relative;
+  display: flex;
+}
+
+// Out of sight, still in the tab order and the accessibility tree; the label selects it
+#{options.where('#{$sgc}__input')} {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#{options.where('#{$sgc}__label')} {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-grow: 1;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ms-control-gap);
+  padding-block: max(
+    0px,
+    var(--ms-segmented-control-padding-block) - #{$borders}
+  );
+  padding-inline: calc(
+    var(--ms-segmented-control-padding-inline) - #{$borders}
+  );
+  border: var(--ms-segmented-control-border-width) solid transparent;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+}
+
+#{options.where('#{$sgc}__input:disabled + #{$sgc}__label')} {
+  cursor: not-allowed;
+}

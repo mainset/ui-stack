@@ -1,0 +1,30 @@
+// Component tokens (Tier 3) of segmented controls
+:where(:root) {
+  // the gap between the track's edge and its segments, and between segments
+  --ms-segmented-control-padding: var(--ms-spacing-scale-element-sm);
+  --ms-segmented-control-border-width: var(--ms-border-width-base);
+  --ms-segmented-control-radius: var(--ms-control-radius);
+
+  // concentric corners: the track's radius minus the padding and border around a segment
+  --ms-segmented-control-item-radius: max(
+    var(--ms-border-radius-xxs),
+    var(--ms-segmented-control-radius) - var(
+        --ms-segmented-control-padding
+      ) - var(--ms-segmented-control-border-width)
+  );
+  --ms-segmented-control-item-font-weight: var(--ms-font-weight-medium);
+  --ms-segmented-control-item-selected-shadow: var(--ms-shadow-xs);
+}
+
+// NOTE: on every theme root: they point at scheme colors
+:where(:root, [data-theme]) {
+  --ms-segmented-control-background: var(--ms-color-bg-sunken);
+  --ms-segmented-control-border-color: var(--ms-color-border-subtle);
+  --ms-segmented-control-item-color: var(--ms-color-text-muted);
+  --ms-segmented-control-item-color-hover: var(--ms-color-text-base);
+  --ms-segmented-control-item-selected-background: var(--ms-color-bg-raised);
+  --ms-segmented-control-item-selected-border-color: var(
+    --ms-color-border-subtle
+  );
+  --ms-segmented-control-item-selected-color: var(--ms-color-text-base);
+}

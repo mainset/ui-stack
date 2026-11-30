@@ -184,6 +184,7 @@ $scheme-map: (
     'bg-surface': 'white',
     'bg-subtle': 'gray-50',
     'bg-sunken': 'gray-50',
+    'bg-raised': 'white',
     'text-base': 'gray-800',
     'text-muted': 'gray-600',
     'text-subtle': 'gray-500',
@@ -199,6 +200,7 @@ $scheme-map: (
     'bg-surface': 'gray-900',
     'bg-subtle': 'gray-800',
     'bg-sunken': 'gray-950',
+    'bg-raised': 'gray-800',
     'text-base': 'gray-100',
     'text-muted': 'gray-400',
     'text-subtle': 'gray-450',
@@ -217,6 +219,7 @@ $scheme-token-map: (
     'color-bg-surface': var(--ms-palette-white),
     'color-bg-subtle': var(--ms-palette-gray-50),
     'color-bg-sunken': var(--ms-palette-gray-50),
+    'color-bg-raised': var(--ms-palette-white),
     'color-text-base': var(--ms-palette-gray-800),
     'color-text-muted': var(--ms-palette-gray-600),
     'color-text-subtle': var(--ms-palette-gray-500),
@@ -304,6 +307,7 @@ $scheme-token-map: (
     'color-bg-surface': var(--ms-palette-gray-900),
     'color-bg-subtle': var(--ms-palette-gray-800),
     'color-bg-sunken': var(--ms-palette-gray-950),
+    'color-bg-raised': var(--ms-palette-gray-800),
     'color-text-base': var(--ms-palette-gray-100),
     'color-text-muted': var(--ms-palette-gray-400),
     'color-text-subtle': var(--ms-palette-gray-450),
@@ -1320,6 +1324,28 @@ $class-name-config-map: (
       ),
     ),
   ),
+  'ms-segmented-control': (
+    'composed': false,
+    'props': (
+      'sgcIsFullWidth': (
+        'modifier': 'full-width',
+        'options': (
+          true,
+          false,
+        ),
+        'responsive': false,
+      ),
+      'sgcSize': (
+        'modifier': 'size',
+        'options': (
+          'sm',
+          'base',
+          'lg',
+        ),
+        'responsive': false,
+      ),
+    ),
+  ),
   'ms-select': (
     'composed': false,
     'props': (),
@@ -1337,6 +1363,10 @@ $class-name-config-map: (
         'responsive': false,
       ),
     ),
+  ),
+  'ms-slider': (
+    'composed': false,
+    'props': (),
   ),
   'ms-spacing': (
     'composed': true,

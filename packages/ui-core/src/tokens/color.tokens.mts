@@ -197,6 +197,8 @@ const SCHEME__TOKENS = {
     // a well recessed into a surface (segmented tracks, code panels), outlined by a border;
     // light keeps it at gray-50 so every text color stays AA on it
     'bg-sunken': 'gray-50',
+    // raised above a surface (a selected segment): lighter than the surface in both schemes
+    'bg-raised': 'white',
     'text-base': 'gray-800',
     'text-muted': 'gray-600',
     'text-subtle': 'gray-500',
@@ -212,6 +214,7 @@ const SCHEME__TOKENS = {
     'bg-surface': 'gray-900',
     'bg-subtle': 'gray-800',
     'bg-sunken': 'gray-950',
+    'bg-raised': 'gray-800',
     'text-base': 'gray-100',
     'text-muted': 'gray-400',
     'text-subtle': 'gray-450',
