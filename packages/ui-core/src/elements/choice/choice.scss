@@ -63,13 +63,9 @@ input:where(.ms-switch__input):where(:checked) {
 :where(.ms-switch__thumb) {
   border-radius: 50%;
   background-color: var(--ms-switch-thumb-color);
-  transition:
-    margin-inline-start $motion,
-    background-color $motion;
-}
-
-:where(.ms-switch__input:checked + .ms-switch__thumb) {
-  background-color: var(--ms-tone-on-solid);
+  box-shadow: var(--ms-switch-thumb-shadow);
+  transition: margin-inline-start var(--ms-switch-duration)
+    var(--ms-switch-easing);
 }
 
 // ----- States -----
