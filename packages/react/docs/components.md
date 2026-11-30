@@ -46,6 +46,7 @@ Where things live:
 | `Section`                      | `secAs`, `secMaxWidth`, `bgColor`                                                    | a page band                                      |
 | `Spacing`                      | `spcAs`, spacing                                                                     | spacing only                                     |
 | `AspectRatio`                  | `aspRatio` (`1-1` … `16-9` default … `21-9`), `aspFit` (`cover` · `contain`), `brd*` | media that keeps its shape while it loads        |
+| `ListBasic`                    | `lstStyle` (`unstyled` default · `unordered` · `ordered`), `lstDirection`            | bullets / numbers in the tone, items stacked     |
 | `ListBasic.Item`               | `lstIcon`                                                                            | a row with a leading icon on its first line      |
 
 `flxDisplay` / `grdDisplay` take `none`, to show a block from a breakpoint up

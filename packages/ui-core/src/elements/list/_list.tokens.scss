@@ -1,6 +1,10 @@
 // Component tokens (Tier 3) of lists
 :where(:root) {
   --ms-list-item-gap: var(--ms-spacing-scale-element-xl);
+
+  // A marked list (`ordered`, `unordered`): room for the markers, and the space between items
+  --ms-list-indent: var(--ms-spacing-scale-component-lg);
+  --ms-list-gap: var(--ms-spacing-scale-element-lg);
   --ms-list-item-icon-size: 1em;
 
   // The height of the item's first line, which the icon is centered on: its line height in `em`

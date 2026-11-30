@@ -378,6 +378,7 @@ A selected row reads `--ms-tone-subtle` directly, so `ms-tone-*` on the table or
 | `--ms-icon-tile-radius` / `-border-width`              | `--ms-border-radius-base` / base width | global              |
 | `--ms-icon-tile-outlined-background` / `-border-color` | `bg-subtle` / `border-subtle`          | per scheme          |
 | `--ms-list-item-gap` / `-icon-size` / `-icon-line`     | element-xl / 1em / 1.5em               | global              |
+| `--ms-list-indent` / `-gap`                            | component-lg / element-lg              | global              |
 | `--ms-link-stretched-radius`                           | `var(--ms-border-radius-lg)`           | global              |
 | `--ms-menu-item-indicator-size` / `-color`             | 1rem / `var(--ms-tone-text)`           | global / per scheme |
 | `--ms-disclosure-duration`                             | `var(--ms-duration-slow)`              | global              |
