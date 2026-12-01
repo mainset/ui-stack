@@ -26,7 +26,7 @@ light page (an off-white violet-gray) and `950` the dark page (a violet-black, n
 | `--ms-palette-gray-{step}`      | violet-tinted neutral at the brand hue (297.5°): near white (25) → violet-black (950) |
 | `--ms-palette-ink-{step}`       | violet-tinted neutral: the `secondary` tone                                           |
 | `--ms-palette-violet-{step}`    | the brand scale, `#8b14fd` exactly at 500                                             |
-| `--ms-palette-orange-{step}`    | the warm accent: the `tertiary` tone                                                  |
+| `--ms-palette-orange-{step}`    | the warm highlight: the `tertiary` tone                                               |
 | `--ms-palette-red-600`          | `rgb(215 34 38)`                                                                      |
 | `--ms-palette-blue-600`         | `rgb(37 99 235)`                                                                      |
 | `--ms-palette-green-600`        | `rgb(22 163 74)`                                                                      |
@@ -57,7 +57,7 @@ light page (an off-white violet-gray) and `950` the dark page (a violet-black, n
 `--ms-color-{tone}-{role}` for every tone × role:
 
 - **Tones:** `primary` `secondary` `tertiary` `error` `info` `success` `warning` `base` `muted` `inverse`
-- **Roles:** `solid` `solid-hover` `on-solid` `subtle` `subtle-hover` `border` `text`
+- **Roles:** `solid` `solid-hover` `on-solid` `subtle` `subtle-hover` `text` (4.5:1) `accent` (3:1: borders, icons, display text)
 - `--ms-color-transparent-solid-hover`: hover tint of the `transparent` tone
 
 | Tone      | `solid` (light / dark) | `on-solid` (light / dark) |
@@ -73,7 +73,7 @@ light page (an off-white violet-gray) and `950` the dark page (a violet-black, n
 | muted     | gray-600 / gray-400    | gray-50 / gray-950        |
 | inverse   | gray-50 / gray-900     | gray-800 / gray-50        |
 
-`solid` and `on-solid` (and `border` / `text` for the neutral tones) point at palette variables.
+`solid` and `on-solid` (and `text` / `accent` for the neutral tones) point at palette variables.
 The other roles are precomputed hex colors, see [Live theming](./live-theming.md#how-it-works).
 
 ### Current tone (`--ms-tone-*`): don't set globally
@@ -196,7 +196,7 @@ Declared on every theme root, because they point at scheme colors: override them
 | `--ms-input-background-readonly` | `var(--ms-color-bg-subtle)`      |
 | `--ms-input-placeholder-color`   | `var(--ms-color-text-muted)`     |
 
-Focus uses `--ms-color-focus-ring`, the invalid state `--ms-color-error-border`.
+Focus uses `--ms-color-focus-ring`, the invalid state `--ms-color-error-accent`.
 
 ### Checkbox, radio, switch
 

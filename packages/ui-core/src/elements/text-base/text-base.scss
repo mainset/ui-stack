@@ -1,5 +1,7 @@
+@use 'sass:map';
 @use '../../styles/mixins' as msMixin;
 @use '../../styles/options';
+@use '../../styles/theme';
 @use './text-base.variables' as vars;
 
 // Utility: every `txt*` class is generated from `TEXT_BASE__CLASS_NAME_CONFIG` options.
@@ -93,6 +95,16 @@
   )
   using ($option, $value) {
   color: $value;
+}
+
+// Display sizes are large text (30px and up), which WCAG holds to 3:1, not 4.5:1. So inside them
+// every tone's text color is its `accent`: a colored headline keeps the tone's full strength (the
+// brand violet itself where it passes) instead of the lighter shade small text needs.
+// NOTE: responsive display sizes (`display-base@md`) keep `text`, as they are smaller below it.
+#{options.where('#{vars.$class-selector}--size-display-sm, #{vars.$class-selector}--size-display-base, #{vars.$class-selector}--size-display-lg')} {
+  @each $tone in map.keys(theme.tone-token-map('text')) {
+    --ms-color-#{$tone}-text: var(--ms-color-#{$tone}-accent);
+  }
 }
 
 // After `txtSize`: a leading overrides the line height the size brings

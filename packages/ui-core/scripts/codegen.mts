@@ -131,7 +131,7 @@ function schemeTokenMap(scheme: tokens.ColorScheme): Map<string, SassData> {
     });
     // NOTE: a role that isn't mixed (`solid` already has the contrast) stays a palette reference,
     // so palette overrides reach it
-    const roleValue = (role: 'border' | 'text') => {
+    const roleValue = (role: 'text' | 'accent') => {
       const explicit = definition[role];
       if (explicit) return paletteVar(explicit);
       return derived[role] === derived.solid
@@ -146,8 +146,8 @@ function schemeTokenMap(scheme: tokens.ColorScheme): Map<string, SassData> {
     map.set(`${prefix}-on-solid`, paletteVar(definition['on-solid']));
     map.set(`${prefix}-subtle`, new Raw(derived.subtle));
     map.set(`${prefix}-subtle-hover`, new Raw(derived['subtle-hover']));
-    map.set(`${prefix}-border`, roleValue('border'));
     map.set(`${prefix}-text`, roleValue('text'));
+    map.set(`${prefix}-accent`, roleValue('accent'));
   }
 
   map.set(

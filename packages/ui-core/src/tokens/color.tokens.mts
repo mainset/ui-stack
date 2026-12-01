@@ -64,7 +64,7 @@ const SCALE__SOURCES = {
   ink: { hue: 300, chroma: 0.07 },
   // brand: #8b14fd exactly at step 500, its hue and chroma carried across the scale
   violet: { anchor: 'rgb(139 20 253)', step: 500 },
-  // warm accent: the `tertiary` tone, the human highlight next to the brand violet
+  // warm highlight: the `tertiary` tone, the human highlight next to the brand violet
   orange: { hue: 52, chroma: 0.17 },
 } as const satisfies Record<string, ScaleSource>;
 
@@ -102,7 +102,7 @@ const TONE__OPTIONS = [
 type Tone = (typeof TONE__OPTIONS)[number];
 
 /**
- * Only `solid` + `on-solid` are required; `subtle`, `hover`, `border`, `text` are derived in `oklab`
+ * Only `solid` + `on-solid` are required; `subtle`, `hover`, `text`, `accent` are derived in `oklab`
  * by `deriveToneRoles()` (src/theme), at build time (codegen) and at runtime (`createTheme()`),
  * unless declared explicitly (e.g. neutrals keep text = solid).
  */
@@ -110,7 +110,7 @@ type ToneDefinition = {
   solid: PaletteColor;
   'on-solid': PaletteColor;
   text?: PaletteColor;
-  border?: PaletteColor;
+  accent?: PaletteColor;
 };
 
 const TONE__TOKENS = {
@@ -124,7 +124,7 @@ const TONE__TOKENS = {
     light: { solid: 'ink-800', 'on-solid': 'gray-50' },
     dark: { solid: 'ink-200', 'on-solid': 'ink-900' },
   },
-  // the warm accent, for human highlights ("new", notes), never a second call to action
+  // the warm highlight, for human moments ("new", notes), never a second call to action
   tertiary: {
     light: { solid: 'orange-400', 'on-solid': 'gray-950' },
     dark: { solid: 'orange-400', 'on-solid': 'gray-950' },
@@ -146,19 +146,19 @@ const TONE__TOKENS = {
     light: { solid: 'yellow-500', 'on-solid': 'gray-900' },
     dark: { solid: 'yellow-500', 'on-solid': 'gray-900' },
   },
-  // neutrals: text / border stay equal to `solid` (no tinting toward white / black)
+  // neutrals: text / accent stay equal to `solid` (no tinting toward white / black)
   base: {
     light: {
       solid: 'gray-800',
       'on-solid': 'gray-50',
       text: 'gray-800',
-      border: 'gray-800',
+      accent: 'gray-800',
     },
     dark: {
       solid: 'gray-100',
       'on-solid': 'gray-900',
       text: 'gray-100',
-      border: 'gray-100',
+      accent: 'gray-100',
     },
   },
   muted: {
@@ -166,13 +166,13 @@ const TONE__TOKENS = {
       solid: 'gray-600',
       'on-solid': 'gray-50',
       text: 'gray-600',
-      border: 'gray-600',
+      accent: 'gray-600',
     },
     dark: {
       solid: 'gray-400',
       'on-solid': 'gray-950',
       text: 'gray-400',
-      border: 'gray-400',
+      accent: 'gray-400',
     },
   },
   inverse: {
@@ -180,13 +180,13 @@ const TONE__TOKENS = {
       solid: 'gray-50',
       'on-solid': 'gray-800',
       text: 'gray-50',
-      border: 'gray-50',
+      accent: 'gray-50',
     },
     dark: {
       solid: 'gray-900',
       'on-solid': 'gray-50',
       text: 'gray-900',
-      border: 'gray-900',
+      accent: 'gray-900',
     },
   },
 } as const satisfies Record<Tone, Record<ColorScheme, ToneDefinition>>;
@@ -238,8 +238,8 @@ const TONE_ROLE__OPTIONS = [
   'on-solid',
   'subtle',
   'subtle-hover',
-  'border',
   'text',
+  'accent',
 ] as const;
 type ToneRole = (typeof TONE_ROLE__OPTIONS)[number];
 
@@ -251,14 +251,14 @@ type ToneDerivation = {
   subtleAmount: number;
   subtleHoverAmount: number;
   /**
-   * `text` / `border` = `solid` with its OKLCH lightness moved toward `tintTarget`'s (hue and chroma
+   * `text` / `accent` = `solid` with its OKLCH lightness moved toward `tintTarget`'s (hue and chroma
    * kept) just enough for this WCAG contrast on the scheme's `bg-subtle` (its least contrasting surface) and on the tone's
    * own `subtle` fill. A `solid` that already has it stays itself, so a brand color is only tinted
    * where contrast needs it.
    */
   tintTarget: PaletteColor;
   textContrast: number;
-  borderContrast: number;
+  accentContrast: number;
   /** `transparent` tone: a hint of the text color on hover */
   transparentHoverAlpha: number;
   shadowColor: string;
@@ -277,7 +277,7 @@ const TONE_DERIVATION__TOKENS = {
     subtleHoverAmount: 0.2,
     tintTarget: 'black',
     textContrast: 4.5, // WCAG AA, normal text
-    borderContrast: 3, // WCAG non-text contrast (UI components)
+    accentContrast: 3, // WCAG large text and non-text contrast (borders, icons)
     transparentHoverAlpha: 0.1,
     shadowColor: 'rgb(8 7 6 / 10%)', // gray-950
   },
@@ -289,7 +289,7 @@ const TONE_DERIVATION__TOKENS = {
     // lighter (toward white's lightness), so tinted text / borders keep contrast on dark surfaces
     tintTarget: 'white',
     textContrast: 4.5,
-    borderContrast: 3,
+    accentContrast: 3,
     transparentHoverAlpha: 0.1,
     shadowColor: 'rgb(0 0 0 / 50%)',
   },

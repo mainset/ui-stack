@@ -57,7 +57,7 @@ $surface: surfaceVars.$class-selector;
 }
 
 #{options.where('#{$surface}--variant-outlined')} {
-  border-color: var(--ms-tone-border);
+  border-color: var(--ms-tone-accent);
   background-color: transparent;
   color: var(--ms-tone-text);
 }
@@ -92,6 +92,6 @@ $hover-bg: '#{$surface}--hover-bg, #{$surface}--hover-all';
   }
 
   #{options.where('#{$surface}--hover-border:hover, #{$surface}--hover-all:hover')} {
-    border-color: var(--ms-tone-border);
+    border-color: var(--ms-tone-accent);
   }
 }

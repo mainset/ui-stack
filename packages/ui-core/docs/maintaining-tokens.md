@@ -79,7 +79,7 @@ const TONE__TOKENS = {
 ```
 
 Add the palette color first (a scale in `SCALE__SOURCES`, or a literal in `PALETTE__TOKENS`). Only `solid` and `on-solid` are
-required; `text` and `border` are optional and default to `solid` (light) or a lighter `solid`
+required; `text` and `accent` are optional and default to `solid` (light) or a lighter `solid`
 (dark). Check `on-solid` contrast: at least 4.5:1 for small text.
 
 ### Add a tone
@@ -101,7 +101,7 @@ Add a key to both schemes in `SCHEME__TOKENS` (e.g. `'bg-overlay': 'gray-900'`).
 ### Change the derivation
 
 `TONE_DERIVATION__TOKENS` in `color.tokens.mts` sets how far `solid` is mixed toward
-black/white/canvas for each role, per scheme. `text` and `border` aren't set by an amount but by
+black/white/canvas for each role, per scheme. `text` and `accent` aren't set by an amount but by
 a WCAG contrast target (4.5 and 3): each is `solid` with only its OKLCH lightness moved (hue and
 chroma kept, as far as sRGB holds them) until it reaches the target on the scheme's `bg-subtle`
 and on the tone's own `subtle` fill. So a brand color stays itself wherever it already has the

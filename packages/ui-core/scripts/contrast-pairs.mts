@@ -96,7 +96,7 @@ function contrastPairs(): ContrastPair[] {
         solid: paletteColor(definition.solid),
         onSolid: paletteColor(definition['on-solid']),
         text: definition.text && paletteColor(definition.text),
-        border: definition.border && paletteColor(definition.border),
+        accent: definition.accent && paletteColor(definition.accent),
       });
       const color = (role: keyof typeof roles) =>
         parseColorOrThrow(roles[role]);
@@ -109,7 +109,7 @@ function contrastPairs(): ContrastPair[] {
         background: color('subtle'),
         kind: 'text',
       });
-      addOnSurfaces(`${tone} border`, color('border'), 'ui');
+      addOnSurfaces(`${tone} accent`, color('accent'), 'ui');
       add({
         label: `${tone} on-solid`,
         color: color('on-solid'),

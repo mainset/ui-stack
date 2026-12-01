@@ -17,7 +17,7 @@ type ToneColorDefinition = {
   /** default: light or dark text, whichever has more WCAG contrast on `solid` */
   onSolid?: string;
   text?: string;
-  border?: string;
+  accent?: string;
 };
 type ToneColorInput = string | ToneColorDefinition;
 /** The same color for both schemes, or one per scheme */
@@ -31,7 +31,7 @@ interface CreateThemeOptions {
    * Any other `--ms-*` values per scheme (canvas, text, borders, focus ring…). They are applied
    * after the tones, so they win. A `--ms-color-bg-canvas` color here is also used as the
    * background the tone's `subtle` roles are mixed against, and a `--ms-color-bg-subtle` one as
-   * the surface their `text` / `border` keep WCAG contrast on.
+   * the surface their `text` / `accent` keep WCAG contrast on.
    */
   light?: ThemeCustomProperties;
   dark?: ThemeCustomProperties;
@@ -90,7 +90,7 @@ function toneTokensForScheme(
     solid: parseColorOrThrow(definition.solid, `${tone} color`),
     onSolid: parse(definition.onSolid, 'onSolid'),
     text: parse(definition.text, 'text'),
-    border: parse(definition.border, 'border'),
+    accent: parse(definition.accent, 'accent'),
     canvas: surface(surfaces.canvas),
     contrastSurface: surface(surfaces.subtle),
   });
