@@ -69,15 +69,15 @@ gutters) > `Stack` (the gap between children).
 
 ## Typography (`elements`)
 
-| Component     | Props                                                         | Notes                                                 |
-| ------------- | ------------------------------------------------------------- | ----------------------------------------------------- |
-| `Heading`     | `hAs` (`h1`–`h6`, default `h1`), `txt*`                       | the level sets a default size; `txtSize` overrides it |
-| `TextSection` | `txtAs` (span, p, small, strong, code…), `txt*`, spacing      | not `Text`: that name is the DOM's `Text` node global |
-| `Paragraph`   | `txt*`, spacing                                               | a `<p>`                                               |
-| `Link`        | `lnkAs`, `lnkUnderline` (`always` · `hover` · `none`), `txt*` | current tone's text color                             |
-| `Code`        | `<code>` props                                                | a code span in running text (`ms-code`)               |
-| `KeyboardKey` | `<kbd>` props                                                 | a key or a shortcut (`ms-keyboard-key`), one per key  |
-| `Prose`       | `prsAs` (`div` · `article` · `section`)                       | rich text without classes: markdown, CMS (`ms-prose`) |
+| Component     | Props                                                                                                                         | Notes                                                 |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| `Heading`     | `hAs` (`h1`–`h6`, default `h1`), `txt*`                                                                                       | the level sets a default size; `txtSize` overrides it |
+| `TextSection` | `txtAs` (span, p, small, strong, code…), `txt*`, spacing                                                                      | not `Text`: that name is the DOM's `Text` node global |
+| `Paragraph`   | `txt*`, spacing                                                                                                               | a `<p>`                                               |
+| `Link`        | `lnkAs` (`"button"`: an action that reads like a link, `type="button"`), `lnkUnderline` (`always` · `hover` · `none`), `txt*` | current tone's text color                             |
+| `Code`        | `<code>` props                                                                                                                | a code span in running text (`ms-code`)               |
+| `KeyboardKey` | `<kbd>` props                                                                                                                 | a key or a shortcut (`ms-keyboard-key`), one per key  |
+| `Prose`       | `prsAs` (`div` · `article` · `section`)                                                                                       | rich text without classes: markdown, CMS (`ms-prose`) |
 
 ```tsx
 <Heading hAs="h1" txtSize="lg">Settings</Heading> {/* the page's h1, toolbar-sized */}
@@ -136,16 +136,16 @@ gutters) > `Stack` (the gap between children).
 
 ## Forms
 
-| Component                       | From         | Props                                                                                        |
-| ------------------------------- | ------------ | -------------------------------------------------------------------------------------------- |
-| `Input`                         | `elements`   | `ctlSize`, `type` (text-like types), native attributes                                       |
-| `Textarea`                      | `elements`   | `ctlSize`, `rows` (default 3)                                                                |
-| `Select`                        | `elements`   | `ctlSize`, `<option>` children; `className` on the select                                    |
-| `Checkbox` / `Radio` / `Switch` | `elements`   | native attributes; `children` become the label; `Checkbox` also `chkIsIndeterminate`         |
-| `Label`                         | `elements`   | `lblIsRequired`                                                                              |
-| `Field`                         | `components` | `fldLabel`, `fldHint`, `fldError`, `fldIsRequired`, `fldControlId`; one control as child     |
-| `SegmentedControl`              | `components` | `sgcOptions`, `sgcValue`, `sgcOnChange` (controlled), `sgcName`, `sgcSize`, `sgcIsFullWidth` |
-| `Slider`                        | `elements`   | `value` (controlled), `min` (0), `max` (100), `onChange`, native range attributes            |
+| Component                       | From         | Props                                                                                                                                                                                 |
+| ------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Input`                         | `elements`   | `ctlSize`, `type` (text-like types), native attributes                                                                                                                                |
+| `Textarea`                      | `elements`   | `ctlSize`, `rows` (default 3)                                                                                                                                                         |
+| `Select`                        | `elements`   | `ctlSize`, `<option>` children; `className` on the select                                                                                                                             |
+| `Checkbox` / `Radio` / `Switch` | `elements`   | native attributes; `children` become the label; `Checkbox` also `chkIsIndeterminate`                                                                                                  |
+| `Label`                         | `elements`   | `lblIsRequired`                                                                                                                                                                       |
+| `Field`                         | `components` | `fldLabel`, `fldHint`, `fldError`, `fldIsRequired`, `fldControlId`; one control as child                                                                                              |
+| `SegmentedControl`              | `components` | `sgcOptions` (`value`, `label`, `ariaLabel` for an icon-only option, `isDisabled`), `sgcValue` (`null`: none yet), `sgcOnChange` (controlled), `sgcName`, `sgcSize`, `sgcIsFullWidth` |
+| `Slider`                        | `elements`   | `value` (controlled), `min` (0), `max` (100), `onChange`, native range attributes                                                                                                     |
 
 `Field` gives its control the `id`, `aria-describedby` (hint + error), `aria-invalid` and
 `required`; the control stays uncontrolled:
@@ -292,7 +292,8 @@ function KitControls() {
 
 `CardBasic` is a card out of the box (`ms-card`): surface background, a subtle hairline, card
 radius and padding, no props needed. `crdIsFlush` drops the padding for a table, an accordion or
-rows that reach the edges; `srfTheme` + `srfVariant` paint a toned card instead.
+rows that reach the edges; an `Accordion` in it keeps its text at the card's padding, and the
+card's border closes its last row. `srfTheme` + `srfVariant` paint a toned card instead.
 
 ```tsx
 <CardBasic>
@@ -622,7 +623,8 @@ in `containers` (it keeps the state of its picture).
 Props: `tblSize` (`sm` · `base` · `lg`), `tblIsStriped`, `tblIsHoverable`, `tblIsBordered`,
 `tblIsFramed` (a rounded frame, lines between rows only), `tblIsStickyHeader`, `tblWrapperProps` (the scrolling wrapper: a `style={{ maxBlockSize }}` for
 the sticky header, `tabIndex={0}` + `role="region"` + `aria-label` so a keyboard can scroll it);
-everything else goes to the `table`. Parts: `Caption`, `Head`, `Body`, `Foot`, `Row`
+everything else goes to the `table`. A caption that only names the table for screen readers is
+`<Table.Caption className="ms-visually-hidden">`, so it takes no room. Parts: `Caption`, `Head`, `Body`, `Foot`, `Row`
 (`tblIsSelected`), `HeaderCell` (`scope="col"` by default) and `Cell` (`tblAlign`).
 `SortableHeaderCell` takes `tblSortDirection` (`ascending` · `descending` · `null`) and
 `tblOnSort`. The sort state and the sorting are yours: only the sorted column gets `aria-sort`.

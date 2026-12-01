@@ -83,6 +83,24 @@ describe('SegmentedControl', () => {
     ]);
   });
 
+  it('an icon-only option is named by its ariaLabel; null selects none', () => {
+    const markup = html(
+      <SegmentedControl
+        aria-label="Theme"
+        sgcOptions={[
+          { value: 'dark', label: '☾', ariaLabel: 'Dark' },
+          { value: 'light', label: '☀', ariaLabel: 'Light' },
+        ]}
+        sgcValue={null}
+        sgcOnChange={() => undefined}
+      />,
+    );
+
+    expect(markup).toMatch(/aria-label="Dark"[^>]*value="dark"/);
+    expect(markup).toMatch(/aria-label="Light"[^>]*value="light"/);
+    expect(markup).not.toContain('checked');
+  });
+
   it('a disabled option is a disabled radio; the name is generated when not given', () => {
     const view = render(
       <SegmentedControl<Accent>
