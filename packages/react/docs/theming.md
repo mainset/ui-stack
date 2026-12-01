@@ -98,7 +98,7 @@ To avoid a light flash before React hydrates, set the attribute from a tiny inli
 | `srfVariant` | same                                                     | `solid` · `soft` · `outlined` · `ghost`                                               |
 | `srfHover`   | same                                                     | which roles change on hover: `bg` · `border` (outlined: neutral at rest) · `all`      |
 | `bgColor`    | `Surface` (and the components above), `Section`          | background = `--ms-color-{tone}-solid`; `canvas` · `surface` · `subtle`: the scheme's |
-| `brdColor`   | `Surface` (and the components above)                     | border color = `--ms-color-{tone}-border`; `subtle` · `default` · `strong`            |
+| `brdColor`   | `Surface` (and the components above)                     | border color = `--ms-color-{tone}-accent`; `subtle` · `default` · `strong`            |
 | `txtColor`   | `Heading`, `Paragraph`, `TextSection`, `SVGIcon`         | text color = `--ms-color-{tone}-text`                                                 |
 
 ```tsx
@@ -250,7 +250,7 @@ function Callout({
 
 ```css
 .callout {
-  border-inline-start: 4px solid var(--ms-tone-border); /* follows tone and scheme */
+  border-inline-start: 4px solid var(--ms-tone-accent); /* follows tone and scheme */
 }
 ```
 

@@ -54,8 +54,13 @@ Each tone has the same **role contract**:
 | `on-solid`     | text and icons on `solid`                         |
 | `subtle`       | tinted backgrounds (soft variant)                 |
 | `subtle-hover` | hover of `subtle`                                 |
-| `border`       | outlines (outlined variant)                       |
 | `text`         | tinted text on the canvas (soft, outlined, ghost) |
+| `accent`       | the tone at 3:1: outlines, icons, display text    |
+
+`text` has WCAG 4.5:1 (text at any size); `accent` has 3:1, which WCAG allows for borders, icons
+and large text. So inside display-size text (`txtSize="display-*"`, 30px and up) a tone's text color
+is its `accent`: a colored headline keeps the tone's full strength (the brand violet itself where it
+passes) instead of the lighter shade small text needs.
 
 `.ms-tone-error` on an element re-points `--ms-tone-*` to the error roles for that element
 **and everything inside it**, so children follow without props.
@@ -73,7 +78,7 @@ Each utility paints one property with one role of a named tone, and overrides th
 | ---------- | ------------------------ | -------------------------- |
 | `bgColor`  | `ms-background--color-*` | `--ms-color-{tone}-solid`  |
 | `txtColor` | `ms-text--color-*`       | `--ms-color-{tone}-text`   |
-| `brdColor` | `ms-border--color-*`     | `--ms-color-{tone}-border` |
+| `brdColor` | `ms-border--color-*`     | `--ms-color-{tone}-accent` |
 
 They also take the color scheme's neutrals, which follow light / dark and no tone: `bgColor`
 `canvas` · `surface` · `subtle` (`--ms-color-bg-*`: the page, a card, a raised band),
@@ -94,7 +99,7 @@ plain classes (0,1,0). So:
 ## Derived colors are precomputed
 
 Only `solid` and `on-solid` are authored. `solid-hover`, `subtle`, `subtle-hover` (and, where contrast
-needs it, `border` / `text`) are **computed at build time** in oklab / oklch and shipped as plain hex
+needs it, `text` / `accent`) are **computed at build time** in oklab / oklch and shipped as plain hex
 colors, because `color-mix()` isn't available in the supported browsers (Safari 14.1, Chrome 88,
 Firefox 78).
 

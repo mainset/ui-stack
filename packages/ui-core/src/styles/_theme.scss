@@ -7,8 +7,8 @@ $tone-contract: (
   on-solid,
   subtle,
   subtle-hover,
-  border,
-  text
+  text,
+  accent
 );
 
 // Points the inheritable `--ms-tone-*` contract at a tone.
@@ -20,7 +20,7 @@ $tone-contract: (
 }
 
 // Every color *value* of a color scheme, as `(token name: value)`, generated from TS
-// (`scripts/codegen.mts`): derived roles (hover / subtle / tinted border & text) are computed by
+// (`scripts/codegen.mts`): derived roles (hover / subtle / tinted text & accent) are computed by
 // `deriveToneRoles()` in `src/theme`, the same function `createTheme()` runs in the browser.
 // NOTE: they are literals, so a runtime override of `--ms-color-{tone}-solid` doesn't re-derive
 // them; override those roles as well, or use `createTheme()`.

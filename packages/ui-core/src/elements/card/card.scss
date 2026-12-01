@@ -22,6 +22,6 @@ $card: '.ms-card';
 // an outlined surface (repeated here, the card's own border color above loads later)
 @media (any-hover: hover) {
   #{options.where('#{$card}.ms-surface--hover-border:hover, #{$card}.ms-surface--hover-all:hover')} {
-    border-color: var(--ms-tone-border);
+    border-color: var(--ms-tone-accent);
   }
 }

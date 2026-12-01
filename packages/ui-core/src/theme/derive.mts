@@ -26,7 +26,7 @@ const DARK_ON_SOLID = paletteColor('gray-900');
 const defaultCanvas = (scheme: ColorScheme) =>
   paletteColor(SCHEME__TOKENS[scheme]['bg-canvas']);
 
-/** The scheme's least contrasting surface (`bg-subtle`), which `text` / `border` are checked on */
+/** The scheme's least contrasting surface (`bg-subtle`), which `text` / `accent` are checked on */
 const defaultContrastSurface = (scheme: ColorScheme) =>
   paletteColor(SCHEME__TOKENS[scheme]['bg-subtle']);
 
@@ -86,12 +86,12 @@ type DeriveToneRolesInput = {
   solid: RgbaColor;
   /** default: the better-contrast of `gray-50` / `gray-900` */
   onSolid?: RgbaColor;
-  /** explicit roles skip derivation (neutral tones keep text / border = solid) */
+  /** explicit roles skip derivation (neutral tones keep text / accent = solid) */
   text?: RgbaColor;
-  border?: RgbaColor;
+  accent?: RgbaColor;
   /** default: the scheme's built-in `bg-canvas` */
   canvas?: RgbaColor;
-  /** the surface `text` / `border` must contrast with; default: the scheme's built-in `bg-subtle` */
+  /** the surface `text` / `accent` must contrast with; default: the scheme's built-in `bg-subtle` */
   contrastSurface?: RgbaColor;
 };
 
@@ -105,7 +105,7 @@ function deriveToneRoles(
     solid,
     onSolid = pickOnSolid(solid),
     text,
-    border,
+    accent,
     canvas = defaultCanvas(scheme),
     contrastSurface = defaultContrastSurface(scheme),
   }: DeriveToneRolesInput,
@@ -136,8 +136,8 @@ function deriveToneRoles(
     'subtle-hover': formatHex(
       mixOklab(solid, derive.subtleHoverAmount, canvas),
     ),
-    border: tint(border, derive.borderContrast),
     text: tint(text, derive.textContrast),
+    accent: tint(accent, derive.accentContrast),
   };
 }
 

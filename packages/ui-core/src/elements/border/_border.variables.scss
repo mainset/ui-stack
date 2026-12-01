@@ -4,7 +4,7 @@
 $base-class: 'ms-border';
 $border-modifier-map: (
   color: map.merge(
-      theme.tone-token-map('border'),
+      theme.tone-token-map('accent'),
       (
         'transparent': transparent,
         // the scheme's neutral hairlines

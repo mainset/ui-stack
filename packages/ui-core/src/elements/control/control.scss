@@ -32,9 +32,9 @@ $control: controlVars.$class-selector;
 // NOTE: separate rules, a browser without `:user-invalid` (< 2023) drops a selector list using it
 @each $state in ('[aria-invalid="true"]', ':user-invalid') {
   #{$control}#{$state} {
-    --ms-tone-border: var(--ms-color-error-border);
+    --ms-tone-accent: var(--ms-color-error-accent);
 
-    border-color: var(--ms-color-error-border);
+    border-color: var(--ms-color-error-accent);
   }
 }
 
