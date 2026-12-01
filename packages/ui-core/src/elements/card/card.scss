@@ -25,3 +25,8 @@ $card: '.ms-card';
     border-color: var(--ms-tone-accent);
   }
 }
+
+// The card's own border closes the last accordion row
+#{options.where('#{$card}--flush .ms-disclosure:last-child')} {
+  border-block-end: 0;
+}
