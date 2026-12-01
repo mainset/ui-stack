@@ -28,7 +28,9 @@ tones, hover and the background / border utilities on it.
 ## Flush
 
 `ms-card--flush` (`crdIsFlush`) drops the padding, so a table, an accordion or a list of rows
-reaches the edges, clipped to the rounded corners.
+reaches the edges, clipped to the rounded corners. An accordion inside keeps its text at the
+card's padding (its rows, lines and focus ring still reach the edges), and the card's border
+closes its last row.
 
 ```html preview
 <div class="ms-card ms-card--flush ms-surface">

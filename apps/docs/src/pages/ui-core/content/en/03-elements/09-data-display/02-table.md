@@ -75,7 +75,9 @@ The wrapper scrolls a table wider than its container (and, with a `max-block-siz
 `ms-table--sticky-header` keeps the header row in view). Modifiers: `--size-{sm|base|lg}`
 (density), `--striped`, `--hoverable`, `--bordered` (a frame and lines between columns).
 `ms-table-wrapper--framed` (`tblIsFramed`) puts a rounded frame on the wrapper instead (lines
-between rows only; the wrapper's overflow clips the header's corners).
+between rows only; the wrapper's overflow clips the header's corners); a visible `<caption>` in it
+sits at the cells' padding. A caption that only names the table for screen readers is
+`<caption class="ms-visually-hidden">`, so it takes no room.
 `ms-table__cell--align-{start|center|end}` aligns a column; numbers use tabular figures.
 A selected row is `tr[aria-selected="true"]`, in the current tone.
 
