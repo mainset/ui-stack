@@ -54,6 +54,19 @@ describe('Link', () => {
       '<a href="/pricing" class="ms-link ms-link--underline-hover ms-text">Pricing</a>',
     );
   });
+
+  it('lnkAs="button" is a type="button" button, unless given another type', () => {
+    expect(html(<Link lnkAs="button">Settings</Link>)).toBe(
+      '<button type="button" class="ms-link ms-link--underline-always ms-text">Settings</button>',
+    );
+    expect(
+      html(
+        <Link lnkAs="button" type="submit">
+          Send
+        </Link>,
+      ),
+    ).toContain('type="submit"');
+  });
 });
 
 describe('Code, KeyboardKey, Prose', () => {

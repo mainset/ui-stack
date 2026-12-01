@@ -13,7 +13,7 @@ import React from 'react';
 import type { AnyComponent, PolymorphicProps } from '../utils/index.mjs';
 import { splitStyleProps } from '../utils/index.mjs';
 
-type LinkElementType = 'a' | AnyComponent;
+type LinkElementType = 'a' | 'button' | AnyComponent;
 
 type LinkProps<C extends LinkElementType = 'a'> = PolymorphicProps<
   'lnkAs',
@@ -24,9 +24,11 @@ type LinkProps<C extends LinkElementType = 'a'> = PolymorphicProps<
 /**
  * A text link in the current tone's text color. `lnkAs={RouterLink}` keeps the router's
  * navigation and props; `lnkUnderline` is `always` (default, for links in running text),
- * `hover` or `none`; `txt*` props adjust the text.
+ * `hover` or `none`; `txt*` props adjust the text. `lnkAs="button"` is a link that runs an
+ * action (opens a dialog): a `<button type="button">` that reads like the links beside it.
  *
  * @example <Link lnkAs={RouterLink} to="/pricing" lnkUnderline="hover">Pricing</Link>
+ * @example <Link lnkAs="button" onClick={openSettings}>Cookie settings</Link>
  */
 function Link<C extends LinkElementType = 'a'>({
   lnkAs,
@@ -43,7 +45,13 @@ function Link<C extends LinkElementType = 'a'>({
 
   return React.createElement(
     lnkAs || 'a',
-    { className: cnx(className, classNames), style, ...restProps },
+    {
+      // NOTE: a button outside a form, unless told otherwise (`type="submit"`)
+      ...(lnkAs === 'button' && { type: 'button' }),
+      className: cnx(className, classNames),
+      style,
+      ...restProps,
+    },
     children,
   );
 }
