@@ -8,6 +8,15 @@ $link: '.ms-link';
   cursor: pointer;
 }
 
+// A link that runs an action (opens a dialog) is a `<button>` that reads like the links beside it
+#{options.where('button#{$link}')} {
+  padding: 0;
+  font: inherit;
+  text-align: inherit;
+  background: none;
+  border: 0;
+}
+
 #{options.where('#{$link}--underline-always')} {
   text-decoration-line: underline;
 }
