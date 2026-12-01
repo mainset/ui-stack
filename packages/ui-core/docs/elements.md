@@ -163,9 +163,9 @@ use tones, hover and the background / border utilities on it.
 <div class="ms-card ms-surface ms-surface--hover-border">…</div>
 ```
 
-| Prop         | Values                                             |
-| ------------ | -------------------------------------------------- |
-| `crdIsFlush` | no padding, content clipped to the rounded corners |
+| Prop         | Values                                                                                                                                    |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `crdIsFlush` | no padding, content clipped to the rounded corners; an accordion inside keeps its text at the card's padding, its last row's line dropped |
 
 Customize: `--ms-card-padding`, `--ms-card-radius`, `--ms-card-border-width`,
 `--ms-card-background`, `--ms-card-border-color` (see [tokens](./tokens.md#card)).

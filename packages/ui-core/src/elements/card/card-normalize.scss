@@ -18,3 +18,9 @@ $card: '.ms-card';
   padding: 0;
   overflow: hidden;
 }
+
+// An accordion in a flush card: its rows reach the edges (lines, hover, focus ring), their text
+// sits at the card's padding
+#{options.where('#{$card}--flush .ms-disclosure')} {
+  --ms-disclosure-padding-inline: var(--ms-card-padding);
+}

@@ -58,6 +58,13 @@ $line: var(--ms-table-border-width) solid var(--ms-table-border-color);
   border-radius: var(--ms-table-radius);
 }
 
+// A visible caption inside the frame, at the cells' padding (a caption hidden with
+// `ms-visually-hidden` takes no room)
+#{options.where('.ms-table-wrapper--framed > #{$table} > caption')} {
+  padding: var(--ms-table-cell-padding-block)
+    var(--ms-table-cell-padding-inline);
+}
+
 // Bordered: a frame, and a line between columns too
 #{options.where('#{$table}--bordered')} {
   border: $line;
