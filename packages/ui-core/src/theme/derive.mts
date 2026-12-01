@@ -11,7 +11,9 @@ import {
   contrastRatio,
   formatHex,
   mixOklab,
+  oklchToSrgb,
   parseColorOrThrow,
+  toOklch,
 } from './color.mjs';
 
 const paletteColor = (name: PaletteColor): RgbaColor =>
@@ -35,8 +37,10 @@ const rounded = (color: RgbaColor) => parseColorOrThrow(formatHex(color));
 const CONTRAST_SEARCH__STEPS = 16;
 
 /**
- * The mix of `color` toward `target` closest to `color` (the most of it) with at least `minContrast`
- * on every one of `surfaces`; `color` itself when it already has it.
+ * `color` lightened (or darkened) toward `target`'s lightness just enough for `minContrast` on every
+ * one of `surfaces`; `color` itself when it already has it. Only OKLCH lightness moves: hue and
+ * chroma stay (chroma only drops where sRGB can't hold it), so a brand violet lifted for a dark
+ * page is still a vivid violet, not a pastel mixed with white.
  */
 function reachContrast(
   color: RgbaColor,
@@ -50,16 +54,24 @@ function reachContrast(
     );
   if (passes(rounded(color))) return color;
 
-  // NOTE: contrast grows steadily as `color` moves toward `target` (white on dark, black on light)
-  let low = 0; // amount of `color` known to pass (all `target`)
-  let high = 1; // amount known to fail
+  const from = toOklch(color);
+  const targetLightness = toOklch(target).l;
+  const atShare = (share: number) =>
+    oklchToSrgb({
+      ...from,
+      l: from.l * share + targetLightness * (1 - share),
+    });
+
+  // NOTE: contrast grows steadily as the lightness moves toward `target` (white on dark, black on light)
+  let low = 0; // share of `color`'s lightness known to pass (all `target`'s)
+  let high = 1; // share known to fail
   for (let step = 0; step < CONTRAST_SEARCH__STEPS; step += 1) {
-    const amount = (low + high) / 2;
-    if (passes(rounded(mixOklab(color, amount, target)))) low = amount;
-    else high = amount;
+    const share = (low + high) / 2;
+    if (passes(rounded(atShare(share)))) low = share;
+    else high = share;
   }
 
-  return mixOklab(color, low, target);
+  return atShare(low);
 }
 
 /** Light text on `solid` (`gray-50`), unless dark text (`gray-900`) has more WCAG contrast */

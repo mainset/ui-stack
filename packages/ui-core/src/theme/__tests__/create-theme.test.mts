@@ -11,23 +11,23 @@ describe('createThemeTokens', () => {
       '--ms-color-primary-solid': '#0f766e',
       '--ms-color-primary-solid-hover': '#0a5e57',
       '--ms-color-primary-on-solid': '#faf9fd',
-      '--ms-color-primary-subtle': '#e3eced',
-      '--ms-color-primary-subtle-hover': '#d1e1e0',
+      '--ms-color-primary-subtle': '#dee6e8',
+      '--ms-color-primary-subtle-hover': '#cddcdc',
       '--ms-color-primary-border': '#0f766e',
-      '--ms-color-primary-text': '#0f766e',
+      '--ms-color-primary-text': '#09736c',
     });
     expect(teal.dark).toMatchObject({
       '--ms-color-primary-solid-hover': '#428a82',
-      '--ms-color-primary-subtle': '#0d181a',
-      '--ms-color-primary-subtle-hover': '#102223',
-      '--ms-color-primary-border': '#267d75',
-      '--ms-color-primary-text': '#5c9992',
+      '--ms-color-primary-subtle': '#161f22',
+      '--ms-color-primary-subtle-hover': '#18292a',
+      '--ms-color-primary-border': '#1d7e75',
+      '--ms-color-primary-text': '#429c93',
     });
   });
 
   it('the focus ring follows primary unless set', () => {
     expect(teal.light['--ms-color-focus-ring']).toBe('#0f766e');
-    expect(teal.dark['--ms-color-focus-ring']).toBe('#5c9992');
+    expect(teal.dark['--ms-color-focus-ring']).toBe('#429c93');
     expect(
       createThemeTokens({
         tones: { primary: '#0f766e' },

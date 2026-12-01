@@ -17,25 +17,26 @@ Literal colors. Elements never read them directly; semantic tokens point at them
 
 The four scales are generated in OKLCH from one lightness ramp (so step N contrasts about alike in
 every hue) and emitted as `rgb()`; see [Maintaining tokens](./maintaining-tokens.md#the-palette-generator).
-Steps: `25 50 100 200 300 400 450 500 600 700 800 900 950`.
+Steps: `25 50 75 100 200 300 400 450 500 600 700 800 900 950`. Neither end is pure: `75` is the
+light page (an off-white violet-gray) and `950` the dark page (a violet-black, not `#000`).
 
-| Token                           | Value                                                                               |
-| ------------------------------- | ----------------------------------------------------------------------------------- |
-| `--ms-palette-white` / `-black` | `rgb(255 255 255)` / `rgb(0 0 0)`                                                   |
-| `--ms-palette-gray-{step}`      | violet-tinted neutral at the brand hue (297.5°): near white (25) → near black (950) |
-| `--ms-palette-ink-{step}`       | violet-tinted neutral: the `secondary` tone                                         |
-| `--ms-palette-violet-{step}`    | the brand scale, `#8b14fd` exactly at 500                                           |
-| `--ms-palette-orange-{step}`    | the warm accent: the `tertiary` tone                                                |
-| `--ms-palette-red-600`          | `rgb(215 34 38)`                                                                    |
-| `--ms-palette-blue-600`         | `rgb(37 99 235)`                                                                    |
-| `--ms-palette-green-600`        | `rgb(22 163 74)`                                                                    |
-| `--ms-palette-yellow-500`       | `rgb(234 179 8)`                                                                    |
+| Token                           | Value                                                                                 |
+| ------------------------------- | ------------------------------------------------------------------------------------- |
+| `--ms-palette-white` / `-black` | `rgb(255 255 255)` / `rgb(0 0 0)`                                                     |
+| `--ms-palette-gray-{step}`      | violet-tinted neutral at the brand hue (297.5°): near white (25) → violet-black (950) |
+| `--ms-palette-ink-{step}`       | violet-tinted neutral: the `secondary` tone                                           |
+| `--ms-palette-violet-{step}`    | the brand scale, `#8b14fd` exactly at 500                                             |
+| `--ms-palette-orange-{step}`    | the warm accent: the `tertiary` tone                                                  |
+| `--ms-palette-red-600`          | `rgb(215 34 38)`                                                                      |
+| `--ms-palette-blue-600`         | `rgb(37 99 235)`                                                                      |
+| `--ms-palette-green-600`        | `rgb(22 163 74)`                                                                      |
+| `--ms-palette-yellow-500`       | `rgb(234 179 8)`                                                                      |
 
 ### Neutral semantic tokens: per scheme
 
 | Token                       | Light              | Dark               | Used for                                                  |
 | --------------------------- | ------------------ | ------------------ | --------------------------------------------------------- |
-| `--ms-color-bg-canvas`      | gray-25            | gray-950           | page / theme-root background (light: a hair off white)    |
+| `--ms-color-bg-canvas`      | gray-75            | gray-950           | page / theme-root background: off-white / violet-black    |
 | `--ms-color-bg-surface`     | white              | gray-900           | cards, popovers                                           |
 | `--ms-color-bg-subtle`      | gray-50            | gray-800           | quiet fills                                               |
 | `--ms-color-bg-sunken`      | gray-50            | gray-950           | a well recessed into a surface (segmented tracks, insets) |

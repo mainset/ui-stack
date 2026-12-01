@@ -93,8 +93,8 @@ plain classes (0,1,0). So:
 
 ## Derived colors are precomputed
 
-Only `solid` and `on-solid` are authored. `solid-hover`, `subtle`, `subtle-hover` (and in dark
-mode `border` / `text`) are **mixed at build time** in the oklab space and shipped as plain hex
+Only `solid` and `on-solid` are authored. `solid-hover`, `subtle`, `subtle-hover` (and, where contrast
+needs it, `border` / `text`) are **computed at build time** in oklab / oklch and shipped as plain hex
 colors, because `color-mix()` isn't available in the supported browsers (Safari 14.1, Chrome 88,
 Firefox 78).
 

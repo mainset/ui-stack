@@ -14,11 +14,14 @@ import {
  * The lightness ramp every generated scale shares (OKLCH L per step), so step N has about the same
  * contrast in every hue, and the share of each scale's peak chroma per step (low at the ends).
  * The neutral steps keep the lightness of the cool grays they replaced, so contrast held.
+ * Neither end is pure: `75` is the light page (off-white, a soft tint), `950` the dark page
+ * (a violet-black, not #000), both with every text color AA on them.
  */
 const SCALE_RAMP__TOKENS = {
   lightness: {
     25: 0.994,
     50: 0.985,
+    75: 0.975,
     100: 0.967,
     200: 0.928,
     300: 0.872,
@@ -29,11 +32,12 @@ const SCALE_RAMP__TOKENS = {
     700: 0.373,
     800: 0.278,
     900: 0.21,
-    950: 0.13,
+    950: 0.17,
   },
   chromaShare: {
     25: 0.2,
     50: 0.27,
+    75: 0.32,
     100: 0.36,
     200: 0.55,
     300: 0.73,
@@ -44,7 +48,7 @@ const SCALE_RAMP__TOKENS = {
     700: 0.91,
     800: 0.82,
     900: 0.64,
-    950: 0.45,
+    950: 0.6,
   },
 } as const satisfies ScaleRamp;
 
@@ -190,8 +194,8 @@ const TONE__TOKENS = {
 /** Neutral semantic tokens that are not tone-shaped (page, text, borders, focus) */
 const SCHEME__TOKENS = {
   light: {
-    // as close to white as a tint can be; cards and popovers stay white on it
-    'bg-canvas': 'gray-25',
+    // off-white, a soft violet-gray: white cards and popovers lift off it
+    'bg-canvas': 'gray-75',
     'bg-surface': 'white',
     'bg-subtle': 'gray-50',
     // a well recessed into a surface (segmented tracks, code panels), outlined by a border;
@@ -247,8 +251,8 @@ type ToneDerivation = {
   subtleAmount: number;
   subtleHoverAmount: number;
   /**
-   * `text` / `border` = the mix of `solid` toward `tintTarget` closest to `solid` that still has
-   * this WCAG contrast on the scheme's `bg-subtle` (its least contrasting surface) and on the tone's
+   * `text` / `border` = `solid` with its OKLCH lightness moved toward `tintTarget`'s (hue and chroma
+   * kept) just enough for this WCAG contrast on the scheme's `bg-subtle` (its least contrasting surface) and on the tone's
    * own `subtle` fill. A `solid` that already has it stays itself, so a brand color is only tinted
    * where contrast needs it.
    */
@@ -282,7 +286,7 @@ const TONE_DERIVATION__TOKENS = {
     hoverAmount: 0.85,
     subtleAmount: 0.18,
     subtleHoverAmount: 0.28,
-    // lighten toward white, so tinted text / borders keep contrast on dark surfaces
+    // lighter (toward white's lightness), so tinted text / borders keep contrast on dark surfaces
     tintTarget: 'white',
     textContrast: 4.5,
     borderContrast: 3,
