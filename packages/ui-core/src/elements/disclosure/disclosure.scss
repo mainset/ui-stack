@@ -44,7 +44,7 @@ $disclosure: disclosureVars.$class-selector;
 }
 
 // The focus ring inside the full-width trigger: a clipping container (a flush card) can't cut it
-// NOTE: its own rule, a browser without `:focus-visible` drops a selector list using it
-#{options.where('#{$disclosure}__trigger:focus-visible')} {
-  outline-offset: calc(-1 * var(--ms-focus-ring-width));
+// NOTE: through the offset token the base focus style reads, so it holds in any load order
+#{options.where('#{$disclosure}__trigger')} {
+  --ms-focus-ring-offset: calc(-1 * var(--ms-focus-ring-width));
 }

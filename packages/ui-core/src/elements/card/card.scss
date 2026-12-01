@@ -27,6 +27,7 @@ $card: '.ms-card';
 }
 
 // The card's own border closes the last accordion row
+// NOTE: through its token, so it holds whichever stylesheet a bundle loads first
 #{options.where('#{$card}--flush .ms-disclosure:last-child')} {
-  border-block-end: 0;
+  --ms-disclosure-border-width: 0;
 }
