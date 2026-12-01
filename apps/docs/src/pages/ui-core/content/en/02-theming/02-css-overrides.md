@@ -75,20 +75,20 @@ precomputed, so **override every role you want changed**, in each scheme:
   --ms-color-primary-solid: #0f766e;
   --ms-color-primary-solid-hover: #0a5e57;
   --ms-color-primary-on-solid: #faf9fd;
-  --ms-color-primary-subtle: #e3eced;
-  --ms-color-primary-subtle-hover: #d1e1e0;
-  --ms-color-primary-border: #0f766e;
-  --ms-color-primary-text: #0f766e;
+  --ms-color-primary-subtle: #dee6e8;
+  --ms-color-primary-subtle-hover: #cddcdc;
+  --ms-color-primary-accent: #0f766e;
+  --ms-color-primary-text: #09736c;
 }
 
 [data-theme='dark'] {
   --ms-color-primary-solid: #0f766e;
   --ms-color-primary-solid-hover: #428a82;
   --ms-color-primary-on-solid: #faf9fd;
-  --ms-color-primary-subtle: #0d181a;
-  --ms-color-primary-subtle-hover: #102223;
-  --ms-color-primary-border: #267d75;
-  --ms-color-primary-text: #5c9992;
+  --ms-color-primary-subtle: #161f22;
+  --ms-color-primary-subtle-hover: #18292a;
+  --ms-color-primary-accent: #1d7e75;
+  --ms-color-primary-text: #429c93;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -173,7 +173,7 @@ Scheme-independent tokens (fonts, radius, spacing, motion, control sizes) can si
 /* + the prefers-color-scheme block */
 ```
 
-Note: the precomputed `subtle` roles were mixed against the default canvas (`white` / `gray-950`).
+Note: the precomputed `subtle` roles were mixed against the default canvas (`gray-75` / `gray-950`).
 A slightly different canvas is fine. For a very different one, recompute the tones against it:
 `createTheme()` mixes them with the `--ms-color-bg-canvas` you pass in `light` / `dark`.
 

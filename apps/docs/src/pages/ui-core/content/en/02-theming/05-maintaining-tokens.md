@@ -18,7 +18,7 @@ default. Product teams should override tokens instead, see
 | radius, border widths                             | `packages/ui-core/src/tokens/border.tokens.mts`              | yes               |
 | breakpoints, containers, z-index                  | `packages/ui-core/src/tokens/layout.tokens.mts`              | yes               |
 | how derived tone roles are mixed (hover, subtle…) | `TONE_DERIVATION__TOKENS` in `color.tokens.mts`              | yes               |
-| the derivation itself (oklab mixing)              | `packages/ui-core/src/theme/derive.mts`, `color.mts`         | shipped as JS too |
+| the derivation itself (oklab / oklch)             | `packages/ui-core/src/theme/derive.mts`, `color.mts`         | shipped as JS too |
 | fonts, motion, focus ring, opacity                | `packages/ui-core/src/styles/foundation.scss`                | no (Sass)         |
 | typeface files (`@font-face`) and fallbacks       | `packages/ui-core/src/styles/fonts.scss`, `styles/fonts/`    | no (Sass)         |
 | control sizes and radius                          | `packages/ui-core/src/elements/control/_control.tokens.scss` | no (Sass)         |
@@ -84,8 +84,8 @@ const TONE__TOKENS = {
 ```
 
 Add the palette color first (a scale in `SCALE__SOURCES`, or a literal in `PALETTE__TOKENS`). Only `solid` and `on-solid` are
-required; `text` and `border` are optional and default to `solid` (light) or a tint toward
-white (dark). Check `on-solid` contrast: at least 4.5:1 for small text.
+required; `text` and `accent` are optional and default to `solid` (light) or a lighter `solid`
+(dark). Check `on-solid` contrast: at least 4.5:1 for small text.
 
 ### Add a tone
 
@@ -106,10 +106,12 @@ Add a key to both schemes in `SCHEME__TOKENS` (e.g. `'bg-overlay': 'gray-900'`).
 ### Change the derivation
 
 `TONE_DERIVATION__TOKENS` in `color.tokens.mts` sets how far `solid` is mixed toward
-black/white/canvas for each role, per scheme. `text` and `border` aren't set by an amount but by
-a WCAG contrast target (4.5 and 3): each is the mix closest to `solid` that reaches it on the
-scheme's `bg-subtle` and on the tone's own `subtle` fill, so a brand color stays itself wherever
-it already has the contrast (`#8b14fd` text in light) and is tinted only as far as needed. The mixing runs in `deriveToneRoles()`
+black/white/canvas for each role, per scheme. `text` and `accent` aren't set by an amount but by
+a WCAG contrast target (4.5 and 3): each is `solid` with only its OKLCH lightness moved (hue and
+chroma kept, as far as sRGB holds them) until it reaches the target on the scheme's `bg-subtle`
+and on the tone's own `subtle` fill. So a brand color stays itself wherever it already has the
+contrast (`#8b14fd` text in light), is lightened or darkened only as far as needed, and stays
+vivid instead of turning pastel the way a mix with white would. The derivation runs in `deriveToneRoles()`
 (`src/theme/derive.mts`), which both codegen (the shipped CSS) and `createTheme()` (runtime
 themes) call, so the two can't drift. Codegen writes the computed values into
 `$scheme-token-map` in `_generated.scss`; Sass only prints them.
