@@ -38,7 +38,7 @@
   overflow: hidden;
   border: var(--ms-border-width-base) solid var(--ms-color-border-subtle);
   border-radius: var(--ms-border-radius-base);
-  background-color: var(--ms-color-bg-subtle);
+  background-color: var(--ms-color-bg-muted);
 
   pre {
     margin: 0;
@@ -81,7 +81,7 @@
   padding: var(--ms-spacing-scale-element-xs) var(--ms-space-2);
   border: var(--ms-border-width-base) solid var(--ms-color-border-default);
   border-radius: var(--ms-border-radius-sm);
-  background-color: var(--ms-color-bg-surface);
+  background-color: var(--ms-color-bg-raised);
   color: var(--ms-color-text-muted);
   font-size: var(--ms-font-size-text-xs);
   opacity: 0;
@@ -120,7 +120,7 @@
   align-items: center;
   gap: var(--ms-space-3);
   padding: var(--ms-space-8) var(--ms-space-6);
-  background-color: var(--ms-color-bg-surface);
+  background-color: var(--ms-color-bg-raised);
   line-height: var(--ms-line-height-text-base);
 
   // NOTE: inline things (buttons, links, inputs) sit in a row, blocks take the whole width

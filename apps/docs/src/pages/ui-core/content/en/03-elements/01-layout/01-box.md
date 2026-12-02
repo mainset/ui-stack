@@ -6,7 +6,7 @@ Spacing, background and border utilities, no styles of its own.
 
 ```html preview
 <div
-  class="ms-background ms-background--color-subtle ms-border ms-border--radius-base ms-spacing--p-block-xs"
+  class="ms-background ms-background--color-muted ms-border ms-border--radius-base ms-spacing--p-block-xs"
 >
   A box: block padding, a subtle background, rounded corners
 </div>

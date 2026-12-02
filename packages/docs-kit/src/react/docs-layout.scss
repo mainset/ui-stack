@@ -83,7 +83,7 @@
   inset-block-start: var(--msd-header-height);
   margin: calc(-1 * var(--ms-space-6)) calc(-1 * var(--msd-main-gutter))
     var(--ms-space-6);
-  background-color: var(--ms-color-bg-canvas);
+  background-color: var(--ms-color-bg-default);
   font-size: var(--ms-font-size-text-sm);
 
   @include ms.media-up(xl) {
