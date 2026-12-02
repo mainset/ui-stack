@@ -61,14 +61,46 @@ function decodeHtmlAttribute(value: string) {
 }
 
 /**
+ * Where the site is published (its `url`, e.g. `https://mainset.github.io/ui-stack`), read off
+ * the page's canonical link: the canonical minus the page's own router path. `null` when the
+ * canonical is missing or relative.
+ */
+function readSiteUrl(html: string, pageHref: string, basePath: string) {
+  const canonical = html.match(
+    /<link\b[^>]*?\srel="canonical"[^>]*?\shref="(https?:\/\/[^"]*)"/i,
+  );
+  if (!canonical) return null;
+
+  const href = decodeHtmlAttribute(canonical[1]).replace(/\/+$/, '');
+  const routerPath = normalizePathname(`/${pageHref.slice(basePath.length)}`);
+  const pagePath = routerPath === '/' ? '' : routerPath;
+
+  return href.endsWith(pagePath)
+    ? href.slice(0, href.length - pagePath.length)
+    : null;
+}
+
+/**
  * The internal page URLs an HTML page links to: its `<a href>`s and its `<link href>`s (the
  * `hreflang` alternates lead to every translation). Hashes and queries dropped, assets skipped.
+ * With the page's own href, links to the published site (`site.url`, which makes the canonical
+ * and `hreflang` links absolute) are internal too.
  */
-function extractInternalLinks(html: string, basePath: string): string[] {
+function extractInternalLinks(
+  html: string,
+  basePath: string,
+  pageHref?: string,
+): string[] {
   const links = new Set<string>();
+  const siteUrl = pageHref ? readSiteUrl(html, pageHref, basePath) : null;
+  // `https://…/ui-stack/uk` → `<basePath>uk`
+  const toLocalHref = (href: string) =>
+    siteUrl && (href === siteUrl || href.startsWith(`${siteUrl}/`))
+      ? `${basePath}${href.slice(siteUrl.length).replace(/^\/+/, '')}`
+      : href;
 
   for (const match of html.matchAll(/<(?:a|link)\b[^>]*?\shref="([^"]*)"/gi)) {
-    const href = decodeHtmlAttribute(match[1]);
+    const href = toLocalHref(decodeHtmlAttribute(match[1]));
 
     if (!href.startsWith(basePath) || href.startsWith('//')) continue;
 
@@ -234,7 +266,7 @@ async function exportStaticSite({
     if (outcome.type === 'page') {
       writeFile(toFilePath(href), outcome.html);
       result.pages.push(href);
-      extractInternalLinks(outcome.html, basePath).forEach((link) =>
+      extractInternalLinks(outcome.html, basePath, href).forEach((link) =>
         enqueue(link, href),
       );
     } else if (outcome.type === 'redirect') {

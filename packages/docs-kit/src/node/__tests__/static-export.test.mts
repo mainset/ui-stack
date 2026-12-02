@@ -23,4 +23,33 @@ describe('extractInternalLinks', () => {
       '/ui-stack/uk/ui-core/box',
     ]);
   });
+
+  it('with a site url, follows the absolute links to the published site as local pages', () => {
+    const html = `
+      <link rel="canonical" href="https://mainset.github.io/ui-stack/ui-core/box" />
+      <link rel="alternate" hreflang="en" href="https://mainset.github.io/ui-stack/ui-core/box" />
+      <link rel="alternate" hreflang="uk" href="https://mainset.github.io/ui-stack/uk/ui-core/box" />
+      <a href="https://mainset.github.io/other-site">Other site</a>
+      <a href="/ui-core/grid">Grid</a>
+    `;
+
+    // built for the root (`/`), published under `/ui-stack`
+    expect(extractInternalLinks(html, '/', '/ui-core/box').sort()).toEqual([
+      '/ui-core/box',
+      '/ui-core/grid',
+      '/uk/ui-core/box',
+    ]);
+  });
+
+  it("reads the site url off the home page's canonical", () => {
+    const html = `
+      <link rel="canonical" href="https://mainset.github.io/ui-stack/" />
+      <link rel="alternate" hreflang="uk" href="https://mainset.github.io/ui-stack/uk" />
+    `;
+
+    // the canonical is the page itself, which the crawl has already visited
+    expect(
+      extractInternalLinks(html, '/ui-stack/', '/ui-stack/').sort(),
+    ).toEqual(['/ui-stack', '/ui-stack/uk']);
+  });
 });

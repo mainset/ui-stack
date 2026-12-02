@@ -235,7 +235,8 @@ ms-docs preview                                  # serves it like GitHub Pages d
 ```
 
 `ms-docs export` renders every page of the SSR build into HTML. It needs no list of routes: from
-`/`, it follows each page's links (and its `hreflang` alternates, so every locale), writes
+`/`, it follows each page's links (and its `hreflang` alternates, so every locale; with a site
+`url` those are absolute, and the export reads them as its own pages), writes
 `404.html` and `.nojekyll`, and **fails on a broken internal link**. For a project site, build and
 export with the same base path: `PUBLIC_PATH=/repo/`.
 
