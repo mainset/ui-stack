@@ -20,5 +20,8 @@ export default defineDocsApp({
   },
   logo: <MainSetLogo />,
   repositoryUrl: 'https://github.com/mainset/ui-stack',
+  // Where the site is published (GitHub Pages, built with `PUBLIC_PATH=/ui-stack/`): the
+  // canonical and `hreflang` links are full URLs from it, as search engines require
+  url: 'https://mainset.github.io/ui-stack',
   editUrl: 'https://github.com/mainset/ui-stack/edit/main/apps/docs/src/pages/',
 });
