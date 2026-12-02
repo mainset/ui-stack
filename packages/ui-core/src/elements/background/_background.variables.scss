@@ -9,8 +9,9 @@ $color-map: map.merge(
   (
     'transparent': transparent,
     // the scheme's own backgrounds
-    'canvas': var(--ms-color-bg-canvas),
-    'surface': var(--ms-color-bg-surface),
-    'subtle': var(--ms-color-bg-subtle),
+    'sunken': var(--ms-color-bg-sunken),
+    'default': var(--ms-color-bg-default),
+    'raised': var(--ms-color-bg-raised),
+    'muted': var(--ms-color-bg-muted),
   )
 );

@@ -7,6 +7,6 @@
 
 // NOTE: on every theme root: they point at scheme colors
 :where(:root, [data-theme]) {
-  --ms-card-background: var(--ms-color-bg-surface);
+  --ms-card-background: var(--ms-color-bg-raised);
   --ms-card-border-color: var(--ms-color-border-subtle);
 }

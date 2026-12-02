@@ -31,7 +31,7 @@ const SCALE_RAMP__TOKENS = {
     600: 0.446,
     700: 0.373,
     800: 0.278,
-    900: 0.21,
+    900: 0.195,
     950: 0.17,
   },
   chromaShare: {
@@ -193,16 +193,17 @@ const TONE__TOKENS = {
 
 /** Neutral semantic tokens that are not tone-shaped (page, text, borders, focus) */
 const SCHEME__TOKENS = {
+  // Backgrounds by elevation, named by role so they read the same in both schemes:
+  // `sunken` (a well inside a raised box: segmented tracks, insets), `default` (the page),
+  // `raised` (cards, popovers, dialogs, alternating sections), `muted` (a quiet fill: hover,
+  // table stripes, inline code)
   light: {
-    // off-white, a soft violet-gray: white cards and popovers lift off it
-    'bg-canvas': 'gray-75',
-    'bg-surface': 'white',
-    'bg-subtle': 'gray-50',
-    // a well recessed into a surface (segmented tracks, code panels), outlined by a border;
-    // light keeps it at gray-50 so every text color stays AA on it
+    // a well, outlined by a border; gray-50 keeps every text color AA on it
     'bg-sunken': 'gray-50',
-    // raised above a surface (a selected segment): lighter than the surface in both schemes
+    // off-white, a soft violet-gray: white cards and popovers lift off it
+    'bg-default': 'gray-75',
     'bg-raised': 'white',
+    'bg-muted': 'gray-50',
     'text-base': 'gray-800',
     'text-muted': 'gray-600',
     'text-subtle': 'gray-500',
@@ -214,11 +215,10 @@ const SCHEME__TOKENS = {
     'focus-ring': 'violet-500',
   },
   dark: {
-    'bg-canvas': 'gray-950',
-    'bg-surface': 'gray-900',
-    'bg-subtle': 'gray-800',
     'bg-sunken': 'gray-950',
-    'bg-raised': 'gray-800',
+    'bg-default': 'gray-950',
+    'bg-raised': 'gray-900',
+    'bg-muted': 'gray-800',
     'text-base': 'gray-100',
     'text-muted': 'gray-400',
     'text-subtle': 'gray-450',
@@ -253,7 +253,7 @@ type ToneDerivation = {
   subtleHoverAmount: number;
   /**
    * `text` / `accent` = `solid` with its OKLCH lightness moved toward `tintTarget`'s (hue and chroma
-   * kept) just enough for this WCAG contrast on the scheme's `bg-subtle` (its least contrasting surface) and on the tone's
+   * kept) just enough for this WCAG contrast on the scheme's `bg-muted` (its least contrasting surface) and on the tone's
    * own `subtle` fill. A `solid` that already has it stays itself, so a brand color is only tinted
    * where contrast needs it.
    */

@@ -38,10 +38,10 @@ createTheme({
     base: { solid: '#1c1917', text: '#1c1917', border: '#1c1917' }, // explicit roles skip mixing
   },
   light: {
-    '--ms-color-bg-canvas': '#fffdf8',
+    '--ms-color-bg-default': '#fffdf8',
     '--ms-border-radius-sm': '0.5rem',
   },
-  dark: { '--ms-color-bg-canvas': '#0c0a09' },
+  dark: { '--ms-color-bg-default': '#0c0a09' },
 });
 ```
 
@@ -57,7 +57,7 @@ createTheme({
   because light text on it is only 3.2:1.
 - **Focus ring:** when `primary` is set, `--ms-color-focus-ring` follows it (the solid color in
   light, the lighter text tint in dark), unless you set the focus ring yourself.
-- **Canvas:** a `--ms-color-bg-canvas` color in `light` / `dark` is also used as the background the
+- **Page background:** a `--ms-color-bg-default` color in `light` / `dark` is also used as the background the
   `subtle` roles are mixed against, so soft surfaces stay right on a very different page color.
 - **Validation:** an unparsable tone color, an unknown tone, a name that isn't `--ms-*`, or a value
   containing `; { } < >` throws a `TypeError`. The output can't break out of its `<style>`

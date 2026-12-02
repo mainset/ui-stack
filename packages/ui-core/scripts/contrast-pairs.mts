@@ -25,7 +25,7 @@ type ContrastPair = {
   scheme: ColorScheme;
   /** e.g. `primary text`, `text-muted`, `focus-ring` */
   label: string;
-  /** e.g. `bg-surface`, `primary subtle` */
+  /** e.g. `bg-raised`, `primary subtle` */
   on: string;
   kind: ContrastKind;
   wcag: number;
@@ -47,9 +47,9 @@ function contrastPairs(): ContrastPair[] {
   for (const scheme of COLOR_SCHEME__OPTIONS) {
     const neutrals = SCHEME__TOKENS[scheme];
     const surfaces = {
-      'bg-canvas': paletteColor(neutrals['bg-canvas']),
-      'bg-surface': paletteColor(neutrals['bg-surface']),
-      'bg-subtle': paletteColor(neutrals['bg-subtle']),
+      'bg-default': paletteColor(neutrals['bg-default']),
+      'bg-raised': paletteColor(neutrals['bg-raised']),
+      'bg-muted': paletteColor(neutrals['bg-muted']),
       'bg-sunken': paletteColor(neutrals['bg-sunken']),
       'bg-raised': paletteColor(neutrals['bg-raised']),
     };
@@ -113,8 +113,8 @@ function contrastPairs(): ContrastPair[] {
       });
       // NOTE: the accent (borders, focus, display text) sits on the page and on cards
       addOnSurfaces(`${tone} accent`, color('accent'), 'ui', [
-        'bg-canvas',
-        'bg-surface',
+        'bg-default',
+        'bg-raised',
       ]);
       add({
         label: `${tone} on-solid`,

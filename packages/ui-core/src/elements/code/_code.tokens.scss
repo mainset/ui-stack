@@ -9,6 +9,6 @@
 
 // NOTE: on every theme root: they point at scheme colors
 :where(:root, [data-theme]) {
-  --ms-code-bg: var(--ms-color-bg-subtle);
+  --ms-code-bg: var(--ms-color-bg-muted);
   --ms-code-border-color: var(--ms-color-border-subtle);
 }

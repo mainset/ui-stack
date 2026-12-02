@@ -26,7 +26,7 @@ const TEXT_BASE__CLASS_NAME_CONFIG = {
     },
     txtColor: {
       modifier: 'color',
-      // `subtle`: the faintest text that still reads (WCAG AA on the canvas and surfaces),
+      // `subtle`: the faintest text that still reads (WCAG AA on every background),
       // for captions and meta data; a scheme color, not a tone
       options: [...COLOR__ELEMENT_OPTIONS, 'subtle'],
       // NOTE: no default — text inherits its color (e.g. `on-solid` inside a solid surface)

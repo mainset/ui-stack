@@ -127,7 +127,7 @@ function schemeTokenMap(scheme: tokens.ColorScheme): Map<string, SassData> {
     const derived = deriveToneRoles(scheme, {
       solid: paletteColor(definition.solid),
       onSolid: paletteColor(definition['on-solid']),
-      canvas: paletteColor(neutrals['bg-canvas']),
+      canvas: paletteColor(neutrals['bg-default']),
     });
     // NOTE: a role that isn't mixed (`solid` already has the contrast) stays a palette reference,
     // so palette overrides reach it

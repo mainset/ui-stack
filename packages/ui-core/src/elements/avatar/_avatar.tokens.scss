@@ -17,5 +17,5 @@
 
 // NOTE: on every theme root: they point at scheme colors
 :where(:root, [data-theme]) {
-  --ms-avatar-group-ring-color: var(--ms-color-bg-canvas);
+  --ms-avatar-group-ring-color: var(--ms-color-bg-default);
 }

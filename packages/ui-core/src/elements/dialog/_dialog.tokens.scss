@@ -18,6 +18,6 @@
 
 // NOTE: on every theme root: they point at scheme colors
 :where(:root, [data-theme]) {
-  --ms-dialog-background: var(--ms-color-bg-surface);
+  --ms-dialog-background: var(--ms-color-bg-raised);
   --ms-dialog-color: var(--ms-color-text-base);
 }
