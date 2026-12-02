@@ -100,6 +100,10 @@
   // ----- Line height tokens (overrides of the size's own line height) -----
   --ms-line-height-tight: 1.2; // Headlines, labels
   --ms-line-height-relaxed: 1.625; // Long-form copy, lead paragraphs
+  // The longest comfortable line for reading: ~70 characters (50–75 is the range readability
+  // research and WCAG 1.4.8 point to). In `em`, not `ch`: Onest's "0" is 1.4× its average letter,
+  // so `65ch` would be ~90 characters. Read by `Prose` text blocks and `txtIsReadableWidth`.
+  --ms-text-readable-width: 33em;
 
   // ----- Overline tokens (the small label above a heading) -----
   --ms-overline-font-family: var(--ms-font-family-text-mono);

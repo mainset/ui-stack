@@ -10,6 +10,10 @@
   line-height: 1;
 }
 
+#{options.where('#{vars.$class-selector}--readable-width')} {
+  max-inline-size: var(--ms-text-readable-width);
+}
+
 #{vars.$class-selector}--truncate {
   overflow: hidden;
   text-overflow: ellipsis;

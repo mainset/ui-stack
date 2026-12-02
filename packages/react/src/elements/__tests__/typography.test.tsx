@@ -34,6 +34,12 @@ describe('TextSection', () => {
       '<span class="ms-text ms-text--size-base ms-text--size-lg@md"></span>',
     );
   });
+
+  it('txtIsReadableWidth caps a paragraph at a readable line length', () => {
+    expect(html(<TextSection txtAs="p" txtIsReadableWidth />)).toBe(
+      '<p class="ms-text ms-text--readable-width"></p>',
+    );
+  });
 });
 
 describe('Link', () => {

@@ -49,6 +49,11 @@ interface TextStyleProps {
     typeof TEXT_BASE__CLASS_NAME_CONFIG,
     'txtIsTruncated'
   > | null;
+  /** At most `--ms-text-readable-width` wide (~70 characters), for long-form paragraphs */
+  txtIsReadableWidth?: ExtractClassNameFromPropOptions<
+    typeof TEXT_BASE__CLASS_NAME_CONFIG,
+    'txtIsReadableWidth'
+  > | null;
 }
 
 export type { TextStyleProps };

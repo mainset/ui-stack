@@ -21,6 +21,11 @@ $ol: '#{$prose} ol:not([class])';
   margin-block: 0;
 }
 
+// Text blocks stop at a readable line length; tables, code, images and media keep the full width
+#{options.where('#{$prose} > :is(p, ul, ol, dl, blockquote, h1, h2, h3, h4, h5, h6)')} {
+  max-inline-size: var(--ms-text-readable-width);
+}
+
 #{options.where('#{$ul}, #{$ol}')} {
   margin-block: 0;
   padding-inline-start: var(--ms-prose-list-indent);

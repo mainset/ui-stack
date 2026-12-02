@@ -236,15 +236,15 @@ The tag sets the level and its default size; `txtSize` changes the looks only.
 
 The `txt*` utilities on any text element:
 
-| Prop                                                                       | Values                                                                                                                 |
-| -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `txtSize` (responsive)                                                     | `xxs`–`xxl`; fluid `display-sm` (30→36px) · `display-base` (36→60px) · `display-lg` (48→72px)                          |
-| `txtWeight`                                                                | `normal` `medium` `semibold` `bold` · `lighter` `bolder`                                                               |
-| `txtLeading`                                                               | `tight` · `relaxed`: overrides the line height the size brings                                                         |
-| `txtWrap`                                                                  | `balance` (headings) · `pretty` (paragraphs) · `nowrap`                                                                |
-| `txtVariant`                                                               | `overline` (the label above a heading: mono, uppercase, tracked) · `lead` (intro text) · `data` (mono, tabular digits) |
-| `txtColor`                                                                 | any tone, or `subtle`: the faintest text that still passes WCAG AA                                                     |
-| `txtColorHover`, `txtAlign`, `txtFamily`, `txtTransform`, `txtIsTruncated` | as their names say                                                                                                     |
+| Prop                                                                                                                           | Values                                                                                                                 |
+| ------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
+| `txtSize` (responsive)                                                                                                         | `xxs`–`xxl`; fluid `display-sm` (30→36px) · `display-base` (36→60px) · `display-lg` (48→72px)                          |
+| `txtWeight`                                                                                                                    | `normal` `medium` `semibold` `bold` · `lighter` `bolder`                                                               |
+| `txtLeading`                                                                                                                   | `tight` · `relaxed`: overrides the line height the size brings                                                         |
+| `txtWrap`                                                                                                                      | `balance` (headings) · `pretty` (paragraphs) · `nowrap`                                                                |
+| `txtVariant`                                                                                                                   | `overline` (the label above a heading: mono, uppercase, tracked) · `lead` (intro text) · `data` (mono, tabular digits) |
+| `txtColor`                                                                                                                     | any tone, or `subtle`: the faintest text that still passes WCAG AA                                                     |
+| `txtColorHover`, `txtAlign`, `txtFamily`, `txtTransform`, `txtIsTruncated`, `txtIsReadableWidth` (at most ~70 characters wide) | as their names say                                                                                                     |
 
 Display sizes grow with the viewport between a floor and a ceiling (`clamp()` with a `rem` part,
 so they still zoom), so a headline needs no size per breakpoint. `balance` / `pretty` are
@@ -324,7 +324,9 @@ Rich text whose markup has no classes (rendered markdown, a CMS): an even flow o
 (`--ms-prose-flow-space`), headings set apart from the section above, lists, quotes, rules,
 images, and inline code, keyboard keys (`<kbd>`) and links in the `ms-code`, `ms-keyboard-key` and `ms-link` look. Only
 class-less lists and links are styled, so a component inside (`ms-table`, `ms-pagination`, a
-live example) keeps its own look.
+live example) keeps its own look. Its text blocks (paragraphs, lists, headings, quotes) stop at
+`--ms-text-readable-width`, about 70 characters, the longest comfortable line for reading;
+tables, code and images keep the full width.
 
 ## Actions
 
