@@ -28,7 +28,7 @@
   inset-inline-start: var(--ms-space-2);
   padding: var(--ms-space-2) var(--ms-space-4);
   border-radius: var(--ms-border-radius-sm);
-  background-color: var(--ms-color-bg-surface);
+  background-color: var(--ms-color-bg-raised);
   box-shadow: var(--ms-shadow-base);
 }
 
@@ -43,7 +43,7 @@
   block-size: var(--msd-header-height);
   border-block-end: var(--ms-border-width-base) solid
     var(--ms-color-border-subtle);
-  background-color: var(--ms-color-bg-canvas);
+  background-color: var(--ms-color-bg-default);
 }
 
 // NOTE: as wide as the three columns below it (a container size of its own)

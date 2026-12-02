@@ -161,21 +161,21 @@ Scheme-independent tokens (fonts, radius, spacing, motion, control sizes) can si
 :root,
 [data-theme='light'],
 [data-theme='system'] {
-  --ms-color-bg-canvas: #fffdf8; /* page */
-  --ms-color-bg-surface: #ffffff; /* cards, popovers */
+  --ms-color-bg-default: #fffdf8; /* page */
+  --ms-color-bg-raised: #ffffff; /* cards, popovers */
   --ms-color-text-base: #1c1917;
 }
 [data-theme='dark'] {
-  --ms-color-bg-canvas: #0c0a09;
-  --ms-color-bg-surface: #1c1917;
+  --ms-color-bg-default: #0c0a09;
+  --ms-color-bg-raised: #1c1917;
   --ms-color-text-base: #f5f5f4;
 }
 /* + the prefers-color-scheme block */
 ```
 
-Note: the precomputed `subtle` roles were mixed against the default canvas (`gray-75` / `gray-950`).
-A slightly different canvas is fine. For a very different one, recompute the tones against it:
-`createTheme()` mixes them with the `--ms-color-bg-canvas` you pass in `light` / `dark`.
+Note: the precomputed `subtle` roles were mixed against the default page background (`gray-75` / `gray-950`).
+A slightly different page background is fine. For a very different one, recompute the tones against it:
+`createTheme()` mixes them with the `--ms-color-bg-default` you pass in `light` / `dark`.
 
 ## A custom theme name
 
