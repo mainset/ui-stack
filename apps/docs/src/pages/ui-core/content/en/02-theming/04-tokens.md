@@ -54,7 +54,7 @@ light page (an off-white violet-gray) and `950` the dark page (a violet-black, n
 | `--ms-color-border-subtle`  | gray-200           | gray-800           | dividers                                                  |
 | `--ms-color-border-default` | gray-300           | gray-700           | inputs, cards                                             |
 | `--ms-color-border-strong`  | gray-500           | gray-500           |                                                           |
-| `--ms-color-focus-ring`     | violet-500         | violet-400         | `:focus-visible` outline                                  |
+| `--ms-color-focus-ring`     | violet-500         | violet-450         | `:focus-visible` outline                                  |
 | `--ms-shadow-color`         | `rgb(8 7 6 / 10%)` | `rgb(0 0 0 / 50%)` | used by `--ms-shadow-*`                                   |
 
 ### Tone roles: per scheme
@@ -100,6 +100,7 @@ read them, and so can your CSS. Override them only together with a tone class
 | `--ms-font-size-display-{sm,base,lg}`                              | fluid: 30→36px · 36→60px · 48→72px (`clamp()`)                                                                                         |
 | `--ms-line-height-display-*` / `--ms-letter-spacing-display-*`     | paired with each display size                                                                                                          |
 | `--ms-line-height-{tight,relaxed}`                                 | 1.2 / 1.625 (`txtLeading`)                                                                                                             |
+| `--ms-text-readable-width`                                         | `33em`, ~70 characters: `Prose` text blocks and `txtIsReadableWidth`                                                                   |
 | `--ms-overline-{font-family,font-size,font-weight,letter-spacing}` | mono · xs · medium · 0.16em (`txtVariant="overline"`)                                                                                  |
 | `--ms-data-font-family`                                            | mono (`txtVariant="data"`: versions, sizes, scores; tabular, slashed-zero digits)                                                      |
 | `--ms-scroll-offset`                                               | 0: room kept above in-page anchor targets (a fixed header's height)                                                                    |
@@ -143,7 +144,7 @@ that uses it.
 | `--ms-container-{size}`    | xs 320px · sm 576 · base 768 · lg 992 · xl 1200 (max widths)                                                                 |
 | `--ms-breakpoint-{name}`   | sm 36rem · md 48rem · lg 62rem · xl 75rem. **Read-only**: media queries are compiled in, so overriding these changes nothing |
 | `--ms-grid-columns-number` | 12                                                                                                                           |
-| `--ms-container-gutter`    | side padding of `.ms-container`: 16px, 24px from `md`                                                                        |
+| `--ms-container-gutter`    | side padding of `.ms-container`: 16px, 24px from `md`, 32px from `lg`                                                        |
 
 ## Component tokens (Tier 3): global
 
