@@ -88,7 +88,7 @@ gutters) > `Stack` (the gap between children).
 `semibold` `bold`…), `txtLeading` (`tight` · `relaxed`), `txtWrap` (`balance` · `pretty` ·
 `nowrap`), `txtVariant` (`overline`: the label above a heading · `lead`: the intro under it · `data`: mono, tabular digits for versions, sizes, scores),
 `txtColor` (any tone, or `subtle` for captions), `txtColorHover`, `txtAlign`, `txtFamily`,
-`txtTransform`, `txtIsTruncated`. See [ui-core Text](../../ui-core/docs/elements.md#text).
+`txtTransform`, `txtIsTruncated`, `txtIsReadableWidth` (a paragraph at most ~70 characters wide). See [ui-core Text](../../ui-core/docs/elements.md#text).
 
 ```tsx
 <TextSection txtAs="p" txtVariant="overline" txtColor="primary">Products</TextSection>
@@ -102,7 +102,8 @@ gutters) > `Stack` (the gap between children).
 ```
 
 `Prose` styles headings, lists, quotes, inline code, keys and links of markup you don't write
-(class-less elements only, so a component inside keeps its own look). See
+(class-less elements only, so a component inside keeps its own look); its text blocks stop at
+about 70 characters per line, tables and code keep the full width. See
 [ui-core Prose](../../ui-core/docs/elements.md#prose).
 
 ## Actions (`components` / `elements`)

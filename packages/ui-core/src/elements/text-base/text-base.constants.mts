@@ -125,6 +125,11 @@ const TEXT_BASE__CLASS_NAME_CONFIG = {
       modifier: 'truncate',
       options: [true, false],
     },
+    // at most `--ms-text-readable-width` wide (~70 characters), for long-form paragraphs
+    txtIsReadableWidth: {
+      modifier: 'readable-width',
+      options: [true, false],
+    },
   },
 } as const satisfies ClassNameFromPropConfig;
 

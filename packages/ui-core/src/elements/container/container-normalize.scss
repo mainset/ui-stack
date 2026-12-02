@@ -13,6 +13,11 @@ $container: '.#{$base-class}';
   @include msMixin.media-up(md) {
     --ms-container-gutter: var(--ms-spacing-scale-component-lg);
   }
+
+  // Large screens: more room at the sides (16 → 24 → 32px), as Material 3 and most sites do
+  @include msMixin.media-up(lg) {
+    --ms-container-gutter: var(--ms-space-8);
+  }
 }
 
 // NOTE: `box-sizing: border-box`, so the max width includes the gutters

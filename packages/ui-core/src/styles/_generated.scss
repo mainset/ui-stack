@@ -1699,6 +1699,14 @@ $class-name-config-map: (
         ),
         'responsive': false,
       ),
+      'txtIsReadableWidth': (
+        'modifier': 'readable-width',
+        'options': (
+          true,
+          false,
+        ),
+        'responsive': false,
+      ),
     ),
   ),
   'ms-toast': (
