@@ -49,7 +49,7 @@ light page (an off-white violet-gray) and `950` the dark page (a violet-black, n
 | `--ms-color-border-subtle`  | gray-200           | gray-800           | dividers                                                  |
 | `--ms-color-border-default` | gray-300           | gray-700           | inputs, cards                                             |
 | `--ms-color-border-strong`  | gray-500           | gray-500           |                                                           |
-| `--ms-color-focus-ring`     | violet-500         | violet-400         | `:focus-visible` outline                                  |
+| `--ms-color-focus-ring`     | violet-500         | violet-450         | `:focus-visible` outline                                  |
 | `--ms-shadow-color`         | `rgb(8 7 6 / 10%)` | `rgb(0 0 0 / 50%)` | used by `--ms-shadow-*`                                   |
 
 ### Tone roles: per scheme

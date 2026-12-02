@@ -20,14 +20,14 @@ describe('createThemeTokens', () => {
       '--ms-color-primary-solid-hover': '#428a82',
       '--ms-color-primary-subtle': '#161f22',
       '--ms-color-primary-subtle-hover': '#18292a',
-      '--ms-color-primary-accent': '#1d7e75',
-      '--ms-color-primary-text': '#429c93',
+      '--ms-color-primary-accent': '#0f766e',
+      '--ms-color-primary-text': '#489c8c',
     });
   });
 
   it('the focus ring follows primary unless set', () => {
     expect(teal.light['--ms-color-focus-ring']).toBe('#0f766e');
-    expect(teal.dark['--ms-color-focus-ring']).toBe('#429c93');
+    expect(teal.dark['--ms-color-focus-ring']).toBe('#489c8c');
     expect(
       createThemeTokens({
         tones: { primary: '#0f766e' },
