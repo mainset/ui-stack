@@ -34,4 +34,6 @@
 - inline code, keyboard keys (`<kbd>`) and links in the `ms-code`, `ms-keyboard-key` and `ms-link` look
 
 Only class-less lists and links are styled, so a component inside (an `ms-table`, a live
-example) keeps its own look. This page's text is an `ms-prose`.
+example) keeps its own look. Its text blocks (paragraphs, lists, headings, quotes) stop at
+`--ms-text-readable-width`, about 70 characters, the longest comfortable line for reading;
+tables, code and images keep the full width. This page's text is an `ms-prose`.

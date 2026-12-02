@@ -107,11 +107,18 @@ Add a key to both schemes in `SCHEME__TOKENS` (e.g. `'bg-overlay': 'gray-900'`).
 
 `TONE_DERIVATION__TOKENS` in `color.tokens.mts` sets how far `solid` is mixed toward
 black/white/canvas for each role, per scheme. `text` and `accent` aren't set by an amount but by
-a WCAG contrast target (4.5 and 3): each is `solid` with only its OKLCH lightness moved (hue and
-chroma kept, as far as sRGB holds them) until it reaches the target on the scheme's `bg-subtle`
-and on the tone's own `subtle` fill. So a brand color stays itself wherever it already has the
-contrast (`#8b14fd` text in light), is lightened or darkened only as far as needed, and stays
-vivid instead of turning pastel the way a mix with white would. The derivation runs in `deriveToneRoles()`
+a WCAG contrast target, each on the surfaces it sits on:
+
+- `text` (4.5:1) on the scheme's `bg-subtle` (its lightest quiet fill: stripes, menus) and on
+  the tone's own `subtle` fill;
+- `accent` (3:1: borders, focus, display text) on the page (`bg-canvas`) and cards (`bg-surface`).
+
+Each is `solid` with its OKLCH lightness moved just far enough, chroma kept as far as sRGB holds
+it. Lightening for dark mode also turns the hue toward yellow (`tintHueShift`, degrees per unit
+of lightness): a violet leans to magenta, a blue to azure, so a tint stays as vivid as the brand
+instead of turning pastel. Darkening keeps the hue (a darker yellow would turn muddy green). So
+the brand color stays itself wherever it has the contrast: `#8b14fd` is the text in light, the
+accent in both schemes, and its dark text is `#b668ff`. The derivation runs in `deriveToneRoles()`
 (`src/theme/derive.mts`), which both codegen (the shipped CSS) and `createTheme()` (runtime
 themes) call, so the two can't drift. Codegen writes the computed values into
 `$scheme-token-map` in `_generated.scss`; Sass only prints them.
