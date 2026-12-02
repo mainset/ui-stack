@@ -73,8 +73,10 @@ function contrastPairs(): ContrastPair[] {
       label: string,
       color: RgbaColor,
       kind: ContrastKind,
+      only?: readonly (keyof typeof surfaces)[],
     ) => {
       for (const [on, background] of Object.entries(surfaces)) {
+        if (only && !only.includes(on as keyof typeof surfaces)) continue;
         add({ label, color, on, background, kind });
       }
     };
@@ -109,7 +111,11 @@ function contrastPairs(): ContrastPair[] {
         background: color('subtle'),
         kind: 'text',
       });
-      addOnSurfaces(`${tone} accent`, color('accent'), 'ui');
+      // NOTE: the accent (borders, focus, display text) sits on the page and on cards
+      addOnSurfaces(`${tone} accent`, color('accent'), 'ui', [
+        'bg-canvas',
+        'bg-surface',
+      ]);
       add({
         label: `${tone} on-solid`,
         color: color('on-solid'),

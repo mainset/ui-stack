@@ -30,8 +30,9 @@ interface CreateThemeOptions {
   /**
    * Any other `--ms-*` values per scheme (canvas, text, borders, focus ring…). They are applied
    * after the tones, so they win. A `--ms-color-bg-canvas` color here is also used as the
-   * background the tone's `subtle` roles are mixed against, and a `--ms-color-bg-subtle` one as
-   * the surface their `text` / `accent` keep WCAG contrast on.
+   * background the tone's `subtle` roles are mixed against; with `--ms-color-bg-surface`, as the
+   * page and cards their `accent` keeps 3:1 on; and a `--ms-color-bg-subtle` one as the quiet fill
+   * their `text` keeps 4.5:1 on.
    */
   light?: ThemeCustomProperties;
   dark?: ThemeCustomProperties;
@@ -75,7 +76,7 @@ function toneTokensForScheme(
   tone: Tone,
   input: ToneColorInput,
   scheme: ColorScheme,
-  surfaces: { canvas?: string; subtle?: string },
+  surfaces: { canvas?: string; subtle?: string; surface?: string },
 ): ThemeCustomProperties {
   const definition = typeof input === 'string' ? { solid: input } : input;
   const parse = (value: string | undefined, role: string) =>
@@ -93,6 +94,7 @@ function toneTokensForScheme(
     accent: parse(definition.accent, 'accent'),
     canvas: surface(surfaces.canvas),
     contrastSurface: surface(surfaces.subtle),
+    surface: surface(surfaces.surface),
   });
 
   return Object.fromEntries(
@@ -139,6 +141,7 @@ function createThemeTokens(options: CreateThemeOptions = {}): ThemeTokens {
           {
             canvas: overrides['--ms-color-bg-canvas'],
             subtle: overrides['--ms-color-bg-subtle'],
+            surface: overrides['--ms-color-bg-surface'],
           },
         ),
       );

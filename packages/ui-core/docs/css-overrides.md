@@ -87,8 +87,8 @@ precomputed, so **override every role you want changed**, in each scheme:
   --ms-color-primary-on-solid: #faf9fd;
   --ms-color-primary-subtle: #161f22;
   --ms-color-primary-subtle-hover: #18292a;
-  --ms-color-primary-accent: #1d7e75;
-  --ms-color-primary-text: #429c93;
+  --ms-color-primary-accent: #0f766e;
+  --ms-color-primary-text: #489c8c;
 }
 
 @media (prefers-color-scheme: dark) {

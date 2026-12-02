@@ -227,7 +227,8 @@ const SCHEME__TOKENS = {
     'border-subtle': 'gray-800',
     'border-default': 'gray-700',
     'border-strong': 'gray-500',
-    'focus-ring': 'violet-400',
+    // the brand at the most chroma of the scale (450), with 3:1 on every dark surface
+    'focus-ring': 'violet-450',
   },
 } as const satisfies Record<ColorScheme, Record<string, PaletteColor>>;
 
@@ -257,6 +258,11 @@ type ToneDerivation = {
    * where contrast needs it.
    */
   tintTarget: PaletteColor;
+  /**
+   * Degrees of hue per unit of OKLCH lightness gained, toward yellow, as a color is lightened for
+   * contrast: tints stay vivid instead of pastel (0: the hue is kept)
+   */
+  tintHueShift: number;
   textContrast: number;
   accentContrast: number;
   /** `transparent` tone: a hint of the text color on hover */
@@ -276,6 +282,8 @@ const TONE_DERIVATION__TOKENS = {
     subtleAmount: 0.12,
     subtleHoverAmount: 0.2,
     tintTarget: 'black',
+    // NOTE: darkened colors keep their hue: a darker yellow turned toward green would look muddy
+    tintHueShift: 0,
     textContrast: 4.5, // WCAG AA, normal text
     accentContrast: 3, // WCAG large text and non-text contrast (borders, icons)
     transparentHoverAlpha: 0.1,
@@ -288,6 +296,8 @@ const TONE_DERIVATION__TOKENS = {
     subtleHoverAmount: 0.28,
     // lighter (toward white's lightness), so tinted text / borders keep contrast on dark surfaces
     tintTarget: 'white',
+    // the brand violet's text: #b668ff (the main landing's #b05cff), not a washed-out #a572ff
+    tintHueShift: 60,
     textContrast: 4.5,
     accentContrast: 3,
     transparentHoverAlpha: 0.1,

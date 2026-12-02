@@ -26,9 +26,16 @@ const DARK_ON_SOLID = paletteColor('gray-900');
 const defaultCanvas = (scheme: ColorScheme) =>
   paletteColor(SCHEME__TOKENS[scheme]['bg-canvas']);
 
-/** The scheme's least contrasting surface (`bg-subtle`), which `text` / `accent` are checked on */
+/** The scheme's least contrasting surface (`bg-subtle`), which `text` is checked on */
 const defaultContrastSurface = (scheme: ColorScheme) =>
   paletteColor(SCHEME__TOKENS[scheme]['bg-subtle']);
+
+/** The scheme's card / panel background (`bg-surface`), which `accent` is checked on */
+const defaultSurface = (scheme: ColorScheme) =>
+  paletteColor(SCHEME__TOKENS[scheme]['bg-surface']);
+
+// OKLCH hue of yellow: lightened tints lean toward it
+const LIGHT_HUE = 110;
 
 /** As shipped: rounded to `#rrggbb`, so a contrast check sees the color the CSS will have */
 const rounded = (color: RgbaColor) => parseColorOrThrow(formatHex(color));
@@ -38,15 +45,18 @@ const CONTRAST_SEARCH__STEPS = 16;
 
 /**
  * `color` lightened (or darkened) toward `target`'s lightness just enough for `minContrast` on every
- * one of `surfaces`; `color` itself when it already has it. Only OKLCH lightness moves: hue and
- * chroma stay (chroma only drops where sRGB can't hold it), so a brand violet lifted for a dark
- * page is still a vivid violet, not a pastel mixed with white.
+ * one of `surfaces`; `color` itself when it already has it. Chroma stays (it only drops where sRGB
+ * can't hold it), so a brand violet lifted for a dark page is still vivid, not a pastel mixed with
+ * white. `hueShift` (degrees per unit of lightness gained) turns a lightened color toward yellow,
+ * as painters and palette designers do: a violet leans to magenta, a blue to azure, and keeps more
+ * chroma than sRGB allows at its own hue.
  */
 function reachContrast(
   color: RgbaColor,
   target: RgbaColor,
   surfaces: readonly RgbaColor[],
   minContrast: number,
+  hueShift = 0,
 ): RgbaColor {
   const passes = (candidate: RgbaColor) =>
     surfaces.every(
@@ -56,11 +66,21 @@ function reachContrast(
 
   const from = toOklch(color);
   const targetLightness = toOklch(target).l;
-  const atShare = (share: number) =>
-    oklchToSrgb({
+  // the shortest way round to yellow, and how far it is (the shift never passes it)
+  const toLightHue = ((LIGHT_HUE - from.h + 540) % 360) - 180;
+  const atShare = (share: number) => {
+    const lightness = from.l * share + targetLightness * (1 - share);
+    const turn = Math.min(
+      Math.abs(toLightHue),
+      hueShift * Math.max(0, lightness - from.l),
+    );
+
+    return oklchToSrgb({
       ...from,
-      l: from.l * share + targetLightness * (1 - share),
+      l: lightness,
+      h: from.h + Math.sign(toLightHue) * turn,
     });
+  };
 
   // NOTE: contrast grows steadily as the lightness moves toward `target` (white on dark, black on light)
   let low = 0; // share of `color`'s lightness known to pass (all `target`'s)
@@ -91,8 +111,10 @@ type DeriveToneRolesInput = {
   accent?: RgbaColor;
   /** default: the scheme's built-in `bg-canvas` */
   canvas?: RgbaColor;
-  /** the surface `text` / `accent` must contrast with; default: the scheme's built-in `bg-subtle` */
+  /** the surface `text` must contrast with; default: the scheme's built-in `bg-subtle` */
   contrastSurface?: RgbaColor;
+  /** the card background `accent` must contrast with (with `canvas`); default: `bg-surface` */
+  surface?: RgbaColor;
 };
 
 /**
@@ -108,21 +130,29 @@ function deriveToneRoles(
     accent,
     canvas = defaultCanvas(scheme),
     contrastSurface = defaultContrastSurface(scheme),
+    surface = defaultSurface(scheme),
   }: DeriveToneRolesInput,
 ): Record<ToneRole, string> {
   const derive = TONE_DERIVATION__TOKENS[scheme];
   const subtle = mixOklab(solid, derive.subtleAmount, canvas);
-  // NOTE: the surfaces tinted text / borders sit on at rest: the scheme's quiet fill and the tone's
-  // own `subtle` fill (a subtle badge / alert)
-  const tintSurfaces = [contrastSurface, rounded(subtle)];
-  const tint = (explicit: RgbaColor | undefined, minContrast: number) =>
+  // NOTE: tinted text sits on any quiet fill: the scheme's (`bg-subtle`: table stripes, menus) and
+  // the tone's own (a soft badge / alert). The accent (borders, focus, display text) sits on the
+  // page and on cards, so the brand color itself is kept wherever it has 3:1 there.
+  const textSurfaces = [contrastSurface, rounded(subtle)];
+  const accentSurfaces = [canvas, surface];
+  const tint = (
+    explicit: RgbaColor | undefined,
+    surfaces: RgbaColor[],
+    minContrast: number,
+  ) =>
     formatHex(
       explicit ??
         reachContrast(
           solid,
           paletteColor(derive.tintTarget),
-          tintSurfaces,
+          surfaces,
           minContrast,
+          derive.tintHueShift,
         ),
     );
 
@@ -136,8 +166,8 @@ function deriveToneRoles(
     'subtle-hover': formatHex(
       mixOklab(solid, derive.subtleHoverAmount, canvas),
     ),
-    text: tint(text, derive.textContrast),
-    accent: tint(accent, derive.accentContrast),
+    text: tint(text, textSurfaces, derive.textContrast),
+    accent: tint(accent, accentSurfaces, derive.accentContrast),
   };
 }
 
@@ -152,6 +182,7 @@ function deriveTransparentHover(scheme: ColorScheme, textBase: RgbaColor) {
 export {
   defaultCanvas,
   defaultContrastSurface,
+  defaultSurface,
   deriveToneRoles,
   deriveTransparentHover,
   paletteColor,
