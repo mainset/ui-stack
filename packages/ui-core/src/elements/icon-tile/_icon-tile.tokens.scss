@@ -10,6 +10,6 @@
 
 // NOTE: on every theme root: they point at scheme colors
 :where(:root, [data-theme]) {
-  --ms-icon-tile-outlined-background: var(--ms-color-bg-subtle);
+  --ms-icon-tile-outlined-background: var(--ms-color-bg-muted);
   --ms-icon-tile-outlined-border-color: var(--ms-color-border-subtle);
 }

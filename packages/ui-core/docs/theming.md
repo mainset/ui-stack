@@ -9,7 +9,7 @@ property values, and you can declare it in a stylesheet, in an inline `style`, o
 ```
 Tier 1  palette        --ms-palette-violet-500: rgb(139 20 253)        literal colors
           │
-Tier 2  semantic       --ms-color-bg-canvas, --ms-color-text-muted     meaning, per color scheme
+Tier 2  semantic       --ms-color-bg-default, --ms-color-text-muted     meaning, per color scheme
         tone roles     --ms-color-primary-solid, …-subtle, …-text      one set per tone, per scheme
           │
         current tone   --ms-tone-solid, --ms-tone-subtle, …            inherited; `.ms-tone-*` re-points it
@@ -47,15 +47,15 @@ Tones: `primary` (default) · `secondary` · `tertiary` · `error` · `info` · 
 
 Each tone has the same **role contract**:
 
-| Role           | Used for                                          |
-| -------------- | ------------------------------------------------- |
-| `solid`        | filled backgrounds (solid buttons, badges)        |
-| `solid-hover`  | hover of `solid`                                  |
-| `on-solid`     | text and icons on `solid`                         |
-| `subtle`       | tinted backgrounds (soft variant)                 |
-| `subtle-hover` | hover of `subtle`                                 |
-| `text`         | tinted text on the canvas (soft, outlined, ghost) |
-| `accent`       | the tone at 3:1: outlines, icons, display text    |
+| Role           | Used for                                        |
+| -------------- | ----------------------------------------------- |
+| `solid`        | filled backgrounds (solid buttons, badges)      |
+| `solid-hover`  | hover of `solid`                                |
+| `on-solid`     | text and icons on `solid`                       |
+| `subtle`       | tinted backgrounds (soft variant)               |
+| `subtle-hover` | hover of `subtle`                               |
+| `text`         | tinted text on the page (soft, outlined, ghost) |
+| `accent`       | the tone at 3:1: outlines, icons, display text  |
 
 `text` has WCAG 4.5:1 (text at any size); `accent` has 3:1, which WCAG allows for borders, icons
 and large text. So inside display-size text (`txtSize="display-*"`, 30px and up) a tone's text color
@@ -81,7 +81,8 @@ Each utility paints one property with one role of a named tone, and overrides th
 | `brdColor` | `ms-border--color-*`     | `--ms-color-{tone}-accent` |
 
 They also take the color scheme's neutrals, which follow light / dark and no tone: `bgColor`
-`canvas` · `surface` · `subtle` (`--ms-color-bg-*`: the page, a card, a raised band),
+`sunken` · `default` · `raised` · `muted` (`--ms-color-bg-*`, by elevation: a well, the page,
+a card or alternating section, a quiet fill),
 `txtColor="subtle"` (`--ms-color-text-subtle`, captions) and `brdColor` `subtle` · `default` ·
 `strong` (`--ms-color-border-*`, hairlines).
 

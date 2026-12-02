@@ -7,7 +7,7 @@ import {
 import { parseColor, parseColorOrThrow } from './color.mjs';
 import { deriveToneRoles } from './derive.mjs';
 
-/** A `--ms-*` custom property, e.g. `--ms-color-bg-canvas` or `--ms-border-radius-sm` */
+/** A `--ms-*` custom property, e.g. `--ms-color-bg-default` or `--ms-border-radius-sm` */
 type ThemeCustomPropertyName = `--ms-${string}`;
 type ThemeCustomProperties = Partial<Record<ThemeCustomPropertyName, string>>;
 
@@ -29,9 +29,9 @@ interface CreateThemeOptions {
   tones?: Partial<Record<Tone, ThemeToneInput | null>>;
   /**
    * Any other `--ms-*` values per scheme (canvas, text, borders, focus ring…). They are applied
-   * after the tones, so they win. A `--ms-color-bg-canvas` color here is also used as the
-   * background the tone's `subtle` roles are mixed against; with `--ms-color-bg-surface`, as the
-   * page and cards their `accent` keeps 3:1 on; and a `--ms-color-bg-subtle` one as the quiet fill
+   * after the tones, so they win. A `--ms-color-bg-default` color here is also used as the
+   * background the tone's `subtle` roles are mixed against; with `--ms-color-bg-raised`, as the
+   * page and cards their `accent` keeps 3:1 on; and a `--ms-color-bg-muted` one as the quiet fill
    * their `text` keeps 4.5:1 on.
    */
   light?: ThemeCustomProperties;
@@ -139,9 +139,9 @@ function createThemeTokens(options: CreateThemeOptions = {}): ThemeTokens {
           isPerScheme(input) ? input[scheme] : input,
           scheme,
           {
-            canvas: overrides['--ms-color-bg-canvas'],
-            subtle: overrides['--ms-color-bg-subtle'],
-            surface: overrides['--ms-color-bg-surface'],
+            canvas: overrides['--ms-color-bg-default'],
+            subtle: overrides['--ms-color-bg-muted'],
+            surface: overrides['--ms-color-bg-raised'],
           },
         ),
       );

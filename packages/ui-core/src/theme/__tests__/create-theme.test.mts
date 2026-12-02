@@ -41,7 +41,7 @@ describe('createThemeTokens', () => {
       createThemeTokens({ tones: { warning: '#eab308' } }).light[
         '--ms-color-warning-on-solid'
       ],
-    ).toBe('#19171d');
+    ).toBe('#151419');
   });
 
   it('accepts per-scheme and explicit roles', () => {

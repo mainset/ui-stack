@@ -11,7 +11,7 @@
 
 // NOTE: on every theme root: they point at scheme colors
 :where(:root, [data-theme]) {
-  --ms-popover-background: var(--ms-color-bg-surface);
+  --ms-popover-background: var(--ms-color-bg-raised);
   --ms-popover-border-color: var(--ms-color-border-subtle);
   --ms-popover-color: var(--ms-color-text-base);
 }

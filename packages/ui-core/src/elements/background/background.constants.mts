@@ -12,9 +12,16 @@ const BACKGROUND__CLASS_NAME_CONFIG = {
     // value-mapped
     bgColor: {
       modifier: 'color',
-      // `canvas` / `surface` / `subtle`: the color scheme's own backgrounds (page, card, raised
-      // band), not tones: they follow light / dark and never take a tone's tint
-      options: [...COLOR__ELEMENT_OPTIONS, 'canvas', 'surface', 'subtle'],
+      // the color scheme's own backgrounds, by elevation: `sunken` (a well), `default` (the page),
+      // `raised` (cards, popovers, alternating sections), `muted` (a quiet fill: hover, stripes).
+      // Not tones: they follow light / dark and never take a tone's tint
+      options: [
+        ...COLOR__ELEMENT_OPTIONS,
+        'sunken',
+        'default',
+        'raised',
+        'muted',
+      ],
       // defaultValue: 'transparent',
     },
   },

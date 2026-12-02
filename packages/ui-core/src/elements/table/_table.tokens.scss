@@ -14,8 +14,8 @@
 // NOTE: on every theme root: they point at scheme colors
 :where(:root, [data-theme]) {
   --ms-table-border-color: var(--ms-color-border-subtle);
-  --ms-table-header-background: var(--ms-color-bg-surface);
+  --ms-table-header-background: var(--ms-color-bg-raised);
   --ms-table-header-color: var(--ms-color-text-muted);
-  --ms-table-stripe-background: var(--ms-color-bg-subtle);
-  --ms-table-row-background-hover: var(--ms-color-bg-subtle);
+  --ms-table-stripe-background: var(--ms-color-bg-muted);
+  --ms-table-row-background-hover: var(--ms-color-bg-muted);
 }
