@@ -1,9 +1,4 @@
-export {
-  COLOR_SCHEME__INLINE_SCRIPT,
-  DocsColorSchemeMenu,
-  useColorScheme,
-} from './DocsColorSchemeMenu.js';
-export type { ColorScheme } from './DocsColorSchemeMenu.js';
+export { DocsColorSchemeMenu } from './DocsColorSchemeMenu.js';
 export { DocsCenteredMain } from './DocsCenteredMain.js';
 export { DocsArticleContent } from './DocsArticleContent.js';
 export type { DocsArticleContentProps } from './DocsArticleContent.js';
