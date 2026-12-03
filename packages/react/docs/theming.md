@@ -50,45 +50,72 @@ Any element can start its own scheme. It's an ordinary attribute in JSX:
 <Surface data-theme="light" srfVariant="soft">A light card on a dark page</Surface>
 ```
 
-### A scheme switcher (app code)
+### A scheme switcher: `useColorScheme()`
 
-The library doesn't ship one, because it's a few lines and apps differ in where they persist
-the choice:
+`useColorScheme()` from `@mainset/react/hooks` keeps the visitor's choice in `localStorage` and
+writes the resolved `light` / `dark` to `<html data-theme>`, so your own CSS only needs
+`[data-theme='dark']` selectors. While the choice is `system`, the page follows the OS (and a
+choice made in another tab):
 
 ```tsx
-type ColorScheme = 'light' | 'dark' | 'system';
+import { useColorScheme } from '@mainset/react/hooks';
 
-function useColorScheme(initial: ColorScheme = 'system') {
-  const [scheme, setScheme] = React.useState<ColorScheme>(() => {
-    try {
-      return (localStorage.getItem('color-scheme') as ColorScheme) || initial;
-    } catch {
-      return initial;
-    }
-  });
+function ColorSchemeSelect() {
+  const { colorScheme, setColorScheme } = useColorScheme();
 
-  React.useEffect(() => {
-    document.documentElement.dataset.theme = scheme;
-    try {
-      localStorage.setItem('color-scheme', scheme);
-    } catch {}
-  }, [scheme]);
-
-  return [scheme, setScheme] as const;
+  return (
+    <select
+      value={colorScheme}
+      onChange={(event) =>
+        setColorScheme(event.target.value as 'light' | 'dark' | 'system')
+      }
+    >
+      <option value="system">System</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
+  );
 }
 ```
 
-To avoid a light flash before React hydrates, set the attribute from a tiny inline script in
-`<head>` (or render it on the server from a cookie):
+- `colorScheme`: the choice, `light` · `dark` · `system`.
+- `resolvedColorScheme`: what the page shows, `light` · `dark`. `undefined` on the server and
+  while hydrating, so show a scheme icon with `[data-theme]` CSS, not with this value.
+- `setColorScheme(scheme)`: `system` forgets the choice. It applies synchronously, so it can run
+  inside `document.startViewTransition()` for a cross-fade.
+- `useColorScheme({ storageKey })`: another `localStorage` key (default `ms-color-scheme`).
+
+To avoid a light flash before React hydrates, run `colorSchemeScript()` inline in `<head>`, with
+the same key as the hook:
+
+```tsx
+import { colorSchemeScript } from '@mainset/react/hooks';
+
+<script dangerouslySetInnerHTML={{ __html: colorSchemeScript() }} />;
+```
+
+In a static HTML template, paste its output:
 
 ```html
-<script>
-  try {
-    document.documentElement.dataset.theme =
-      localStorage.getItem('color-scheme') || 'system';
-  } catch (e) {}
-</script>
+<html data-theme="system">
+  <head>
+    <script>
+      try {
+        var s = localStorage.getItem('ms-color-scheme');
+        document.documentElement.dataset.theme =
+          s === 'light' || s === 'dark'
+            ? s
+            : matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light';
+      } catch (e) {}
+    </script>
+  </head>
+</html>
 ```
+
+`data-theme="system"` stays as the fallback without JavaScript, where ui-core follows the OS by
+itself.
 
 ## 2. Tones and variants via props
 
@@ -201,7 +228,7 @@ function BrandColorPicker() {
   with **different content** replaces them (e.g. after loading another tenant's brand).
 - `themeNonce` sets a CSP nonce on the `<style>` element.
 - `useTheme()` only handles tone colors and tokens. The color **scheme** is the `data-theme`
-  attribute, see [A scheme switcher](#a-scheme-switcher-app-code).
+  attribute, see [A scheme switcher](#a-scheme-switcher-usecolorscheme).
 
 ### Persisting the choice
 

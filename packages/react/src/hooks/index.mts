@@ -9,6 +9,16 @@
 export { useActiveSectionId } from './useActiveSectionId.mjs';
 export type { UseActiveSectionIdOptions } from './useActiveSectionId.mjs';
 export { useCallbackDebounce } from './useCallbackDebounce.mjs';
+export {
+  COLOR_SCHEME__STORAGE_KEY,
+  colorSchemeScript,
+  useColorScheme,
+} from './useColorScheme.mjs';
+export type {
+  ColorScheme,
+  ResolvedColorScheme,
+  UseColorSchemeOptions,
+} from './useColorScheme.mjs';
 export { useFormHandler } from './useFormHandler.mjs';
 export { useIsClient } from './useIsClient.mjs';
 export { usePresence } from './usePresence.mjs';
