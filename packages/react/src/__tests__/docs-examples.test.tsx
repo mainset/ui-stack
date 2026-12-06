@@ -15,6 +15,7 @@ import { Pagination } from '../components/Pagination/index.mjs';
 import { Accordion } from '../containers/Accordion/index.mjs';
 import { Animate } from '../containers/Animate/index.mjs';
 import { Avatar } from '../containers/Avatar/index.mjs';
+import { CopyButton } from '../containers/CopyButton/index.mjs';
 import { Dialog } from '../containers/Dialog/index.mjs';
 import { useOverlay } from '../containers/MainSetContext/MainSetContext.mjs';
 import { MainSetProvider } from '../containers/MainSetContext/MainSetProvider.js';
@@ -117,6 +118,7 @@ function DeleteProject({ onDelete }: { onDelete: () => void }) {
 }
 
 const CopyIcon = () => <svg aria-hidden="true" />;
+const secretKey = 'ms_sk_example';
 const rename = () => undefined;
 const remove = () => undefined;
 const unarchive = () => undefined;
@@ -312,8 +314,17 @@ it('the overlay, disclosure and feedback examples compile and render', () => {
   const markup = renderToStaticMarkup(
     <MainSetProvider>
       <Overlays />
+      <CopyButton cpyText={secretKey} cpyLabel="Copy key" />
+      <CopyButton
+        cpyText={secretKey}
+        cpyLabel="Copy key"
+        btnIsIcon
+        btnSize="sm"
+      />
     </MainSetProvider>,
   );
+
+  expect(markup).toContain('aria-label="Copy key"');
 
   expect(markup).toContain('aria-haspopup="menu"');
   expect(markup).toContain('role="tablist"');
