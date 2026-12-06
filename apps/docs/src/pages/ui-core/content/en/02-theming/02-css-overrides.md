@@ -5,8 +5,20 @@ static HTML. Read the [overview](../02-theming/overview.md) first for the model.
 
 ## Setup
 
-**With a bundler**, importing any ui-core recipe or config (or any `@mainset/react` component)
-pulls in the CSS it needs, tokens included. **Without a bundler:**
+ui-core's CSS is one stylesheet, loaded once per page; components and recipes import no CSS.
+**With a bundler**, at the app root (in a micro-frontend graph, the shell):
+
+```ts
+// optional, first
+import '@mainset/ui-core/styles/index.css';
+import '@mainset/ui-core/styles/reset.css';
+
+import './app-theme.css';
+
+// your overrides
+```
+
+**Without a bundler:**
 
 ```html
 <link rel="stylesheet" href="…/@mainset/ui-core/styles/reset.css" />

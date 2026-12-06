@@ -30,13 +30,14 @@ what you see is what you ship, in React, Vue, server templates or a static page.
 
 ## What is inside
 
-| Part         | What it is                                                                       |
-| ------------ | -------------------------------------------------------------------------------- |
-| Tokens       | `--ms-*` custom properties: palette, semantic colors, tones, spacing, typography |
-| Foundation   | base styles at zero specificity, color schemes (`data-theme`), tone classes      |
-| Elements     | one set of `ms-*` classes per element, in two layers: mechanics and look         |
-| Recipes      | `buttonRecipe({ srfVariant: 'solid' })` → the class string, for any template     |
-| Live theming | `createTheme()`: a whole theme from one brand color, at runtime or at build time |
+| Part         | What it is                                                                                                        |
+| ------------ | ----------------------------------------------------------------------------------------------------------------- |
+| Tokens       | `--ms-*` custom properties: palette, semantic colors, tones, spacing, typography                                  |
+| Foundation   | base styles at zero specificity, color schemes (`data-theme`), tone classes                                       |
+| Elements     | one set of `ms-*` classes per element, in two layers: mechanics and look                                          |
+| Recipes      | `buttonRecipe({ srfVariant: 'solid' })` → the class string, for any template                                      |
+| Live theming | `createTheme()`: a whole theme from one brand color, at runtime or at build time                                  |
+| Stylesheet   | one file for every element, loaded once per page; `buildStylesheet()` rebuilds it with your breakpoints and tones |
 
 ## Principles
 

@@ -141,12 +141,12 @@ that uses it.
 
 ## Layout: global
 
-| Token                      | Values                                                                                                                       |
-| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `--ms-container-{size}`    | xs 320px · sm 576 · base 768 · lg 992 · xl 1200 (max widths)                                                                 |
-| `--ms-breakpoint-{name}`   | sm 36rem · md 48rem · lg 62rem · xl 75rem. **Read-only**: media queries are compiled in, so overriding these changes nothing |
-| `--ms-grid-columns-number` | 12                                                                                                                           |
-| `--ms-container-gutter`    | side padding of `.ms-container`: 16px, 24px from `md`, 32px from `lg`                                                        |
+| Token                      | Values                                                                                                                                                                                             |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--ms-container-{size}`    | xs 320px · sm 576 · base 768 · lg 992 · xl 1200 (max widths)                                                                                                                                       |
+| `--ms-breakpoint-{name}`   | sm 36rem · md 48rem · lg 62rem · xl 75rem. **Read-only**: media queries are compiled in, so overriding these changes nothing; move them with [`buildStylesheet()`](../02-theming/custom-builds.md) |
+| `--ms-grid-columns-number` | 12                                                                                                                                                                                                 |
+| `--ms-container-gutter`    | side padding of `.ms-container`: 16px, 24px from `md`, 32px from `lg`                                                                                                                              |
 
 ## Component tokens (Tier 3): global
 
