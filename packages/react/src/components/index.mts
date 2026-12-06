@@ -40,7 +40,7 @@ export type {
   SegmentedControlProps,
 } from './stateless/SegmentedControl/index.mjs';
 
-// ========== Stateful: they keep their own UI state (open, selected, loaded) ==========
+// ========== Stateful: they keep their own UI state (open, selected, loaded, copied) ==========
 
 export { Accordion } from './stateful/Accordion/index.mjs';
 export type {
@@ -53,6 +53,8 @@ export { Animate } from './stateful/Animate/index.mjs';
 export type { AnimateProps } from './stateful/Animate/index.mjs';
 export { Avatar, avatarInitials } from './stateful/Avatar/index.mjs';
 export type { AvatarProps } from './stateful/Avatar/index.mjs';
+export { CopyButton } from './stateful/CopyButton/index.mjs';
+export type { CopyButtonProps } from './stateful/CopyButton/index.mjs';
 export { Dialog, Drawer, useDialog } from './stateful/Dialog/index.mjs';
 export type {
   DialogPartProps,

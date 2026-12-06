@@ -7,6 +7,7 @@ import { expect, it } from 'vitest';
 import { Accordion } from '../components/stateful/Accordion/index.mjs';
 import { Animate } from '../components/stateful/Animate/index.mjs';
 import { Avatar } from '../components/stateful/Avatar/index.mjs';
+import { CopyButton } from '../components/stateful/CopyButton/index.mjs';
 import { Dialog } from '../components/stateful/Dialog/index.mjs';
 import { Menu } from '../components/stateful/Menu/index.mjs';
 import { Popover } from '../components/stateful/Popover/index.mjs';
@@ -117,6 +118,7 @@ function DeleteProject({ onDelete }: { onDelete: () => void }) {
 }
 
 const CopyIcon = () => <svg aria-hidden="true" />;
+const secretKey = 'ms_sk_example';
 const rename = () => undefined;
 const remove = () => undefined;
 const unarchive = () => undefined;
@@ -312,8 +314,17 @@ it('the overlay, disclosure and feedback examples compile and render', () => {
   const markup = renderToStaticMarkup(
     <MainSetProvider>
       <Overlays />
+      <CopyButton cpyText={secretKey} cpyLabel="Copy key" />
+      <CopyButton
+        cpyText={secretKey}
+        cpyLabel="Copy key"
+        btnIsIcon
+        btnSize="sm"
+      />
     </MainSetProvider>,
   );
+
+  expect(markup).toContain('aria-label="Copy key"');
 
   expect(markup).toContain('aria-haspopup="menu"');
   expect(markup).toContain('role="tablist"');

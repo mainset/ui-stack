@@ -9,6 +9,11 @@
 export { useActiveSectionId } from './useActiveSectionId.mjs';
 export type { UseActiveSectionIdOptions } from './useActiveSectionId.mjs';
 export { useCallbackDebounce } from './useCallbackDebounce.mjs';
+export { useCopyToClipboard } from './useCopyToClipboard.mjs';
+export type {
+  CopyStatus,
+  UseCopyToClipboardOptions,
+} from './useCopyToClipboard.mjs';
 export {
   COLOR_SCHEME__STORAGE_KEY,
   colorSchemeScript,
