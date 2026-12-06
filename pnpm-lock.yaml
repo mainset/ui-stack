@@ -184,6 +184,10 @@ importers:
         version: 19.3.1(react@19.3.1)
 
   packages/ui-core:
+    dependencies:
+      sass:
+        specifier: ^1.80.0
+        version: 1.108.2
     devDependencies:
       '@mainset/builder-rslib':
         specifier: ^0.3.3
@@ -197,12 +201,18 @@ importers:
       '@mainset/toolkit-js':
         specifier: ^0.2.1
         version: 0.2.1(@mainset/dev-stack-fe@0.2.5(@commitlint/cli@21.2.4(conventional-commits-parser@7.1.4)(typescript@5.9.3))(cross-env@10.1.0)(eslint@10.15.0(jiti@2.7.0))(husky@9.1.7)(lint-staged@17.6.1)(postcss@8.5.33)(prettier@3.10.1)(stylelint@17.16.0(typescript@5.9.3)))
+      '@types/node':
+        specifier: ^24.0.0
+        version: 24.19.2
       browserslist:
         specifier: ^4.29.5
         version: 4.29.5
       lightningcss:
         specifier: ^1.33.0
         version: 1.33.0
+      sass-embedded:
+        specifier: ^1.108.2
+        version: 1.108.2
 
 packages:
 

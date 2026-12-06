@@ -1,10 +1,11 @@
-// Framework-agnostic bundle of every mainset ui-core stylesheet.
-// Use it when there is no JS bundler resolving per-element CSS imports
-// (plain HTML, server templates, Vue/Svelte/etc.), e.g.:
-//   <link rel="stylesheet" href="@mainset/ui-core/styles/index.min.css" />
+// The stylesheet of mainset ui-core: typefaces, foundation and every element. Load it ONCE per
+// page (the element modules import no CSS), before the app's own CSS:
+//   import '@mainset/ui-core/styles/index.css';           // with a bundler, at the app root
+//   <link rel="stylesheet" href="…/styles/index.min.css" />  // without one
 // (`index.min.css` is this file minified, written after the build by `scripts/minify-css.mjs`).
 // The reset is opt-in and shipped separately: `@mainset/ui-core/styles/reset.css`.
-// The typefaces are bundled here, and shipped separately for bundlers: `styles/fonts.css`.
+// Custom breakpoints or tones: `buildStylesheet()` from `@mainset/ui-core/build` compiles this
+// file with them (without the typefaces, which then come from `styles/fonts.css`).
 // Each component is its normalize layer (`*-normalize`, mechanics) followed by its theme layer
 // (the mainset look); `normalize.scss` bundles the normalize layers alone.
 @use './fonts';

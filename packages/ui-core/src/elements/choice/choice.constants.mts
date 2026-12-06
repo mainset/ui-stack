@@ -1,12 +1,6 @@
-// NOTE: CSS is attached to the module that defines the class-name config (always consumed),
-// so bundlers keep it when tree-shaking re-exports through the side-effect-free `index.mjs`.
-// Foundation (tokens + base styles) goes first; bundlers dedupe it across elements.
-import '../../styles/foundation.scss';
 import type { ClassNameFromPropConfig } from '../../utils/index.mjs';
 // NOTE: choices share the input tokens (`--ms-input-background`, …)
 import '../input/input.constants.mjs';
-import './choice-normalize.scss';
-import './choice.scss';
 
 // Checked colors follow the current tone (`--ms-tone-solid` / `--ms-tone-on-solid`)
 

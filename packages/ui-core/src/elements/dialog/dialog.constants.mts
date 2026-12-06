@@ -1,12 +1,6 @@
-// NOTE: CSS is attached to the module that defines the class-name config (always consumed),
-// so bundlers keep it when tree-shaking re-exports through the side-effect-free `index.mjs`.
-// Foundation (tokens + base styles) goes first; bundlers dedupe it across elements.
-import '../../styles/foundation.scss';
 import type { ClassNameFromPropConfig } from '../../utils/index.mjs';
 // NOTE: a dialog is always placed by an `.ms-overlay` positioner
 import '../overlay/overlay.constants.mjs';
-import './dialog-normalize.scss';
-import './dialog.scss';
 
 /**
  * The panel of a dialog or a drawer: `__header` (`__title` + a close `ms-button--icon`),

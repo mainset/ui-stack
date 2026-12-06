@@ -129,10 +129,10 @@ writeFileSync(
 
 ## What you can change at runtime
 
-| Token family                                         | Runtime-safe? | How                                                                                                   |
-| ---------------------------------------------------- | ------------- | ----------------------------------------------------------------------------------------------------- |
-| tones (`--ms-color-{tone}-*`)                        | ✅            | `tones` in `createTheme()`; all roles are derived                                                     |
-| neutrals (`--ms-color-bg-*`, `--ms-color-text-*`, …) | ✅            | `light` / `dark` in `createTheme()`                                                                   |
-| radius, fonts, control sizes, motion                 | ✅            | `light` / `dark` (set both), or `document.documentElement.style.setProperty()` (scheme-independent)   |
-| breakpoints (`--ms-breakpoint-*`)                    | ❌            | media queries are compiled in; the variables are read-only info for JS                                |
-| a brand-new tone name                                | ❌            | tone classes are generated at build time, see [Changing the built-in tokens](./maintaining-tokens.md) |
+| Token family                                         | Runtime-safe? | How                                                                                                    |
+| ---------------------------------------------------- | ------------- | ------------------------------------------------------------------------------------------------------ |
+| tones (`--ms-color-{tone}-*`)                        | ✅            | `tones` in `createTheme()`; all roles are derived                                                      |
+| neutrals (`--ms-color-bg-*`, `--ms-color-text-*`, …) | ✅            | `light` / `dark` in `createTheme()`                                                                    |
+| radius, fonts, control sizes, motion                 | ✅            | `light` / `dark` (set both), or `document.documentElement.style.setProperty()` (scheme-independent)    |
+| breakpoints (`--ms-breakpoint-*`)                    | ❌            | media queries are compiled in: move them at build time, with [`buildStylesheet()`](./custom-builds.md) |
+| a brand-new tone name                                | ❌            | tone classes are generated: add one at build time, with [`buildStylesheet()`](./custom-builds.md)      |

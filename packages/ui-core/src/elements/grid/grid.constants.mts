@@ -1,9 +1,4 @@
-// NOTE: CSS is attached to the module that defines the class-name config (always consumed),
-// so bundlers keep it when tree-shaking re-exports through the side-effect-free `index.mjs`.
-// Foundation (tokens + base styles) goes first; bundlers dedupe it across elements.
-import '../../styles/foundation.scss';
 import type { ClassNameFromPropConfig } from '../../utils/index.mjs';
-import './grid.scss';
 
 // 1–12, the CSS grid track counts of a 12-column layout
 const GRID_COLUMN__OPTIONS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const;

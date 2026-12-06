@@ -6,10 +6,21 @@ any other framework (or plain HTML) can use the same classes.
 
 ## Usage
 
-**With a JS bundler** (React adapter, Vite, rspack, webpack…) — nothing to configure:
-every element module imports its own CSS (plus the shared foundation), so the bundle
-contains only the CSS of the elements in use. Import the [typefaces](#typefaces) once, at the
-app root.
+ui-core's CSS is **one stylesheet, loaded once per page**; the element modules and recipes import
+no CSS. Its rules have no specificity (`:where()`), so the order against your own CSS only
+matters for the utility classes: load it first.
+
+**With a JS bundler** (React adapter, Vite, rspack, webpack…), at the app root:
+
+```ts
+import '@mainset/ui-core/styles/index.css';
+
+// typefaces + foundation + every element
+```
+
+In a micro-frontend graph (Module Federation), the **shell** imports it; a remote imports it only
+in the entry it runs on its own (its dev page), never in the modules it exposes, so the page
+loads it once.
 
 **Without a bundler** (plain HTML, server templates, Vue/Svelte/…):
 
@@ -36,16 +47,18 @@ buttonRecipe({ srfVariant: 'outlined', srfTheme: 'error', ctlSize: 'sm' });
 //    ms-control ms-control--size-sm ms-button ms-tone-error"
 ```
 
-| Entry                                       | Contents                                                                                                             |
-| ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| `@mainset/ui-core`                          | class-name configs, recipes, types, utils                                                                            |
-| `@mainset/ui-core/styles/index.css`         | typefaces + foundation + every element                                                                               |
-| `@mainset/ui-core/styles/index.min.css`     | the same, minified (for use without a bundler)                                                                       |
-| `@mainset/ui-core/styles/normalize.min.css` | headless: every component's normalize layer, no mainset look ([layers](./docs/elements.md#two-layers-per-component)) |
-| `@mainset/ui-core/styles/foundation.css`    | all design tokens + base styles + tone classes                                                                       |
-| `@mainset/ui-core/styles/reset.css`         | opt-in modern reset (`normalize.css` is an alias)                                                                    |
-| `@mainset/ui-core/styles/fonts.css`         | the mainset typefaces, `@font-face` only ([typefaces](#typefaces))                                                   |
-| `@mainset/ui-core/scss/mixins`              | `media-up()`, `responsive-variants`, helpers                                                                         |
+| Entry                                       | Contents                                                                                                                  |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `@mainset/ui-core`                          | class-name configs, recipes, types, utils (no CSS)                                                                        |
+| `@mainset/ui-core/theme`                    | `createTheme()`, `applyTheme()`: brand colors at runtime ([live theming](./docs/live-theming.md))                         |
+| `@mainset/ui-core/build`                    | Node only: `buildStylesheet()`, the stylesheet with your breakpoints and tones ([custom builds](./docs/custom-builds.md)) |
+| `@mainset/ui-core/styles/index.css`         | typefaces + foundation + every element                                                                                    |
+| `@mainset/ui-core/styles/index.min.css`     | the same, minified (for use without a bundler)                                                                            |
+| `@mainset/ui-core/styles/normalize.min.css` | headless: every component's normalize layer, no mainset look ([layers](./docs/elements.md#two-layers-per-component))      |
+| `@mainset/ui-core/styles/foundation.css`    | all design tokens + base styles + tone classes                                                                            |
+| `@mainset/ui-core/styles/reset.css`         | opt-in modern reset (`normalize.css` is an alias)                                                                         |
+| `@mainset/ui-core/styles/fonts.css`         | the mainset typefaces, `@font-face` only ([typefaces](#typefaces))                                                        |
+| `@mainset/ui-core/scss/mixins`              | `media-up()`, `responsive-variants`, helpers                                                                              |
 
 ### Typefaces
 
@@ -59,8 +72,10 @@ default; the files load from one stylesheet, **imported once per page**:
 import '@mainset/ui-core/styles/fonts.css';
 ```
 
-It isn't part of the per-element CSS on purpose: every bundle importing it emits its own copy of
-the files, so remotes of one shell would each download the same fonts. Fonts are split by script
+`index.css` and `index.min.css` include it; import it yourself with a
+[custom build](./docs/custom-builds.md) or `foundation.css`, which don't. Only the shell imports
+it: every bundle importing it emits its own copy of the files, so remotes of one shell would
+each download the same fonts. Fonts are split by script
 (`unicode-range`): a page fetches only the files its text uses. Until a file lands, a local
 font resized to its metrics stands in (`Onest Fallback`: Arial; `JetBrains Mono Fallback`: Courier
 New), so text doesn't shift when the web font swaps in. Without the stylesheet, the system fonts
@@ -154,6 +169,10 @@ Separate concepts, separate vocabularies:
 | ------------------------- | ---------- | ---------- | ------------ | ---------- | ----------- |
 | **Container** (max-width) | `xs` 320px | `sm` 576px | `base` 768px | `lg` 992px | `xl` 1200px |
 
+Media queries can't read custom properties, so the breakpoint widths are compiled into the
+stylesheet: overriding `--ms-breakpoint-*` changes nothing. To move them, build the stylesheet
+with your own widths: [custom builds](./docs/custom-builds.md).
+
 ### Tones × variants
 
 Tones: `primary secondary tertiary error info success warning base muted inverse transparent`.
@@ -194,6 +213,9 @@ applyTheme({ tones: { primary: '#0f766e' } }); // browser: writes <style id="ms-
   <!-- nesting is supported -->
 </html>
 ```
+
+What the browser can't change at runtime (breakpoints, new tones) is set at build time with
+`buildStylesheet()` from `@mainset/ui-core/build`: [custom builds](./docs/custom-builds.md).
 
 ### Overriding tokens
 

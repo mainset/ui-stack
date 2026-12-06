@@ -17,9 +17,8 @@
   "files": [
     "dist",
     "docs",
-    "src/styles/_generated.scss",
-    "src/styles/_mixins.scss",
-    "src/styles/_variables.scss"
+    "src/styles/**/*.scss",
+    "src/elements/**/*.scss"
   ],
   "exports": {
     ".": {
@@ -30,6 +29,10 @@
       "types": "./dist/types/src/theme/index.d.mts",
       "import": "./dist/esm/theme/index.mjs"
     },
+    "./build": {
+      "types": "./dist/types/src/build/index.d.mts",
+      "import": "./dist/esm/build/index.mjs"
+    },
     "./styles/index.css": "./dist/esm/styles/index.css",
     "./styles/index.min.css": "./dist/esm/styles/index.min.css",
     "./styles/normalize.css": "./dist/esm/styles/normalize.css",
@@ -39,13 +42,35 @@
     "./styles/reset.css": "./dist/esm/styles/reset.css",
     "./scss/mixins": "./src/styles/_mixins.scss"
   },
+  "peerDependencies": {
+    "browserslist": "^4.24.0",
+    "lightningcss": "^1.29.0",
+    "sass": "^1.80.0",
+    "sass-embedded": "^1.80.0"
+  },
+  "peerDependenciesMeta": {
+    "browserslist": {
+      "optional": true
+    },
+    "lightningcss": {
+      "optional": true
+    },
+    "sass": {
+      "optional": true
+    },
+    "sass-embedded": {
+      "optional": true
+    }
+  },
   "devDependencies": {
     "@mainset/builder-rslib": "^0.3.3",
     "@mainset/cli": "^0.7.7",
     "@mainset/dev-stack-fe": "^0.2.5",
     "@mainset/toolkit-js": "^0.2.1",
+    "@types/node": "^24.0.0",
     "browserslist": "^4.29.5",
-    "lightningcss": "^1.33.0"
+    "lightningcss": "^1.33.0",
+    "sass-embedded": "^1.108.2"
   },
   "scripts": {
     "codegen": "node --import ./scripts/ts-hooks.register.mjs ./scripts/codegen.mts",

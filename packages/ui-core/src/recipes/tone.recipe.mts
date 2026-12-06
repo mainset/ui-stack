@@ -1,5 +1,4 @@
 import type { ElementColor } from '../elements/elements.types.mjs';
-import '../styles/foundation.scss';
 
 /**
  * `.ms-tone-{tone}` re-points the inherited `--ms-tone-*` contract for an element and its subtree.

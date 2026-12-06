@@ -1,10 +1,4 @@
-// NOTE: CSS is attached to the module that defines the class-name config (always consumed),
-// so bundlers keep it when tree-shaking re-exports through the side-effect-free `index.mjs`.
-// Foundation (tokens + base styles) goes first; bundlers dedupe it across elements.
-import '../../styles/foundation.scss';
 import type { ClassNameFromPropConfig } from '../../utils/index.mjs';
-import './heading-normalize.scss';
-import './heading.scss';
 
 /**
  * `ms-heading` on an `h1`–`h6`: the tag sets the default size of its level, `txtSize` overrides

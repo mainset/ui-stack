@@ -1,14 +1,8 @@
-// NOTE: CSS is attached to the module that defines the class-name config (always consumed),
-// so bundlers keep it when tree-shaking re-exports through the side-effect-free `index.mjs`.
-// Foundation (tokens + base styles) goes first; bundlers dedupe it across elements.
-import '../../styles/foundation.scss';
 import type { ClassNameFromPropConfig } from '../../utils/index.mjs';
 // NOTE: pages are buttons; their CSS goes first, so the page sizing below wins
 import '../button/button.constants.mjs';
 import '../control/control.constants.mjs';
 import { SIZE_PLAIN__ELEMENT_OPTIONS } from '../elements.constants.mjs';
-import './pagination-normalize.scss';
-import './pagination.scss';
 
 /**
  * `nav.ms-pagination` > `ul.__list` > `li`s holding `ms-button.__page`s (the current one with

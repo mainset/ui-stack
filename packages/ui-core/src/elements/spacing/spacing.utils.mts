@@ -1,6 +1,3 @@
-// NOTE: CSS is imported directly (not via `./spacing.constants.mjs`): a side-effect-free JS module
-// whose exports are unused gets dropped by bundlers together with its CSS imports.
-import '../../styles/foundation.scss';
 import { cnx } from '../../utils/index.mjs';
 import type { ResponsiveStyle } from '../../utils/responsive.mjs';
 import {
@@ -12,7 +9,6 @@ import {
   warnDroppedResponsiveStyle,
 } from '../../utils/responsive.mjs';
 import { SPACING__CLASS_NAME_CONFIG } from './spacing.constants.mjs';
-import './spacing.scss';
 import type { SpacingSize, SpacingStyleProps } from './spacing.types.mjs';
 
 type SpacingPropName = 'spcType' | 'spcScale' | 'spcSize' | 'spcSizes';

@@ -1,10 +1,4 @@
-// NOTE: CSS is attached to the module that defines the class-name config (always consumed),
-// so bundlers keep it when tree-shaking re-exports through the side-effect-free `index.mjs`.
-// Foundation (tokens + base styles) goes first; bundlers dedupe it across elements.
-import '../../styles/foundation.scss';
 import type { ClassNameFromPropConfig } from '../../utils/index.mjs';
-import './skeleton-normalize.scss';
-import './skeleton.scss';
 
 /**
  * A placeholder while content loads: a `text` line, a `rect` or a `circle`. With children, it

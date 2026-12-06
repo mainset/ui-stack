@@ -315,7 +315,7 @@ broken over lines; one element per key of a combination
   <p>Add the package, then <a href="/docs/usage">import the styles</a>.</p>
   <ul>
     <li>Plain HTML: <code>styles/index.css</code></li>
-    <li>A bundler: nothing to configure</li>
+    <li>A bundler: <code>import '@mainset/ui-core/styles/index.css'</code></li>
   </ul>
 </article>
 ```
