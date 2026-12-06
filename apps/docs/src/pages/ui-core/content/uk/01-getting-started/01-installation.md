@@ -13,13 +13,19 @@ CSS ui-core — це **одна таблиця стилів, яку завант
 елементів і рецепти CSS не імпортують. Її правила не мають специфічності (`:where()`), тож
 порядок відносно вашого CSS важить лише для утилітарних класів: завантажуйте її першою.
 
-**Зі збирачем JS** (адаптер React, Vite, rspack, webpack…), у корені застосунку:
+**Зі збирачем JS** (адаптер React, Vite, rspack, webpack…), з таблиці стилів, яку застосунок
+завантажує першою:
 
-```ts
-import '@mainset/ui-core/styles/index.css';
-
-// typefaces + foundation + every element
+```css
+/* e.g. src/styles/global.css */
+@import '@mainset/ui-core/styles/reset.css'; /* optional; before the stylesheet */
+@import '@mainset/ui-core/styles/index.css'; /* typefaces + foundation + every element */
 ```
+
+Імпортуйте їх із CSS, а не двома імпортами в JS: форматувальник, що сортує імпорти, поставить
+`index.css` перед `reset.css`, а reset, завантажений після компонентів, скасує їхні стилі (жоден
+із них не має специфічності). Без reset досить одного імпорту в JS у корені застосунку:
+`import '@mainset/ui-core/styles/index.css';`.
 
 У графі мікрофронтендів (Module Federation) її імпортує **shell**; віддалений модуль імпортує її
 лише в точці входу, з якою запускається сам (своя dev-сторінка), і ніколи в модулях, які

@@ -10,13 +10,19 @@ ui-core's CSS is **one stylesheet, loaded once per page**; the element modules a
 no CSS. Its rules have no specificity (`:where()`), so the order against your own CSS only
 matters for the utility classes: load it first.
 
-**With a JS bundler** (React adapter, Vite, rspack, webpack…), at the app root:
+**With a JS bundler** (React adapter, Vite, rspack, webpack…), from a stylesheet the app loads
+first:
 
-```ts
-import '@mainset/ui-core/styles/index.css';
-
-// typefaces + foundation + every element
+```css
+/* e.g. src/styles/global.css */
+@import '@mainset/ui-core/styles/reset.css'; /* optional; before the stylesheet */
+@import '@mainset/ui-core/styles/index.css'; /* typefaces + foundation + every element */
 ```
+
+Import them from CSS, not as two JS imports: a formatter that sorts imports puts `index.css`
+before `reset.css`, and a reset loaded after the components undoes them (neither has
+specificity). Without the reset, one JS import at the app root is enough:
+`import '@mainset/ui-core/styles/index.css';`.
 
 In a micro-frontend graph (Module Federation), the **shell** imports it; a remote imports it only
 in the entry it runs on its own (its dev page), never in the modules it exposes, so the page

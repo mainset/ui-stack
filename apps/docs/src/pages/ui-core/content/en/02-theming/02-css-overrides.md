@@ -6,16 +6,13 @@ static HTML. Read the [overview](../02-theming/overview.md) first for the model.
 ## Setup
 
 ui-core's CSS is one stylesheet, loaded once per page; components and recipes import no CSS.
-**With a bundler**, at the app root (in a micro-frontend graph, the shell):
+**With a bundler**, from a stylesheet the app loads first (in a micro-frontend graph, the
+shell's), so the order holds even where a formatter sorts JS imports:
 
-```ts
-// optional, first
-import '@mainset/ui-core/styles/index.css';
-import '@mainset/ui-core/styles/reset.css';
-
-import './app-theme.css';
-
-// your overrides
+```css
+@import '@mainset/ui-core/styles/reset.css'; /* optional, first */
+@import '@mainset/ui-core/styles/index.css';
+@import './app-theme.css'; /* your overrides */
 ```
 
 **Without a bundler:**

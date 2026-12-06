@@ -59,12 +59,11 @@ await writeFile(
 Then load it where you would load `index.css`, once per page, with the typefaces beside it (the
 output has none, because their files only resolve next to ui-core's own):
 
-```ts
-import '@mainset/ui-core/styles/fonts.css';
-
-import './styles/ui-core.css';
-
-// instead of '@mainset/ui-core/styles/index.css'
+```css
+/* src/styles/global.css: where `@mainset/ui-core/styles/index.css` would be */
+@import '@mainset/ui-core/styles/reset.css'; /* optional, first */
+@import '@mainset/ui-core/styles/fonts.css'; /* the typefaces */
+@import './ui-core.css'; /* the custom build */
 ```
 
 Commit the output, or generate it in CI: it changes only when your options or ui-core change.
