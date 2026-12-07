@@ -1,6 +1,6 @@
 {
   "name": "@mainset/docs-kit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Documentation sites from a fixed folder structure of localized markdown pages, built on the mainset UI.",
   "repository": "https://github.com/mainset/ui-stack/tree/main/packages/docs-kit",
   "author": "Yevhen Uzhva <yevhen.uzhva@gmail.com>",

@@ -1,6 +1,6 @@
 {
   "name": "@mainset/react",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Set of UI React elements, components, hooks, etc for creating user interfaces, based on the mainset design system.",
   "repository": {
     "type": "git",
