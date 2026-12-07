@@ -48,8 +48,8 @@
     "@mainset/ui-core": "workspace:^"
   },
   "devDependencies": {
-    "@mainset/builder-rslib": "^0.3.3",
-    "@mainset/cli": "^0.7.7",
+    "@mainset/builder-rslib": "^0.3.4",
+    "@mainset/cli": "^0.7.8",
     "@mainset/dev-stack-fe": "^0.2.5",
     "@mainset/toolkit-js": "^0.2.1",
     "@types/react": "^19.3.0",

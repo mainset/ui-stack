@@ -11,6 +11,9 @@ import provideServerReactApp from './app.server.js';
 const APP_ROOT__PLACEHOLDER = `<div id="${APP_ROOT__ID}"></div>`;
 
 const ssrServerConfig: SSRConfigParams = {
+  // NOTE: PORT lets the docs run beside other apps on :3000 (e.g. the website's
+  // site shell, see the dockerizer repository's mainset/).
+  listenPort: Number(process.env.PORT) || 3000,
   serveStatics: [
     {
       rootPath: path.join(runtimePathById.dist, 'public'),

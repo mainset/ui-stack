@@ -48,9 +48,9 @@
     "unified": "^11.0.5"
   },
   "devDependencies": {
-    "@mainset/builder-rslib": "^0.3.3",
+    "@mainset/builder-rslib": "^0.3.4",
     "@mainset/bundler-webpack": "^0.5.2",
-    "@mainset/cli": "^0.7.7",
+    "@mainset/cli": "^0.7.8",
     "@mainset/dev-stack-fe": "^0.2.5",
     "@mainset/react": "workspace:^",
     "@mainset/ui-core": "workspace:^",
@@ -65,7 +65,7 @@
   },
   "peerDependencies": {
     "@mainset/bundler-webpack": ">=0.5.2",
-    "@mainset/cli": ">=0.7.7",
+    "@mainset/cli": ">=0.7.8",
     "@mainset/react": "workspace:^",
     "@mainset/ui-core": "workspace:^",
     "react": ">=19.2.0 <20.0.0",
