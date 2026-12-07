@@ -1,4 +1,6 @@
-import { readFileSync } from 'node:fs';
+import browserslist from 'browserslist';
+import { browserslistToTargets, transform } from 'lightningcss';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 
@@ -9,6 +11,30 @@ import { createGeneratedSass } from '../generated-sass.mjs';
 
 // NOTE: every build compiles all of ui-core's Sass (~0.5 s), so each one is shared by its tests
 const TIMEOUT = 30_000;
+
+const SHIPPED_INDEX_CSS = path.join(
+  import.meta.dirname,
+  '../../../dist/esm/styles/index.css',
+);
+
+/**
+ * {css} in one spelling, to compare two stylesheets by their rules alone: minified, without
+ * whitespace (lightningcss keeps a value with a `var()` as written, so `calc(a * b)` stays spaced
+ * on one side) and with `transparent` as `#0000` (the shipped build's spelling, same reason)
+ */
+const comparableCss = (css: string) =>
+  new TextDecoder()
+    .decode(
+      transform({
+        filename: 'comparable.css',
+        code: new TextEncoder().encode(css),
+        minify: true,
+        targets: browserslistToTargets(browserslist(UI_CORE_BROWSERSLIST)),
+      }).code,
+    )
+    // NOTE: before the whitespace goes, which would glue the word to its neighbour
+    .replace(/\btransparent\b/g, '#0000')
+    .replace(/\s+/g, '');
 
 /** The declarations of the first rule whose selector is exactly {selector} */
 const ruleBody = (css: string, selector: string) =>
@@ -107,6 +133,20 @@ describe('buildStylesheet()', () => {
       expect(normalize).not.toContain(':where(.ms-surface--variant-solid)');
     },
     TIMEOUT,
+  );
+
+  // NOTE: the shipped stylesheet is a build output: CI builds before it tests, locally this needs
+  // `pnpm run build` first and is skipped without it
+  it.skipIf(!existsSync(SHIPPED_INDEX_CSS))(
+    'is the shipped styles/index.css without the typefaces, by default',
+    () => {
+      const shipped = readFileSync(SHIPPED_INDEX_CSS, 'utf8').replace(
+        /@font-face\s*\{[^}]*\}\s*/g,
+        '',
+      );
+
+      expect(comparableCss(defaults)).toBe(comparableCss(shipped));
+    },
   );
 
   it('rejects an unknown bundle', async () => {
