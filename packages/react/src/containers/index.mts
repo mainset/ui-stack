@@ -17,6 +17,8 @@ export { Animate } from './Animate/index.mjs';
 export type { AnimateProps } from './Animate/index.mjs';
 export { Avatar, avatarInitials } from './Avatar/index.mjs';
 export type { AvatarProps } from './Avatar/index.mjs';
+export { CopyButton } from './CopyButton/index.mjs';
+export type { CopyButtonProps } from './CopyButton/index.mjs';
 export { Dialog, Drawer, useDialog } from './Dialog/index.mjs';
 export type {
   DialogPartProps,

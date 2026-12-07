@@ -463,6 +463,22 @@ Escape hides it (WCAG 1.4.13). It's the trigger's description (`aria-describedby
 button still needs its `aria-label`. Props: `tipPlacement` (default `top`), `tipAlign`,
 `tipDelay`, `tipIsDisabled`. Disabled buttons fire no pointer events: wrap them in a `span`.
 
+### Copy button
+
+```tsx
+<CopyButton cpyText={secretKey} cpyLabel="Copy key" />
+<CopyButton cpyText={secretKey} cpyLabel="Copy key" btnIsIcon btnSize="sm" />
+```
+
+Copies `cpyText` with the Clipboard API, then reads "Copied" for two seconds — on the button
+and to screen readers (a polite `status` next to it). When the browser refuses (no secure
+context, no permission) it reads "Copy failed" instead; it never throws. Props: `cpyText`,
+`cpyLabel` ("Copy"), `cpyCopiedLabel` ("Copied"), `cpyFailedLabel` ("Copy failed"),
+`cpyOnCopy(isCopied)`, and the `Button` props; with `btnIsIcon` the label becomes its
+`aria-label`. The logic alone is `useCopyToClipboard()` (`hooks`):
+`const { copy, status } = useCopyToClipboard({ resetAfterMs })` — `copy(text)` resolves to
+whether it worked, `status` is `idle` · `copied` · `failed`.
+
 ### Menu
 
 ```tsx
