@@ -54,3 +54,7 @@ declare module '@docs-app/public-path' {
   const publicPath: string;
   export default publicPath;
 }
+
+declare module '@docs-app/global-styles' {
+  // `src/styles/global.{css,scss}`: imported for its CSS alone
+}

@@ -4,15 +4,14 @@ import NotFound from '@docs-app/not-found';
 import Providers from '@docs-app/providers';
 import routes from '@docs-app/routes';
 import translations from '@docs-app/translations';
-// NOTE: every ui-core element's classes, for the live `html preview` examples of the pages
-// (the docs chrome itself only brings the CSS of the elements it renders)
-import '@mainset/ui-core/styles/index.css';
 
 import {
   createDocsAppI18n,
   createDocsAppRoutes,
   createDocsAppSite,
 } from '../../index.mjs';
+// NOTE: last, after every module that brings CSS (see `app.styles`)
+import './app.styles.js';
 
 // The project's files, put together: the site (config, sections, translations) and its routes
 // in every locale (`/…` for the default one, `/uk/…` for the others)
