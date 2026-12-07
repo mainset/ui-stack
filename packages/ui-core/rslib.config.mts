@@ -23,9 +23,12 @@ const webPackageRslibConfig = generateWebPackageRslibConfig({
       // so compiling them standalone would only ship orphan CSS files
       // NOTE: tests (`__tests__/`) run from source (vitest), they don't ship
       // NOTE: font files ship as the assets `fonts.scss` points at, not as modules of their own
+      // NOTE: an element's stylesheets are inlined by `styles/index.scss` and `normalize.scss`,
+      // and no module imports them: compiled standalone they'd be orphan CSS files too
       index: [
         srcGlob('/**/*'),
         `!${srcGlob('/**/_*.scss')}`,
+        `!${srcGlob('/elements/**/*.scss')}`,
         `!${srcGlob('/**/__tests__/**')}`,
         `!${srcGlob('/styles/fonts/*')}`,
       ],
