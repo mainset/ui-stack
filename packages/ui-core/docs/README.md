@@ -12,6 +12,7 @@ theme here is themed in React too**.
 | [Theming with CSS](./css-overrides.md)                  | re-brand, add a dark-mode tweak, re-color a section, in any framework or plain HTML     |
 | [Elements and recipes](./elements.md)                   | the classes of every element (layout, typography, forms, feedback) and what to override |
 | [Live theming (`createTheme`)](./live-theming.md)       | derive a full theme from one brand color, at runtime, on the server or in a build       |
+| [Custom builds (`buildStylesheet`)](./custom-builds.md) | move the breakpoints, add a tone, bake brand colors in; what can change where; limits   |
 | [Token reference](./tokens.md)                          | look up every `--ms-*` custom property                                                  |
 | [Changing the built-in tokens](./maintaining-tokens.md) | maintainers: add a palette color or tone, or change the defaults in this package        |
 

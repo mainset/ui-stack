@@ -8,10 +8,27 @@ pnpm add @mainset/ui-core
 
 ## Usage
 
-**With a JS bundler** (React adapter, Vite, rspack, webpack…) — nothing to configure:
-every element module imports its own CSS (plus the shared foundation), so the bundle
-contains only the CSS of the elements in use. Import the [typefaces](#typefaces) once, at the
-app root.
+ui-core's CSS is **one stylesheet, loaded once per page**; the element modules and recipes import
+no CSS. Its rules have no specificity (`:where()`), so the order against your own CSS only
+matters for the utility classes: load it first.
+
+**With a JS bundler** (React adapter, Vite, rspack, webpack…), from a stylesheet the app loads
+first:
+
+```css
+/* e.g. src/styles/global.css */
+@import '@mainset/ui-core/styles/reset.css'; /* optional; before the stylesheet */
+@import '@mainset/ui-core/styles/index.css'; /* typefaces + foundation + every element */
+```
+
+Import them from CSS, not as two JS imports: a formatter that sorts imports puts `index.css`
+before `reset.css`, and a reset loaded after the components undoes them (neither has
+specificity). Without the reset, one JS import at the app root is enough:
+`import '@mainset/ui-core/styles/index.css';`.
+
+In a micro-frontend graph (Module Federation), the **shell** imports it; a remote imports it only
+in the entry it runs on its own (its dev page), never in the modules it exposes, so the page
+loads it once.
 
 **Without a bundler** (plain HTML, server templates, Vue/Svelte/…):
 
@@ -40,7 +57,9 @@ buttonRecipe({ srfVariant: 'outlined', srfTheme: 'error', ctlSize: 'sm' });
 
 | Entry                                       | Contents                                                                                                                                        |
 | ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| `@mainset/ui-core`                          | class-name configs, recipes, types, utils                                                                                                       |
+| `@mainset/ui-core`                          | class-name configs, recipes, types, utils (no CSS)                                                                                              |
+| `@mainset/ui-core/theme`                    | `createTheme()`, `applyTheme()`: brand colors at runtime ([live theming](../02-theming/live-theming.md))                                        |
+| `@mainset/ui-core/build`                    | Node only: `buildStylesheet()`, the stylesheet with your breakpoints and tones ([custom builds](../02-theming/custom-builds.md))                |
 | `@mainset/ui-core/styles/index.css`         | typefaces + foundation + every element                                                                                                          |
 | `@mainset/ui-core/styles/index.min.css`     | the same, minified (for use without a bundler)                                                                                                  |
 | `@mainset/ui-core/styles/normalize.min.css` | headless: every component's normalize layer, no mainset look ([layers](../01-getting-started/layers-and-direction.md#two-layers-per-component)) |
@@ -61,8 +80,10 @@ default; the files load from one stylesheet, **imported once per page**:
 import '@mainset/ui-core/styles/fonts.css';
 ```
 
-It isn't part of the per-element CSS on purpose: every bundle importing it emits its own copy of
-the files, so remotes of one shell would each download the same fonts. Fonts are split by script
+`index.css` and `index.min.css` include it; import it yourself with a
+[custom build](../02-theming/custom-builds.md) or `foundation.css`, which don't. Only the shell
+imports it: every bundle importing it emits its own copy of the files, so remotes of one shell
+would each download the same fonts. Fonts are split by script
 (`unicode-range`): a page fetches only the files its text uses. Until a file lands, a local
 font resized to its metrics stands in (`Onest Fallback`: Arial; `JetBrains Mono Fallback`: Courier
 New), so text doesn't shift when the web font swaps in. Without the stylesheet, the system fonts

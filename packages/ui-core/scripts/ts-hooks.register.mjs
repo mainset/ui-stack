@@ -1,6 +1,5 @@
 // Lets Node (>= 22.18 / 23.6, native type stripping) execute the ui-core TS sources directly:
-// - source imports use the emitted `.mjs` specifier, resolve them to the `.mts` file instead
-// - style imports (`import './x.scss'`) are bundler-only side effects, load them as empty modules
+// source imports use the emitted `.mjs` specifier, resolve them to the `.mts` file instead.
 import { registerHooks } from 'node:module';
 
 registerHooks({
@@ -14,12 +13,5 @@ registerHooks({
 
       throw error;
     }
-  },
-  load(url, context, nextLoad) {
-    if (/\.s?css$/.test(url)) {
-      return { format: 'module', source: '', shortCircuit: true };
-    }
-
-    return nextLoad(url, context);
   },
 });

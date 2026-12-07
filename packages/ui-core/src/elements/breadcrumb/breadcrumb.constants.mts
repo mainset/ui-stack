@@ -1,10 +1,4 @@
-// NOTE: CSS is attached to the module that defines the class-name config (always consumed),
-// so bundlers keep it when tree-shaking re-exports through the side-effect-free `index.mjs`.
-// Foundation (tokens + base styles) goes first; bundlers dedupe it across elements.
-import '../../styles/foundation.scss';
 import type { ClassNameFromPropConfig } from '../../utils/index.mjs';
-import './breadcrumb-normalize.scss';
-import './breadcrumb.scss';
 
 /**
  * `nav.ms-breadcrumb` > `ol.__list` > `li.__item`s, each a `__link` (the current page: a

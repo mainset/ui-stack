@@ -14,13 +14,9 @@ Steps 1–3 are plain CSS and attributes, with no runtime cost. Only step 4 runs
 ## Setup
 
 ```tsx
-// optional reset; import it before anything else
 import { MainSetProvider } from '@mainset/react/containers';
-import '@mainset/react/styles/main.css';
-import '@mainset/ui-core/styles/reset.css';
 
-// your token overrides (any order works)
-import './app-theme.css';
+import './styles/global.css';
 
 export function App() {
   return (
@@ -32,8 +28,18 @@ export function App() {
 }
 ```
 
-Component CSS (tokens included) is imported by the components themselves, so a bundler ships
-only what you use.
+```css
+/* src/styles/global.css */
+@import '@mainset/ui-core/styles/reset.css'; /* optional, first */
+@import '@mainset/ui-core/styles/index.css'; /* every component's CSS and the tokens */
+@import './app-theme.css'; /* your token overrides */
+```
+
+Components import no CSS: the one stylesheet styles them all. It's imported from CSS so the reset
+stays first: a formatter that sorts JS imports would put it after the components, and undo them.
+In a micro-frontend graph (Module Federation), the shell imports it, and a remote only in the
+entry it runs on its own. For your own breakpoints or tones, build the stylesheet with them:
+[custom builds](../../ui-core/docs/custom-builds.md).
 
 ## 1. Color scheme
 

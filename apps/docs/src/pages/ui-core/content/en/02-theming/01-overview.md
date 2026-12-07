@@ -3,6 +3,8 @@
 mainset is themed entirely through **CSS custom properties** (`--ms-*`). There is no JS theme
 object to pass around and no build step on the consumer side. A theme is a set of custom
 property values, and you can declare it in a stylesheet, in an inline `style`, or from JS at runtime.
+Only what the browser can't change (breakpoint widths, new tones) takes a build step:
+[custom builds](../02-theming/custom-builds.md).
 
 ## The model in one picture
 

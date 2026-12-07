@@ -11,9 +11,9 @@
   </p>
   <ul>
     <li>Plain HTML: <code>styles/index.css</code></li>
-    <li>A bundler: nothing to configure</li>
+    <li>A bundler: <code>import 'styles/index.css'</code></li>
   </ul>
-  <blockquote>Every element imports its own CSS.</blockquote>
+  <blockquote>One stylesheet styles every element.</blockquote>
 </div>
 ```
 

@@ -13,12 +13,4 @@ export default defineConfig([
       'prefer-object-has-own': 'off',
     },
   },
-  {
-    files: ['**/*.{ts,mts,cts,tsx}'],
-    rules: {
-      // NOTE: the core rule reports parameter names inside function *types*
-      // (`(id: string) => void`); the TS-aware rule covers real unused variables
-      'no-unused-vars': 'off',
-    },
-  },
 ]);

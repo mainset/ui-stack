@@ -91,6 +91,11 @@ function resolveAppAliases(root: string): Record<string, string> {
       'generated',
       'public-path.mjs',
     ),
+    '@docs-app/global-styles$': path.join(
+      APP_DIST__PATH,
+      'generated',
+      'global-styles.mjs',
+    ),
   };
 }
 
@@ -99,16 +104,19 @@ const appModuleRule = (module: DocsAppModule, root: string) => ({
   use: [{ loader: APP_MODULE_LOADER__PATH, options: { module, root } }],
 });
 
-/** The CSS reset first (it has no specificity, so it must come before any element's CSS) */
-function resolveGlobalStyles(root: string): string[] {
-  const reset = createRequire(import.meta.url).resolve(
-    '@mainset/ui-core/styles/reset.css',
-  );
-  const projectStyles = ['global.css', 'global.scss']
-    .map((fileName) => path.join(root, 'src', 'styles', fileName))
-    .filter((filePath) => fs.existsSync(filePath));
+/**
+ * The stylesheets before the app's modules, in this order: ui-core's reset (it has no specificity,
+ * so it must come before any element's CSS), then ui-core's (every element, for the live
+ * `html preview` examples too). The kit's chrome and the project's components follow, from the
+ * app's modules; the project's `src/styles/global.{css,scss}` comes last (`@docs-app/global-styles`).
+ */
+function resolveEntryStyles(): string[] {
+  const require = createRequire(import.meta.url);
 
-  return [reset, ...projectStyles];
+  return [
+    require.resolve('@mainset/ui-core/styles/reset.css'),
+    require.resolve('@mainset/ui-core/styles/index.css'),
+  ];
 }
 
 /**
@@ -139,6 +147,7 @@ function docsWebpackConfig({
             appModuleRule('content', root),
             appModuleRule('translations', root),
             appModuleRule('public-path', root),
+            appModuleRule('global-styles', root),
           ],
         },
       },
@@ -158,7 +167,7 @@ function docsWebpackConfig({
         ssrServerConfig:
           findProjectFile(root, 'config/ssr-server.config.mts') ??
           engineFile('ssr-server.config.mjs'),
-        globalStyles: resolveGlobalStyles(root),
+        globalStyles: resolveEntryStyles(),
       },
     },
   );

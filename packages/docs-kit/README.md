@@ -42,7 +42,7 @@ my-docs/
     ├── i18n/locales/             optional: <locale>/translation.json
     ├── not-found.tsx             optional: replaces the not-found page
     ├── providers.tsx             optional: wraps every page (analytics, contexts…)
-    └── styles/global.scss        optional: after ui-core's reset (theme tokens)
+    └── styles/global.scss        optional: the app's last CSS (tokens, overrides)
 ```
 
 ```json
@@ -267,5 +267,7 @@ so another bundler needs only another wrapper.
 The chrome is built from `@mainset/react` and ui-core tokens, so a ui-core theme themes it too.
 Its own sizes are tokens: `--msd-header-height`, `--msd-sidebar-width`, `--msd-toc-width`,
 `--msd-content-max-width`, `--msd-page-max-width`: override them, and ui-core's tokens, in
-`src/styles/global.scss`. Every class is `msd-*` (BEM). The app loads ui-core's reset first and the
-classes of every ui-core element (the live previews use them).
+`src/styles/global.scss` (or `.css`). Every class is `msd-*` (BEM). The CSS loads in this order:
+ui-core's reset, ui-core's stylesheet (every element, the live previews use them), the kit's
+chrome, your components, then `src/styles/global.scss`, so its tokens and classes win. Creating
+the file during `pnpm dev` takes effect without a restart.

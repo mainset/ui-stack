@@ -1,10 +1,4 @@
-// NOTE: CSS is attached to the module that defines the class-name config (always consumed),
-// so bundlers keep it when tree-shaking re-exports through the side-effect-free `index.mjs`.
-// Foundation (tokens + base styles) goes first; bundlers dedupe it across elements.
-import '../../styles/foundation.scss';
 import type { ClassNameFromPropConfig } from '../../utils/index.mjs';
-import './tabs-normalize.scss';
-import './tabs.scss';
 
 /**
  * `ms-tabs` wraps a `__list` (`role="tablist"`) of `__tab` buttons (`role="tab"`,

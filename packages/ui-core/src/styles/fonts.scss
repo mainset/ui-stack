@@ -2,7 +2,8 @@
 // Both SIL OFL 1.1, licences beside the files in `./fonts`. Variable fonts: one file per script
 // covers every weight.
 
-// Opt-in, import it ONCE per page, at the app root or the micro-frontend shell:
+// Bundled in `index.css`. Shipped on its own too, for a page that loads a `buildStylesheet()`
+// output or only `foundation.css`; import it ONCE per page, at the app root or the shell:
 //   import '@mainset/ui-core/styles/fonts.css';
 // NOTE: not part of `foundation`: every bundle that imports a stylesheet with these `url()`s emits
 // its own hashed copy of the files, so remotes of one shell would each download the same fonts.

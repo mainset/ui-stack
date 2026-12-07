@@ -1,12 +1,6 @@
-// NOTE: CSS is attached to the module that defines the class-name config (always consumed),
-// so bundlers keep it when tree-shaking re-exports through the side-effect-free `index.mjs`.
-// Foundation (tokens + base styles) goes first; bundlers dedupe it across elements.
-import '../../styles/foundation.scss';
 import type { ClassNameFromPropConfig } from '../../utils/index.mjs';
+
 // NOTE: the surface before the card, so the card's radius wins on an element that is both
-import '../surface/surface.scss';
-import './card-normalize.scss';
-import './card.scss';
 
 /**
  * A panel on the page: surface background, a subtle hairline, card radius and padding, all

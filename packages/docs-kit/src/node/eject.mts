@@ -16,6 +16,7 @@ const ENGINE_FILE_TARGETS: Record<string, string> = {
   'app.browser.tsx': 'src/app.browser.tsx',
   'app.server.tsx': 'src/app.server.tsx',
   'app.routes.tsx': 'src/app.routes.tsx',
+  'app.styles.ts': 'src/app.styles.ts',
   'app.constants.ts': 'src/app.constants.ts',
   'docs-app.d.ts': 'src/@types/docs-app.d.ts',
   'ssr-server.config.mts': 'config/ssr-server.config.mts',

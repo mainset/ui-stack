@@ -73,7 +73,7 @@ function isPerScheme(
 }
 
 function toneTokensForScheme(
-  tone: Tone,
+  tone: string,
   input: ToneColorInput,
   scheme: ColorScheme,
   surfaces: { canvas?: string; subtle?: string; surface?: string },
@@ -102,6 +102,23 @@ function toneTokensForScheme(
       `--ms-color-${tone}-${role}`,
       value,
     ]),
+  );
+}
+
+/**
+ * The 7 roles of any tone, built-in or not, for one scheme, derived exactly like `createTheme()`
+ * does: `{ '--ms-color-{tone}-solid': '#…', … }`. Used by `buildStylesheet()` to add tones.
+ */
+function deriveToneCustomProperties(
+  tone: string,
+  input: ThemeToneInput,
+  scheme: ColorScheme,
+): ThemeCustomProperties {
+  return toneTokensForScheme(
+    tone,
+    isPerScheme(input) ? input[scheme] : input,
+    scheme,
+    {},
   );
 }
 
@@ -240,7 +257,13 @@ function applyTheme(
   return style;
 }
 
-export { applyTheme, createTheme, createThemeTokens, THEME_STYLE_ID };
+export {
+  applyTheme,
+  createTheme,
+  createThemeTokens,
+  deriveToneCustomProperties,
+  THEME_STYLE_ID,
+};
 export type {
   ApplyThemeOptions,
   CreateThemeOptions,
