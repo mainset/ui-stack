@@ -3,8 +3,8 @@
 import { TOAST__CLASS_NAME_CONFIG } from '@mainset/ui-core';
 import React from 'react';
 
-import { Alert } from '../../components/Alert/index.mjs';
-import { Button } from '../../components/Button/index.mjs';
+import { Alert } from '../../components/stateless/Alert/index.mjs';
+import { Button } from '../../components/stateless/Button/index.mjs';
 import { VisuallyHidden } from '../../elements/VisuallyHidden/index.mjs';
 import { usePresence } from '../../hooks/usePresence.mjs';
 import type { ToastContextValue, ToastOptions } from './ToastContext.mjs';

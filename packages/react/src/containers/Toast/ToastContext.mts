@@ -2,7 +2,7 @@
 
 import React from 'react';
 
-import type { AlertProps } from '../../components/Alert/index.mjs';
+import type { AlertProps } from '../../components/stateless/Alert/index.mjs';
 
 interface ToastOptions extends Pick<
   AlertProps,
