@@ -2,7 +2,7 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
-import { Button } from '../../components/Button/index.mjs';
+import { Button } from '../../components/stateless/Button/index.mjs';
 import { ButtonBasic } from '../ButtonBasic/index.mjs';
 import { Flex } from '../Flex/index.mjs';
 import { Grid } from '../Grid/index.mjs';

@@ -6,34 +6,80 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-export { Alert } from './Alert/index.mjs';
-export type { AlertElementType, AlertProps } from './Alert/index.mjs';
-export { AvatarGroup } from './AvatarGroup/index.mjs';
-export type { AvatarGroupProps } from './AvatarGroup/index.mjs';
-export { Breadcrumb } from './Breadcrumb/index.mjs';
+// ========== Stateless: elements combined, no state, effects or provider context ==========
+
+export { Alert } from './stateless/Alert/index.mjs';
+export type { AlertElementType, AlertProps } from './stateless/Alert/index.mjs';
+export { AvatarGroup } from './stateless/AvatarGroup/index.mjs';
+export type { AvatarGroupProps } from './stateless/AvatarGroup/index.mjs';
+export { Breadcrumb } from './stateless/Breadcrumb/index.mjs';
 export type {
   BreadcrumbItemElementType,
   BreadcrumbItemProps,
   BreadcrumbProps,
-} from './Breadcrumb/index.mjs';
-export { Button } from './Button/index.mjs';
-export { CloseButton } from './CloseButton/index.mjs';
-export type { CloseButtonProps } from './CloseButton/index.mjs';
-export { Disclosure } from './Disclosure/index.mjs';
-export type { DisclosureProps } from './Disclosure/index.mjs';
-export { Field } from './Field/index.mjs';
-export { NavList } from './NavList/index.mjs';
+} from './stateless/Breadcrumb/index.mjs';
+export { Button } from './stateless/Button/index.mjs';
+export { CloseButton } from './stateless/CloseButton/index.mjs';
+export type { CloseButtonProps } from './stateless/CloseButton/index.mjs';
+export { Disclosure } from './stateless/Disclosure/index.mjs';
+export type { DisclosureProps } from './stateless/Disclosure/index.mjs';
+export { Field } from './stateless/Field/index.mjs';
+export { NavList } from './stateless/NavList/index.mjs';
 export type {
   NavListGroupProps,
   NavListItemProps,
   NavListLinkElementType,
   NavListLinkProps,
   NavListProps,
-} from './NavList/index.mjs';
-export { Pagination } from './Pagination/index.mjs';
-export type { PaginationProps } from './Pagination/index.mjs';
-export { SegmentedControl } from './SegmentedControl/index.mjs';
+} from './stateless/NavList/index.mjs';
+export { Pagination } from './stateless/Pagination/index.mjs';
+export type { PaginationProps } from './stateless/Pagination/index.mjs';
+export { SegmentedControl } from './stateless/SegmentedControl/index.mjs';
 export type {
   SegmentedControlOption,
   SegmentedControlProps,
-} from './SegmentedControl/index.mjs';
+} from './stateless/SegmentedControl/index.mjs';
+
+// ========== Stateful: they keep their own UI state (open, selected, loaded, copied) ==========
+
+export { Accordion } from './stateful/Accordion/index.mjs';
+export type {
+  AccordionItemProps,
+  AccordionPanelProps,
+  AccordionProps,
+  AccordionTriggerProps,
+} from './stateful/Accordion/index.mjs';
+export { Animate } from './stateful/Animate/index.mjs';
+export type { AnimateProps } from './stateful/Animate/index.mjs';
+export { Avatar, avatarInitials } from './stateful/Avatar/index.mjs';
+export type { AvatarProps } from './stateful/Avatar/index.mjs';
+export { CopyButton } from './stateful/CopyButton/index.mjs';
+export type { CopyButtonProps } from './stateful/CopyButton/index.mjs';
+export { Dialog, Drawer, useDialog } from './stateful/Dialog/index.mjs';
+export type {
+  DialogPartProps,
+  DialogProps,
+  DialogTitleProps,
+  DrawerProps,
+} from './stateful/Dialog/index.mjs';
+export { Menu } from './stateful/Menu/index.mjs';
+export type {
+  MenuGroupProps,
+  MenuItemProps,
+  MenuListProps,
+  MenuProps,
+  MenuRadioGroupProps,
+  MenuRadioItemProps,
+} from './stateful/Menu/index.mjs';
+export { OverlayContent } from './stateful/Overlay/index.mjs';
+export type { OverlayContentProps } from './stateful/Overlay/index.mjs';
+export { Popover } from './stateful/Popover/index.mjs';
+export type {
+  PopoverContentProps,
+  PopoverProps,
+} from './stateful/Popover/index.mjs';
+export { Presence } from './stateful/Presence/index.mjs';
+export { SVGIcon } from './stateful/SVGIcon/index.mjs';
+export { Tabs } from './stateful/Tabs/index.mjs';
+export { Tooltip } from './stateful/Tooltip/index.mjs';
+export type { TooltipProps } from './stateful/Tooltip/index.mjs';

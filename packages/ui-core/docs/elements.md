@@ -536,7 +536,7 @@ A ring in `currentcolor` (so it follows the text, e.g. `on-solid` inside a solid
 ## Overlays
 
 Dialogs, drawers, popovers, tooltips and menus. ui-core has their classes and states; the
-behaviour (focus, keyboard, positioning) is script: the [React containers](../../react/docs/components.md#overlays-containers),
+behaviour (focus, keyboard, positioning) is script: the [React components](../../react/docs/components.md#overlays-components),
 or your own.
 
 States are attributes, so any script can drive them: `data-state="open" | "closed"` runs the

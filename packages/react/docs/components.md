@@ -27,12 +27,17 @@ behaviour. For customizing the looks (tokens, tones, dark mode), see [Theming in
 
 Where things live:
 
-| Import                      | Holds                                                                                                          |
-| --------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `@mainset/react/elements`   | one ui-core element each, stateless                                                                            |
-| `@mainset/react/components` | elements combined into one component; may use `useId`, refs and `cloneElement`, but no state                   |
-| `@mainset/react/containers` | anything with its own state or JS logic: `useState`, effects, timers, context, DOM side effects, the providers |
-| `@mainset/react/hooks`      | hooks with no markup                                                                                           |
+| Import                      | Holds                                                                                                                                               |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@mainset/react/elements`   | one ui-core element each                                                                                                                            |
+| `@mainset/react/components` | UI you place on a page, built from elements; may keep its own UI state (open, selected, loaded, copied)                                             |
+| `@mainset/react/containers` | the provider system, mounted once at the root: `MainSetProvider`, its contexts and their hooks (`useMainSet`, `useOverlay`, `useTheme`, `useToast`) |
+| `@mainset/react/hooks`      | hooks with no markup                                                                                                                                |
+
+In the source, `components/` has two folders: `stateless/` (elements combined; may use `useId`,
+refs and `cloneElement`, but no state, effects or provider context) and `stateful/` (its own state,
+effects, timers or DOM side effects, or the provider's context). Both export from
+`@mainset/react/components`, so a component that moves between them keeps its import.
 
 ## Layout (`elements`)
 
@@ -345,7 +350,7 @@ with the keyboard, plays its descendants' effects). Motion only, for pointers th
 never under `prefers-reduced-motion`. For an icon from an icon library, use
 `hoverRecipe({ hvrEffect })` from `@mainset/ui-core` as its `className`.
 
-### Animate (`containers`)
+### Animate (`components`)
 
 CSS entrance and exit animations. `anmFade` (default on), `anmSlide` (`up` · `down`),
 `anmZoom` (`in` · `out`), `anmDuration` (`fast` … `slower` default … `slowest`), `anmDelay` (ms),
@@ -371,7 +376,7 @@ CSS entrance and exit animations. `anmFade` (default on), `anmSlide` (`up` · `d
 </Stack>
 ```
 
-## Overlays (`containers`)
+## Overlays (`components`)
 
 They need the `MainSetProvider`: it keeps the stack of open overlays, the backdrop and the
 toasts, so any of them can be opened from any place of the app.
@@ -384,8 +389,8 @@ backdrop click close the top one only, the page doesn't scroll behind them.
 Open one by id from anywhere, or control it:
 
 ```tsx
-import { Button } from '@mainset/react/components';
-import { Dialog, useOverlay } from '@mainset/react/containers';
+import { Button, Dialog } from '@mainset/react/components';
+import { useOverlay } from '@mainset/react/containers';
 
 function DeleteProject({ onDelete }: { onDelete: () => void }) {
   const deleteDialog = useOverlay('delete-project');
@@ -531,6 +536,8 @@ menu opens; selecting one checks it and closes the menu.
 
 ### Toasts
 
+`useToast` (`containers`) reaches the toasts the `MainSetProvider` renders:
+
 ```tsx
 const { toast } = useToast();
 
@@ -554,7 +561,7 @@ toast({
 `toast()` returns the id, `dismissToast(id)` closes it. At most 5 are shown. Name the list in
 your language with `<MainSetProvider toastRegionLabel="Сповіщення">`.
 
-## Disclosure (`containers` / `components`)
+## Disclosure (`components`)
 
 ### Tabs
 
@@ -595,7 +602,7 @@ page outline), `accOpenIds` + `accOnOpenChange` (controlled); item `accIsDisable
 and close with a height animation; collapsed ones stay in the DOM (`inert`, hidden from
 assistive tech). ↑ / ↓ / Home / End move between triggers.
 
-### Disclosure (`components`)
+### Disclosure
 
 ```tsx
 <Disclosure dscSummary="Shipping">Free over 50 €.</Disclosure>
@@ -608,8 +615,7 @@ time, or a height animation, use `Accordion`.
 
 ## Data display
 
-`Table`, `Skeleton` and `Progress` are in `elements`, `AvatarGroup` in `components`, `Avatar`
-in `containers` (it keeps the state of its picture).
+`Table`, `Skeleton` and `Progress` are in `elements`, `Avatar` and `AvatarGroup` in `components`.
 
 ### Table
 
