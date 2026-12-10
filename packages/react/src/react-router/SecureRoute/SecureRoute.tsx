@@ -13,7 +13,8 @@ interface SecureRouteProps<TUser> {
    */
   access: 'authenticated' | 'anonymous';
   /**
-   * `authenticated`: where a signed-out visitor goes, with the page they wanted in `?next=`.
+   * `authenticated`: where a signed-out visitor goes, with the page they wanted in `?next=` —
+   * not after signing out themselves: nothing to come back to.
    * `anonymous`: where a signed-in one goes, when `?next=` isn't a page of this site
    */
   redirectTo: string;
@@ -78,6 +79,10 @@ function SecureRoute<TUser = unknown>({
 
   if (state.status === 'unavailable') return unavailable;
   if (state.status === 'anonymous') {
+    // NOTE: whoever signs in next on this device mustn't land on the last person's page
+    if (state.reason === 'signed-out')
+      return <Navigate to={redirectTo} replace />;
+
     const wanted = `${location.pathname}${location.search}${location.hash}`;
     return (
       <Navigate to={withReturnTo(redirectTo, wanted, returnToParam)} replace />

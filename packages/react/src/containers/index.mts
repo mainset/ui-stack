@@ -34,5 +34,6 @@ export type {
   SessionProviderProps,
   SessionState,
   SessionStore,
+  SignedOutReason,
   UseSessionValue,
 } from './Session/index.mjs';

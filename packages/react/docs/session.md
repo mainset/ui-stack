@@ -40,11 +40,13 @@ const { state, user, signedIn, signOut, reload } = useSession<User>();
 | --------------- | ----------------------------------------------------------------------- |
 | `loading`       | not known yet                                                           |
 | `authenticated` | signed in: `user` (and `state.user`)                                    |
-| `anonymous`     | not signed in                                                           |
+| `anonymous`     | not signed in; `state.reason` when it happened on this page (below)     |
 | `unavailable`   | couldn't be checked (network, 5xx) — not signed out; `reload()` retries |
 
 After a sign-in call, `signedIn(user)` with the user the API answered; `signOut()` ends it on
-the server and here. Inside an `access="authenticated"` route, `useSessionUser<User>()` is the
+the server and here (`reason: 'signed-out'`). `signedOut()` is for a session that ended by
+itself — a refresh refused (`reason: 'session-ended'`). No reason: nobody was signed in as the
+page loaded. Inside an `access="authenticated"` route, `useSessionUser<User>()` is the
 user itself, never `null`.
 
 ## Secure routes
@@ -93,8 +95,10 @@ const routes = [
   element.
 - **Roles**: `isAllowed={(user) => user.role === 'owner'}` and a `forbidden` element. It only
   decides what to render — the API checks every call itself.
-- **When the session ends** on an open page (a refresh refused, a sign-out), the route sends it
-  to sign in at once.
+- **When the session ends** on an open page (a refresh refused), the route sends it to sign in
+  at once, with the way back in `?next=`. After `signOut()` it sends it to `redirectTo` alone:
+  the person chose to leave, and whoever signs in next on that device mustn't land on their
+  page. So a sign-out button needs no navigation of its own: `onClick={() => signOut()}`.
 
 ### After signing in
 

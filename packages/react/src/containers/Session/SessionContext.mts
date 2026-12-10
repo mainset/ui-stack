@@ -2,11 +2,18 @@
 
 import React from 'react';
 
+/**
+ * Why nobody is signed in, when the page saw it happen: `signed-out` — the person chose to leave,
+ * `session-ended` — it expired or was revoked
+ */
+type SignedOutReason = 'signed-out' | 'session-ended';
+
 /** Who is signed in. `unavailable`: it couldn't be checked (network, 5xx) — not signed out */
 type SessionState<TUser> =
   | { status: 'loading' }
   | { status: 'authenticated'; user: TUser }
-  | { status: 'anonymous' }
+  /** `reason`: none when nobody was signed in as the page loaded */
+  | { status: 'anonymous'; reason?: SignedOutReason }
   | { status: 'unavailable'; error: unknown };
 
 /**
@@ -22,9 +29,9 @@ interface SessionStore<TUser> {
   reload(): Promise<void>;
   /** After signing in or up: the user the API answered with */
   signedIn(user: TUser): void;
-  /** The session is over */
-  signedOut(): void;
-  /** Signs out on the server, then here */
+  /** The session is over — `session-ended` unless another reason is given */
+  signedOut(reason?: SignedOutReason): void;
+  /** Signs out on the server, then here — reason `signed-out` */
   signOut(): Promise<void>;
 }
 
@@ -34,7 +41,7 @@ interface UseSessionValue<TUser> {
   user: TUser | null;
   reload: () => Promise<void>;
   signedIn: (user: TUser) => void;
-  signedOut: () => void;
+  signedOut: (reason?: SignedOutReason) => void;
   signOut: () => Promise<void>;
 }
 
@@ -70,7 +77,7 @@ function useSession<TUser = unknown>(): UseSessionValue<TUser> {
       user: state.status === 'authenticated' ? state.user : null,
       reload: () => session.reload(),
       signedIn: (user: TUser) => session.signedIn(user),
-      signedOut: () => session.signedOut(),
+      signedOut: (reason?: SignedOutReason) => session.signedOut(reason),
       signOut: () => session.signOut(),
     }),
     [session, state],
@@ -93,4 +100,4 @@ function useSessionUser<TUser = unknown>(): TUser {
 }
 
 export { SessionContext, useSession, useSessionUser };
-export type { SessionState, SessionStore, UseSessionValue };
+export type { SessionState, SessionStore, SignedOutReason, UseSessionValue };

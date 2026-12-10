@@ -47,8 +47,9 @@ function createStore(initial: SessionState<User>) {
     },
     reload: async () => undefined,
     signedIn: (user) => set({ status: 'authenticated', user }),
-    signedOut: () => set({ status: 'anonymous' }),
-    signOut: async () => set({ status: 'anonymous' }),
+    signedOut: (reason = 'session-ended') =>
+      set({ status: 'anonymous', reason }),
+    signOut: async () => set({ status: 'anonymous', reason: 'signed-out' }),
   };
 
   return store;
@@ -191,6 +192,17 @@ describe('SecureRoute access="authenticated"', () => {
     store.signedOut();
 
     expect(location()).toBe(`/sign-in?next=${encodeURIComponent('/app')}`);
+  });
+
+  it('sends a person who signed out to sign in, without the way back', async () => {
+    const { store, location } = renderAt('/app/billing', {
+      status: 'authenticated',
+      user: OWNER,
+    });
+
+    await store.signOut();
+
+    expect(location()).toBe('/sign-in');
   });
 });
 

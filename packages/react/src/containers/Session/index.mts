@@ -4,5 +4,6 @@ export { useSession, useSessionUser } from './SessionContext.mjs';
 export type {
   SessionState,
   SessionStore,
+  SignedOutReason,
   UseSessionValue,
 } from './SessionContext.mjs';
