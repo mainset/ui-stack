@@ -6,7 +6,8 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-// The provider system, mounted once at the root: theme, the overlay stack and toasts.
+// The provider system, mounted once at the root: theme, the overlay stack, toasts and
+// who is signed in.
 
 export {
   MainSetContext,
@@ -24,3 +25,14 @@ export type {
 } from './MainSetContext/index.mjs';
 export { useToast } from './Toast/index.mjs';
 export type { ToastContextValue, ToastOptions } from './Toast/index.mjs';
+export {
+  SessionProvider,
+  useSession,
+  useSessionUser,
+} from './Session/index.mjs';
+export type {
+  SessionProviderProps,
+  SessionState,
+  SessionStore,
+  UseSessionValue,
+} from './Session/index.mjs';

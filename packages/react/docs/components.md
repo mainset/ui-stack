@@ -27,12 +27,13 @@ behaviour. For customizing the looks (tokens, tones, dark mode), see [Theming in
 
 Where things live:
 
-| Import                      | Holds                                                                                                                                               |
-| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `@mainset/react/elements`   | one ui-core element each                                                                                                                            |
-| `@mainset/react/components` | UI you place on a page, built from elements; may keep its own UI state (open, selected, loaded)                                                     |
-| `@mainset/react/containers` | the provider system, mounted once at the root: `MainSetProvider`, its contexts and their hooks (`useMainSet`, `useOverlay`, `useTheme`, `useToast`) |
-| `@mainset/react/hooks`      | hooks with no markup                                                                                                                                |
+| Import                        | Holds                                                                                                                                                                                                                  |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@mainset/react/elements`     | one ui-core element each                                                                                                                                                                                               |
+| `@mainset/react/components`   | UI you place on a page, built from elements; may keep its own UI state (open, selected, loaded)                                                                                                                        |
+| `@mainset/react/containers`   | the provider system, mounted once at the root: `MainSetProvider`, its contexts and their hooks (`useMainSet`, `useOverlay`, `useTheme`, `useToast`), and `SessionProvider` / `useSession()` ([Sessions](./session.md)) |
+| `@mainset/react/hooks`        | hooks with no markup                                                                                                                                                                                                   |
+| `@mainset/react/react-router` | what needs React Router (an optional peer): `SecureRoute`, `useReturnTo()` — see [Sessions](./session.md)                                                                                                              |
 
 In the source, `components/` has two folders: `stateless/` (elements combined; may use `useId`,
 refs and `cloneElement`, but no state, effects or provider context) and `stateful/` (its own state,

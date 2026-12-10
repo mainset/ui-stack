@@ -7,10 +7,11 @@ Guides for developers (and AI agents) who adapt the look of React products built
 sizes, radius, dark mode) are ui-core CSS custom properties, so you customize React components
 with ui-core's tokens, plus a few React APIs:
 
-| Guide                            | Read it when you want to…                                                                                                                                                       |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Theming in React](./theming.md) | switch light / dark, set tones and variants via props, theme a subtree, set brand colors at runtime (`<MainSetProvider theme>`, `useTheme()`), build your own themed components |
-| [Components](./components.md)    | find a component and its props: layout, typography, forms (`Field`, uncontrolled inputs), feedback; the `*As` and prefix conventions                                            |
+| Guide                                      | Read it when you want to…                                                                                                                                                       |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Theming in React](./theming.md)           | switch light / dark, set tones and variants via props, theme a subtree, set brand colors at runtime (`<MainSetProvider theme>`, `useTheme()`), build your own themed components |
+| [Components](./components.md)              | find a component and its props: layout, typography, forms (`Field`, uncontrolled inputs), feedback; the `*As` and prefix conventions                                            |
+| [Sessions and secure routes](./session.md) | know who is signed in anywhere in the app (`SessionProvider`, `useSession()`), let routes in by it (`SecureRoute`), come back after signing in (`useReturnTo()`)                |
 
 The underlying model and the CSS-level options live in ui-core's docs:
 
