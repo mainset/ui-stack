@@ -11,15 +11,21 @@ import {
 import { Backdrop } from '../../elements/Backdrop/index.mjs';
 import { useIsClient } from '../../hooks/useIsClient.mjs';
 // NOTE: avoid loop dependency as MainSetProvider uses OverlayContainer
-import { useMainSet } from '../MainSetContext/MainSetContext.mjs';
+import {
+  useMainSetState,
+  useMainSetStore,
+} from '../MainSetContext/MainSetContext.mjs';
 
 /** Rendered once by `MainSetProvider`: the backdrop, Escape and the page scroll lock */
 const OverlayContainer = () => {
-  const { overlayStackIds, dismissTopOverlay } = useMainSet();
+  const store = useMainSetStore();
   const isClient = useIsClient();
-  const isAnyOverlayOpen = overlayStackIds.length > 0;
+  const isAnyOverlayOpen = useMainSetState(
+    (state) => state.ui.overlay.stackIds.length > 0,
+  );
+  const { dismissTop } = store.overlay;
 
-  useGlobalEscapeOverlay(isAnyOverlayOpen, dismissTopOverlay);
+  useGlobalEscapeOverlay(isAnyOverlayOpen, dismissTop);
   useGlobalBodyScrollLock(isAnyOverlayOpen);
 
   if (!isClient) return null;
@@ -29,7 +35,7 @@ const OverlayContainer = () => {
       <Backdrop
         bgColor="base"
         bckIsVisible={isAnyOverlayOpen}
-        bckOnClick={() => dismissTopOverlay('backdrop')}
+        bckOnClick={() => dismissTop('backdrop')}
       />
     </div>,
     document.body,

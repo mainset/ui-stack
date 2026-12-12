@@ -4,17 +4,18 @@ Who is signed in, for every component of the app, and routes that let visitors i
 
 | Import                        | What                                                                        |
 | ----------------------------- | --------------------------------------------------------------------------- |
-| `@mainset/react/containers`   | `SessionProvider`, `useSession()`, `useSessionUser()`                       |
+| `@mainset/react/containers`   | `<MainSetProvider session>`, `useSession()`, `useSessionUser()`             |
 | `@mainset/react/react-router` | `SecureRoute`, `useReturnTo()` — needs `react-router` (8), an optional peer |
 
 The session itself — who is signed in, how it's loaded — is a store the app creates, usually
 with `createSession()` of `@mainset/web/session`. The provider reads any store of its shape
-(`SessionStore`), so this package depends on neither `@mainset/web` nor a backend.
+(`SessionStore`), so this package depends on neither `@mainset/web` nor a backend. It mirrors the
+session into its state as `state.auth` ([State](./state.md)).
 
 ## Setup
 
 ```tsx
-import { SessionProvider } from '@mainset/react/containers';
+import { MainSetProvider } from '@mainset/react/containers';
 import { createSession } from '@mainset/web/session';
 
 const session = createSession<User>({
@@ -23,17 +24,27 @@ const session = createSession<User>({
   signOut: () => api.signOut(),
 });
 
-<SessionProvider session={session}>
+<MainSetProvider session={session}>
   <RouterProvider router={router} />
-</SessionProvider>;
+</MainSetProvider>;
 ```
 
-The session loads when the first component reads it. A server render shows its `loading` state.
+The session loads once the provider is mounted. A server render shows its `loading` state.
+
+Register the user's type once, and every hook knows it — no type argument anywhere:
+
+```ts
+declare module '@mainset/react/containers' {
+  interface MainSetRegister {
+    user: User;
+  }
+}
+```
 
 ## Reading it
 
 ```tsx
-const { state, user, signedIn, signOut, reload } = useSession<User>();
+const { state, user, signedIn, signOut, reload } = useSession();
 ```
 
 | `state.status`  | Means                                                                   |
@@ -46,8 +57,8 @@ const { state, user, signedIn, signOut, reload } = useSession<User>();
 After a sign-in call, `signedIn(user)` with the user the API answered; `signOut()` ends it on
 the server and here (`reason: 'signed-out'`). `signedOut()` is for a session that ended by
 itself — a refresh refused (`reason: 'session-ended'`). No reason: nobody was signed in as the
-page loaded. Inside an `access="authenticated"` route, `useSessionUser<User>()` is the
-user itself, never `null`.
+page loaded. Inside an `access="authenticated"` route, `useSessionUser()` is the
+user itself, never `null`. Without a registered type, pass it: `useSession<User>()`.
 
 ## Secure routes
 
@@ -108,7 +119,7 @@ refused, so a link can't send anyone to another site after signing in.
 
 ```tsx
 function SignIn() {
-  const { signedIn } = useSession<User>();
+  const { signedIn } = useSession();
   const navigate = useNavigate();
   const returnTo = useReturnTo('/app');
 

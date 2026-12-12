@@ -4,15 +4,12 @@ import { RouterProvider, createMemoryRouter, useNavigate } from 'react-router';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { render } from '../../../test/dom.js';
+import { MainSetProvider } from '../../containers/MainSetContext/MainSetProvider.js';
 import type {
   SessionState,
   SessionStore,
 } from '../../containers/Session/index.mjs';
-import {
-  SessionProvider,
-  useSession,
-  useSessionUser,
-} from '../../containers/Session/index.mjs';
+import { useSession, useSessionUser } from '../../containers/Session/index.mjs';
 import { SecureRoute } from '../SecureRoute/SecureRoute.js';
 import {
   isSafeReturnPath,
@@ -119,9 +116,9 @@ function renderAt(path: string, initial: SessionState<User>) {
   const store = createStore(initial);
   const router = createMemoryRouter(routes, { initialEntries: [path] });
   const view = render(
-    <SessionProvider session={store}>
+    <MainSetProvider session={store}>
       <RouterProvider router={router} />
-    </SessionProvider>,
+    </MainSetProvider>,
   );
   ({ unmount } = view);
 
@@ -259,18 +256,50 @@ describe('return paths', () => {
 });
 
 describe('useSession', () => {
-  it('throws outside a SessionProvider', () => {
-    function Reader() {
-      useSession();
-      return null;
-    }
+  function Reader() {
+    useSession();
+    return null;
+  }
 
+  function expectRenderToThrow(element: React.ReactElement, error: RegExp) {
     const consoleError = console.error;
     console.error = () => undefined;
     try {
-      expect(() => render(<Reader />)).toThrow(/outside of <SessionProvider>/u);
+      expect(() => render(element)).toThrow(error);
     } finally {
       console.error = consoleError;
     }
+  }
+
+  it('throws outside a MainSetProvider', () => {
+    expectRenderToThrow(<Reader />, /outside of <MainSetProvider>/u);
+  });
+
+  it('throws under a MainSetProvider without a session', () => {
+    expectRenderToThrow(
+      <MainSetProvider>
+        <Reader />
+      </MainSetProvider>,
+      /has no `session`/u,
+    );
+  });
+
+  it('mirrors the session into state.auth before the first subscribe', () => {
+    const store = createStore({ status: 'authenticated', user: OWNER });
+    let auth: unknown;
+    function Auth() {
+      ({ state: auth } = useSession<User>());
+      return null;
+    }
+
+    ({ unmount } = render(
+      <MainSetProvider session={store}>
+        <Auth />
+      </MainSetProvider>,
+    ));
+    expect(auth).toEqual({ status: 'authenticated', user: OWNER });
+
+    store.set({ status: 'anonymous', reason: 'session-ended' });
+    expect(auth).toEqual({ status: 'anonymous', reason: 'session-ended' });
   });
 });

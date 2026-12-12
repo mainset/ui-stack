@@ -3,7 +3,8 @@
 import React from 'react';
 import { Navigate, Outlet, useLocation } from 'react-router';
 
-import { useSession } from '../../containers/Session/SessionContext.mjs';
+import type { MainSetUser } from '../../containers/MainSetContext/main-set.types.mjs';
+import { useSession } from '../../containers/Session/useSession.mjs';
 import { RETURN_TO_PARAM, useReturnTo, withReturnTo } from '../useReturnTo.mjs';
 
 interface SecureRouteProps<TUser> {
@@ -33,7 +34,8 @@ interface SecureRouteProps<TUser> {
 }
 
 /**
- * Lets a route's visitors in by whether they're signed in, from the `SessionProvider` above.
+ * Lets a route's visitors in by whether they're signed in: the `session` of the `MainSetProvider`
+ * above.
  * As a layout route it guards its child routes; around an element, that element.
  *
  * NOTE: it decides what to render, not what's allowed — the API checks every call itself.
@@ -51,7 +53,7 @@ interface SecureRouteProps<TUser> {
  *   },
  * ];
  */
-function SecureRoute<TUser = unknown>({
+function SecureRoute<TUser = MainSetUser>({
   access,
   redirectTo,
   isAllowed,

@@ -10,7 +10,10 @@ import React from 'react';
 import ReactDOMClient from 'react-dom';
 
 // NOTE: avoid loop dependency as MainSetProvider uses OverlayContainer
-import { useMainSet } from '../../../containers/MainSetContext/MainSetContext.mjs';
+import {
+  useMainSetState,
+  useMainSetStore,
+} from '../../../containers/MainSetContext/MainSetContext.mjs';
 import { mergeRefs } from '../../../elements/utils/index.mjs';
 import { useIsClient } from '../../../hooks/useIsClient.mjs';
 import { usePresence } from '../../../hooks/usePresence.mjs';
@@ -22,7 +25,7 @@ const OVERLAY_CONTAINER_ID = 'ms-overlay__root';
 type OverlayContentProps = Omit<React.ComponentPropsWithRef<'div'>, 'role'> &
   OverlayStyleProps & {
     /**
-     * Opens it from anywhere with `useOverlay(ovrId).open()` / `openOverlayById(ovrId)`,
+     * Opens it from anywhere with `useOverlay(ovrId).open()` / `store.overlay.open(ovrId)`,
      * when {ovrIsOpen} isn't given
      */
     ovrId?: string;
@@ -59,17 +62,19 @@ function OverlayContent({
   children,
   ...props
 }: OverlayContentProps) {
-  const {
-    isOverlayOpenById,
-    overlayStackIds,
-    closeOverlayById,
-    registerOverlay,
-  } = useMainSet();
+  const store = useMainSetStore();
   const isClient = useIsClient();
 
   const generatedId = React.useId();
   const id = ovrId ?? generatedId;
-  const isOpen = ovrIsOpen ?? isOverlayOpenById[id] ?? false;
+  const isOpenById = useMainSetState(
+    (state) => state.ui.overlay.byId[id]?.isOpen ?? false,
+  );
+  const isOpen = ovrIsOpen ?? isOpenById;
+  const isTopOverlay = useMainSetState((state) => {
+    const { stackIds } = state.ui.overlay;
+    return stackIds[stackIds.length - 1] === id;
+  });
 
   const panelRef = React.useRef<HTMLDivElement | null>(null);
   const setPanelRef = React.useMemo(() => mergeRefs(panelRef, ref), [ref]);
@@ -80,20 +85,19 @@ function OverlayContent({
   React.useLayoutEffect(() => {
     dismissRef.current = () => {
       ovrOnOpenChange?.(false);
-      if (ovrIsOpen === undefined) closeOverlayById(id);
+      if (ovrIsOpen === undefined) store.overlay.close(id);
     };
   });
 
   React.useLayoutEffect(() => {
     if (!isOpen) return;
 
-    return registerOverlay(id, {
+    return store.overlay.register(id, {
       onDismiss: () => dismissRef.current(),
       isBackdropDismissable: ovrIsBackdropDismissable,
     });
-  }, [id, isOpen, ovrIsBackdropDismissable, registerOverlay]);
+  }, [id, isOpen, ovrIsBackdropDismissable, store]);
 
-  const isTopOverlay = overlayStackIds[overlayStackIds.length - 1] === id;
   useFocusTrap(panelRef, isOpen && isTopOverlay);
   useFocusReturn(isOpen);
 

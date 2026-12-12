@@ -6,32 +6,57 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-// The provider system, mounted once at the root: theme, the overlay stack, toasts and
-// who is signed in.
+// The provider system, mounted once at the root: `MainSetProvider` and the state it keeps —
+// who is signed in (`auth`), the UI the library manages (`ui`: theme, overlays, toasts, layouts)
+// and the app's own (`custom`, `ui.custom`) — with the hooks that read and change it.
 
 export {
-  MainSetContext,
+  createMainSetStore,
   MainSetProvider,
-  MainSetThemeContext,
-  useMainSet,
+  shallowEqual,
+  useCustomState,
+  useCustomUiState,
+  useMainSetState,
+  useMainSetStore,
   useOverlay,
   useTheme,
 } from './MainSetContext/index.mjs';
 export type {
-  MainSetContextValue,
+  CreateMainSetStoreOptions,
+  LayoutPanelMode,
+  LayoutPanelName,
+  LayoutPanelState,
+  LayoutState,
+  MainSetCustomActions,
+  MainSetCustomState,
+  MainSetCustomUiState,
+  MainSetInitialState,
+  MainSetLayoutActions,
+  MainSetLayoutState,
+  MainSetOverlayActions,
+  MainSetOverlayState,
   MainSetProviderProps,
+  MainSetRegister,
+  MainSetState,
+  MainSetStore,
   MainSetTheme,
-  MainSetThemeContextValue,
+  MainSetToastActions,
+  MainSetToastState,
+  MainSetUiState,
+  MainSetUser,
+  OverlayRegistration,
+  OverlayState,
+  SetStateAction,
+  UseThemeValue,
 } from './MainSetContext/index.mjs';
 export { useToast } from './Toast/index.mjs';
-export type { ToastContextValue, ToastOptions } from './Toast/index.mjs';
-export {
-  SessionProvider,
-  useSession,
-  useSessionUser,
-} from './Session/index.mjs';
 export type {
-  SessionProviderProps,
+  ToastEntry,
+  ToastOptions,
+  UseToastValue,
+} from './Toast/index.mjs';
+export { useSession, useSessionUser } from './Session/index.mjs';
+export type {
   SessionState,
   SessionStore,
   SignedOutReason,

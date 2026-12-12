@@ -7,21 +7,15 @@ import { Alert } from '../../components/stateless/Alert/index.mjs';
 import { Button } from '../../components/stateless/Button/index.mjs';
 import { VisuallyHidden } from '../../elements/VisuallyHidden/index.mjs';
 import { usePresence } from '../../hooks/usePresence.mjs';
-import type { ToastContextValue, ToastOptions } from './ToastContext.mjs';
-import { ToastContext } from './ToastContext.mjs';
+import {
+  useMainSetState,
+  useMainSetStore,
+} from '../MainSetContext/MainSetContext.mjs';
+import type { ToastEntry } from './toast.types.mjs';
 
 const { baseClass: TOAST } = TOAST__CLASS_NAME_CONFIG;
 
 const TOAST__DEFAULT_DURATION = 5000;
-// Older toasts beyond this are dismissed
-const TOAST__MAX_VISIBLE = 5;
-
-type ToastEntry = ToastOptions & {
-  tstId: string;
-  isClosing: boolean;
-  /** Bumped when shown again with the same id: restarts its timer */
-  version: number;
-};
 
 interface ToastItemProps {
   entry: ToastEntry;
@@ -104,91 +98,24 @@ function ToastItem({ entry, isPaused, onDismiss, onRemove }: ToastItemProps) {
   );
 }
 
-interface ToastProviderProps {
-  children?: React.ReactNode;
+interface ToastRegionProps {
   /** The name of the toast list for assistive tech @default 'Notifications' */
   toastRegionLabel?: string;
 }
 
 /**
- * Holds the toasts of a `MainSetProvider` and renders them, newest last, in the block-end /
- * inline-end corner. Announces each one through a live region that is always in the page
- * (`assertive` for errors), as a region added along with its content may not be read.
+ * The toasts of a `MainSetProvider` (`state.ui.toast`), newest last, in the block-end /
+ * inline-end corner; rendered once, by the provider. Announces each one through a live region
+ * that is always in the page (`assertive` for errors), as a region added along with its content
+ * may not be read.
  */
-function ToastProvider({
-  children,
-  toastRegionLabel = 'Notifications',
-}: ToastProviderProps) {
-  const [entries, setEntries] = React.useState<ToastEntry[]>([]);
-  const [announcement, setAnnouncement] = React.useState<{
-    options: ToastOptions;
-    key: number;
-  } | null>(null);
+function ToastRegion({ toastRegionLabel = 'Notifications' }: ToastRegionProps) {
+  const store = useMainSetStore();
+  const { byId, ids, announcement } = useMainSetState(
+    (state) => state.ui.toast,
+  );
   const [isHovered, setIsHovered] = React.useState(false);
   const [isFocusWithin, setIsFocusWithin] = React.useState(false);
-  const generatedId = React.useId();
-  const countRef = React.useRef(0);
-
-  const dismissToast = React.useCallback((id: string) => {
-    setEntries((prevEntries) =>
-      prevEntries.map((entry) =>
-        entry.tstId === id ? { ...entry, isClosing: true } : entry,
-      ),
-    );
-  }, []);
-
-  const removeToast = React.useCallback((id: string) => {
-    setEntries((prevEntries) =>
-      prevEntries.filter((entry) => entry.tstId !== id),
-    );
-  }, []);
-
-  const toast = React.useCallback<ToastContextValue['toast']>(
-    (options) => {
-      countRef.current += 1;
-      const tstId = options.tstId ?? `${generatedId}-${countRef.current}`;
-
-      setEntries((prevEntries) => {
-        const existing = prevEntries.find((entry) => entry.tstId === tstId);
-        const entry: ToastEntry = {
-          ...options,
-          tstId,
-          isClosing: false,
-          version: (existing?.version ?? 0) + 1,
-        };
-
-        if (existing) {
-          return prevEntries.map((prevEntry) =>
-            prevEntry.tstId === tstId ? entry : prevEntry,
-          );
-        }
-
-        const nextEntries = [...prevEntries, entry];
-        const openEntries = nextEntries.filter(({ isClosing }) => !isClosing);
-        const overflowIds = new Set(
-          openEntries
-            .slice(0, Math.max(0, openEntries.length - TOAST__MAX_VISIBLE))
-            .map(({ tstId: id }) => id),
-        );
-
-        return nextEntries.map((nextEntry) =>
-          overflowIds.has(nextEntry.tstId)
-            ? { ...nextEntry, isClosing: true }
-            : nextEntry,
-        );
-      });
-
-      setAnnouncement({ options, key: countRef.current });
-
-      return tstId;
-    },
-    [generatedId],
-  );
-
-  const context = React.useMemo(
-    () => ({ toast, dismissToast }),
-    [toast, dismissToast],
-  );
   const isPaused = isHovered || isFocusWithin;
 
   const isUrgent = announcement?.options.srfTheme === 'error';
@@ -203,15 +130,14 @@ function ToastProvider({
   );
 
   return (
-    <ToastContext.Provider value={context}>
-      {children}
+    <>
       <VisuallyHidden aria-live="polite" aria-atomic="true">
         {!isUrgent && announcementContent}
       </VisuallyHidden>
       <VisuallyHidden aria-live="assertive" aria-atomic="true">
         {isUrgent && announcementContent}
       </VisuallyHidden>
-      {entries.length > 0 && (
+      {ids.length > 0 && (
         <ol
           className={`${TOAST}-region`}
           aria-label={toastRegionLabel}
@@ -223,20 +149,20 @@ function ToastProvider({
               setIsFocusWithin(false);
           }}
         >
-          {entries.map((entry) => (
+          {ids.map((id) => (
             <ToastItem
-              key={entry.tstId}
-              entry={entry}
+              key={id}
+              entry={byId[id]}
               isPaused={isPaused}
-              onDismiss={dismissToast}
-              onRemove={removeToast}
+              onDismiss={store.toast.dismiss}
+              onRemove={store.toast.remove}
             />
           ))}
         </ol>
       )}
-    </ToastContext.Provider>
+    </>
   );
 }
 
-export { ToastProvider };
-export type { ToastProviderProps };
+export { ToastRegion };
+export type { ToastRegionProps };

@@ -8,7 +8,7 @@ import {
 } from '@mainset/ui-core';
 import React from 'react';
 
-import { useMainSet } from '../../../containers/MainSetContext/MainSetContext.mjs';
+import { useMainSetStore } from '../../../containers/MainSetContext/MainSetContext.mjs';
 import type { OverlayContentProps } from '../Overlay/OverlayContent.js';
 import { OverlayContent } from '../Overlay/OverlayContent.js';
 import type { DialogContextValue } from './DialogContext.mjs';
@@ -50,7 +50,7 @@ function DialogPanel({
   children,
   ...props
 }: PanelProps & { options: DialogPanelOptions }) {
-  const { closeOverlayById } = useMainSet();
+  const store = useMainSetStore();
   const generatedId = React.useId();
   const overlayId = id ?? generatedId;
   const [hasTitle, setHasTitle] = React.useState(false);
@@ -64,12 +64,12 @@ function DialogPanel({
     () => ({
       dismiss() {
         onOpenChange?.(false);
-        if (isOpen === undefined) closeOverlayById(overlayId);
+        if (isOpen === undefined) store.overlay.close(overlayId);
       },
       titleId: `${overlayId}-title`,
       setHasTitle,
     }),
-    [overlayId, isOpen, onOpenChange, closeOverlayById],
+    [overlayId, isOpen, onOpenChange, store],
   );
 
   // NOTE: named by its title, unless the caller names it
