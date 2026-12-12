@@ -27,13 +27,14 @@ behaviour. For customizing the looks (tokens, tones, dark mode), see [Theming in
 
 Where things live:
 
-| Import                        | Holds                                                                                                                                                                                                                  |
-| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `@mainset/react/elements`     | one ui-core element each                                                                                                                                                                                               |
-| `@mainset/react/components`   | UI you place on a page, built from elements; may keep its own UI state (open, selected, loaded, copied)                                                                                                                |
-| `@mainset/react/containers`   | the provider system, mounted once at the root: `MainSetProvider`, its contexts and their hooks (`useMainSet`, `useOverlay`, `useTheme`, `useToast`), and `SessionProvider` / `useSession()` ([Sessions](./session.md)) |
-| `@mainset/react/hooks`        | hooks with no markup                                                                                                                                                                                                   |
-| `@mainset/react/react-router` | what needs React Router (an optional peer): `SecureRoute`, `useReturnTo()` — see [Sessions](./session.md)                                                                                                              |
+| Import                        | Holds                                                                                                                                                                          |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `@mainset/react/elements`     | one ui-core element each                                                                                                                                                       |
+| `@mainset/react/components`   | UI you place on a page, built from elements; may keep its own UI state (open, selected, loaded, copied)                                                                        |
+| `@mainset/react/blocks`       | whole compositions with their structure defined, their state in the provider: `Layout` ([Blocks](./blocks.md))                                                                 |
+| `@mainset/react/containers`   | the provider, mounted once at the root: `MainSetProvider`, its store and hooks (`useMainSetState`, `useOverlay`, `useTheme`, `useToast`, `useSession` …) ([State](./state.md)) |
+| `@mainset/react/hooks`        | hooks with no markup                                                                                                                                                           |
+| `@mainset/react/react-router` | what needs React Router (an optional peer): `SecureRoute`, `useReturnTo()` — see [Sessions](./session.md)                                                                      |
 
 In the source, `components/` has two folders: `stateless/` (elements combined; may use `useId`,
 refs and `cloneElement`, but no state, effects or provider context) and `stateful/` (its own state,
@@ -429,8 +430,8 @@ function DeleteProject({ onDelete }: { onDelete: () => void }) {
 - Parts: `Header`, `Title` (names the dialog; `hAs`, default `h2`), `CloseButton`, `Body`,
   `Footer`, the same on `Drawer`. Without a `Title`, give it an `aria-label`.
 - `useDialog().dismiss()` closes the one it's rendered in; `useOverlay(id)` gives
-  `{ isOpen, open, close, toggle }`; `useMainSet()` has `openOverlayById`, `closeOverlayById`,
-  `toggleOverlayOpenById`.
+  `{ isOpen, open, close, toggle }`; outside a component, the store has the same
+  (`store.overlay.open(id)`, [State](./state.md)).
 - The initial focus goes to an element with `autoFocus` / `data-autofocus`, else the first
   focusable one.
 - `start` / `end` follow `dir`: a drawer at `end` opens on the left in an RTL section.
@@ -560,7 +561,9 @@ toast({
 | `tstId`          | the same id shows it again in place ("Saving…" → "Saved")           |
 
 `toast()` returns the id, `dismissToast(id)` closes it. At most 5 are shown. Name the list in
-your language with `<MainSetProvider toastRegionLabel="Сповіщення">`.
+your language with `<MainSetProvider toastRegionLabel="Сповіщення">`. Outside React (an API
+client's error handler), `store.toast.show({ … })` on a store you made
+([State](./state.md#outside-react)) does the same.
 
 ## Disclosure (`components`)
 

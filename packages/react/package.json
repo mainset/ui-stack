@@ -27,6 +27,10 @@
       "types": "./dist/types/src/components/index.d.mts",
       "import": "./dist/esm/components/index.mjs"
     },
+    "./blocks": {
+      "types": "./dist/types/src/blocks/index.d.mts",
+      "import": "./dist/esm/blocks/index.mjs"
+    },
     "./containers": {
       "types": "./dist/types/src/containers/index.d.mts",
       "import": "./dist/esm/containers/index.mjs"

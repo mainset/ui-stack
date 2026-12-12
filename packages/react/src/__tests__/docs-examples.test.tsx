@@ -4,6 +4,7 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, it } from 'vitest';
 
+import { Layout, useLayout } from '../blocks/index.mjs';
 import { Accordion } from '../components/stateful/Accordion/index.mjs';
 import { Animate } from '../components/stateful/Animate/index.mjs';
 import { Avatar } from '../components/stateful/Avatar/index.mjs';
@@ -535,4 +536,57 @@ it('the code, prose, disclosure and nav list examples compile and render', () =>
   expect(markup).toContain('<details class="ms-disclosure">');
   expect(markup).toContain('<details class="ms-nav-list__group" open="">');
   expect(markup).toContain('aria-current="page">Introduction</a>');
+});
+
+it('the blocks examples (docs/blocks.md) compile and render', () => {
+  function FiltersButton() {
+    const { aside } = useLayout();
+
+    return (
+      <Button onClick={aside.toggle} aria-expanded={aside.isExpanded}>
+        Filters
+      </Button>
+    );
+  }
+
+  const markup = renderToStaticMarkup(
+    <MainSetProvider>
+      <Layout blLayNavBarCollapsible="rail" blLayDefaultCollapsed={['aside']}>
+        <Layout.Header
+          blLayPosition="fixed"
+          blLayVariant="transparent"
+          blLayScrolledVariant="frosted"
+        >
+          <Layout.Toggle />
+          <FiltersButton />
+        </Layout.Header>
+        <Layout.NavBar aria-label="Main">
+          <NavList>
+            <NavList.Item>
+              <NavList.Link navAs={RouterLink} to="/apps">
+                <Layout.Label>Apps</Layout.Label>
+              </NavList.Link>
+            </NavList.Item>
+          </NavList>
+        </Layout.NavBar>
+        <Layout.Content>
+          <p>page</p>
+          <Layout.Footer>© Acme</Layout.Footer>
+        </Layout.Content>
+        <Layout.Aside>filters</Layout.Aside>
+      </Layout>
+    </MainSetProvider>,
+  );
+
+  expect(markup).toContain('ms-block-layout--navbar-collapsible-rail');
+  expect(markup).toContain(
+    'ms-block-layout__header--position-fixed ms-block-layout__header--variant-transparent ms-block-layout__header--scrolled-variant-frosted',
+  );
+  expect(markup).toContain('<span class="ms-block-layout__label">Apps</span>');
+  expect(markup).toContain(
+    'class="ms-block-layout__panel ms-block-layout__aside" data-collapsed=""',
+  );
+  expect(markup).toContain(
+    'aria-expanded="false" type="button">Filters</button>',
+  );
 });
