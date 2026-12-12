@@ -1714,4 +1714,101 @@ $class-name-config-map: (
     'composed': false,
     'props': (),
   ),
+  'ms-block-layout__header': (
+    'composed': false,
+    'props': (
+      'blLayPosition': (
+        'modifier': 'position',
+        'options': (
+          'static',
+          'sticky',
+          'fixed',
+        ),
+        'responsive': false,
+      ),
+      'blLayVariant': (
+        'modifier': 'variant',
+        'options': (
+          'solid',
+          'transparent',
+          'frosted',
+          'elevated',
+        ),
+        'responsive': false,
+      ),
+      'blLayScrolledVariant': (
+        'modifier': 'scrolled-variant',
+        'options': (
+          'solid',
+          'transparent',
+          'frosted',
+          'elevated',
+        ),
+        'responsive': false,
+      ),
+      'blLayIsHiddenOnScroll': (
+        'modifier': 'hidden-on-scroll',
+        'options': (
+          true,
+          false,
+        ),
+        'responsive': false,
+      ),
+    ),
+  ),
+  'ms-block-layout': (
+    'composed': false,
+    'props': (
+      'blLayNavBarMode': (
+        'modifier': 'navbar-mode',
+        'options': (
+          'push',
+          'overlay',
+        ),
+        'responsive': 'class',
+      ),
+      'blLayAsideMode': (
+        'modifier': 'aside-mode',
+        'options': (
+          'push',
+          'overlay',
+        ),
+        'responsive': 'class',
+      ),
+      'blLayNavBarCollapsible': (
+        'modifier': 'navbar-collapsible',
+        'options': (
+          'hide',
+          'rail',
+          'none',
+        ),
+        'responsive': false,
+      ),
+      'blLayAsideCollapsible': (
+        'modifier': 'aside-collapsible',
+        'options': (
+          'hide',
+          'rail',
+          'none',
+        ),
+        'responsive': false,
+      ),
+      'blLayIsNavBarFullHeight': (
+        'modifier': 'navbar-full-height',
+        'options': (
+          true,
+          false,
+        ),
+        'responsive': false,
+      ),
+      'blLayIsNested': (
+        'modifier': 'nested',
+        'options': (
+          true,
+          false,
+        ),
+        'responsive': false,
+      ),
+    ),
+  ),
 );

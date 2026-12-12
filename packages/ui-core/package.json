@@ -18,7 +18,8 @@
     "dist",
     "docs",
     "src/styles/**/*.scss",
-    "src/elements/**/*.scss"
+    "src/elements/**/*.scss",
+    "src/blocks/**/*.scss"
   ],
   "exports": {
     ".": {

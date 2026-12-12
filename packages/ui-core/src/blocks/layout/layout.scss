@@ -1,0 +1,163 @@
+@use 'sass:map';
+@use '../../styles/options';
+@use './layout.mixins' as layoutMixin;
+@use './layout.variables' as layoutVars;
+
+// Theme layer (mainset look) on top of `layout-normalize.scss`
+$layout: layoutVars.$class-selector;
+$header: '#{$layout}__header';
+$panel: '#{$layout}__panel';
+$duration: var(--ms-block-layout-duration);
+
+// ----- Header: one look at rest, another once the page scrolls -----
+// Each look sets the header's four parts: its surface's opacity, the blur behind it, its line and its shadow
+// NOTE: quoted keys: `transparent` alone is a color in Sass
+$header-variants: (
+  'solid': (
+    opacity: 1,
+    backdrop: none,
+    border: var(--ms-block-layout-border-color),
+    shadow: none,
+  ),
+  'transparent': (
+    opacity: 0,
+    backdrop: none,
+    border: transparent,
+    shadow: none,
+  ),
+  'frosted': (
+    opacity: var(--ms-block-layout-frosted-opacity),
+    backdrop: blur(var(--ms-block-layout-frosted-blur)),
+    border: var(--ms-block-layout-border-color),
+    shadow: none,
+  ),
+  'elevated': (
+    opacity: 1,
+    backdrop: none,
+    border: transparent,
+    shadow: var(--ms-block-layout-header-shadow),
+  ),
+);
+
+@include options.assert-options(
+  layoutVars.$base-class + '__header',
+  'blLayVariant',
+  map.keys($header-variants)
+);
+
+@mixin header-look($look) {
+  --ms-block-layout-header-opacity: #{map.get($look, opacity)};
+  --ms-block-layout-header-backdrop: #{map.get($look, backdrop)};
+  --ms-block-layout-header-border: #{map.get($look, border)};
+  --ms-block-layout-header-elevation: #{map.get($look, shadow)};
+}
+
+#{options.where($header)} {
+  @include header-look(map.get($header-variants, 'solid'));
+
+  border-block-end: var(--ms-border-width-base) solid
+    var(--ms-block-layout-header-border);
+  box-shadow: var(--ms-block-layout-header-elevation);
+  transition:
+    border-color $duration var(--ms-easing-standard),
+    box-shadow $duration var(--ms-easing-standard),
+    transform $duration var(--ms-easing-standard);
+}
+
+#{options.where($header)}::before {
+  backdrop-filter: var(--ms-block-layout-header-backdrop);
+}
+
+#{options.where($header)}::after {
+  background-color: var(--ms-block-layout-header-background);
+  opacity: var(--ms-block-layout-header-opacity);
+  transition: opacity $duration var(--ms-easing-standard);
+}
+
+@each $variant, $look in $header-variants {
+  #{options.where('#{$header}--variant-#{$variant}')} {
+    @include header-look($look);
+  }
+}
+
+// NOTE: after the resting looks, so the scrolled one wins once `data-scrolled` is set
+@each $variant, $look in $header-variants {
+  #{options.where('#{$header}--scrolled-variant-#{$variant}[data-scrolled]')} {
+    @include header-look($look);
+  }
+}
+
+// ----- Panels -----
+#{options.where($panel)} {
+  background-color: var(--ms-block-layout-panel-background);
+}
+
+#{options.where('#{$layout}__navbar')} {
+  border-inline-end: var(--ms-border-width-base) solid
+    var(--ms-block-layout-border-color);
+}
+
+#{options.where('#{$layout}__aside')} {
+  border-inline-start: var(--ms-border-width-base) solid
+    var(--ms-block-layout-border-color);
+}
+
+// Motion per mode. A hidden panel leaves the tab order only once it has slid away
+// (`visibility` waits for the slide), and comes back at once.
+@each $name, $side in layoutMixin.$panels {
+  $self: '#{$layout}__#{$name}';
+
+  @include layoutMixin.each-panel-mode($name) using ($mode, $root) {
+    $panel-in-mode: '#{$root} > #{$self}';
+
+    @if $mode == push {
+      #{options.where($panel-in-mode)} {
+        box-shadow: none;
+        transition:
+          inline-size $duration var(--ms-easing-standard),
+          inset-block-start $duration var(--ms-easing-standard),
+          visibility 0s;
+      }
+
+      #{options.where('#{$root}#{$layout}--#{$name}-collapsible-hide > #{$self}[data-collapsed]')} {
+        transition:
+          inline-size $duration var(--ms-easing-standard),
+          inset-block-start $duration var(--ms-easing-standard),
+          visibility 0s linear $duration;
+      }
+    } @else {
+      #{options.where($panel-in-mode)} {
+        box-shadow: none;
+        transition:
+          inset-inline-#{$side} $duration var(--ms-easing-exit),
+          box-shadow $duration var(--ms-easing-exit),
+          visibility 0s linear $duration;
+      }
+
+      #{options.where('#{$panel-in-mode}[data-open]')} {
+        box-shadow: var(--ms-block-layout-overlay-shadow);
+        transition:
+          inset-inline-#{$side} $duration var(--ms-easing-enter),
+          box-shadow $duration var(--ms-easing-enter),
+          visibility 0s;
+      }
+    }
+  }
+}
+
+// ----- Footer -----
+#{options.where('#{$layout}__footer')} {
+  border-block-start: var(--ms-border-width-base) solid
+    var(--ms-block-layout-border-color);
+}
+
+// ----- Skip link -----
+#{options.where('#{$layout}__skip-link:focus')} {
+  padding: var(--ms-spacing-scale-element-base)
+    var(--ms-spacing-scale-element-lg);
+  border-radius: var(--ms-border-radius-sm);
+  color: var(--ms-color-text-base);
+  background-color: var(--ms-color-bg-raised);
+  box-shadow: var(--ms-shadow-lg);
+  font-weight: var(--ms-font-weight-medium);
+}

@@ -94,3 +94,7 @@
 @use '../elements/toast/toast';
 @use '../elements/tooltip/tooltip-normalize';
 @use '../elements/tooltip/tooltip';
+
+// Blocks: compositions of elements, after them
+@use '../blocks/layout/layout-normalize' as block-layout-normalize;
+@use '../blocks/layout/layout' as block-layout;

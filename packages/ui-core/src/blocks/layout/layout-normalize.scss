@@ -1,0 +1,308 @@
+// Component tokens: data read by both layers, overridable like every token
+@forward './layout.tokens';
+@use '../../styles/options';
+@use './layout.mixins' as layoutMixin;
+@use './layout.variables' as layoutVars;
+
+// Normalize layer: the grid, where each part sits, what sticks, and how a panel shows in each
+// mode. The window scrolls (anchors, scroll restoration and a phone's collapsing toolbars keep
+// working); the header and the panels stick.
+$layout: layoutVars.$class-selector;
+$header: '#{$layout}__header';
+$panel: '#{$layout}__panel';
+$content: '#{$layout}__content';
+$footer: '#{$layout}__footer';
+
+@include options.assert-options(
+  layoutVars.$base-class,
+  'blLayNavBarMode',
+  (push, overlay)
+);
+@include options.assert-options(
+  layoutVars.$base-class,
+  'blLayAsideMode',
+  (push, overlay)
+);
+@include options.assert-options(
+  layoutVars.$base-class,
+  'blLayNavBarCollapsible',
+  (hide, rail, none)
+);
+@include options.assert-options(
+  layoutVars.$base-class,
+  'blLayAsideCollapsible',
+  (hide, rail, none)
+);
+
+// ----- The grid: navbar | content | aside, then a full-width footer row -----
+#{options.where($layout)} {
+  // The viewport's height: the dynamic one where supported (a phone's toolbars come and go)
+  --ms-block-layout-viewport-height: 100vh;
+
+  display: grid;
+  grid-template-columns:
+    [navbar-start] auto [navbar-end content-start] minmax(0, 1fr)
+    [content-end aside-start] auto [aside-end];
+  grid-template-rows: [main-start] 1fr [main-end footer-start] auto [footer-end];
+  min-block-size: var(--ms-block-layout-viewport-height);
+}
+
+@supports (block-size: 100dvh) {
+  #{options.where($layout)} {
+    --ms-block-layout-viewport-height: 100dvh;
+  }
+}
+
+// Inside another layout's content: as tall as its own content
+#{options.where('#{$layout}--nested')} {
+  min-block-size: 0;
+}
+
+// ----- Header -----
+// It spans every row, so it can stick through the whole page: a sticky box never leaves its grid
+// area. The content and the panels written after it start below its height instead.
+#{options.where($header)} {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--ms-z-index-sticky);
+  display: flex;
+  grid-row: main-start / footer-end;
+  grid-column: navbar-start / aside-end;
+  align-self: start;
+  align-items: center;
+  gap: var(--ms-block-layout-header-gap);
+  box-sizing: border-box;
+  block-size: var(--ms-block-layout-header-height);
+  padding-inline: var(--ms-block-layout-header-padding-inline);
+
+  // NOTE: its surfaces (`::before`, `::after`) sit under its content
+  isolation: isolate;
+}
+
+// Two surfaces under the content, both painted by the theme: `::before` blurs the page behind a
+// `frosted` header, `::after` is its translucent color
+#{options.where($header)}::before,
+#{options.where($header)}::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+#{options.where('#{$header}--position-static')} {
+  position: relative;
+}
+
+#{options.where('#{$layout}--navbar-full-height > #{$header}')} {
+  grid-column: content-start / aside-end;
+}
+
+// `hidden-on-scroll`: out of view while the page scrolls down — never while it holds the focus
+#{options.where('#{$header}--hidden-on-scroll[data-hidden]:not(:focus-within)')} {
+  transform: translateY(-100%);
+}
+
+// ----- Content -----
+#{options.where($content)} {
+  display: flex;
+  flex-direction: column;
+  grid-row: main;
+  grid-column: content;
+  min-inline-size: 0;
+}
+
+// Below a header — except a `fixed` one: the page runs under that (a hero under a transparent header)
+#{options.where('#{$header}:not(#{$header}--position-fixed) ~ #{$content}')} {
+  margin-block-start: var(--ms-block-layout-header-height);
+}
+
+// Focused by the skip link only, to move the keyboard there: no ring around the whole page
+#{options.where('#{$content}:focus')} {
+  outline: none;
+}
+
+// ----- Footer: the content's last child, at its end; or a row of its own below everything -----
+#{options.where($footer)} {
+  grid-row: footer;
+  grid-column: navbar-start / aside-end;
+  box-sizing: border-box;
+  padding: var(--ms-block-layout-footer-padding);
+}
+
+#{options.where('#{$content} > #{$footer}')} {
+  margin-block-start: auto;
+}
+
+#{options.where('#{$layout}--navbar-full-height > #{$footer}')} {
+  grid-column: content-start / aside-end;
+}
+
+// ----- Panels (`__navbar`, `__aside`) -----
+// `--ms-block-layout-panel-mode` tells scripts which mode applies at the current width.
+// stylelint-disable length-zero-no-unit -- `0px`: these values go into `calc()`
+#{options.where($panel)} {
+  --ms-block-layout-panel-offset: 0px;
+  --ms-block-layout-panel-top: 0px;
+
+  display: flex;
+  flex-direction: column;
+  grid-row: main;
+  box-sizing: border-box;
+
+  // NOTE: longhands, the two-value `overflow` needs Safari 15
+  /* stylelint-disable-next-line declaration-block-no-redundant-longhand-properties */
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+#{options.where('#{$layout}__navbar')} {
+  --ms-block-layout-panel-width: var(--ms-block-layout-navbar-width);
+
+  grid-column: navbar;
+}
+
+#{options.where('#{$layout}__aside')} {
+  --ms-block-layout-panel-width: var(--ms-block-layout-aside-width);
+
+  grid-column: aside;
+}
+
+// Below a header; stuck below it while it's on screen
+#{options.where('#{$header} ~ #{$panel}')} {
+  --ms-block-layout-panel-offset: var(--ms-block-layout-header-height);
+}
+
+#{options.where('#{$header}--position-sticky ~ #{$panel}, #{$header}--position-fixed ~ #{$panel}')} {
+  --ms-block-layout-panel-top: var(--ms-block-layout-header-height);
+}
+
+#{options.where('#{$header}--hidden-on-scroll[data-hidden]:not(:focus-within) ~ #{$panel}')} {
+  --ms-block-layout-panel-top: 0px;
+}
+
+// A full-height navbar runs from the top of the page, beside the header
+#{options.where('#{$layout}--navbar-full-height > #{$layout}__navbar')} {
+  --ms-block-layout-panel-offset: 0px;
+  --ms-block-layout-panel-top: 0px;
+
+  grid-row: main-start / footer-end;
+}
+// stylelint-enable length-zero-no-unit
+
+// The panel's content: as wide as the open panel even while it narrows (no rewrapping as it
+// slides), and at least as tall as the panel, so a last child can sit at the bottom (`margin-block-start: auto`)
+#{options.where('#{$layout}__panel-content')} {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  box-sizing: border-box;
+  inline-size: var(--ms-block-layout-panel-content-width, 100%);
+  padding: var(--ms-block-layout-panel-padding);
+}
+
+@each $name, $side in layoutMixin.$panels {
+  $self: '#{$layout}__#{$name}';
+  $other-side: end;
+
+  @if $side == end {
+    $other-side: start;
+  }
+
+  @include layoutMixin.each-panel-mode($name) using ($mode, $root) {
+    $panel-in-mode: '#{$root} > #{$self}';
+    $collapsible: '#{$root}#{$layout}--#{$name}-collapsible';
+
+    @if $mode == push {
+      // In the flow: its own column, stuck below the header, as tall as the viewport under it
+      #{options.where($panel-in-mode)} {
+        --ms-block-layout-panel-mode: push;
+        --ms-block-layout-panel-content-width: var(
+          --ms-block-layout-panel-width
+        );
+
+        position: sticky;
+        inset-block: var(--ms-block-layout-panel-top) auto;
+        inset-inline: auto;
+        z-index: auto;
+        align-self: start;
+        visibility: visible;
+        box-sizing: border-box;
+        block-size: calc(
+          var(--ms-block-layout-viewport-height) - var(
+              --ms-block-layout-panel-top
+            )
+        );
+        inline-size: var(--ms-block-layout-panel-width);
+        margin-block-start: var(--ms-block-layout-panel-offset);
+      }
+
+      // Collapsed: no width, and out of the tab order…
+      #{options.where('#{$collapsible}-hide > #{$self}[data-collapsed]')} {
+        visibility: hidden;
+        inline-size: 0;
+      }
+
+      // …or a rail, its labels (`__label`) hidden but still announced
+      #{options.where('#{$collapsible}-rail > #{$self}[data-collapsed]')} {
+        --ms-block-layout-panel-content-width: var(
+          --ms-block-layout-rail-width
+        );
+
+        inline-size: var(--ms-block-layout-rail-width);
+      }
+
+      #{options.where('#{$collapsible}-rail > #{$self}[data-collapsed] #{$layout}__label')} {
+        position: absolute;
+        overflow: hidden;
+        clip-path: inset(50%);
+        inline-size: 1px;
+        block-size: 1px;
+        white-space: nowrap;
+      }
+
+      // A toggle has nothing to do where its panel stays open
+      // NOTE: mobile-first: a panel that's `overlay` above a `push` breakpoint keeps it hidden
+      #{options.where('#{$collapsible}-none #{$layout}__toggle--#{$name}')} {
+        display: none;
+      }
+    } @else {
+      // Out of the flow: fixed at its edge, just outside the screen until `data-open`
+      #{options.where($panel-in-mode)} {
+        --ms-block-layout-panel-mode: overlay;
+        --ms-block-layout-panel-size: min(
+          var(--ms-block-layout-panel-width),
+          calc(100vw - var(--ms-block-layout-overlay-gutter))
+        );
+        --ms-block-layout-panel-content-width: 100%;
+
+        position: fixed;
+        inset-block: 0;
+        inset-inline-#{$side}: calc(-1 * var(--ms-block-layout-panel-size));
+        inset-inline-#{$other-side}: auto;
+        z-index: var(--ms-z-index-modal);
+        align-self: auto;
+        visibility: hidden;
+        box-sizing: border-box;
+        block-size: auto;
+        inline-size: var(--ms-block-layout-panel-size);
+        margin-block-start: 0;
+      }
+
+      #{options.where('#{$panel-in-mode}[data-open]')} {
+        inset-inline-#{$side}: 0;
+        visibility: visible;
+      }
+    }
+  }
+}
+
+// ----- Skip link: the first stop of the keyboard, to the content -----
+// NOTE: `ms-visually-hidden-focusable` hides it until it's focused
+#{options.where('#{$layout}__skip-link:focus')} {
+  position: fixed;
+  inset-block-start: var(--ms-spacing-scale-element-base);
+  inset-inline-start: var(--ms-spacing-scale-element-base);
+  z-index: var(--ms-z-index-tooltip);
+}

@@ -131,6 +131,20 @@ export type {
   NavListStyleProps,
 } from './elements/index.mjs';
 export {
+  BLOCK_LAYOUT__CLASS_NAME_CONFIG,
+  BLOCK_LAYOUT__HEADER_VARIANT__OPTIONS,
+  BLOCK_LAYOUT__PANEL_COLLAPSIBLE__OPTIONS,
+  BLOCK_LAYOUT__PANEL_MODE__OPTIONS,
+  BLOCK_LAYOUT_HEADER__CLASS_NAME_CONFIG,
+} from './blocks/index.mjs';
+export type {
+  BlockLayoutHeaderStyleProps,
+  BlockLayoutHeaderVariant,
+  BlockLayoutPanelCollapsible,
+  BlockLayoutPanelMode,
+  BlockLayoutStyleProps,
+} from './blocks/index.mjs';
+export {
   BOX__RECIPE_CONFIGS,
   boxStyleProps,
   BUTTON__RECIPE_CONFIGS,

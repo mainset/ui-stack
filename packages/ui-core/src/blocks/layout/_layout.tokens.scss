@@ -1,0 +1,34 @@
+// Component tokens (Tier 3) of the layout block
+:where(:root) {
+  // The header's height: it holds one row, and the panels stick below it. Override it per
+  // breakpoint in app CSS when the header needs more room.
+  --ms-block-layout-header-height: 4rem; // 64px
+  --ms-block-layout-header-padding-inline: var(--ms-spacing-scale-component-sm);
+  --ms-block-layout-header-gap: var(--ms-spacing-scale-component-xs);
+
+  // A panel's width when open, and as a rail (`collapsible: rail`, collapsed)
+  --ms-block-layout-navbar-width: 16rem; // 256px
+  --ms-block-layout-aside-width: 20rem; // 320px
+  --ms-block-layout-rail-width: 4rem; // 64px
+  --ms-block-layout-panel-padding: var(--ms-spacing-scale-component-xs);
+
+  // Room left beside an `overlay` panel on a narrow screen, to see (and tap) the page behind it
+  --ms-block-layout-overlay-gutter: 3.5rem; // 56px
+  --ms-block-layout-footer-padding: var(--ms-spacing-scale-component-sm);
+
+  // `frosted` header: how opaque its surface is, and how much it blurs the page under it
+  --ms-block-layout-frosted-opacity: 0.8;
+  --ms-block-layout-frosted-blur: 1.5rem; // 24px
+
+  // How long a panel takes to slide, a header to hide or change its look
+  --ms-block-layout-duration: var(--ms-duration-slow);
+}
+
+// NOTE: on every theme root: they point at scheme colors (and the scheme's shadow color)
+:where(:root, [data-theme]) {
+  --ms-block-layout-header-background: var(--ms-color-bg-default);
+  --ms-block-layout-header-shadow: var(--ms-shadow-base);
+  --ms-block-layout-panel-background: var(--ms-color-bg-default);
+  --ms-block-layout-overlay-shadow: var(--ms-shadow-xl);
+  --ms-block-layout-border-color: var(--ms-color-border-subtle);
+}

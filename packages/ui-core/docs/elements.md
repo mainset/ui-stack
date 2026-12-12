@@ -8,6 +8,8 @@ All element rules have 0 specificity (`:where()`), or `(0,0,1)` where a tag is p
 selector (`h2:where(.ms-heading)`). So utility classes and your own CSS always win, in any load
 order. Customize through the [tokens](./tokens.md), not by copying rules.
 
+Whole page skeletons (`ms-block-layout`) are [blocks](./blocks.md), a level above elements.
+
 ## Two layers per component
 
 Each component's CSS comes in two files, applied together:

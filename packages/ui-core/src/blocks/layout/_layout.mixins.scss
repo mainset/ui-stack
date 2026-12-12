@@ -1,0 +1,25 @@
+@use '../../styles/mixins' as msMixin;
+@use '../../styles/options';
+@use './layout.variables' as layoutVars;
+
+// The panels: their element name and the inline edge they sit at
+$panels: (
+  navbar: start,
+  aside: end,
+);
+
+// Emits the content for every mode of a panel, once per breakpoint (mobile-first, in the order of
+// the `responsive-variants` mixin): a mode from a larger breakpoint comes later and wins.
+// NOTE: so every mode sets the same properties, and any one can follow another.
+// The content block receives `($mode, $root)`: the root in that mode at that breakpoint,
+// e.g. `.ms-block-layout--navbar-mode-push\@lg`.
+@mixin each-panel-mode($panel) {
+  @include msMixin.responsive-variants using ($suffix) {
+    @each $mode in options.options(layoutVars.$base-class, 'blLayNavBarMode') {
+      @content (
+        $mode,
+        '#{layoutVars.$class-selector}--#{$panel}-mode-#{$mode}#{$suffix}'
+      );
+    }
+  }
+}
