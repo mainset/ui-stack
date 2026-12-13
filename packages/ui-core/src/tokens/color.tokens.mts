@@ -115,8 +115,9 @@ const SCALE__SOURCES = {
   ink: { hue: 300, chroma: 0.07 },
   // brand: #8b14fd exactly at step 500, its hue and chroma carried across the scale
   violet: { anchor: 'rgb(139 20 253)', step: 500 },
-  // warm highlight: the `tertiary` tone, the human highlight next to the brand violet
-  orange: { hue: 52, chroma: 0.17 },
+  // the `tertiary` tone: a magenta between the brand violet and the error red, apart from both
+  // (and from every status color, so a tertiary badge never reads as a warning)
+  magenta: { hue: 345, chroma: 0.26 },
 } as const satisfies Record<string, ScaleSource>;
 
 const PALETTE__TOKENS = {
@@ -176,10 +177,11 @@ const TONE__TOKENS = {
     light: { solid: 'ink-800', 'on-solid': 'gray-50' },
     dark: { solid: 'ink-200', 'on-solid': 'ink-900' },
   },
-  // the warm highlight, for human moments ("new", notes), never a second call to action
+  // the highlight next to the brand, for human moments ("new", notes), never a second call to
+  // action
   tertiary: {
-    light: { solid: 'orange-400', 'on-solid': 'gray-950' },
-    dark: { solid: 'orange-400', 'on-solid': 'gray-950' },
+    light: { solid: 'magenta-500', 'on-solid': 'gray-50' },
+    dark: { solid: 'magenta-500', 'on-solid': 'gray-50' },
   },
   error: {
     light: { solid: 'red-600', 'on-solid': 'gray-50' },
