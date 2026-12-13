@@ -21,8 +21,8 @@ const BOX__RECIPE_CONFIGS = [
  * Box props → `{ className, style }` (`style` holds responsive spacing variables).
  *
  * @example
- * boxStyleProps({ spcType: 'p', spcScale: 'block', spcSize: { base: 'sm', md: 'lg' }, bgColor: 'muted' })
- * // → { className: 'ms-background ms-background--color-muted ms-border ms-spacing--p-block-sm ms-spacing--p@md',
+ * boxStyleProps({ spcType: 'p', spcScale: 'block', spcSize: { base: 'sm', md: 'lg' }, bgColor: 'fill' })
+ * // → { className: 'ms-background ms-background--color-fill ms-border ms-spacing--p-block-sm ms-spacing--p@md',
  * //     style: { '--ms-spacing-p-at-md': 'var(--ms-spacing-scale-block-lg)' } }
  */
 function boxStyleProps(props: BoxRecipeProps = {}): {

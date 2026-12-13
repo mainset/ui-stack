@@ -56,48 +56,48 @@ const SCALE_RAMP__TOKENS = {
  * those roles need them, not on the hue ramp above. Its chroma grows toward the dark end: a page
  * and its cards in the dark are a deep violet-ink (`950` #110e18, `900` #231e2d), never a dull
  * gray, while the light surfaces keep only a hint of the hue.
- *   light: page 50 · raised 100 · sunken 150 · muted / subtle border 200 · border 300 · text 900 / 600 / 500
- *   dark:  sunken 975 · page 950 · raised 900 · muted / subtle border 800 · border 700 · text 100 / 400 / 450
+ *   light: page 50 · raised 100 · sunken 150 · fill / subtle border 200 · border 300 · text 900 / 600 / 500
+ *   dark:  sunken 975 · page 950 · raised 900 · fill / subtle border 800 · border 700 · text 100 / 400 / 450
  * Two steps of its own, for `sunken` (alternating sections, wells): `150` and `975`.
- * NOTE: 450 and 500 are where the subtle text keeps 4.5:1 on the muted fill of each scheme
+ * NOTE: 450 and 500 are where the subtle text keeps 4.5:1 on the fill of each scheme
  */
 const NEUTRAL_RAMP__TOKENS = {
   lightness: {
     25: 0.995,
     50: 0.988,
     75: 0.978,
-    100: 0.965,
-    150: 0.945,
-    200: 0.925,
-    300: 0.87,
+    100: 0.958,
+    150: 0.932,
+    200: 0.9,
+    300: 0.85,
     400: 0.74,
-    450: 0.685,
-    500: 0.515,
+    450: 0.71,
+    500: 0.49,
     600: 0.44,
     700: 0.39,
-    800: 0.315,
+    800: 0.335,
     900: 0.248,
     950: 0.174,
-    975: 0.135,
+    975: 0.118,
   },
   // of the peak chroma (0.029 at `900`): 0.003 at the lightest step, 0.021 at the darkest
   chromaShare: {
     25: 0.1,
     50: 0.14,
     75: 0.17,
-    100: 0.22,
-    150: 0.26,
-    200: 0.31,
+    100: 0.24,
+    150: 0.28,
+    200: 0.36,
     300: 0.41,
     400: 0.52,
     450: 0.55,
     500: 0.6,
     600: 0.66,
     700: 0.83,
-    800: 0.93,
+    800: 0.92,
     900: 1,
     950: 0.72,
-    975: 0.66,
+    975: 0.62,
   },
 } as const satisfies ScaleRamp<ScaleStep | 150 | 975>;
 
@@ -164,6 +164,8 @@ type ToneDefinition = {
   'on-solid': PaletteColor;
   text?: PaletteColor;
   accent?: PaletteColor;
+  /** the surface the tone sits on, which its `subtle` roles are mixed against; default: the page */
+  canvas?: PaletteColor;
 };
 
 const TONE__TOKENS = {
@@ -229,18 +231,22 @@ const TONE__TOKENS = {
       accent: 'gray-400',
     },
   },
+  // content on a `base` band (the page color on the text color): its soft fill is mixed against
+  // that band, so its text reads on it
   inverse: {
     light: {
       solid: 'gray-50',
       'on-solid': 'gray-900',
       text: 'gray-50',
       accent: 'gray-50',
+      canvas: 'gray-900',
     },
     dark: {
       solid: 'gray-950',
       'on-solid': 'gray-50',
       text: 'gray-950',
       accent: 'gray-950',
+      canvas: 'gray-100',
     },
   },
 } as const satisfies Record<Tone, Record<ColorScheme, ToneDefinition>>;
@@ -248,19 +254,19 @@ const TONE__TOKENS = {
 /** Neutral semantic tokens that are not tone-shaped (page, text, borders, focus) */
 const SCHEME__TOKENS = {
   // Backgrounds by elevation, named by role so they read the same in both schemes:
-  // `sunken` (a well inside a raised box: segmented tracks, insets), `default` (the page),
-  // `raised` (cards, popovers, dialogs, alternating sections), `muted` (a quiet fill: hover,
-  // table stripes, inline code)
+  // `sunken` (alternating sections, wells: segmented tracks), `default` (the page), `raised`
+  // (cards, popovers, dialogs), and `fill` (a quiet fill on any of them: hover, table stripes,
+  // inline code)
   // Both schemes step the same way: each surface above the page moves toward mid-gray (darker in
   // light, lighter in dark), so a card reads as one step off the page in either.
   light: {
     // alternating sections, a well (a segmented control's track): darker than the page in both
-    // schemes, by about the same visible step (light 1.13:1, dark 1.05:1)
+    // schemes, by about the same visible step (light 1.18:1, dark 1.07:1)
     'bg-sunken': 'gray-150',
     // near-white, never pure #fff: cards, inputs and popovers sit a shade darker
     'bg-default': 'gray-50',
     'bg-raised': 'gray-100',
-    'bg-muted': 'gray-200',
+    'bg-fill': 'gray-200',
     // the dark scheme's card color: the same violet-ink
     'text-base': 'gray-900',
     'text-muted': 'gray-600',
@@ -276,7 +282,7 @@ const SCHEME__TOKENS = {
     'bg-sunken': 'gray-975',
     'bg-default': 'gray-950',
     'bg-raised': 'gray-900',
-    'bg-muted': 'gray-800',
+    'bg-fill': 'gray-800',
     'text-base': 'gray-100',
     'text-muted': 'gray-400',
     'text-subtle': 'gray-450',
@@ -284,7 +290,7 @@ const SCHEME__TOKENS = {
     'text-inverse': 'gray-900',
     'border-subtle': 'gray-800',
     'border-default': 'gray-700',
-    // 3:1 on the muted fill too (a checkbox in a highlighted row)
+    // 3:1 on the fill too (a checkbox in a highlighted row)
     'border-strong': 'gray-450',
     // the brand at the most chroma of the scale (450), with 3:1 on every dark surface
     'focus-ring': 'violet-450',
@@ -315,7 +321,7 @@ type ToneDerivation = {
   subtleHoverAmount: number;
   /**
    * `text` / `accent` = `solid` with its OKLCH lightness moved toward `tintTarget`'s (hue and chroma
-   * kept) just enough for this WCAG contrast on the scheme's `bg-muted` (its least contrasting surface) and on the tone's
+   * kept) just enough for this WCAG contrast on the scheme's `bg-fill` (its least contrasting surface) and on the tone's
    * own `subtle` fill. A `solid` that already has it stays itself, so a brand color is only tinted
    * where contrast needs it.
    */

@@ -15,7 +15,7 @@ describe('Box', () => {
       html(
         <Box
           boxAs="section"
-          bgColor="muted"
+          bgColor="fill"
           spcType="p"
           spcScale="block"
           spcSize="lg"
@@ -25,7 +25,7 @@ describe('Box', () => {
         </Box>,
       ),
     ).toBe(
-      '<section class="ms-background ms-background--color-muted ms-border ms-spacing--p-block-lg" id="intro">…</section>',
+      '<section class="ms-background ms-background--color-fill ms-border ms-spacing--p-block-lg" id="intro">…</section>',
     );
   });
 
