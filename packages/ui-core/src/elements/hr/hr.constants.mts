@@ -7,7 +7,9 @@ const HR__CLASS_NAME_CONFIG = {
     // value-mapped
     hrColor: {
       modifier: 'color',
-      options: COLOR__ELEMENT_OPTIONS,
+      // `subtle` / `default` / `strong`: the color scheme's neutral hairlines, as `brdColor` has
+      // them (a divider between page sections), not tones
+      options: [...COLOR__ELEMENT_OPTIONS, 'subtle', 'default', 'strong'],
       defaultValue: 'base',
     },
     hrDirection: {

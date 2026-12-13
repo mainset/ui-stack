@@ -9,5 +9,9 @@ $color-map: map.merge(
   theme.tone-token-map('accent'),
   (
     'transparent': transparent,
+    // the scheme's neutral hairlines, as on `ms-border--color-*`
+    'subtle': var(--ms-color-border-subtle),
+    'default': var(--ms-color-border-default),
+    'strong': var(--ms-color-border-strong),
   )
 );

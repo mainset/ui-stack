@@ -43,18 +43,19 @@ effects, timers or DOM side effects, or the provider's context). Both export fro
 
 ## Layout (`elements`)
 
-| Component                      | Props                                                                                | Notes                                            |
-| ------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------ |
-| `Box`                          | `boxAs`, spacing, `bgColor`, `brd*`                                                  | the base primitive                               |
-| `Stack` / `HStack` / `Cluster` | `stkAs`, `flx*`, `lay*`, spacing                                                     | column / centered row / wrapping row, gap `base` |
-| `Flex`, `Flex.Item`            | `flxAs`, `flx*`, `lay*`                                                              | raw flexbox                                      |
-| `Grid`, `Grid.Item`            | `grdAs`, `grdColumns`, `grdAutoFlow`, `lay*`; item `grdColSpan`, `grdIsFullRow`      | auto-fit columns by default                      |
-| `Container`                    | `ctnAs`, `ctnSize` (default `xl`), `ctnIsGutterless`, spacing                        | centered max width + gutters                     |
-| `Section`                      | `secAs`, `secMaxWidth`, `bgColor`                                                    | a page band                                      |
-| `Spacing`                      | `spcAs`, spacing                                                                     | spacing only                                     |
-| `AspectRatio`                  | `aspRatio` (`1-1` … `16-9` default … `21-9`), `aspFit` (`cover` · `contain`), `brd*` | media that keeps its shape while it loads        |
-| `ListBasic`                    | `lstStyle` (`unstyled` default · `unordered` · `ordered`), `lstDirection`            | bullets / numbers in the tone, items stacked     |
-| `ListBasic.Item`               | `lstIcon`                                                                            | a row with a leading icon on its first line      |
+| Component                      | Props                                                                                            | Notes                                                 |
+| ------------------------------ | ------------------------------------------------------------------------------------------------ | ----------------------------------------------------- |
+| `Box`                          | `boxAs`, spacing, `bgColor`, `brd*`                                                              | the base primitive                                    |
+| `Stack` / `HStack` / `Cluster` | `stkAs`, `flx*`, `lay*`, spacing                                                                 | column / centered row / wrapping row, gap `base`      |
+| `Flex`, `Flex.Item`            | `flxAs`, `flx*`, `lay*`                                                                          | raw flexbox                                           |
+| `Grid`, `Grid.Item`            | `grdAs`, `grdColumns`, `grdAutoFlow`, `lay*`; item `grdColSpan`, `grdIsFullRow`                  | auto-fit columns by default                           |
+| `Container`                    | `ctnAs`, `ctnSize` (default `xl`), `ctnIsGutterless`, spacing                                    | centered max width + gutters                          |
+| `Section`                      | `secAs`, `secMaxWidth`, `bgColor`                                                                | a page band                                           |
+| `Spacing`                      | `spcAs`, spacing                                                                                 | spacing only                                          |
+| `AspectRatio`                  | `aspRatio` (`1-1` … `16-9` default … `21-9`), `aspFit` (`cover` · `contain`), `brd*`             | media that keeps its shape while it loads             |
+| `Hr`                           | `hrColor` (any tone, or `subtle` · `default` · `strong`; default `base`), `hrDirection`, spacing | a 1px line; between page sections: `hrColor="subtle"` |
+| `ListBasic`                    | `lstStyle` (`unstyled` default · `unordered` · `ordered`), `lstDirection`                        | bullets / numbers in the tone, items stacked          |
+| `ListBasic.Item`               | `lstIcon`                                                                                        | a row with a leading icon on its first line           |
 
 `flxDisplay` / `grdDisplay` take `none`, to show a block from a breakpoint up
 (`flxDisplay={{ base: 'none', lg: 'flex' }}`) or hide it. Lay a page out with wrappers rather
