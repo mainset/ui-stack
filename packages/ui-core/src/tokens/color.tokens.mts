@@ -111,8 +111,9 @@ const NEUTRAL_SCALE__SOURCES = {
 } as const satisfies Record<string, ScaleSource>;
 
 const SCALE__SOURCES = {
-  // violet-tinted neutral: the `secondary` tone's calm ink
-  ink: { hue: 300, chroma: 0.07 },
+  // the `secondary` tone's ink: violet, but calmer than the brand, and tinted enough to stay apart
+  // from the violet-ink grays (`base`)
+  ink: { hue: 300, chroma: 0.13 },
   // brand: #8b14fd exactly at step 500, its hue and chroma carried across the scale
   violet: { anchor: 'rgb(139 20 253)', step: 500 },
   // the `tertiary` tone: a magenta between the brand violet and the error red, apart from both
@@ -174,10 +175,11 @@ const TONE__TOKENS = {
     light: { solid: 'violet-500', 'on-solid': 'gray-50' },
     dark: { solid: 'violet-500', 'on-solid': 'gray-50' },
   },
-  // calm emphasis in the brand's family: deep ink on light, pale ink on dark
+  // calm emphasis in the brand's family: deep ink on light, lavender on dark (it flips like the
+  // neutrals, so its solid stands out on either page)
   secondary: {
-    light: { solid: 'ink-800', 'on-solid': 'gray-50' },
-    dark: { solid: 'ink-200', 'on-solid': 'ink-900' },
+    light: { solid: 'ink-700', 'on-solid': 'gray-50' },
+    dark: { solid: 'ink-300', 'on-solid': 'gray-900' },
   },
   // the highlight next to the brand, for human moments ("new", notes), never a second call to
   // action
