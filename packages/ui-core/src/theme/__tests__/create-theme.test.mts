@@ -10,24 +10,24 @@ describe('createThemeTokens', () => {
     expect(teal.light).toMatchObject({
       '--ms-color-primary-solid': '#0f766e',
       '--ms-color-primary-solid-hover': '#0a5e57',
-      '--ms-color-primary-on-solid': '#faf9fd',
-      '--ms-color-primary-subtle': '#dee6e8',
-      '--ms-color-primary-subtle-hover': '#cddcdc',
+      '--ms-color-primary-on-solid': '#fbfafe',
+      '--ms-color-primary-subtle': '#dbe4e6',
+      '--ms-color-primary-subtle-hover': '#cad9da',
       '--ms-color-primary-accent': '#0f766e',
-      '--ms-color-primary-text': '#09736c',
+      '--ms-color-primary-text': '#03716a',
     });
     expect(teal.dark).toMatchObject({
       '--ms-color-primary-solid-hover': '#428a82',
-      '--ms-color-primary-subtle': '#161f22',
-      '--ms-color-primary-subtle-hover': '#18292a',
-      '--ms-color-primary-accent': '#0f766e',
-      '--ms-color-primary-text': '#489c8c',
+      '--ms-color-primary-subtle': '#262d38',
+      '--ms-color-primary-subtle-hover': '#27353e',
+      '--ms-color-primary-accent': '#10776e',
+      '--ms-color-primary-text': '#54a794',
     });
   });
 
   it('the focus ring follows primary unless set', () => {
     expect(teal.light['--ms-color-focus-ring']).toBe('#0f766e');
-    expect(teal.dark['--ms-color-focus-ring']).toBe('#489c8c');
+    expect(teal.dark['--ms-color-focus-ring']).toBe('#54a794');
     expect(
       createThemeTokens({
         tones: { primary: '#0f766e' },
@@ -41,7 +41,7 @@ describe('createThemeTokens', () => {
       createThemeTokens({ tones: { warning: '#eab308' } }).light[
         '--ms-color-warning-on-solid'
       ],
-    ).toBe('#151419');
+    ).toBe('#231e2d');
   });
 
   it('accepts per-scheme and explicit roles', () => {

@@ -13,9 +13,7 @@ import {
 /**
  * The lightness ramp every generated scale shares (OKLCH L per step), so step N has about the same
  * contrast in every hue, and the share of each scale's peak chroma per step (low at the ends).
- * The neutral steps keep the lightness of the cool grays they replaced, so contrast held.
- * Neither end is pure: `75` is the light page (off-white, a soft tint), `950` the dark page
- * (a violet-black, not #000), both with every text color AA on them.
+ * The neutrals have a ramp of their own (`NEUTRAL_RAMP__TOKENS`).
  */
 const SCALE_RAMP__TOKENS = {
   lightness: {
@@ -53,13 +51,60 @@ const SCALE_RAMP__TOKENS = {
 } as const satisfies ScaleRamp;
 
 /**
+ * The neutral ramp: its steps are the surfaces, borders and text of both schemes, so they sit where
+ * those roles need them, not on the hue ramp above. Its chroma grows toward the dark end: a page
+ * and its cards in the dark are a deep violet-ink (`950` #110e18, `900` #231e2d), never a dull
+ * gray, while the light surfaces keep only a hint of the hue.
+ *   light: page 50 · raised 100 · muted / sunken / subtle border 200 · border 300 · text 900 / 600 / 500
+ *   dark:  page 950 · raised 900 · muted / subtle border 800 · border 700 · text 100 / 400 / 450
+ * NOTE: 450 and 500 are where the subtle text keeps 4.5:1 on the muted fill of each scheme
+ */
+const NEUTRAL_RAMP__TOKENS = {
+  lightness: {
+    25: 0.995,
+    50: 0.988,
+    75: 0.978,
+    100: 0.965,
+    200: 0.925,
+    300: 0.87,
+    400: 0.74,
+    450: 0.685,
+    500: 0.515,
+    600: 0.44,
+    700: 0.39,
+    800: 0.315,
+    900: 0.248,
+    950: 0.174,
+  },
+  // of the peak chroma (0.029 at `900`): 0.003 at the lightest step, 0.021 at the darkest
+  chromaShare: {
+    25: 0.1,
+    50: 0.14,
+    75: 0.17,
+    100: 0.22,
+    200: 0.31,
+    300: 0.41,
+    400: 0.52,
+    450: 0.55,
+    500: 0.6,
+    600: 0.66,
+    700: 0.83,
+    800: 0.93,
+    900: 1,
+    950: 0.72,
+  },
+} as const satisfies ScaleRamp;
+
+/**
  * Generated scales (`{name}-{25…950}`), from a hue + peak chroma or from one exact color.
  * Generated in OKLCH and emitted as `rgb()` (the 2021 browser baseline has no `oklch()`).
  */
+const NEUTRAL_SCALE__SOURCES = {
+  // neutrals: violet-tinted grays at the brand's hue (#8b14fd, 297.5°), on the neutral ramp
+  gray: { hue: 297.5, chroma: 0.029 },
+} as const satisfies Record<string, ScaleSource>;
+
 const SCALE__SOURCES = {
-  // neutrals: violet-tinted grays at the brand's hue (#8b14fd, 297.5°), a faint tint that keeps
-  // surfaces in the brand's family; chroma 0.016 at the peak, ~0.007 at the darkest step
-  gray: { hue: 297.5, chroma: 0.016 },
   // violet-tinted neutral: the `secondary` tone's calm ink
   ink: { hue: 300, chroma: 0.07 },
   // brand: #8b14fd exactly at step 500, its hue and chroma carried across the scale
@@ -71,6 +116,7 @@ const SCALE__SOURCES = {
 const PALETTE__TOKENS = {
   white: 'rgb(255 255 255)',
   black: 'rgb(0 0 0)',
+  ...generatePalette(NEUTRAL_SCALE__SOURCES, NEUTRAL_RAMP__TOKENS),
   ...generatePalette(SCALE__SOURCES, SCALE_RAMP__TOKENS),
   // feedback (hand-picked for now; to be regenerated with on-solid contrast in mind)
   'red-600': 'rgb(215 34 38)',
@@ -149,10 +195,10 @@ const TONE__TOKENS = {
   // neutrals: text / accent stay equal to `solid` (no tinting toward white / black)
   base: {
     light: {
-      solid: 'gray-800',
+      solid: 'gray-900',
       'on-solid': 'gray-50',
-      text: 'gray-800',
-      accent: 'gray-800',
+      text: 'gray-900',
+      accent: 'gray-900',
     },
     dark: {
       solid: 'gray-100',
@@ -178,7 +224,7 @@ const TONE__TOKENS = {
   inverse: {
     light: {
       solid: 'gray-50',
-      'on-solid': 'gray-800',
+      'on-solid': 'gray-900',
       text: 'gray-50',
       accent: 'gray-50',
     },
@@ -197,14 +243,17 @@ const SCHEME__TOKENS = {
   // `sunken` (a well inside a raised box: segmented tracks, insets), `default` (the page),
   // `raised` (cards, popovers, dialogs, alternating sections), `muted` (a quiet fill: hover,
   // table stripes, inline code)
+  // Both schemes step the same way: each surface above the page moves toward mid-gray (darker in
+  // light, lighter in dark), so a card reads as one step off the page in either.
   light: {
-    // a well, outlined by a border; gray-50 keeps every text color AA on it
-    'bg-sunken': 'gray-50',
-    // off-white, a soft violet-gray: white cards and popovers lift off it
-    'bg-default': 'gray-75',
-    'bg-raised': 'white',
-    'bg-muted': 'gray-50',
-    'text-base': 'gray-800',
+    // a well inside a raised box: a step darker than it
+    'bg-sunken': 'gray-200',
+    // near-white, never pure #fff: cards, inputs and popovers sit a shade darker
+    'bg-default': 'gray-50',
+    'bg-raised': 'gray-100',
+    'bg-muted': 'gray-200',
+    // the dark scheme's card color: the same violet-ink
+    'text-base': 'gray-900',
     'text-muted': 'gray-600',
     'text-subtle': 'gray-500',
     'text-disabled': 'gray-400',
@@ -226,7 +275,8 @@ const SCHEME__TOKENS = {
     'text-inverse': 'gray-900',
     'border-subtle': 'gray-800',
     'border-default': 'gray-700',
-    'border-strong': 'gray-500',
+    // 3:1 on the muted fill too (a checkbox in a highlighted row)
+    'border-strong': 'gray-450',
     // the brand at the most chroma of the scale (450), with 3:1 on every dark surface
     'focus-ring': 'violet-450',
   },
@@ -248,7 +298,10 @@ type ToneDerivation = {
   /** `solid-hover` = `hoverAmount` of `solid` mixed with `hoverTarget` */
   hoverTarget: PaletteColor;
   hoverAmount: number;
-  /** `subtle` / `subtle-hover` = this amount of `solid` mixed with the page canvas */
+  /**
+   * `subtle` / `subtle-hover` = this amount of `solid` mixed with the raised surface (`bg-raised`),
+   * so a soft fill is a step off a card as well as off the page
+   */
   subtleAmount: number;
   subtleHoverAmount: number;
   /**
@@ -308,6 +361,8 @@ const TONE_DERIVATION__TOKENS = {
 export {
   COLOR_SCHEME__OPTIONS,
   PALETTE__TOKENS,
+  NEUTRAL_RAMP__TOKENS,
+  NEUTRAL_SCALE__SOURCES,
   SCALE__SOURCES,
   SCALE_RAMP__TOKENS,
   SCHEME__TOKENS,

@@ -29,8 +29,8 @@ interface CreateThemeOptions {
   tones?: Partial<Record<Tone, ThemeToneInput | null>>;
   /**
    * Any other `--ms-*` values per scheme (canvas, text, borders, focus ring…). They are applied
-   * after the tones, so they win. A `--ms-color-bg-default` color here is also used as the
-   * background the tone's `subtle` roles are mixed against; with `--ms-color-bg-raised`, as the
+   * after the tones, so they win. A `--ms-color-bg-raised` color here is also used as the
+   * surface the tone's `subtle` roles are mixed against; with `--ms-color-bg-default`, as the
    * page and cards their `accent` keeps 3:1 on; and a `--ms-color-bg-muted` one as the quiet fill
    * their `text` keeps 4.5:1 on.
    */
