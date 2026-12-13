@@ -7,6 +7,7 @@
 import {
   type ScaleRamp,
   type ScaleSource,
+  type ScaleStep,
   generatePalette,
 } from '../theme/palette.mjs';
 
@@ -55,8 +56,9 @@ const SCALE_RAMP__TOKENS = {
  * those roles need them, not on the hue ramp above. Its chroma grows toward the dark end: a page
  * and its cards in the dark are a deep violet-ink (`950` #110e18, `900` #231e2d), never a dull
  * gray, while the light surfaces keep only a hint of the hue.
- *   light: page 50 · raised 100 · muted / sunken / subtle border 200 · border 300 · text 900 / 600 / 500
- *   dark:  page 950 · raised 900 · muted / subtle border 800 · border 700 · text 100 / 400 / 450
+ *   light: page 50 · raised 100 · sunken 150 · muted / subtle border 200 · border 300 · text 900 / 600 / 500
+ *   dark:  sunken 975 · page 950 · raised 900 · muted / subtle border 800 · border 700 · text 100 / 400 / 450
+ * Two steps of its own, for `sunken` (alternating sections, wells): `150` and `975`.
  * NOTE: 450 and 500 are where the subtle text keeps 4.5:1 on the muted fill of each scheme
  */
 const NEUTRAL_RAMP__TOKENS = {
@@ -65,6 +67,7 @@ const NEUTRAL_RAMP__TOKENS = {
     50: 0.988,
     75: 0.978,
     100: 0.965,
+    150: 0.945,
     200: 0.925,
     300: 0.87,
     400: 0.74,
@@ -75,6 +78,7 @@ const NEUTRAL_RAMP__TOKENS = {
     800: 0.315,
     900: 0.248,
     950: 0.174,
+    975: 0.135,
   },
   // of the peak chroma (0.029 at `900`): 0.003 at the lightest step, 0.021 at the darkest
   chromaShare: {
@@ -82,6 +86,7 @@ const NEUTRAL_RAMP__TOKENS = {
     50: 0.14,
     75: 0.17,
     100: 0.22,
+    150: 0.26,
     200: 0.31,
     300: 0.41,
     400: 0.52,
@@ -92,8 +97,9 @@ const NEUTRAL_RAMP__TOKENS = {
     800: 0.93,
     900: 1,
     950: 0.72,
+    975: 0.66,
   },
-} as const satisfies ScaleRamp;
+} as const satisfies ScaleRamp<ScaleStep | 150 | 975>;
 
 /**
  * Generated scales (`{name}-{25…950}`), from a hue + peak chroma or from one exact color.
@@ -229,10 +235,10 @@ const TONE__TOKENS = {
       accent: 'gray-50',
     },
     dark: {
-      solid: 'gray-900',
+      solid: 'gray-950',
       'on-solid': 'gray-50',
-      text: 'gray-900',
-      accent: 'gray-900',
+      text: 'gray-950',
+      accent: 'gray-950',
     },
   },
 } as const satisfies Record<Tone, Record<ColorScheme, ToneDefinition>>;
@@ -246,8 +252,9 @@ const SCHEME__TOKENS = {
   // Both schemes step the same way: each surface above the page moves toward mid-gray (darker in
   // light, lighter in dark), so a card reads as one step off the page in either.
   light: {
-    // a well inside a raised box: a step darker than it
-    'bg-sunken': 'gray-200',
+    // alternating sections, a well (a segmented control's track): darker than the page in both
+    // schemes, by about the same visible step (light 1.13:1, dark 1.05:1)
+    'bg-sunken': 'gray-150',
     // near-white, never pure #fff: cards, inputs and popovers sit a shade darker
     'bg-default': 'gray-50',
     'bg-raised': 'gray-100',
@@ -264,7 +271,7 @@ const SCHEME__TOKENS = {
     'focus-ring': 'violet-500',
   },
   dark: {
-    'bg-sunken': 'gray-950',
+    'bg-sunken': 'gray-975',
     'bg-default': 'gray-950',
     'bg-raised': 'gray-900',
     'bg-muted': 'gray-800',

@@ -9,6 +9,7 @@ $palette-map: (
   'gray-50': rgb(251 250 254),
   'gray-75': rgb(248 247 251),
   'gray-100': rgb(244 243 247),
+  'gray-150': rgb(237 236 241),
   'gray-200': rgb(231 229 236),
   'gray-300': rgb(213 211 219),
   'gray-400': rgb(172 169 179),
@@ -19,6 +20,7 @@ $palette-map: (
   'gray-800': rgb(51 47 62),
   'gray-900': rgb(35 30 45),
   'gray-950': rgb(17 14 24),
+  'gray-975': rgb(9 7 15),
   'ink-25': rgb(253 252 255),
   'ink-50': rgb(251 249 255),
   'ink-75': rgb(248 245 255),
@@ -174,17 +176,17 @@ $tone-map: (
       'accent': 'gray-50',
     ),
     'dark': (
-      'solid': 'gray-900',
+      'solid': 'gray-950',
       'on-solid': 'gray-50',
-      'text': 'gray-900',
-      'accent': 'gray-900',
+      'text': 'gray-950',
+      'accent': 'gray-950',
     ),
   ),
 );
 
 $scheme-map: (
   'light': (
-    'bg-sunken': 'gray-200',
+    'bg-sunken': 'gray-150',
     'bg-default': 'gray-50',
     'bg-raised': 'gray-100',
     'bg-muted': 'gray-200',
@@ -199,7 +201,7 @@ $scheme-map: (
     'focus-ring': 'violet-500',
   ),
   'dark': (
-    'bg-sunken': 'gray-950',
+    'bg-sunken': 'gray-975',
     'bg-default': 'gray-950',
     'bg-raised': 'gray-900',
     'bg-muted': 'gray-800',
@@ -217,7 +219,7 @@ $scheme-map: (
 
 $scheme-token-map: (
   'light': (
-    'color-bg-sunken': var(--ms-palette-gray-200),
+    'color-bg-sunken': var(--ms-palette-gray-150),
     'color-bg-default': var(--ms-palette-gray-50),
     'color-bg-raised': var(--ms-palette-gray-100),
     'color-bg-muted': var(--ms-palette-gray-200),
@@ -304,7 +306,7 @@ $scheme-token-map: (
     'shadow-color': rgb(8 7 6 / 10%),
   ),
   'dark': (
-    'color-bg-sunken': var(--ms-palette-gray-950),
+    'color-bg-sunken': var(--ms-palette-gray-975),
     'color-bg-default': var(--ms-palette-gray-950),
     'color-bg-raised': var(--ms-palette-gray-900),
     'color-bg-muted': var(--ms-palette-gray-800),
@@ -380,13 +382,13 @@ $scheme-token-map: (
     'color-muted-subtle-hover': #37343f,
     'color-muted-text': var(--ms-palette-gray-400),
     'color-muted-accent': var(--ms-palette-gray-400),
-    'color-inverse-solid': var(--ms-palette-gray-900),
-    'color-inverse-solid-hover': #3f3b49,
+    'color-inverse-solid': var(--ms-palette-gray-950),
+    'color-inverse-solid-hover': #2e2b35,
     'color-inverse-on-solid': var(--ms-palette-gray-50),
-    'color-inverse-subtle': #14111c,
-    'color-inverse-subtle-hover': #16121e,
-    'color-inverse-text': var(--ms-palette-gray-900),
-    'color-inverse-accent': var(--ms-palette-gray-900),
+    'color-inverse-subtle': #110e18,
+    'color-inverse-subtle-hover': #110e18,
+    'color-inverse-text': var(--ms-palette-gray-950),
+    'color-inverse-accent': var(--ms-palette-gray-950),
     'color-transparent-solid-hover': #f4f3f71a,
     'shadow-color': rgb(0 0 0 / 50%),
   ),
