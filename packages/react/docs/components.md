@@ -62,7 +62,7 @@ than spacing on every side of one element: `Section` (vertical rhythm) > `Contai
 gutters) > `Stack` (the gap between children).
 
 ```tsx
-<Section secAs="footer" bgColor="inverse">
+<Section secAs="footer" bgColor="sunken">
   <Container spcType="pv" spcScale="section" spcSize={{ base: 'xs', md: 'lg' }}>
     <Stack
       flxDirection={{ base: 'column', md: 'row' }}

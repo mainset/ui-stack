@@ -339,7 +339,7 @@ it('the docs examples compile and render', () => {
       <Button btnAs={RouterLink} to="/pricing" srfVariant="solid">
         See pricing
       </Button>
-      <Section secAs="footer" bgColor="inverse">
+      <Section secAs="footer" bgColor="sunken">
         <Container
           spcType="pv"
           spcScale="section"
