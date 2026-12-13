@@ -299,8 +299,8 @@ type ToneDerivation = {
   hoverTarget: PaletteColor;
   hoverAmount: number;
   /**
-   * `subtle` / `subtle-hover` = this amount of `solid` mixed with the raised surface (`bg-raised`),
-   * so a soft fill is a step off a card as well as off the page
+   * `subtle` / `subtle-hover` = this amount of `solid` mixed with the page canvas (`bg-default`),
+   * so in dark mode a soft fill stays darker than the solid button it may hold
    */
   subtleAmount: number;
   subtleHoverAmount: number;

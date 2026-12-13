@@ -11,15 +11,15 @@ describe('createThemeTokens', () => {
       '--ms-color-primary-solid': '#0f766e',
       '--ms-color-primary-solid-hover': '#0a5e57',
       '--ms-color-primary-on-solid': '#fbfafe',
-      '--ms-color-primary-subtle': '#dbe4e6',
-      '--ms-color-primary-subtle-hover': '#cad9da',
+      '--ms-color-primary-subtle': '#e1eaec',
+      '--ms-color-primary-subtle-hover': '#d0dfe0',
       '--ms-color-primary-accent': '#0f766e',
-      '--ms-color-primary-text': '#03716a',
+      '--ms-color-primary-text': '#0b746d',
     });
     expect(teal.dark).toMatchObject({
       '--ms-color-primary-solid-hover': '#428a82',
-      '--ms-color-primary-subtle': '#262d38',
-      '--ms-color-primary-subtle-hover': '#27353e',
+      '--ms-color-primary-subtle': '#171f26',
+      '--ms-color-primary-subtle-hover': '#19282e',
       '--ms-color-primary-accent': '#10776e',
       '--ms-color-primary-text': '#54a794',
     });

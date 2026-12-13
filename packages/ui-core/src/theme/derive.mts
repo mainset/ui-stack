@@ -22,7 +22,10 @@ const paletteColor = (name: PaletteColor): RgbaColor =>
 const LIGHT_ON_SOLID = paletteColor('gray-50');
 const DARK_ON_SOLID = paletteColor('gray-900');
 
-/** The built-in page background of a scheme, which `accent` keeps 3:1 on (with `bg-raised`) */
+/**
+ * The built-in page background of a scheme: `subtle` roles are mixed against it (so a soft fill
+ * stays darker than the solid it pairs with in dark mode), and `accent` keeps 3:1 on it
+ */
 const defaultCanvas = (scheme: ColorScheme) =>
   paletteColor(SCHEME__TOKENS[scheme]['bg-default']);
 
@@ -30,10 +33,7 @@ const defaultCanvas = (scheme: ColorScheme) =>
 const defaultContrastSurface = (scheme: ColorScheme) =>
   paletteColor(SCHEME__TOKENS[scheme]['bg-muted']);
 
-/**
- * The scheme's card / panel background (`bg-raised`): `subtle` roles are mixed against it, so a
- * soft fill stands out on a card as well as on the page, and `accent` is checked on it
- */
+/** The scheme's card / panel background (`bg-raised`), which `accent` is checked on */
 const defaultSurface = (scheme: ColorScheme) =>
   paletteColor(SCHEME__TOKENS[scheme]['bg-raised']);
 
@@ -112,14 +112,14 @@ type DeriveToneRolesInput = {
   /** explicit roles skip derivation (neutral tones keep text / accent = solid) */
   text?: RgbaColor;
   accent?: RgbaColor;
-  /** the page `accent` must contrast with; default: the scheme's built-in `bg-default` */
+  /**
+   * the page `subtle` roles are mixed against and `accent` must contrast with; default: the
+   * scheme's built-in `bg-default`
+   */
   canvas?: RgbaColor;
   /** the surface `text` must contrast with; default: the scheme's built-in `bg-muted` */
   contrastSurface?: RgbaColor;
-  /**
-   * the card background `subtle` roles are mixed against and `accent` must contrast with (with
-   * `canvas`); default: the scheme's built-in `bg-raised`
-   */
+  /** the card background `accent` must contrast with (with `canvas`); default: `bg-raised` */
   surface?: RgbaColor;
 };
 
@@ -140,7 +140,7 @@ function deriveToneRoles(
   }: DeriveToneRolesInput,
 ): Record<ToneRole, string> {
   const derive = TONE_DERIVATION__TOKENS[scheme];
-  const subtle = mixOklab(solid, derive.subtleAmount, surface);
+  const subtle = mixOklab(solid, derive.subtleAmount, canvas);
   // NOTE: tinted text sits on any quiet fill: the scheme's (`bg-muted`: table stripes, menus) and
   // the tone's own (a soft badge / alert). The accent (borders, focus, display text) sits on the
   // page and on cards, so the brand color itself is kept wherever it has 3:1 there.
@@ -170,7 +170,7 @@ function deriveToneRoles(
     'on-solid': formatHex(onSolid),
     subtle: formatHex(subtle),
     'subtle-hover': formatHex(
-      mixOklab(solid, derive.subtleHoverAmount, surface),
+      mixOklab(solid, derive.subtleHoverAmount, canvas),
     ),
     text: tint(text, textSurfaces, derive.textContrast),
     accent: tint(accent, accentSurfaces, derive.accentContrast),
