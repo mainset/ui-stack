@@ -33,7 +33,6 @@ const OverlayContainer = () => {
   return ReactDOMClient.createPortal(
     <div id={OVERLAY_CONTAINER_ID}>
       <Backdrop
-        bgColor="base"
         bckIsVisible={isAnyOverlayOpen}
         bckOnClick={() => dismissTop('backdrop')}
       />

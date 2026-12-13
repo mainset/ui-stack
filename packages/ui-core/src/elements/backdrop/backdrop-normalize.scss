@@ -1,3 +1,5 @@
+// Component tokens: data read by both layers, overridable like every token
+@forward './backdrop.tokens';
 @use '../../styles/options';
 @use './backdrop.variables' as backdropVars;
 
