@@ -65,7 +65,7 @@
   },
   "devDependencies": {
     "@mainset/builder-rslib": "^0.3.4",
-    "@mainset/cli": "^0.7.8",
+    "@mainset/cli": "^0.7.9",
     "@mainset/dev-stack-fe": "^0.2.5",
     "@mainset/toolkit-js": "^0.2.1",
     "@types/node": "^24.0.0",

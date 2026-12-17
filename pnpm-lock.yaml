@@ -50,10 +50,10 @@ importers:
     devDependencies:
       '@mainset/builder-rslib':
         specifier: ^0.3.4
-        version: 0.3.4(9da43433332dc29525469911ebff9d05)
+        version: 0.3.4(8a631c1d06f5c6526954bb43d41ffc55)
       '@mainset/cli':
-        specifier: ^0.7.8
-        version: 0.7.8(@mainset/dev-stack-fe@0.2.5(@commitlint/cli@21.2.4(conventional-commits-parser@7.1.4)(typescript@5.9.3))(cross-env@10.1.0)(eslint@10.15.0(jiti@2.7.0))(husky@9.1.7)(lint-staged@17.6.1)(postcss@8.5.33)(prettier@3.10.1)(stylelint@17.16.0(typescript@5.9.3)))
+        specifier: ^0.7.9
+        version: 0.7.9(@mainset/dev-stack-fe@0.2.5(@commitlint/cli@21.2.4(conventional-commits-parser@7.1.4)(typescript@5.9.3))(cross-env@10.1.0)(eslint@10.15.0(jiti@2.7.0))(husky@9.1.7)(lint-staged@17.6.1)(postcss@8.5.33)(prettier@3.10.1)(stylelint@17.16.0(typescript@5.9.3)))
       '@mainset/dev-stack-fe':
         specifier: ^0.2.5
         version: 0.2.5(@commitlint/cli@21.2.4(conventional-commits-parser@7.1.4)(typescript@5.9.3))(cross-env@10.1.0)(eslint@10.15.0(jiti@2.7.0))(husky@9.1.7)(lint-staged@17.6.1)(postcss@8.5.33)(prettier@3.10.1)(stylelint@17.16.0(typescript@5.9.3))
@@ -84,10 +84,10 @@ importers:
     devDependencies:
       '@mainset/builder-rslib':
         specifier: ^0.3.4
-        version: 0.3.4(9da43433332dc29525469911ebff9d05)
+        version: 0.3.4(8a631c1d06f5c6526954bb43d41ffc55)
       '@mainset/cli':
-        specifier: ^0.7.8
-        version: 0.7.8(@mainset/dev-stack-fe@0.2.5(@commitlint/cli@21.2.4(conventional-commits-parser@7.1.4)(typescript@5.9.3))(cross-env@10.1.0)(eslint@10.15.0(jiti@2.7.0))(husky@9.1.7)(lint-staged@17.6.1)(postcss@8.5.33)(prettier@3.10.1)(stylelint@17.16.0(typescript@5.9.3)))
+        specifier: ^0.7.9
+        version: 0.7.9(@mainset/dev-stack-fe@0.2.5(@commitlint/cli@21.2.4(conventional-commits-parser@7.1.4)(typescript@5.9.3))(cross-env@10.1.0)(eslint@10.15.0(jiti@2.7.0))(husky@9.1.7)(lint-staged@17.6.1)(postcss@8.5.33)(prettier@3.10.1)(stylelint@17.16.0(typescript@5.9.3)))
       '@mainset/dev-stack-fe':
         specifier: ^0.2.5
         version: 0.2.5(@commitlint/cli@21.2.4(conventional-commits-parser@7.1.4)(typescript@5.9.3))(cross-env@10.1.0)(eslint@10.15.0(jiti@2.7.0))(husky@9.1.7)(lint-staged@17.6.1)(postcss@8.5.33)(prettier@3.10.1)(stylelint@17.16.0(typescript@5.9.3))
@@ -566,8 +566,8 @@ packages:
       '@mainset/dev-stack-fe': '>=0.2.0 <1.0.0'
       '@mainset/toolkit-js': '>=0.1.0 <1.0.0'
 
-  '@mainset/cli@0.7.8':
-    resolution: {integrity: sha512-4cr/DqVmaUQD60WY7OasrhInvsbJHTdNUe+NI8B9SwIeWUm4g8QVakkdbubuiGl/NZj3mllznuJLsa3CnOKvJA==}
+  '@mainset/cli@0.7.9':
+    resolution: {integrity: sha512-tm+DGJqvCA7OP/lvQ4hmVxZm7fx7TcNmP8ttk/OfaHmGu3AuD3//bdD8sA6ocSk89rIx5hjU7uwx0A3KqJTkEQ==}
     hasBin: true
     peerDependencies:
       '@mainset/dev-stack-fe': '>=0.2.0 <1.0.0'
@@ -3735,9 +3735,9 @@ snapshots:
 
   '@keyv/serialize@1.1.1': {}
 
-  '@mainset/builder-rslib@0.3.4(9da43433332dc29525469911ebff9d05)':
+  '@mainset/builder-rslib@0.3.4(8a631c1d06f5c6526954bb43d41ffc55)':
     dependencies:
-      '@mainset/cli': 0.7.8(@mainset/dev-stack-fe@0.2.5(@commitlint/cli@21.2.4(conventional-commits-parser@7.1.4)(typescript@5.9.3))(cross-env@10.1.0)(eslint@10.15.0(jiti@2.7.0))(husky@9.1.7)(lint-staged@17.6.1)(postcss@8.5.33)(prettier@3.10.1)(stylelint@17.16.0(typescript@5.9.3)))
+      '@mainset/cli': 0.7.9(@mainset/dev-stack-fe@0.2.5(@commitlint/cli@21.2.4(conventional-commits-parser@7.1.4)(typescript@5.9.3))(cross-env@10.1.0)(eslint@10.15.0(jiti@2.7.0))(husky@9.1.7)(lint-staged@17.6.1)(postcss@8.5.33)(prettier@3.10.1)(stylelint@17.16.0(typescript@5.9.3)))
       '@mainset/dev-stack-fe': 0.2.5(@commitlint/cli@21.2.4(conventional-commits-parser@7.1.4)(typescript@5.9.3))(cross-env@10.1.0)(eslint@10.15.0(jiti@2.7.0))(husky@9.1.7)(lint-staged@17.6.1)(postcss@8.5.33)(prettier@3.10.1)(stylelint@17.16.0(typescript@5.9.3))
       '@mainset/toolkit-js': 0.2.1(@mainset/dev-stack-fe@0.2.5(@commitlint/cli@21.2.4(conventional-commits-parser@7.1.4)(typescript@5.9.3))(cross-env@10.1.0)(eslint@10.15.0(jiti@2.7.0))(husky@9.1.7)(lint-staged@17.6.1)(postcss@8.5.33)(prettier@3.10.1)(stylelint@17.16.0(typescript@5.9.3)))
       '@rsbuild/plugin-react': 2.1.1(@rsbuild/core@2.1.13(@module-federation/runtime-tools@2.9.3))(@rspack/core@2.1.10(@module-federation/runtime-tools@2.9.3)(@swc/helpers@0.5.24))
@@ -3752,7 +3752,7 @@ snapshots:
       - core-js
       - typescript
 
-  '@mainset/cli@0.7.8(@mainset/dev-stack-fe@0.2.5(@commitlint/cli@21.2.4(conventional-commits-parser@7.1.4)(typescript@5.9.3))(cross-env@10.1.0)(eslint@10.15.0(jiti@2.7.0))(husky@9.1.7)(lint-staged@17.6.1)(postcss@8.5.33)(prettier@3.10.1)(stylelint@17.16.0(typescript@5.9.3)))':
+  '@mainset/cli@0.7.9(@mainset/dev-stack-fe@0.2.5(@commitlint/cli@21.2.4(conventional-commits-parser@7.1.4)(typescript@5.9.3))(cross-env@10.1.0)(eslint@10.15.0(jiti@2.7.0))(husky@9.1.7)(lint-staged@17.6.1)(postcss@8.5.33)(prettier@3.10.1)(stylelint@17.16.0(typescript@5.9.3)))':
     dependencies:
       '@dotenvx/dotenvx': 2.38.2
       '@types/node': 26.6.6
