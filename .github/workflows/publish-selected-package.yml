@@ -27,7 +27,7 @@ jobs:
     steps:
       # Download / clone repository code onto the runner
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - uses: ./.github/actions/install-and-cache-dependencies
         with:
