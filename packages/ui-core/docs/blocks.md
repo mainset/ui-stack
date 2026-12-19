@@ -51,12 +51,12 @@ header first.** The window scrolls; the header and the panels stick.
 
 ### Modifiers
 
-| Modifier (on the root)                                          | Options                                                |
-| --------------------------------------------------------------- | ------------------------------------------------------ |
-| `--navbar-mode-*`, `--aside-mode-*` (responsive, `@sm` … `@xl`) | `push` · `overlay`                                     |
-| `--navbar-collapsible-*`, `--aside-collapsible-*`               | `hide` (default) · `rail` · `none`                     |
-| `--navbar-full-height`                                          | the navbar runs the whole height, the header beside it |
-| `--nested`                                                      | inside another layout's content: its own height        |
+| Modifier (on the root)                                          | Options                                                                                  |
+| --------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `--navbar-mode-*`, `--aside-mode-*` (responsive, `@sm` … `@xl`) | `push` · `overlay`                                                                       |
+| `--navbar-collapsible-*`, `--aside-collapsible-*`               | `hide` (default) · `rail` · `none`                                                       |
+| `--navbar-full-height`                                          | the navbar runs the whole height, the header beside it                                   |
+| `--nested`                                                      | inside another layout's content: its own height, its panels stuck below the outer header |
 
 | Modifier (on `__header`) | Options                                                                 |
 | ------------------------ | ----------------------------------------------------------------------- |

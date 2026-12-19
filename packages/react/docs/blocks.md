@@ -156,7 +156,8 @@ and pass `blLayDefaultCollapsed`.
 
 A `Layout` inside another one's content (a settings area with its own side menu) is nested:
 it takes its own content's height, renders `div`s instead of landmarks, has no skip link, and
-its state is dropped with it. Give it a `blLayId` to keep its state between mounts.
+its state is dropped with it. Give it a `blLayId` to keep its state between mounts. Its `push`
+panels stick below the outer layout's header while that header is on screen.
 
 ### Customizing
 
