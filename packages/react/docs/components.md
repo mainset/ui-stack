@@ -439,6 +439,34 @@ function DeleteProject({ onDelete }: { onDelete: () => void }) {
   focusable one.
 - `start` / `end` follow `dir`: a drawer at `end` opens on the left in an RTL section.
 
+### Confirm dialog
+
+A destructive action, asked once more: an `alertdialog` whose confirm button is in the error
+tone. For the worst actions, `cfmTypeToConfirm` asks to type a name first. It's controlled: open
+it, run the action on `cfmOnConfirm`, close it when the action is done.
+
+```tsx
+<ConfirmDialog
+  cfmIsOpen={isDeleting}
+  cfmTitle="Delete the project?"
+  cfmConfirmLabel="Delete"
+  cfmTypeToConfirm={project.name}
+  cfmIsPending={isPending}
+  cfmError={error}
+  cfmOnConfirm={deleteProject}
+  cfmOnCancel={() => setIsDeleting(false)}
+>
+  Its deploys and data go with it. This can’t be undone.
+</ConfirmDialog>
+```
+
+- **Labels:** `cfmCancelLabel` ("Cancel") and `cfmTypeToConfirmLabel` ("Type “…” to confirm"); pass
+  translated ones.
+- **The confirm button's tone:** `cfmTheme` (default `error`).
+- **Pending** (`cfmIsPending`): the confirm button spins, and nothing closes the dialog, neither
+  Cancel nor Escape.
+- **Errors:** `cfmError` shows above the content.
+
 ### Popover
 
 A non-modal panel next to its trigger, positioned by [Floating UI](https://floating-ui.com)
@@ -488,6 +516,23 @@ context, no permission) it reads "Copy failed" instead; it never throws. Props: 
 `aria-label`. The logic alone is `useCopyToClipboard()` (`hooks`):
 `const { copy, status } = useCopyToClipboard({ resetAfterMs })` — `copy(text)` resolves to
 whether it worked, `status` is `idle` · `copied` · `failed`.
+
+### Copy field
+
+A value to paste elsewhere (an id, a URL, a command), labelled like a `Field`: a read-only input
+with an icon `CopyButton` beside it. Focusing the input selects the whole value.
+
+```tsx
+<CopyField
+  cpfLabel="App id"
+  cpfValue={app.id}
+  cpfHint="The workflow publishes releases for this app"
+  cpyLabel="Copy the app id"
+/>
+```
+
+Props: `cpfLabel`, `cpfValue`, `cpfHint` (it describes the input), and the copy button's
+`cpyLabel` (its `aria-label`, "Copy"), `cpyCopiedLabel`, `cpyFailedLabel` and `cpyOnCopy`.
 
 ### Menu
 

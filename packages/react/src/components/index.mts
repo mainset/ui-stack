@@ -55,8 +55,12 @@ export { Animate } from './stateful/Animate/index.mjs';
 export type { AnimateProps } from './stateful/Animate/index.mjs';
 export { Avatar, avatarInitials } from './stateful/Avatar/index.mjs';
 export type { AvatarProps } from './stateful/Avatar/index.mjs';
+export { ConfirmDialog } from './stateful/ConfirmDialog/index.mjs';
+export type { ConfirmDialogProps } from './stateful/ConfirmDialog/index.mjs';
 export { CopyButton } from './stateful/CopyButton/index.mjs';
 export type { CopyButtonProps } from './stateful/CopyButton/index.mjs';
+export { CopyField } from './stateful/CopyField/index.mjs';
+export type { CopyFieldProps } from './stateful/CopyField/index.mjs';
 export { Dialog, Drawer, useDialog } from './stateful/Dialog/index.mjs';
 export type {
   DialogFormProps,
