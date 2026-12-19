@@ -27,6 +27,10 @@
       "types": "./dist/types/src/components/index.d.mts",
       "import": "./dist/esm/components/index.mjs"
     },
+    "./blocks": {
+      "types": "./dist/types/src/blocks/index.d.mts",
+      "import": "./dist/esm/blocks/index.mjs"
+    },
     "./containers": {
       "types": "./dist/types/src/containers/index.d.mts",
       "import": "./dist/esm/containers/index.mjs"
@@ -34,6 +38,10 @@
     "./hooks": {
       "types": "./dist/types/src/hooks/index.d.mts",
       "import": "./dist/esm/hooks/index.mjs"
+    },
+    "./react-router": {
+      "types": "./dist/types/src/react-router/index.d.mts",
+      "import": "./dist/esm/react-router/index.mjs"
     },
     "./styles/main.css": "./dist/esm/elements/styles/main.css",
     "./scss/mixins": "./src/elements/styles/_mixins.scss"
@@ -49,17 +57,24 @@
   },
   "devDependencies": {
     "@mainset/builder-rslib": "^0.3.4",
-    "@mainset/cli": "^0.7.8",
+    "@mainset/cli": "^0.7.9",
     "@mainset/dev-stack-fe": "^0.2.5",
     "@mainset/toolkit-js": "^0.2.1",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "react-router": "^8.5.1"
   },
   "peerDependencies": {
     "react": ">=19.2.0 <20.0.0",
-    "react-dom": ">=19.2.0 <20.0.0"
+    "react-dom": ">=19.2.0 <20.0.0",
+    "react-router": ">=8.0.0 <9.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react-router": {
+      "optional": true
+    }
   },
   "packageManager": "pnpm@10.33.0"
 }

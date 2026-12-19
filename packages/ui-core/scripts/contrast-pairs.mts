@@ -49,7 +49,7 @@ function contrastPairs(): ContrastPair[] {
     const surfaces = {
       'bg-default': paletteColor(neutrals['bg-default']),
       'bg-raised': paletteColor(neutrals['bg-raised']),
-      'bg-muted': paletteColor(neutrals['bg-muted']),
+      'bg-fill': paletteColor(neutrals['bg-fill']),
       'bg-sunken': paletteColor(neutrals['bg-sunken']),
     };
     const add = (
@@ -123,6 +123,39 @@ function contrastPairs(): ContrastPair[] {
         kind: 'text',
       });
     }
+
+    // `inverse` sits on a `base` band: its text on that band and on its own soft fill
+    const inverse: ToneDefinition = TONE__TOKENS.inverse[scheme];
+    const band = paletteColor(
+      inverse.canvas ?? TONE__TOKENS.base[scheme].solid,
+    );
+    const inverseRoles = deriveToneRoles(scheme, {
+      solid: paletteColor(inverse.solid),
+      onSolid: paletteColor(inverse['on-solid']),
+      text: inverse.text && paletteColor(inverse.text),
+      accent: inverse.accent && paletteColor(inverse.accent),
+      canvas: band,
+    });
+    for (const [on, background] of [
+      ['base solid', band],
+      ['inverse subtle', parseColorOrThrow(inverseRoles.subtle)],
+    ] as const) {
+      add({
+        label: 'inverse text',
+        color: parseColorOrThrow(inverseRoles.text),
+        on,
+        background,
+        kind: 'text',
+      });
+    }
+
+    add({
+      label: 'inverse on-solid',
+      color: parseColorOrThrow(inverseRoles['on-solid']),
+      on: 'inverse solid',
+      background: parseColorOrThrow(inverseRoles.solid),
+      kind: 'text',
+    });
   }
 
   return pairs;

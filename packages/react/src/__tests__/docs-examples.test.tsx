@@ -4,25 +4,27 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, it } from 'vitest';
 
-import { Alert } from '../components/Alert/index.mjs';
-import { AvatarGroup } from '../components/AvatarGroup/index.mjs';
-import { Breadcrumb } from '../components/Breadcrumb/index.mjs';
-import { Button } from '../components/Button/index.mjs';
-import { Disclosure } from '../components/Disclosure/index.mjs';
-import { Field } from '../components/Field/index.mjs';
-import { NavList } from '../components/NavList/index.mjs';
-import { Pagination } from '../components/Pagination/index.mjs';
-import { Accordion } from '../containers/Accordion/index.mjs';
-import { Animate } from '../containers/Animate/index.mjs';
-import { Avatar } from '../containers/Avatar/index.mjs';
-import { Dialog } from '../containers/Dialog/index.mjs';
+import { Layout, useLayout } from '../blocks/index.mjs';
+import { Accordion } from '../components/stateful/Accordion/index.mjs';
+import { Animate } from '../components/stateful/Animate/index.mjs';
+import { Avatar } from '../components/stateful/Avatar/index.mjs';
+import { CopyButton } from '../components/stateful/CopyButton/index.mjs';
+import { Dialog } from '../components/stateful/Dialog/index.mjs';
+import { Menu } from '../components/stateful/Menu/index.mjs';
+import { Popover } from '../components/stateful/Popover/index.mjs';
+import { Tabs } from '../components/stateful/Tabs/index.mjs';
+import { Tooltip } from '../components/stateful/Tooltip/index.mjs';
+import { Alert } from '../components/stateless/Alert/index.mjs';
+import { AvatarGroup } from '../components/stateless/AvatarGroup/index.mjs';
+import { Breadcrumb } from '../components/stateless/Breadcrumb/index.mjs';
+import { Button } from '../components/stateless/Button/index.mjs';
+import { Disclosure } from '../components/stateless/Disclosure/index.mjs';
+import { Field } from '../components/stateless/Field/index.mjs';
+import { NavList } from '../components/stateless/NavList/index.mjs';
+import { Pagination } from '../components/stateless/Pagination/index.mjs';
 import { useOverlay } from '../containers/MainSetContext/MainSetContext.mjs';
 import { MainSetProvider } from '../containers/MainSetContext/MainSetProvider.js';
-import { Menu } from '../containers/Menu/index.mjs';
-import { Popover } from '../containers/Popover/index.mjs';
-import { Tabs } from '../containers/Tabs/index.mjs';
 import { useToast } from '../containers/Toast/index.mjs';
-import { Tooltip } from '../containers/Tooltip/index.mjs';
 import { CardBasic } from '../elements/CardBasic/index.mjs';
 import { Checkbox } from '../elements/Choice/index.mjs';
 import { Code } from '../elements/Code/index.mjs';
@@ -117,6 +119,7 @@ function DeleteProject({ onDelete }: { onDelete: () => void }) {
 }
 
 const CopyIcon = () => <svg aria-hidden="true" />;
+const secretKey = 'ms_sk_example';
 const rename = () => undefined;
 const remove = () => undefined;
 const unarchive = () => undefined;
@@ -312,8 +315,17 @@ it('the overlay, disclosure and feedback examples compile and render', () => {
   const markup = renderToStaticMarkup(
     <MainSetProvider>
       <Overlays />
+      <CopyButton cpyText={secretKey} cpyLabel="Copy key" />
+      <CopyButton
+        cpyText={secretKey}
+        cpyLabel="Copy key"
+        btnIsIcon
+        btnSize="sm"
+      />
     </MainSetProvider>,
   );
+
+  expect(markup).toContain('aria-label="Copy key"');
 
   expect(markup).toContain('aria-haspopup="menu"');
   expect(markup).toContain('role="tablist"');
@@ -327,7 +339,7 @@ it('the docs examples compile and render', () => {
       <Button btnAs={RouterLink} to="/pricing" srfVariant="solid">
         See pricing
       </Button>
-      <Section secAs="footer" bgColor="inverse">
+      <Section secAs="footer" bgColor="sunken">
         <Container
           spcType="pv"
           spcScale="section"
@@ -524,4 +536,57 @@ it('the code, prose, disclosure and nav list examples compile and render', () =>
   expect(markup).toContain('<details class="ms-disclosure">');
   expect(markup).toContain('<details class="ms-nav-list__group" open="">');
   expect(markup).toContain('aria-current="page">Introduction</a>');
+});
+
+it('the blocks examples (docs/blocks.md) compile and render', () => {
+  function FiltersButton() {
+    const { aside } = useLayout();
+
+    return (
+      <Button onClick={aside.toggle} aria-expanded={aside.isExpanded}>
+        Filters
+      </Button>
+    );
+  }
+
+  const markup = renderToStaticMarkup(
+    <MainSetProvider>
+      <Layout blLayNavBarCollapsible="rail" blLayDefaultCollapsed={['aside']}>
+        <Layout.Header
+          blLayPosition="fixed"
+          blLayVariant="transparent"
+          blLayScrolledVariant="frosted"
+        >
+          <Layout.Toggle />
+          <FiltersButton />
+        </Layout.Header>
+        <Layout.NavBar aria-label="Main">
+          <NavList>
+            <NavList.Item>
+              <NavList.Link navAs={RouterLink} to="/apps">
+                <Layout.Label>Apps</Layout.Label>
+              </NavList.Link>
+            </NavList.Item>
+          </NavList>
+        </Layout.NavBar>
+        <Layout.Content>
+          <p>page</p>
+          <Layout.Footer>© Acme</Layout.Footer>
+        </Layout.Content>
+        <Layout.Aside>filters</Layout.Aside>
+      </Layout>
+    </MainSetProvider>,
+  );
+
+  expect(markup).toContain('ms-block-layout--navbar-collapsible-rail');
+  expect(markup).toContain(
+    'ms-block-layout__header--position-fixed ms-block-layout__header--variant-transparent ms-block-layout__header--scrolled-variant-frosted',
+  );
+  expect(markup).toContain('<span class="ms-block-layout__label">Apps</span>');
+  expect(markup).toContain(
+    'class="ms-block-layout__panel ms-block-layout__aside" data-collapsed=""',
+  );
+  expect(markup).toContain(
+    'aria-expanded="false" type="button">Filters</button>',
+  );
 });

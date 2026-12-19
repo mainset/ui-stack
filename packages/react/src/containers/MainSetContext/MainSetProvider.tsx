@@ -5,19 +5,18 @@ import React from 'react';
 
 // NOTE: avoid loop dependency as MainSetProvider uses OverlayContainer
 import { OverlayContainer } from '../Overlay/OverlayContainer.js';
-import { ToastProvider } from '../Toast/ToastProvider.js';
-import {
-  MainSetContext,
-  type MainSetContextValue,
-  type OverlayRegistration,
-} from './MainSetContext.mjs';
-import {
-  type MainSetTheme,
-  MainSetThemeContext,
-  type MainSetThemeContextValue,
-} from './MainSetThemeContext.mjs';
+import type { SessionStore } from '../Session/session.types.mjs';
+import { ToastRegion } from '../Toast/ToastRegion.js';
+import { MainSetStoreContext, useMainSetState } from './MainSetContext.mjs';
+import type { MainSetStore } from './main-set-store.mjs';
+import { createMainSetStore } from './main-set-store.mjs';
+import type {
+  MainSetInitialStateOption,
+  MainSetTheme,
+  MainSetUser,
+} from './main-set.types.mjs';
 
-interface MainSetProviderProps {
+interface MainSetProviderOwnProps {
   children?: React.ReactNode;
   /**
    * Runtime theme (brand colors and any `--ms-*` values), rendered as one `<style>` element, so it
@@ -32,171 +31,101 @@ interface MainSetProviderProps {
   toastRegionLabel?: string;
 }
 
-// The runtime theme state, re-seeded whenever the {theme} prop's CSS changes
-type ThemeState = { propCss: string; theme: MainSetTheme };
-
-const MainSetProvider = ({
-  children,
-  theme: themeProp,
-  themeNonce,
-  toastRegionLabel,
-}: MainSetProviderProps) => {
-  const themePropCss = React.useMemo(
-    () => (themeProp ? createTheme(themeProp) : ''),
-    [themeProp],
-  );
-  const [themeState, setThemeState] = React.useState<ThemeState>({
-    propCss: themePropCss,
-    theme: themeProp,
-  });
-
-  // NOTE: compares CSS text, so an inline `theme={{ … }}` object doesn't reset {setTheme} changes
-  // on every render (the "adjust state while rendering" pattern, no extra effect pass)
-  if (themeState.propCss !== themePropCss) {
-    setThemeState({ propCss: themePropCss, theme: themeProp });
-  }
-
-  const setTheme = React.useCallback<MainSetThemeContextValue['setTheme']>(
-    (next) =>
-      setThemeState((prevState) => ({
-        ...prevState,
-        theme: typeof next === 'function' ? next(prevState.theme) : next,
-      })),
-    [],
+type MainSetProviderProps = MainSetProviderOwnProps &
+  (
+    | ({
+        /**
+         * Who is signed in — `createSession()` of `@mainset/web/session`, or any store of its
+         * shape — mirrored into `state.auth` for `useSession()` and `SecureRoute`. It starts
+         * loading once the provider mounts; a server render shows its current state (`loading`)
+         */
+        session?: SessionStore<MainSetUser>;
+        store?: undefined;
+      } & MainSetInitialStateOption)
+    | {
+        /**
+         * A store made with `createMainSetStore()`, to reach it outside React too; give it the
+         * session and the starting state there
+         */
+        store: MainSetStore;
+        session?: undefined;
+        initialState?: undefined;
+      }
   );
 
+// The runtime theme, as one `<style>`: re-renders alone when the theme changes
+function ThemeStyle({ nonce }: { nonce?: string }) {
+  const theme = useMainSetState((state) => state.ui.theme);
   const themeCss = React.useMemo(
-    () => (themeState.theme ? createTheme(themeState.theme) : ''),
-    [themeState.theme],
+    () => (theme ? createTheme(theme) : ''),
+    [theme],
   );
 
-  const themeValue = React.useMemo<MainSetThemeContextValue>(
-    () => ({ theme: themeState.theme, setTheme }),
-    [themeState.theme, setTheme],
-  );
-
-  const [isOverlayOpenById, setIsOverlayOpenById] = React.useState<
-    Record<string, boolean>
-  >({});
-  const [overlayStackIds, setOverlayStackIds] = React.useState<string[]>([]);
-  // NOTE: a ref, so registering a dismiss handler doesn't re-render every consumer
-  const overlayRegistrationsRef = React.useRef(
-    new Map<string, OverlayRegistration>(),
-  );
-
-  const setOverlayOpen = React.useCallback(
-    (id: string, isOpen: boolean | ((isOpen: boolean) => boolean)) =>
-      setIsOverlayOpenById((prevState) => {
-        const wasOpen = prevState[id] ?? false;
-        const willBeOpen =
-          typeof isOpen === 'function' ? isOpen(wasOpen) : isOpen;
-
-        return wasOpen === willBeOpen
-          ? prevState
-          : { ...prevState, [id]: willBeOpen };
-      }),
-    [],
-  );
-
-  const openOverlayById = React.useCallback(
-    (id: string) => setOverlayOpen(id, true),
-    [setOverlayOpen],
-  );
-  const closeOverlayById = React.useCallback(
-    (id: string) => setOverlayOpen(id, false),
-    [setOverlayOpen],
-  );
-  const toggleOverlayOpenById = React.useCallback(
-    (id: string) => setOverlayOpen(id, (isOpen) => !isOpen),
-    [setOverlayOpen],
-  );
-
-  const registerOverlay = React.useCallback(
-    (id: string, registration: OverlayRegistration) => {
-      overlayRegistrationsRef.current.set(id, registration);
-      setOverlayStackIds((prevIds) => [
-        ...prevIds.filter((stackId) => stackId !== id),
-        id,
-      ]);
-
-      return () => {
-        // NOTE: only its own registration, a remount may have replaced it already
-        if (overlayRegistrationsRef.current.get(id) === registration) {
-          overlayRegistrationsRef.current.delete(id);
-        }
-
-        setOverlayStackIds((prevIds) =>
-          prevIds.filter((stackId) => stackId !== id),
-        );
-      };
-    },
-    [],
-  );
-
-  const overlayStackIdsRef = React.useRef(overlayStackIds);
-  React.useLayoutEffect(() => {
-    overlayStackIdsRef.current = overlayStackIds;
-  }, [overlayStackIds]);
-
-  const dismissTopOverlay = React.useCallback(
-    (reason: 'escape' | 'backdrop') => {
-      const stackIds = overlayStackIdsRef.current;
-      // NOTE: not `.at(-1)`, Safari 15.4+
-      const topId = stackIds[stackIds.length - 1];
-      const registration =
-        topId === undefined
-          ? undefined
-          : overlayRegistrationsRef.current.get(topId);
-
-      if (!registration) return;
-      if (reason === 'backdrop' && !registration.isBackdropDismissable) return;
-
-      registration.onDismiss();
-    },
-    [],
-  );
-
-  const value = React.useMemo<MainSetContextValue>(
-    () => ({
-      isOverlayOpenById,
-      overlayStackIds,
-      openOverlayById,
-      closeOverlayById,
-      toggleOverlayOpenById,
-      dismissTopOverlay,
-      registerOverlay,
-    }),
-    [
-      isOverlayOpenById,
-      overlayStackIds,
-      openOverlayById,
-      closeOverlayById,
-      toggleOverlayOpenById,
-      dismissTopOverlay,
-      registerOverlay,
-    ],
-  );
+  if (!themeCss) return null;
 
   return (
-    <MainSetThemeContext.Provider value={themeValue}>
-      <MainSetContext.Provider value={value}>
-        {themeCss && (
-          <style
-            data-ms-theme=""
-            nonce={themeNonce}
-            // NOTE: {createTheme} output is normalized hex colors + values validated against
-            // `;{}<>`, so it can't close the element; set as HTML so SSR doesn't entity-escape it
-            dangerouslySetInnerHTML={{ __html: themeCss }}
-          />
-        )}
-        <OverlayContainer />
-        <ToastProvider toastRegionLabel={toastRegionLabel}>
-          {children}
-        </ToastProvider>
-      </MainSetContext.Provider>
-    </MainSetThemeContext.Provider>
+    <style
+      data-ms-theme=""
+      nonce={nonce}
+      // NOTE: {createTheme} output is normalized hex colors + values validated against
+      // `;{}<>`, so it can't close the element; set as HTML so SSR doesn't entity-escape it
+      dangerouslySetInnerHTML={{ __html: themeCss }}
+    />
   );
-};
+}
+
+/**
+ * The root of every mainset React app, mounted once: keeps the MainSet state — who is signed in
+ * (`auth`), the UI the library manages (`ui`: theme, overlays, toasts, layouts) and the app's own
+ * (`custom`, `ui.custom`) — and renders the theme, the overlays' backdrop and the toasts.
+ *
+ * @example
+ * <MainSetProvider session={session} toastRegionLabel={t('notifications')}>
+ *   <RouterProvider router={router} />
+ * </MainSetProvider>
+ */
+function MainSetProvider({
+  children,
+  theme,
+  themeNonce,
+  toastRegionLabel,
+  ...storeProps
+}: MainSetProviderProps) {
+  const [store] = React.useState(
+    () =>
+      storeProps.store ??
+      createMainSetStore({
+        ...(storeProps as MainSetInitialStateOption),
+        session: storeProps.session,
+        theme,
+      }),
+  );
+
+  React.useEffect(() => store.connect(), [store]);
+
+  // A new `theme` prop (by its CSS, so an inline `theme={{ … }}` object doesn't reset
+  // `setTheme` changes on every render) replaces the theme
+  const themePropCss = React.useMemo(
+    () => (theme ? createTheme(theme) : ''),
+    [theme],
+  );
+  const themePropCssRef = React.useRef(themePropCss);
+  React.useLayoutEffect(() => {
+    if (themePropCssRef.current === themePropCss) return;
+
+    themePropCssRef.current = themePropCss;
+    store.theme.set(theme);
+  }, [store, theme, themePropCss]);
+
+  return (
+    <MainSetStoreContext.Provider value={store}>
+      <ThemeStyle nonce={themeNonce} />
+      <OverlayContainer />
+      {children}
+      <ToastRegion toastRegionLabel={toastRegionLabel} />
+    </MainSetStoreContext.Provider>
+  );
+}
 
 export { MainSetProvider };
 export type { MainSetProviderProps };

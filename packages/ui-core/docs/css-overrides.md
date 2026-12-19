@@ -83,21 +83,21 @@ precomputed, so **override every role you want changed**, in each scheme:
 [data-theme='system'] {
   --ms-color-primary-solid: #0f766e;
   --ms-color-primary-solid-hover: #0a5e57;
-  --ms-color-primary-on-solid: #faf9fd;
-  --ms-color-primary-subtle: #dee6e8;
-  --ms-color-primary-subtle-hover: #cddcdc;
+  --ms-color-primary-on-solid: #fbfafe;
+  --ms-color-primary-subtle: #e1eaec;
+  --ms-color-primary-subtle-hover: #d0dfe0;
   --ms-color-primary-accent: #0f766e;
-  --ms-color-primary-text: #09736c;
+  --ms-color-primary-text: #006e67;
 }
 
 [data-theme='dark'] {
   --ms-color-primary-solid: #0f766e;
   --ms-color-primary-solid-hover: #428a82;
-  --ms-color-primary-on-solid: #faf9fd;
-  --ms-color-primary-subtle: #161f22;
-  --ms-color-primary-subtle-hover: #18292a;
-  --ms-color-primary-accent: #0f766e;
-  --ms-color-primary-text: #489c8c;
+  --ms-color-primary-on-solid: #fbfafe;
+  --ms-color-primary-subtle: #171f26;
+  --ms-color-primary-subtle-hover: #19282e;
+  --ms-color-primary-accent: #10776e;
+  --ms-color-primary-text: #5bad99;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -182,7 +182,7 @@ Scheme-independent tokens (fonts, radius, spacing, motion, control sizes) can si
 /* + the prefers-color-scheme block */
 ```
 
-Note: the precomputed `subtle` roles were mixed against the default page background (`gray-75` / `gray-950`).
+Note: the precomputed `subtle` roles were mixed against the default page background (`gray-50` / `gray-950`).
 A slightly different page background is fine. For a very different one, recompute the tones against it:
 `createTheme()` mixes them with the `--ms-color-bg-default` you pass in `light` / `dark`.
 

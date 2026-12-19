@@ -6,55 +6,59 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-export { Accordion } from './Accordion/index.mjs';
-export type {
-  AccordionItemProps,
-  AccordionPanelProps,
-  AccordionProps,
-  AccordionTriggerProps,
-} from './Accordion/index.mjs';
-export { Animate } from './Animate/index.mjs';
-export type { AnimateProps } from './Animate/index.mjs';
-export { Avatar, avatarInitials } from './Avatar/index.mjs';
-export type { AvatarProps } from './Avatar/index.mjs';
-export { Dialog, Drawer, useDialog } from './Dialog/index.mjs';
-export type {
-  DialogPartProps,
-  DialogProps,
-  DialogTitleProps,
-  DrawerProps,
-} from './Dialog/index.mjs';
+// The provider system, mounted once at the root: `MainSetProvider` and the state it keeps —
+// who is signed in (`auth`), the UI the library manages (`ui`: theme, overlays, toasts, layouts)
+// and the app's own (`custom`, `ui.custom`) — with the hooks that read and change it.
+
 export {
-  MainSetContext,
+  createMainSetStore,
   MainSetProvider,
-  MainSetThemeContext,
-  useMainSet,
+  shallowEqual,
+  useCustomState,
+  useCustomUiState,
+  useMainSetState,
+  useMainSetStore,
   useOverlay,
   useTheme,
 } from './MainSetContext/index.mjs';
 export type {
-  MainSetContextValue,
+  CreateMainSetStoreOptions,
+  LayoutPanelMode,
+  LayoutPanelName,
+  LayoutPanelState,
+  LayoutState,
+  MainSetCustomActions,
+  MainSetCustomState,
+  MainSetCustomUiState,
+  MainSetInitialState,
+  MainSetLayoutActions,
+  MainSetLayoutState,
+  MainSetOverlayActions,
+  MainSetOverlayState,
   MainSetProviderProps,
+  MainSetRegister,
+  MainSetState,
+  MainSetStore,
   MainSetTheme,
-  MainSetThemeContextValue,
+  MainSetToastActions,
+  MainSetToastState,
+  MainSetUiState,
+  MainSetUser,
+  OverlayRegistration,
+  OverlayState,
+  SetStateAction,
+  UseThemeValue,
 } from './MainSetContext/index.mjs';
-export { Menu } from './Menu/index.mjs';
-export type {
-  MenuGroupProps,
-  MenuItemProps,
-  MenuListProps,
-  MenuProps,
-  MenuRadioGroupProps,
-  MenuRadioItemProps,
-} from './Menu/index.mjs';
-export { OverlayContent } from './Overlay/index.mjs';
-export type { OverlayContentProps } from './Overlay/index.mjs';
-export { Popover } from './Popover/index.mjs';
-export type { PopoverContentProps, PopoverProps } from './Popover/index.mjs';
-export { Presence } from './Presence/index.mjs';
-export { SVGIcon } from './SVGIcon/index.mjs';
-export { Tabs } from './Tabs/index.mjs';
 export { useToast } from './Toast/index.mjs';
-export { Tooltip } from './Tooltip/index.mjs';
-export type { TooltipProps } from './Tooltip/index.mjs';
-export type { ToastContextValue, ToastOptions } from './Toast/index.mjs';
+export type {
+  ToastEntry,
+  ToastOptions,
+  UseToastValue,
+} from './Toast/index.mjs';
+export { useSession, useSessionUser } from './Session/index.mjs';
+export type {
+  SessionState,
+  SessionStore,
+  SignedOutReason,
+  UseSessionValue,
+} from './Session/index.mjs';

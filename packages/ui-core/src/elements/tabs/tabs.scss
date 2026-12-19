@@ -7,14 +7,23 @@
 $tabs: tabsVars.$class-selector;
 $vertical: '#{$tabs}--orientation-vertical';
 
+// NOTE: the line is an inset shadow, not a border: the list scrolls (`overflow-x: auto`, which
+// makes `overflow-y` auto too), so a tab pulled over a border would overflow it by that border
+// and scroll it vertically. Inside the padding box, the selected tab's indicator covers the line.
 #{options.where('#{$tabs}__list')} {
-  border-block-end: var(--ms-tabs-list-border-width) solid
+  box-shadow: inset 0 calc(-1 * var(--ms-tabs-list-border-width)) 0
     var(--ms-tabs-list-border-color);
 }
 
+// Forced colors drop shadows: a border keeps the line, the indicator sits on it
+@media (forced-colors: active) {
+  #{options.where('#{$tabs}__list')} {
+    border-block-end: var(--ms-tabs-list-border-width) solid
+      var(--ms-tabs-list-border-color);
+  }
+}
+
 #{options.where('#{$tabs}__tab')} {
-  // Overlaps the list's line, so the selected tab's indicator replaces it
-  margin-block-end: calc(-1 * var(--ms-tabs-list-border-width));
   font-weight: var(--ms-font-weight-medium);
   color: var(--ms-tabs-tab-color);
   border-block-end: var(--ms-tabs-indicator-width) solid transparent;
@@ -23,14 +32,16 @@ $vertical: '#{$tabs}--orientation-vertical';
     border-color var(--ms-duration-fast) var(--ms-easing-standard);
 }
 
+// A vertical list doesn't scroll: its line is a border the tabs overlap
 #{options.where('#{$vertical} > #{$tabs}__list')} {
   border-block-end: 0;
+  box-shadow: none;
   border-inline-end: var(--ms-tabs-list-border-width) solid
     var(--ms-tabs-list-border-color);
 }
 
 #{options.where('#{$vertical} #{$tabs}__tab')} {
-  margin-block-end: 0;
+  // Overlaps the list's line, so the selected tab's indicator replaces it
   margin-inline-end: calc(-1 * var(--ms-tabs-list-border-width));
   border-block-end: 0;
   border-inline-end: var(--ms-tabs-indicator-width) solid transparent;
@@ -47,4 +58,10 @@ $vertical: '#{$tabs}--orientation-vertical';
 
 #{options.where('#{$tabs}__tab:disabled')} {
   opacity: var(--ms-opacity-disabled);
+}
+
+// The list scrolls, so it clips anything drawn outside a tab: the focus ring goes inside it
+// NOTE: its own rule: a browser without `:focus-visible` drops a selector list using it
+#{options.where('#{$tabs}__tab:focus-visible')} {
+  outline-offset: calc(-1 * var(--ms-focus-ring-width));
 }

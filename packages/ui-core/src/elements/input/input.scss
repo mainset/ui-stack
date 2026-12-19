@@ -27,8 +27,14 @@ $fields: ':is(input, textarea, select)#{options.where($input)}';
   }
 }
 
+// Focused, by keyboard or pointer: the border turns to the focus color and thickens. The ring lies
+// over the border, inward (a negative offset as wide as the ring), so there's no second stroke and
+// the field keeps its size. It stays an outline, which forced-colors (high contrast) modes draw.
+// NOTE: `:focus`, not only `:focus-visible`: a select clicked with a mouse isn't `:focus-visible`
 #{$fields}:where(:focus) {
   border-color: var(--ms-color-focus-ring);
+  outline: var(--ms-input-focus-border-width) solid var(--ms-color-focus-ring);
+  outline-offset: calc(-1 * var(--ms-input-focus-border-width));
 }
 
 #{$fields}:where(:disabled) {

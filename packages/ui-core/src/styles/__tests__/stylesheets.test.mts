@@ -4,16 +4,23 @@ import { describe, expect, it } from 'vitest';
 
 const stylesDir = path.join(import.meta.dirname, '..');
 const elementsDir = path.join(stylesDir, '../elements');
+const blocksDir = path.join(stylesDir, '../blocks');
 const reactDir = path.join(stylesDir, '../../../react/src');
 
-// Every non-partial stylesheet of every element, as `dir/name` (no extension)
-const elementStylesheets = readdirSync(elementsDir, { withFileTypes: true })
-  .filter((entry) => entry.isDirectory())
-  .flatMap((dir) =>
-    readdirSync(path.join(elementsDir, dir.name))
-      .filter((file) => file.endsWith('.scss') && !file.startsWith('_'))
-      .map((file) => `${dir.name}/${file.replace('.scss', '')}`),
-  );
+// Every non-partial stylesheet of every element and block, as `kind/dir/name` (no extension),
+// e.g. `elements/button/button-normalize`, `blocks/layout/layout`
+const stylesheetsOf = (kind: 'elements' | 'blocks') =>
+  readdirSync(path.join(stylesDir, '..', kind), { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .flatMap((dir) =>
+      readdirSync(path.join(stylesDir, '..', kind, dir.name))
+        .filter((file) => file.endsWith('.scss') && !file.startsWith('_'))
+        .map((file) => `${kind}/${dir.name}/${file.replace('.scss', '')}`),
+    );
+const elementStylesheets = [
+  ...stylesheetsOf('elements'),
+  ...stylesheetsOf('blocks'),
+];
 
 const isNormalize = (stylesheet: string) => stylesheet.endsWith('-normalize');
 const hasNormalize = (stylesheet: string) =>
@@ -21,27 +28,28 @@ const hasNormalize = (stylesheet: string) =>
 // Theme layers: the look of a component that has a normalize layer, or `surface` (look only)
 const isTheme = (stylesheet: string) =>
   !isNormalize(stylesheet) &&
-  (hasNormalize(stylesheet) || stylesheet === 'surface/surface');
+  (hasNormalize(stylesheet) || stylesheet === 'elements/surface/surface');
 
 const readBundle = (name: string) =>
   readFileSync(path.join(stylesDir, `${name}.scss`), 'utf8');
+const usesStylesheet = (bundle: string, stylesheet: string) =>
+  bundle.includes(`@use '../${stylesheet}'`);
 const missingFrom = (bundle: string, stylesheets: string[]) =>
-  stylesheets.filter(
-    (stylesheet) => !bundle.includes(`@use '../elements/${stylesheet}'`),
-  );
+  stylesheets.filter((stylesheet) => !usesStylesheet(bundle, stylesheet));
 
 // All `.scss` sources of both packages (partials included), relative paths
-const allSources = [elementsDir, stylesDir, reactDir].flatMap((dir) =>
-  readdirSync(dir, { recursive: true })
-    .map(String)
-    .filter(
-      (file) => file.endsWith('.scss') && !file.endsWith('_generated.scss'),
-    )
-    .map((file) => path.join(dir, file)),
+const allSources = [elementsDir, blocksDir, stylesDir, reactDir].flatMap(
+  (dir) =>
+    readdirSync(dir, { recursive: true })
+      .map(String)
+      .filter(
+        (file) => file.endsWith('.scss') && !file.endsWith('_generated.scss'),
+      )
+      .map((file) => path.join(dir, file)),
 );
 
 describe('bundles', () => {
-  it('index.scss includes every element stylesheet', () => {
+  it('index.scss includes every element and block stylesheet', () => {
     expect(missingFrom(readBundle('index'), elementStylesheets)).toEqual([]);
   });
 
@@ -57,9 +65,7 @@ describe('bundles', () => {
     expect(
       elementStylesheets
         .filter(isTheme)
-        .filter((stylesheet) =>
-          bundle.includes(`@use '../elements/${stylesheet}'`),
-        ),
+        .filter((stylesheet) => usesStylesheet(bundle, stylesheet)),
     ).toEqual([]);
   });
 

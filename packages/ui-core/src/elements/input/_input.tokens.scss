@@ -1,10 +1,15 @@
 // Component tokens (Tier 3) of inputs, textareas and selects.
+:where(:root) {
+  // How thick the border looks while focused (drawn inward, over the border: no layout shift)
+  --ms-input-focus-border-width: var(--ms-border-width-lg);
+}
+
 // NOTE: on every theme root, not only `:root`: they point at scheme colors, and a `var()` in a
 // custom property resolves where it's declared (see `scheme-shared-tokens` in `_theme.scss`)
 :where(:root, [data-theme]) {
   --ms-input-border-color: var(--ms-color-border-default);
   --ms-input-border-color-hover: var(--ms-color-border-strong);
   --ms-input-background: var(--ms-color-bg-raised);
-  --ms-input-background-readonly: var(--ms-color-bg-muted);
+  --ms-input-background-readonly: var(--ms-color-bg-fill);
   --ms-input-placeholder-color: var(--ms-color-text-muted);
 }

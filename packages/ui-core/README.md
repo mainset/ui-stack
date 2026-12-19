@@ -182,8 +182,18 @@ with your own widths: [custom builds](./docs/custom-builds.md).
 ### Tones × variants
 
 Tones: `primary secondary tertiary error info success warning base muted inverse transparent`.
-Each tone exposes the same contract: `solid | solid-hover | on-solid | subtle | subtle-hover | border | text`
-(only `solid` / `on-solid` are declared in TS — the rest is derived by Sass at build time, in `oklab`, as plain colors).
+Each tone exposes the same contract: `solid | solid-hover | on-solid | subtle | subtle-hover | text | accent`
+(only `solid` / `on-solid` are declared in TS — the rest is derived at build time, in `oklab`, as plain colors).
+
+The neutral tones are named after **text**, and their fill is that same color:
+
+- `base` is the body text color, so `bgColor="base"` is the band that stands out from the page:
+  near-black in light mode, near-white in dark mode.
+- `inverse` is what goes on a `base` band (`txtColor="inverse"`, `ms-tone-inverse`): it is the page
+  color, near-white in light and near-black in dark, never a page background.
+- The page's own surfaces are not tones: `bgColor` `sunken` · `default` · `raised` · `fill`.
+
+More in [the neutral tones](./docs/theming.md#the-neutral-tones-are-named-after-text).
 
 Components never read a specific tone; they read the **inherited** `--ms-tone-*` contract.
 `.ms-tone-{tone}` re-points it for an element and its whole subtree (default: `primary`):

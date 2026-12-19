@@ -1,2 +1,1 @@
-export * from './OverlayContainer.js';
-export * from './OverlayContent.js';
+export { OverlayContainer } from './OverlayContainer.js';

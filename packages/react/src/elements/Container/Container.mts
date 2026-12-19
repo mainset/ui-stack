@@ -16,7 +16,7 @@ type ContainerProps<C extends BlockElementType = 'div'> = PolymorphicProps<
  * gutters (`--ms-container-gutter`; `ctnIsGutterless` removes them).
  *
  * @example
- * <Section bgColor="muted"><Container ctnSize="lg">…</Container></Section>
+ * <Section bgColor="fill"><Container ctnSize="lg">…</Container></Section>
  */
 function Container<C extends BlockElementType = 'div'>({
   ctnAs,

@@ -35,6 +35,9 @@ $control: controlVars.$class-selector;
     --ms-tone-accent: var(--ms-color-error-accent);
 
     border-color: var(--ms-color-error-accent);
+
+    // a focused invalid field keeps its error color (the field's focus ring lies over the border)
+    outline-color: var(--ms-color-error-accent);
   }
 }
 

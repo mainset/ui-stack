@@ -104,7 +104,7 @@ describe('composeStyleProps', () => {
 describe('boxStyleProps', () => {
   it('combines background, border and responsive spacing', () => {
     const { className, style } = boxStyleProps({
-      bgColor: 'muted',
+      bgColor: 'fill',
       brdRadius: 'sm',
       spcType: 'p',
       spcScale: 'block',
@@ -113,7 +113,7 @@ describe('boxStyleProps', () => {
 
     expect(classes(className)).toEqual(
       classes(
-        'ms-background ms-background--color-muted ms-border ms-border--radius-sm ' +
+        'ms-background ms-background--color-fill ms-border ms-border--radius-sm ' +
           'ms-spacing--p-block-sm ms-spacing--p@md',
       ),
     );

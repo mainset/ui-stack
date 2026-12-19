@@ -1,8 +1,11 @@
 import {
   COLOR_SCHEME__OPTIONS,
   type ColorScheme,
+  PALETTE__TOKENS,
   TONE__OPTIONS,
+  TONE__TOKENS,
   type Tone,
+  type ToneDefinition,
 } from '../tokens/color.tokens.mjs';
 import { parseColor, parseColorOrThrow } from './color.mjs';
 import { deriveToneRoles } from './derive.mjs';
@@ -31,7 +34,7 @@ interface CreateThemeOptions {
    * Any other `--ms-*` values per scheme (canvas, text, borders, focus ring…). They are applied
    * after the tones, so they win. A `--ms-color-bg-default` color here is also used as the
    * background the tone's `subtle` roles are mixed against; with `--ms-color-bg-raised`, as the
-   * page and cards their `accent` keeps 3:1 on; and a `--ms-color-bg-muted` one as the quiet fill
+   * page and cards their `accent` keeps 3:1 on; and a `--ms-color-bg-fill` one as the quiet fill
    * their `text` keeps 4.5:1 on.
    */
   light?: ThemeCustomProperties;
@@ -64,6 +67,12 @@ function assertCustomProperties(
       );
     }
   }
+}
+
+/** The built-in surface a tone sits on, when it isn't the page (`ToneDefinition.canvas`) */
+function toneCanvas(tone: Tone, scheme: ColorScheme): string | undefined {
+  const definition: ToneDefinition = TONE__TOKENS[tone][scheme];
+  return definition.canvas && PALETTE__TOKENS[definition.canvas];
 }
 
 function isPerScheme(
@@ -156,8 +165,10 @@ function createThemeTokens(options: CreateThemeOptions = {}): ThemeTokens {
           isPerScheme(input) ? input[scheme] : input,
           scheme,
           {
-            canvas: overrides['--ms-color-bg-default'],
-            subtle: overrides['--ms-color-bg-muted'],
+            // NOTE: a tone that sits on a surface of its own (`inverse`, on a `base` band) keeps it
+            canvas:
+              toneCanvas(tone, scheme) ?? overrides['--ms-color-bg-default'],
+            subtle: overrides['--ms-color-bg-fill'],
             surface: overrides['--ms-color-bg-raised'],
           },
         ),

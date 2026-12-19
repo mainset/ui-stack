@@ -70,6 +70,7 @@ export {
   paginationRange,
   BREADCRUMB__CLASS_NAME_CONFIG,
   SKELETON__CLASS_NAME_CONFIG,
+  STEPS__CLASS_NAME_CONFIG,
   PROGRESS__CLASS_NAME_CONFIG,
   ASPECT_RATIO__CLASS_NAME_CONFIG,
   HOVER__CLASS_NAME_CONFIG,
@@ -123,6 +124,7 @@ export type {
   PaginationRangeItem,
   PaginationRangeOptions,
   SkeletonStyleProps,
+  StepState,
   ProgressStyleProps,
   AspectRatioStyleProps,
   HoverStyleProps,
@@ -130,6 +132,20 @@ export type {
   IconTileStyleProps,
   NavListStyleProps,
 } from './elements/index.mjs';
+export {
+  BLOCK_LAYOUT__CLASS_NAME_CONFIG,
+  BLOCK_LAYOUT__HEADER_VARIANT__OPTIONS,
+  BLOCK_LAYOUT__PANEL_COLLAPSIBLE__OPTIONS,
+  BLOCK_LAYOUT__PANEL_MODE__OPTIONS,
+  BLOCK_LAYOUT_HEADER__CLASS_NAME_CONFIG,
+} from './blocks/index.mjs';
+export type {
+  BlockLayoutHeaderStyleProps,
+  BlockLayoutHeaderVariant,
+  BlockLayoutPanelCollapsible,
+  BlockLayoutPanelMode,
+  BlockLayoutStyleProps,
+} from './blocks/index.mjs';
 export {
   BOX__RECIPE_CONFIGS,
   boxStyleProps,

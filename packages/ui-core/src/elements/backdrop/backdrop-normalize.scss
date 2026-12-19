@@ -1,3 +1,5 @@
+// Component tokens: data read by both layers, overridable like every token
+@forward './backdrop.tokens';
 @use '../../styles/options';
 @use './backdrop.variables' as backdropVars;
 
@@ -5,6 +7,9 @@
 #{options.where(backdropVars.$class-selector)} {
   position: fixed;
   inset: 0;
+
+  // Above sticky bars (a header), below the overlays it backs (dialogs, drawers, an overlay panel)
+  z-index: var(--ms-z-index-overlay);
   opacity: 0;
 
   // NOTE: required to prevent clicks from passing through to the page behind the backdrop when it's not visible

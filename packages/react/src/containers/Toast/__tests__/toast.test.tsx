@@ -4,12 +4,12 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { byText, click, render } from '../../../../test/dom.js';
-import { Alert } from '../../../components/Alert/index.mjs';
+import { Alert } from '../../../components/stateless/Alert/index.mjs';
 import { MainSetProvider } from '../../MainSetContext/MainSetProvider.js';
-import type { ToastContextValue } from '../ToastContext.mjs';
-import { useToast } from '../ToastContext.mjs';
+import type { UseToastValue } from '../useToast.mjs';
+import { useToast } from '../useToast.mjs';
 
-let api: ToastContextValue;
+let api: UseToastValue;
 function Capture() {
   api = useToast();
   return null;

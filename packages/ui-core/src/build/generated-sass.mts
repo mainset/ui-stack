@@ -6,6 +6,7 @@
  * it); with options, the data of a custom build (`buildStylesheet()`), so a custom stylesheet goes
  * through exactly the same Sass as the shipped one.
  */
+import * as blocks from '../blocks/index.mjs';
 import * as elements from '../elements/index.mjs';
 import {
   type ThemeToneInput,
@@ -184,7 +185,10 @@ function withAddedTones(options: readonly unknown[], addedTones: string[]) {
 function collectClassNameConfigs(addedTones: string[]): SassMap {
   const configMap: SassMap = {};
 
-  for (const [exportName, exported] of Object.entries(elements)) {
+  for (const [exportName, exported] of Object.entries({
+    ...elements,
+    ...blocks,
+  })) {
     if (!exportName.endsWith('__CLASS_NAME_CONFIG')) continue;
 
     const { baseClass, isSingleClassComposed, classNameDefinitionByPropName } =
@@ -241,7 +245,7 @@ function schemeTokenMap(
     const derived = deriveToneRoles(scheme, {
       solid: paletteColor(definition.solid),
       onSolid: paletteColor(definition['on-solid']),
-      canvas: paletteColor(neutrals['bg-default']),
+      canvas: paletteColor(definition.canvas ?? neutrals['bg-default']),
     });
     // NOTE: a role that isn't mixed (`solid` already has the contrast) stays a palette reference,
     // so palette overrides reach it

@@ -27,27 +27,35 @@ behaviour. For customizing the looks (tokens, tones, dark mode), see [Theming in
 
 Where things live:
 
-| Import                      | Holds                                                                                                          |
-| --------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `@mainset/react/elements`   | one ui-core element each, stateless                                                                            |
-| `@mainset/react/components` | elements combined into one component; may use `useId`, refs and `cloneElement`, but no state                   |
-| `@mainset/react/containers` | anything with its own state or JS logic: `useState`, effects, timers, context, DOM side effects, the providers |
-| `@mainset/react/hooks`      | hooks with no markup                                                                                           |
+| Import                        | Holds                                                                                                                                                                          |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `@mainset/react/elements`     | one ui-core element each                                                                                                                                                       |
+| `@mainset/react/components`   | UI you place on a page, built from elements; may keep its own UI state (open, selected, loaded, copied)                                                                        |
+| `@mainset/react/blocks`       | whole compositions with their structure defined, their state in the provider: `Layout` ([Blocks](./blocks.md))                                                                 |
+| `@mainset/react/containers`   | the provider, mounted once at the root: `MainSetProvider`, its store and hooks (`useMainSetState`, `useOverlay`, `useTheme`, `useToast`, `useSession` …) ([State](./state.md)) |
+| `@mainset/react/hooks`        | hooks with no markup                                                                                                                                                           |
+| `@mainset/react/react-router` | what needs React Router (an optional peer): `SecureRoute`, `useReturnTo()` — see [Sessions](./session.md)                                                                      |
+
+In the source, `components/` has two folders: `stateless/` (elements combined; may use `useId`,
+refs and `cloneElement`, but no state, effects or provider context) and `stateful/` (its own state,
+effects, timers or DOM side effects, or the provider's context). Both export from
+`@mainset/react/components`, so a component that moves between them keeps its import.
 
 ## Layout (`elements`)
 
-| Component                      | Props                                                                                | Notes                                            |
-| ------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------ |
-| `Box`                          | `boxAs`, spacing, `bgColor`, `brd*`                                                  | the base primitive                               |
-| `Stack` / `HStack` / `Cluster` | `stkAs`, `flx*`, `lay*`, spacing                                                     | column / centered row / wrapping row, gap `base` |
-| `Flex`, `Flex.Item`            | `flxAs`, `flx*`, `lay*`                                                              | raw flexbox                                      |
-| `Grid`, `Grid.Item`            | `grdAs`, `grdColumns`, `grdAutoFlow`, `lay*`; item `grdColSpan`, `grdIsFullRow`      | auto-fit columns by default                      |
-| `Container`                    | `ctnAs`, `ctnSize` (default `xl`), `ctnIsGutterless`, spacing                        | centered max width + gutters                     |
-| `Section`                      | `secAs`, `secMaxWidth`, `bgColor`                                                    | a page band                                      |
-| `Spacing`                      | `spcAs`, spacing                                                                     | spacing only                                     |
-| `AspectRatio`                  | `aspRatio` (`1-1` … `16-9` default … `21-9`), `aspFit` (`cover` · `contain`), `brd*` | media that keeps its shape while it loads        |
-| `ListBasic`                    | `lstStyle` (`unstyled` default · `unordered` · `ordered`), `lstDirection`            | bullets / numbers in the tone, items stacked     |
-| `ListBasic.Item`               | `lstIcon`                                                                            | a row with a leading icon on its first line      |
+| Component                      | Props                                                                                            | Notes                                                 |
+| ------------------------------ | ------------------------------------------------------------------------------------------------ | ----------------------------------------------------- |
+| `Box`                          | `boxAs`, spacing, `bgColor`, `brd*`                                                              | the base primitive                                    |
+| `Stack` / `HStack` / `Cluster` | `stkAs`, `flx*`, `lay*`, spacing                                                                 | column / centered row / wrapping row, gap `base`      |
+| `Flex`, `Flex.Item`            | `flxAs`, `flx*`, `lay*`                                                                          | raw flexbox                                           |
+| `Grid`, `Grid.Item`            | `grdAs`, `grdColumns`, `grdAutoFlow`, `lay*`; item `grdColSpan`, `grdIsFullRow`                  | auto-fit columns by default                           |
+| `Container`                    | `ctnAs`, `ctnSize` (default `xl`), `ctnIsGutterless`, spacing                                    | centered max width + gutters                          |
+| `Section`                      | `secAs`, `secMaxWidth`, `bgColor`                                                                | a page band                                           |
+| `Spacing`                      | `spcAs`, spacing                                                                                 | spacing only                                          |
+| `AspectRatio`                  | `aspRatio` (`1-1` … `16-9` default … `21-9`), `aspFit` (`cover` · `contain`), `brd*`             | media that keeps its shape while it loads             |
+| `Hr`                           | `hrColor` (any tone, or `subtle` · `default` · `strong`; default `base`), `hrDirection`, spacing | a 1px line; between page sections: `hrColor="subtle"` |
+| `ListBasic`                    | `lstStyle` (`unstyled` default · `unordered` · `ordered`), `lstDirection`                        | bullets / numbers in the tone, items stacked          |
+| `ListBasic.Item`               | `lstIcon`                                                                                        | a row with a leading icon on its first line           |
 
 `flxDisplay` / `grdDisplay` take `none`, to show a block from a breakpoint up
 (`flxDisplay={{ base: 'none', lg: 'flex' }}`) or hide it. Lay a page out with wrappers rather
@@ -55,7 +63,7 @@ than spacing on every side of one element: `Section` (vertical rhythm) > `Contai
 gutters) > `Stack` (the gap between children).
 
 ```tsx
-<Section secAs="footer" bgColor="inverse">
+<Section secAs="footer" bgColor="sunken">
   <Container spcType="pv" spcScale="section" spcSize={{ base: 'xs', md: 'lg' }}>
     <Stack
       flxDirection={{ base: 'column', md: 'row' }}
@@ -345,7 +353,7 @@ with the keyboard, plays its descendants' effects). Motion only, for pointers th
 never under `prefers-reduced-motion`. For an icon from an icon library, use
 `hoverRecipe({ hvrEffect })` from `@mainset/ui-core` as its `className`.
 
-### Animate (`containers`)
+### Animate (`components`)
 
 CSS entrance and exit animations. `anmFade` (default on), `anmSlide` (`up` · `down`),
 `anmZoom` (`in` · `out`), `anmDuration` (`fast` … `slower` default … `slowest`), `anmDelay` (ms),
@@ -371,7 +379,7 @@ CSS entrance and exit animations. `anmFade` (default on), `anmSlide` (`up` · `d
 </Stack>
 ```
 
-## Overlays (`containers`)
+## Overlays (`components`)
 
 They need the `MainSetProvider`: it keeps the stack of open overlays, the backdrop and the
 toasts, so any of them can be opened from any place of the app.
@@ -384,8 +392,8 @@ backdrop click close the top one only, the page doesn't scroll behind them.
 Open one by id from anywhere, or control it:
 
 ```tsx
-import { Button } from '@mainset/react/components';
-import { Dialog, useOverlay } from '@mainset/react/containers';
+import { Button, Dialog } from '@mainset/react/components';
+import { useOverlay } from '@mainset/react/containers';
 
 function DeleteProject({ onDelete }: { onDelete: () => void }) {
   const deleteDialog = useOverlay('delete-project');
@@ -422,9 +430,11 @@ function DeleteProject({ onDelete }: { onDelete: () => void }) {
 
 - Parts: `Header`, `Title` (names the dialog; `hAs`, default `h2`), `CloseButton`, `Body`,
   `Footer`, the same on `Drawer`. Without a `Title`, give it an `aria-label`.
+- A dialog with fields: wrap the parts in `Dialog.Form` (a `<form>` that keeps their layout), so
+  the submit button in the footer and Enter in a field both submit it.
 - `useDialog().dismiss()` closes the one it's rendered in; `useOverlay(id)` gives
-  `{ isOpen, open, close, toggle }`; `useMainSet()` has `openOverlayById`, `closeOverlayById`,
-  `toggleOverlayOpenById`.
+  `{ isOpen, open, close, toggle }`; outside a component, the store has the same
+  (`store.overlay.open(id)`, [State](./state.md)).
 - The initial focus goes to an element with `autoFocus` / `data-autofocus`, else the first
   focusable one.
 - `start` / `end` follow `dir`: a drawer at `end` opens on the left in an RTL section.
@@ -462,6 +472,22 @@ On hover (after `tipDelay`, 400ms) and on keyboard focus; it stays while the poi
 Escape hides it (WCAG 1.4.13). It's the trigger's description (`aria-describedby`), so an icon
 button still needs its `aria-label`. Props: `tipPlacement` (default `top`), `tipAlign`,
 `tipDelay`, `tipIsDisabled`. Disabled buttons fire no pointer events: wrap them in a `span`.
+
+### Copy button
+
+```tsx
+<CopyButton cpyText={secretKey} cpyLabel="Copy key" />
+<CopyButton cpyText={secretKey} cpyLabel="Copy key" btnIsIcon btnSize="sm" />
+```
+
+Copies `cpyText` with the Clipboard API, then reads "Copied" for two seconds — on the button
+and to screen readers (a polite `status` next to it). When the browser refuses (no secure
+context, no permission) it reads "Copy failed" instead; it never throws. Props: `cpyText`,
+`cpyLabel` ("Copy"), `cpyCopiedLabel` ("Copied"), `cpyFailedLabel` ("Copy failed"),
+`cpyOnCopy(isCopied)`, and the `Button` props; with `btnIsIcon` the label becomes its
+`aria-label`. The logic alone is `useCopyToClipboard()` (`hooks`):
+`const { copy, status } = useCopyToClipboard({ resetAfterMs })` — `copy(text)` resolves to
+whether it worked, `status` is `idle` · `copied` · `failed`.
 
 ### Menu
 
@@ -515,6 +541,8 @@ menu opens; selecting one checks it and closes the menu.
 
 ### Toasts
 
+`useToast` (`containers`) reaches the toasts the `MainSetProvider` renders:
+
 ```tsx
 const { toast } = useToast();
 
@@ -536,9 +564,11 @@ toast({
 | `tstId`          | the same id shows it again in place ("Saving…" → "Saved")           |
 
 `toast()` returns the id, `dismissToast(id)` closes it. At most 5 are shown. Name the list in
-your language with `<MainSetProvider toastRegionLabel="Сповіщення">`.
+your language with `<MainSetProvider toastRegionLabel="Сповіщення">`. Outside React (an API
+client's error handler), `store.toast.show({ … })` on a store you made
+([State](./state.md#outside-react)) does the same.
 
-## Disclosure (`containers` / `components`)
+## Disclosure (`components`)
 
 ### Tabs
 
@@ -579,7 +609,7 @@ page outline), `accOpenIds` + `accOnOpenChange` (controlled); item `accIsDisable
 and close with a height animation; collapsed ones stay in the DOM (`inert`, hidden from
 assistive tech). ↑ / ↓ / Home / End move between triggers.
 
-### Disclosure (`components`)
+### Disclosure
 
 ```tsx
 <Disclosure dscSummary="Shipping">Free over 50 €.</Disclosure>
@@ -592,8 +622,7 @@ time, or a height animation, use `Accordion`.
 
 ## Data display
 
-`Table`, `Skeleton` and `Progress` are in `elements`, `AvatarGroup` in `components`, `Avatar`
-in `containers` (it keeps the state of its picture).
+`Table`, `Skeleton` and `Progress` are in `elements`, `Avatar` and `AvatarGroup` in `components`.
 
 ### Table
 
@@ -716,6 +745,21 @@ Props: `brcSeparator` (default `/`; `›` is mirrored in RTL text, an icon may n
 `brcLabel` ("Breadcrumb"). Each child becomes a list item, so pass items directly, not in a
 fragment. `Breadcrumb.Item`: `brcAs` (a router link), `brcIsCurrent` (`aria-current="page"`);
 it's a `span` unless it has an `href` or a `brcAs`.
+
+### Steps
+
+```tsx
+<Steps stpCurrent={2} aria-label="Setup">
+  <Steps.Item>Your name</Steps.Item>
+  <Steps.Item>Your workspace</Steps.Item>
+</Steps>
+```
+
+Where a person is in a short flow (a wizard, an onboarding): numbered steps in a row, joined by a
+line. The steps before `stpCurrent` (from 1) are complete: a check in the tone, and
+`stpCompletedLabel` (default "completed", in your language) read after their label. The current
+one has `aria-current="step"`. The flow's state is yours: the component only draws it. Labels
+truncate, so keep them to a few words.
 
 ### NavList
 

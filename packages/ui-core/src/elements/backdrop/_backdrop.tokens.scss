@@ -1,0 +1,6 @@
+// Component tokens (Tier 3) of the backdrop behind dialogs and drawers.
+// NOTE: a scrim dims whatever is under it, so it's dark in both schemes: the darkest neutral
+// itself (the palette doesn't change per scheme, so `:root` is enough), never a scheme color
+:where(:root) {
+  --ms-backdrop-color: var(--ms-palette-gray-950);
+}
