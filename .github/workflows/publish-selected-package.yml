@@ -31,20 +31,9 @@ jobs:
 
       - uses: ./.github/actions/install-and-cache-dependencies
         with:
-          # NOTE: the registry URL passed and "variable"
           node-registry-url: 'https://registry.npmjs.org/'
 
       - uses: ./.github/actions/build-packages
-
-      # NOTE: this step could be used in case when {build-packages} is standalone job
-      # and we want to download build artifacts from previous job as they arn't shared / available
-
-      # Download build artifacts
-      # - name: Download build artifacts
-      #   uses: actions/download-artifact@v4
-      #   with:
-      #     name: dist
-      #     path: .
 
       - name: Set package version
         run: |
