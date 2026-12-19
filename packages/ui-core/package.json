@@ -1,6 +1,6 @@
 {
   "name": "@mainset/ui-core",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Basic SCSS, TypeScript and JS configurations for mainset UI",
   "keywords": [],
   "repository": {
@@ -68,10 +68,10 @@
     "@mainset/cli": "^0.7.9",
     "@mainset/dev-stack-fe": "^0.2.5",
     "@mainset/toolkit-js": "^0.2.1",
-    "@types/node": "^24.0.0",
-    "browserslist": "^4.29.5",
+    "@types/node": "^26.6.12",
+    "browserslist": "^4.29.6",
     "lightningcss": "^1.33.0",
-    "sass-embedded": "^1.108.2"
+    "sass-embedded": "^2.2.0"
   },
   "scripts": {
     "codegen": "node --import ./scripts/ts-hooks.register.mjs ./scripts/codegen.mts",
@@ -82,5 +82,5 @@
     "minify:css": "node ./scripts/minify-css.mjs",
     "check:browser-support": "node ../../scripts/check-browser-support.mjs dist"
   },
-  "packageManager": "pnpm@10.33.0"
+  "packageManager": "pnpm@12.30.1"
 }

@@ -4,7 +4,7 @@
   "license": "CC-BY-NC-4.0",
   "private": false,
   "engines": {
-    "node": ">=24.13.0"
+    "node": ">=26.15.1"
   },
   "scripts": {
     "dev": "pnpm run build:packages && pnpm --filter \"./packages/**\" --parallel dev",
@@ -18,16 +18,16 @@
     "test": "vitest run"
   },
   "devDependencies": {
-    "@commitlint/cli": "^21.2.4",
+    "@commitlint/cli": "^21.3.0",
     "@mainset/dev-stack-fe": "^0.2.5",
     "cross-env": "^10.1.0",
-    "eslint": "^10.8.0",
+    "eslint": "^10.17.0",
     "husky": "^9.1.7",
-    "jsdom": "^26.1.0",
-    "lint-staged": "^17.6.0",
-    "prettier": "^3.9.6",
-    "stylelint": "^17.14.1",
-    "vitest": "^5.1.0"
+    "jsdom": "^31.3.0",
+    "lint-staged": "^17.7.0",
+    "prettier": "^3.10.3",
+    "stylelint": "^18.2.0",
+    "vitest": "^5.1.2"
   },
-  "packageManager": "pnpm@10.33.0"
+  "packageManager": "pnpm@12.30.1"
 }
