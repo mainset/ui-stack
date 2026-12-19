@@ -1,0 +1,14 @@
+// Component tokens (Tier 3) of step indicators
+:where(:root) {
+  --ms-steps-gap: var(--ms-spacing-scale-element-base);
+  --ms-steps-marker-size: 1.5rem;
+  --ms-steps-line-min-size: 1.5rem;
+}
+
+// NOTE: on every theme root: they point at scheme colors
+:where(:root, [data-theme]) {
+  --ms-steps-color: var(--ms-color-text-muted);
+  --ms-steps-color-current: var(--ms-color-text-base);
+  --ms-steps-marker-border-color: var(--ms-color-border-strong);
+  --ms-steps-line-color: var(--ms-color-border-default);
+}

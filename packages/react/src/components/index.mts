@@ -39,6 +39,8 @@ export type {
   SegmentedControlOption,
   SegmentedControlProps,
 } from './stateless/SegmentedControl/index.mjs';
+export { Steps } from './stateless/Steps/index.mjs';
+export type { StepsItemProps, StepsProps } from './stateless/Steps/index.mjs';
 
 // ========== Stateful: they keep their own UI state (open, selected, loaded, copied) ==========
 
@@ -57,6 +59,7 @@ export { CopyButton } from './stateful/CopyButton/index.mjs';
 export type { CopyButtonProps } from './stateful/CopyButton/index.mjs';
 export { Dialog, Drawer, useDialog } from './stateful/Dialog/index.mjs';
 export type {
+  DialogFormProps,
   DialogPartProps,
   DialogProps,
   DialogTitleProps,

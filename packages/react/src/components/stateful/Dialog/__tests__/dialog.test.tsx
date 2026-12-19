@@ -166,6 +166,30 @@ describe('Dialog', () => {
     expect(byRole('dialog')!.getAttribute('aria-label')).toBe('Controlled');
   });
 
+  it('wraps its parts in a form with Dialog.Form: the footer submits the body', () => {
+    const onSubmit = vi.fn((event: React.FormEvent) => event.preventDefault());
+    ({ unmount } = render(
+      <MainSetProvider>
+        <Dialog dlgIsOpen aria-label="Rename">
+          <Dialog.Form onSubmit={onSubmit}>
+            <Dialog.Body>
+              <input name="name" defaultValue="Acme" />
+            </Dialog.Body>
+            <Dialog.Footer>
+              <button type="submit">Save</button>
+            </Dialog.Footer>
+          </Dialog.Form>
+        </Dialog>
+      </MainSetProvider>,
+    ));
+
+    const form = byRole('dialog')!.querySelector('form')!;
+    expect(form.className).toBe('ms-dialog__form');
+    expect(form.querySelector('.ms-dialog__body input')).not.toBeNull();
+    click(byText('Save')!);
+    expect(onSubmit).toHaveBeenCalledTimes(1);
+  });
+
   it('renders nothing on the server, even when open', () => {
     expect(
       renderToString(

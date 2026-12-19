@@ -1,3 +1,7 @@
 export * from './Dialog.js';
 export { useDialog } from './DialogContext.mjs';
-export type { DialogPartProps, DialogTitleProps } from './DialogParts.js';
+export type {
+  DialogFormProps,
+  DialogPartProps,
+  DialogTitleProps,
+} from './DialogParts.js';

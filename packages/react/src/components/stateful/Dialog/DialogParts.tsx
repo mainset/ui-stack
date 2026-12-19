@@ -63,13 +63,24 @@ function DialogFooter({ className, ...props }: DialogPartProps) {
   return <div className={cnx(className, `${DIALOG}__footer`)} {...props} />;
 }
 
+type DialogFormProps = React.ComponentPropsWithRef<'form'>;
+
+/**
+ * A form around the header, body and footer: they keep their layout, so a submit button in the
+ * footer submits the fields in the body (and Enter in a field does too)
+ */
+function DialogForm({ className, ...props }: DialogFormProps) {
+  return <form className={cnx(className, `${DIALOG}__form`)} {...props} />;
+}
+
 const DIALOG__PARTS = {
   Header: DialogHeader,
   Title: DialogTitle,
   CloseButton: DialogCloseButton,
   Body: DialogBody,
   Footer: DialogFooter,
+  Form: DialogForm,
 };
 
 export { DIALOG__PARTS };
-export type { DialogPartProps, DialogTitleProps };
+export type { DialogFormProps, DialogPartProps, DialogTitleProps };

@@ -23,3 +23,11 @@
   using ($option, $value) {
   gap: $value;
 }
+
+// A list laid out by a Stack, Flex or Grid (`stkAs="ul"`, `grdAs="ol"`): the layout places the
+// items, so no bullets and no indent
+#{options.where('ul.#{vars.$base-class}, ol.#{vars.$base-class}')} {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

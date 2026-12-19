@@ -1,0 +1,49 @@
+@use '../../styles/options';
+
+// Theme layer (mainset look) on top of `steps-normalize.scss`: muted steps ahead, the current one
+// outlined in the tone, the complete ones filled with it (`ms-tone-*` re-colors them)
+$steps: '.ms-steps';
+
+#{options.where($steps)} {
+  font-size: var(--ms-font-size-text-sm);
+  letter-spacing: var(--ms-letter-spacing-text-sm);
+  line-height: var(--ms-line-height-text-sm);
+  color: var(--ms-steps-color);
+}
+
+#{options.where('#{$steps}__item')}::after {
+  background-color: var(--ms-steps-line-color);
+  transition: background-color var(--ms-duration-base) var(--ms-easing-standard);
+}
+
+#{options.where('#{$steps}__item[data-state="complete"]')}::after {
+  background-color: var(--ms-tone-solid);
+}
+
+#{options.where('#{$steps}__marker')} {
+  font-size: var(--ms-font-size-text-xs);
+  font-weight: var(--ms-font-weight-medium);
+  border-color: var(--ms-steps-marker-border-color);
+  transition-property: color, background-color, border-color;
+  transition-duration: var(--ms-duration-base);
+  transition-timing-function: var(--ms-easing-standard);
+}
+
+#{options.where('#{$steps}__item[data-state="current"] > #{$steps}__marker')} {
+  color: var(--ms-tone-text);
+  border-color: var(--ms-tone-solid);
+}
+
+#{options.where('#{$steps}__item[data-state="complete"] > #{$steps}__marker')} {
+  color: var(--ms-tone-on-solid);
+  background-color: var(--ms-tone-solid);
+  border-color: var(--ms-tone-solid);
+}
+
+#{options.where('#{$steps}__item[data-state="current"] > #{$steps}__label, #{$steps}__item[data-state="complete"] > #{$steps}__label')} {
+  color: var(--ms-steps-color-current);
+}
+
+#{options.where('#{$steps}__item[data-state="current"] > #{$steps}__label')} {
+  font-weight: var(--ms-font-weight-medium);
+}

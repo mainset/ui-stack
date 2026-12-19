@@ -8,6 +8,7 @@ import { Breadcrumb } from '../Breadcrumb/index.mjs';
 import { Disclosure } from '../Disclosure/index.mjs';
 import { NavList } from '../NavList/index.mjs';
 import { Pagination } from '../Pagination/index.mjs';
+import { Steps } from '../Steps/index.mjs';
 
 const html = (element: React.ReactElement) => renderToStaticMarkup(element);
 
@@ -189,5 +190,52 @@ describe('Disclosure', () => {
         '<span class="ms-disclosure__icon" aria-hidden="true"></span></summary>' +
         '<div class="ms-disclosure__panel-content">Free over 50 €.</div></details>',
     );
+  });
+});
+
+describe('Steps', () => {
+  it('marks the steps before the current one complete, the current one with aria-current', () => {
+    const markup = html(
+      <Steps stpCurrent={2} aria-label="Setup" stpCompletedLabel="done">
+        <Steps.Item>Your name</Steps.Item>
+        <Steps.Item>Your workspace</Steps.Item>
+        <Steps.Item>Invite</Steps.Item>
+      </Steps>,
+    );
+    const container = document.createElement('div');
+    container.innerHTML = markup;
+
+    const list = container.querySelector('ol')!;
+    expect(list.className).toBe('ms-steps');
+    expect(list.getAttribute('aria-label')).toBe('Setup');
+
+    const items = Array.from(list.querySelectorAll('li'));
+    expect(items.map((item) => item.dataset.state)).toEqual([
+      'complete',
+      'current',
+      'upcoming',
+    ]);
+    expect(items.map((item) => item.getAttribute('aria-current'))).toEqual([
+      null,
+      'step',
+      null,
+    ]);
+    // A check instead of the number once complete; markers are never read
+    expect(items[0]!.querySelector('.ms-steps__marker svg')).not.toBeNull();
+    expect(items[1]!.querySelector('.ms-steps__marker')!.textContent).toBe('2');
+    expect(
+      items.every(
+        (item) =>
+          item
+            .querySelector('.ms-steps__marker')!
+            .getAttribute('aria-hidden') === 'true',
+      ),
+    ).toBe(true);
+    // The completed state is said in words, after the label
+    expect(items[0]!.textContent).toBe('Your name, done');
+    expect(items[0]!.querySelector('.ms-steps__label')!.textContent).toBe(
+      'Your name',
+    );
+    expect(items[2]!.textContent).toBe('3Invite');
   });
 });

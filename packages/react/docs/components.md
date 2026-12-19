@@ -430,6 +430,8 @@ function DeleteProject({ onDelete }: { onDelete: () => void }) {
 
 - Parts: `Header`, `Title` (names the dialog; `hAs`, default `h2`), `CloseButton`, `Body`,
   `Footer`, the same on `Drawer`. Without a `Title`, give it an `aria-label`.
+- A dialog with fields: wrap the parts in `Dialog.Form` (a `<form>` that keeps their layout), so
+  the submit button in the footer and Enter in a field both submit it.
 - `useDialog().dismiss()` closes the one it's rendered in; `useOverlay(id)` gives
   `{ isOpen, open, close, toggle }`; outside a component, the store has the same
   (`store.overlay.open(id)`, [State](./state.md)).
@@ -743,6 +745,21 @@ Props: `brcSeparator` (default `/`; `›` is mirrored in RTL text, an icon may n
 `brcLabel` ("Breadcrumb"). Each child becomes a list item, so pass items directly, not in a
 fragment. `Breadcrumb.Item`: `brcAs` (a router link), `brcIsCurrent` (`aria-current="page"`);
 it's a `span` unless it has an `href` or a `brcAs`.
+
+### Steps
+
+```tsx
+<Steps stpCurrent={2} aria-label="Setup">
+  <Steps.Item>Your name</Steps.Item>
+  <Steps.Item>Your workspace</Steps.Item>
+</Steps>
+```
+
+Where a person is in a short flow (a wizard, an onboarding): numbered steps in a row, joined by a
+line. The steps before `stpCurrent` (from 1) are complete: a check in the tone, and
+`stpCompletedLabel` (default "completed", in your language) read after their label. The current
+one has `aria-current="step"`. The flow's state is yours: the component only draws it. Labels
+truncate, so keep them to a few words.
 
 ### NavList
 

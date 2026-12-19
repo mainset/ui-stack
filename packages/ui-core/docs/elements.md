@@ -573,6 +573,8 @@ rendered until its `animationend`.
 - `ms-dialog--size-{xs|sm|base|lg|xl|full}`; the body scrolls, header and footer stay.
 - A drawer is `ms-dialog--drawer` in an edge placement: full height at `start` / `end`, full
   width at `top` / `bottom`; the size is its depth. It slides in from its own edge, in RTL too.
+- A form around the parts is `form.ms-dialog__form` (header, body and footer inside it): it lays
+  them out as the panel does, so a submit button in the footer submits the fields in the body.
 
 ### Popover and tooltip
 
@@ -980,6 +982,28 @@ buttons don't move under the pointer.
 ```
 
 The separators are in the markup (`aria-hidden`), so a screen reader doesn't read them.
+
+### Steps
+
+```html
+<ol class="ms-steps" aria-label="Setup">
+  <li class="ms-steps__item" data-state="complete">
+    <span class="ms-steps__marker" aria-hidden="true"><svg>…check</svg></span>
+    <span class="ms-steps__label">
+      Your name<span class="ms-visually-hidden"> (completed)</span>
+    </span>
+  </li>
+  <li class="ms-steps__item" data-state="current" aria-current="step">
+    <span class="ms-steps__marker" aria-hidden="true">2</span>
+    <span class="ms-steps__label">Your workspace</span>
+  </li>
+</ol>
+```
+
+Where a person is in a short flow (a wizard, an onboarding): `data-state` is `complete`,
+`current` or `upcoming`. The markers are `aria-hidden`: the list says the order, `aria-current`
+the current step, and a visually hidden word the completed ones. The complete steps and their
+lines take the tone (`ms-tone-*`); the labels truncate, so keep them short.
 
 ### Nav list
 

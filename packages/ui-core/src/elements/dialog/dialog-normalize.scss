@@ -37,6 +37,16 @@ $overlay: overlayVars.$class-selector;
   pointer-events: none;
 }
 
+// A form around the parts (`Dialog.Form`): lays them out as the panel does, so the body still
+// scrolls between the header and the footer
+#{options.where('#{$dialog}__form')} {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-block-size: 0;
+  margin: 0;
+}
+
 #{options.where('#{$dialog}__header')} {
   display: flex;
   align-items: center;

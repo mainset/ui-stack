@@ -1,0 +1,61 @@
+// Component tokens: data read by both layers, overridable like every token
+@forward './steps.tokens';
+@use '../../styles/options';
+
+// Normalize layer: one row of numbered markers and labels, a line between each step and the next
+$steps: '.ms-steps';
+
+#{options.where($steps)} {
+  display: flex;
+  align-items: center;
+  gap: var(--ms-steps-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#{options.where('#{$steps}__item')} {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  gap: var(--ms-steps-gap);
+  min-inline-size: 0;
+}
+
+// The last step takes its own room only: no line after it
+#{options.where('#{$steps}__item:last-child')} {
+  flex: 0 1 auto;
+}
+
+// The line to the next step
+#{options.where('#{$steps}__item:not(:last-child)')}::after {
+  content: '';
+  flex: 1 1 auto;
+  min-inline-size: var(--ms-steps-line-min-size);
+  block-size: 1px;
+}
+
+#{options.where('#{$steps}__marker')} {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  inline-size: var(--ms-steps-marker-size);
+  block-size: var(--ms-steps-marker-size);
+  border: 1px solid transparent;
+  border-radius: 50%;
+  font-variant-numeric: tabular-nums;
+}
+
+#{options.where('#{$steps}__marker > svg')} {
+  inline-size: 60%;
+  block-size: 60%;
+}
+
+#{options.where('#{$steps}__label')} {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
