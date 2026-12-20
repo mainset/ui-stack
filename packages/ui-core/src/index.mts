@@ -84,6 +84,7 @@ export {
   SECRET_VALUE__CLASS_NAME_CONFIG,
   DNS_RECORDS__CLASS_NAME_CONFIG,
   HTML_PREVIEW__CLASS_NAME_CONFIG,
+  USAGE_METER__CLASS_NAME_CONFIG,
 } from './elements/index.mjs';
 export type {
   BackdropStyleProps,

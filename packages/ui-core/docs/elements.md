@@ -927,6 +927,37 @@ The bar fills from the inline start to `--ms-progress-value` (0–1), in the cur
 `ms-progress--indeterminate` (no `aria-valuenow`) runs a bar across instead; slower under reduced
 motion.
 
+### Usage meter
+
+```html
+<div
+  class="ms-usage-meter"
+  role="meter"
+  aria-labelledby="recipients-label"
+  aria-valuemin="0"
+  aria-valuemax="5000"
+  aria-valuenow="4200"
+  aria-valuetext="4,200 / 5,000 recipients"
+>
+  <span class="ms-usage-meter__label" id="recipients-label">This month</span>
+  <span class="ms-usage-meter__value">4,200 / 5,000 recipients</span>
+  <div
+    class="ms-progress ms-progress--size-sm ms-tone-warning"
+    style="--ms-progress-value: 0.84"
+  >
+    <span class="ms-progress__bar"></span>
+  </div>
+</div>
+```
+
+An amount used against a limit (recipients this month, storage): the label and the amount on one
+row, an `ms-progress` bar under them in a tone (`warning` from 80% of the limit, `error` at it).
+It's a `meter`, not a `progressbar`: a measurement within a range, not a task that finishes. Its
+label and amount are inside it, so it's named by the label and read once, with the amount as its
+`aria-valuetext`. Over the limit, `aria-valuenow` stays at the maximum and the text tells the
+real amount ("5,500 / 5,000"). Without a limit it's the label and the amount only, with no role
+and no bar. Tokens: `--ms-usage-meter-*`.
+
 ### Secret value
 
 ```html

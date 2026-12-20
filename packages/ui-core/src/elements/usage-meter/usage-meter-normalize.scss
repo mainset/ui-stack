@@ -1,0 +1,25 @@
+// Component tokens: data read by both layers, overridable like every token
+@forward './usage-meter.tokens';
+@use '../../styles/options';
+
+// Normalize layer: the label and the amount on one row (the amount at the inline end, under the
+// label when there's no room), the bar (an `ms-progress`, as wide as the row) on its own row
+$usage-meter: '.ms-usage-meter';
+
+#{options.where($usage-meter)} {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--ms-usage-meter-gap-block) var(--ms-usage-meter-gap-inline);
+  min-inline-size: 0;
+}
+
+#{options.where('#{$usage-meter}__label')} {
+  min-inline-size: 0;
+}
+
+#{options.where('#{$usage-meter}__value')} {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}

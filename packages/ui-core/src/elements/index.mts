@@ -156,3 +156,4 @@ export { SURFACE__CLASS_NAME_CONFIG } from './surface/index.mjs';
 export type { SurfaceStyleProps } from './surface/index.mjs';
 export { TEXT_BASE__CLASS_NAME_CONFIG } from './text-base/index.mjs';
 export type { TextStyleProps } from './text-base/index.mjs';
+export { USAGE_METER__CLASS_NAME_CONFIG } from './usage-meter/index.mjs';
