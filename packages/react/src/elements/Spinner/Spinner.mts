@@ -8,7 +8,7 @@ import { splitStyleProps } from '../utils/index.mjs';
 type SpinnerProps = React.ComponentPropsWithRef<'span'> &
   SpinnerStyleProps & {
     /** Announced to assistive tech (default "Loading") */
-    spnLabel?: string;
+    spnLabel?: string | undefined;
   };
 
 /**

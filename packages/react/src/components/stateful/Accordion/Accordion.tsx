@@ -49,16 +49,16 @@ type AccordionProps = Omit<
   'defaultValue'
 > & {
   /** `single`: opening an item closes the other one; `multiple`: independent @default 'single' */
-  accType?: 'single' | 'multiple';
+  accType?: 'single' | 'multiple' | undefined;
   /** The items open first (uncontrolled) */
-  accDefaultOpenIds?: string[];
+  accDefaultOpenIds?: string[] | undefined;
   /** The open items (controlled); pair it with {accOnOpenChange} */
-  accOpenIds?: string[];
-  accOnOpenChange?: (openIds: string[]) => void;
+  accOpenIds?: string[] | undefined;
+  accOnOpenChange?: ((openIds: string[]) => void) | undefined;
   /** `single` only: whether the open item can be closed, leaving none open @default true */
-  accIsCollapsible?: boolean;
+  accIsCollapsible?: boolean | undefined;
   /** The heading level of every item's trigger, to fit the page outline @default 'h3' */
-  accHeadingAs?: HeadingTag;
+  accHeadingAs?: HeadingTag | undefined;
 };
 
 /**
@@ -151,7 +151,7 @@ function AccordionRoot({
     if (targetIndex === undefined) return;
 
     event.preventDefault();
-    triggers[targetIndex].focus();
+    triggers[targetIndex]?.focus();
   };
 
   return (
@@ -165,7 +165,7 @@ function AccordionRoot({
 
 type AccordionItemProps = React.ComponentPropsWithRef<'div'> & {
   accId: string;
-  accIsDisabled?: boolean;
+  accIsDisabled?: boolean | undefined;
 };
 
 /** One section: an `Accordion.Trigger` and its `Accordion.Panel` */

@@ -10,7 +10,7 @@ import React from 'react';
 interface HeadingProps
   extends React.HTMLAttributes<HTMLHeadingElement>, TextStyleProps {
   /** The heading level (semantics, document outline); its default size follows the level */
-  hAs?: HeadingLevel;
+  hAs?: HeadingLevel | undefined;
 }
 
 /**

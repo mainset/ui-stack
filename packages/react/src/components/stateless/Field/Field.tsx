@@ -9,10 +9,10 @@ const { baseClass: FIELD } = FIELD__CLASS_NAME_CONFIG;
 
 // The props a form control receives from its Field
 type FieldControlProps = {
-  id?: string;
-  required?: boolean;
-  'aria-describedby'?: string;
-  'aria-invalid'?: React.AriaAttributes['aria-invalid'];
+  id?: string | undefined;
+  required?: boolean | undefined;
+  'aria-describedby'?: string | undefined;
+  'aria-invalid'?: React.AriaAttributes['aria-invalid'] | undefined;
 };
 
 interface FieldProps extends Omit<
@@ -26,9 +26,9 @@ interface FieldProps extends Omit<
   /** Error message: also marks the control `aria-invalid` */
   fldError?: React.ReactNode;
   /** Marks the control `required` and the label with an asterisk */
-  fldIsRequired?: boolean;
+  fldIsRequired?: boolean | undefined;
   /** The control's id (default: generated) */
-  fldControlId?: string;
+  fldControlId?: string | undefined;
   /** One form control: `Input`, `Textarea`, `Select`, … (stays uncontrolled) */
   children: React.ReactElement<FieldControlProps>;
 }

@@ -21,13 +21,13 @@ interface TooltipProps {
   /** A short description; announced as the trigger's description (`aria-describedby`) */
   tipContent: React.ReactNode;
   /** @default 'top' */
-  tipPlacement?: FloatingSide;
+  tipPlacement?: FloatingSide | undefined;
   /** @default 'center' */
-  tipAlign?: FloatingAlign;
+  tipAlign?: FloatingAlign | undefined;
   /** Delay before it shows on hover, in ms (focus shows it right away) @default 400 */
-  tipDelay?: number;
-  tipIsDisabled?: boolean;
-  className?: string;
+  tipDelay?: number | undefined;
+  tipIsDisabled?: boolean | undefined;
+  className?: string | undefined;
 }
 
 /**
@@ -84,7 +84,9 @@ function Tooltip({
     return () => document.removeEventListener('keydown', handleKeyDown, true);
   }, [isShown, schedule]);
 
-  const child = children as React.ReactElement<{ 'aria-describedby'?: string }>;
+  const child = children as React.ReactElement<{
+    'aria-describedby'?: string | undefined;
+  }>;
   const trigger = useTriggerElement(
     children,
     floating.refs.setReference,

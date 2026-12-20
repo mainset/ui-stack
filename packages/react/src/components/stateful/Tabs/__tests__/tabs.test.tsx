@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {
   allByRole,
+  at,
   byRole,
   click,
   press,
@@ -40,7 +41,8 @@ describe('Tabs', () => {
   it('links tabs and panels; only the selected tab is tabbable', () => {
     ({ unmount } = render(<AccountTabs />));
 
-    const [profile, team] = tabs();
+    const profile = at(tabs(), 0);
+    const team = at(tabs(), 1);
     const panel = byRole('tabpanel')!;
     expect(byRole('tablist')!.getAttribute('aria-orientation')).toBe(
       'horizontal',
@@ -56,7 +58,7 @@ describe('Tabs', () => {
 
   it('arrow keys move and select, skipping disabled tabs, wrapping; Home / End', () => {
     ({ unmount } = render(<AccountTabs />));
-    tabs()[0].focus();
+    at(tabs(), 0).focus();
 
     press(document.activeElement!, 'ArrowRight');
     expect(selected().textContent).toBe('Billing');
@@ -79,7 +81,7 @@ describe('Tabs', () => {
         <AccountTabs />
       </section>,
     ));
-    tabs()[0].focus();
+    at(tabs(), 0).focus();
 
     press(document.activeElement!, 'ArrowLeft');
     expect(selected().textContent).toBe('Billing');
@@ -96,10 +98,10 @@ describe('Tabs', () => {
         tbsOnBtnTabChangeClick={onChange}
       />,
     ));
-    tabs()[0].focus();
+    at(tabs(), 0).focus();
 
     press(document.activeElement!, 'ArrowRight');
-    expect(document.activeElement).toBe(tabs()[0]);
+    expect(document.activeElement).toBe(at(tabs(), 0));
 
     press(document.activeElement!, 'ArrowDown');
     expect(document.activeElement!.textContent).toBe('Billing');

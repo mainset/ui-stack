@@ -14,13 +14,13 @@ type CopyButtonProps = Omit<
   /** The text it copies */
   cpyText: string;
   /** @default 'Copy' */
-  cpyLabel?: string;
+  cpyLabel?: string | undefined;
   /** Shown (and announced) for a moment after copying @default 'Copied' */
-  cpyCopiedLabel?: string;
+  cpyCopiedLabel?: string | undefined;
   /** Shown (and announced) when the browser refused @default 'Copy failed' */
-  cpyFailedLabel?: string;
+  cpyFailedLabel?: string | undefined;
   /** After every attempt — e.g. to log that a secret was copied */
-  cpyOnCopy?: (isCopied: boolean) => void;
+  cpyOnCopy?: ((isCopied: boolean) => void) | undefined;
 };
 
 const ICON_PROPS = {

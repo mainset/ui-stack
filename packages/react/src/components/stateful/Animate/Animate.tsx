@@ -20,15 +20,15 @@ type AnimateOwnProps = Omit<AnimateStyleProps, 'anmState'> & {
    * `visible` — once it scrolls into view; anything already on screen at load is simply shown.
    * @default 'mount'
    */
-  anmTrigger?: 'mount' | 'visible';
+  anmTrigger?: 'mount' | 'visible' | undefined;
   /** Controlled: `true` plays the entrance, `false` the exit */
-  anmIsIn?: boolean;
+  anmIsIn?: boolean | undefined;
   /** With {anmIsIn}: renders nothing once the exit has finished (and while it starts out) */
-  anmIsUnmountedOnExit?: boolean;
+  anmIsUnmountedOnExit?: boolean | undefined;
   /** Called once the exit animation has finished */
-  anmOnExited?: () => void;
+  anmOnExited?: (() => void) | undefined;
   /** Milliseconds before it starts, e.g. `index * 80` for a staggered list */
-  anmDelay?: number;
+  anmDelay?: number | undefined;
 };
 
 type AnimateProps<C extends BlockElementType = 'div'> = PolymorphicProps<
@@ -129,8 +129,9 @@ function Animate<C extends BlockElementType = 'div'>({
 
     setVisibleState('hidden');
 
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
+    // NOTE: a batch can hold several entries (scrolled past quickly): any intersecting one counts
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
 
       setVisibleState('enter');
       observer.disconnect();

@@ -54,12 +54,16 @@ const CONTRAST_SEARCH__STEPS = 16;
  * as painters and palette designers do: a violet leans to magenta, a blue to azure, and keeps more
  * chroma than sRGB allows at its own hue.
  */
+type ContrastGoal = {
+  surfaces: readonly RgbaColor[];
+  minContrast: number;
+  hueShift?: number | undefined;
+};
+
 function reachContrast(
   color: RgbaColor,
   target: RgbaColor,
-  surfaces: readonly RgbaColor[],
-  minContrast: number,
-  hueShift = 0,
+  { surfaces, minContrast, hueShift = 0 }: ContrastGoal,
 ): RgbaColor {
   const passes = (candidate: RgbaColor) =>
     surfaces.every(
@@ -108,19 +112,19 @@ function pickOnSolid(solid: RgbaColor): RgbaColor {
 type DeriveToneRolesInput = {
   solid: RgbaColor;
   /** default: the better-contrast of `gray-50` / `gray-900` */
-  onSolid?: RgbaColor;
+  onSolid?: RgbaColor | undefined;
   /** explicit roles skip derivation (neutral tones keep text / accent = solid) */
-  text?: RgbaColor;
-  accent?: RgbaColor;
+  text?: RgbaColor | undefined;
+  accent?: RgbaColor | undefined;
   /**
    * the page `subtle` roles are mixed against and `accent` must contrast with; default: the
    * scheme's built-in `bg-default`
    */
-  canvas?: RgbaColor;
+  canvas?: RgbaColor | undefined;
   /** the surface `text` must contrast with; default: the scheme's built-in `bg-fill` */
-  contrastSurface?: RgbaColor;
+  contrastSurface?: RgbaColor | undefined;
   /** the card background `accent` must contrast with (with `canvas`); default: `bg-raised` */
-  surface?: RgbaColor;
+  surface?: RgbaColor | undefined;
 };
 
 /**
@@ -153,13 +157,11 @@ function deriveToneRoles(
   ) =>
     formatHex(
       explicit ??
-        reachContrast(
-          solid,
-          paletteColor(derive.tintTarget),
+        reachContrast(solid, paletteColor(derive.tintTarget), {
           surfaces,
           minContrast,
-          derive.tintHueShift,
-        ),
+          hueShift: derive.tintHueShift,
+        }),
     );
 
   return {

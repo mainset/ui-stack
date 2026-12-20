@@ -18,26 +18,26 @@ type PaginationProps = Omit<React.ComponentPropsWithRef<'nav'>, 'children'> &
     pgnPage: number;
     pgnPageCount: number;
     /** A page button was pressed (not called for links: {pgnGetHref}) */
-    pgnOnPageChange?: (page: number) => void;
+    pgnOnPageChange?: ((page: number) => void) | undefined;
     /** Pages are links to these URLs instead of buttons */
-    pgnGetHref?: (page: number) => string;
+    pgnGetHref?: ((page: number) => string) | undefined;
     /**
      * The link component of {pgnGetHref} pages (a router's), given `href`
      * @default 'a'
      */
-    pgnLinkAs?: ButtonElementType;
+    pgnLinkAs?: ButtonElementType | undefined;
     /** Pages on each side of the current one @default 1 */
-    pgnSiblingCount?: number;
+    pgnSiblingCount?: number | undefined;
     /** Pages always shown at the start and at the end @default 1 */
-    pgnBoundaryCount?: number;
+    pgnBoundaryCount?: number | undefined;
     /** @default 'Pagination' */
-    pgnLabel?: string;
+    pgnLabel?: string | undefined;
     /** @default 'Previous page' */
-    pgnPreviousLabel?: string;
+    pgnPreviousLabel?: string | undefined;
     /** @default 'Next page' */
-    pgnNextLabel?: string;
+    pgnNextLabel?: string | undefined;
     /** @default (page) => `Page ${page}` */
-    pgnGetPageLabel?: (page: number) => string;
+    pgnGetPageLabel?: ((page: number) => string) | undefined;
   };
 
 /**

@@ -48,14 +48,14 @@ type LayoutProps = React.ComponentPropsWithRef<'div'> &
      * remounts, e.g. a layout per page
      * @default 'main' for the outermost layout, a generated one (dropped with it) when nested
      */
-    blLayId?: string;
+    blLayId?: string | undefined;
     /** The panels that start collapsed (`push`), e.g. from a cookie the server read */
-    blLayDefaultCollapsed?: readonly LayoutPanelName[];
+    blLayDefaultCollapsed?: readonly LayoutPanelName[] | undefined;
     /**
      * The skip link's text — the first stop of the keyboard, to the content; `null` for none
      * @default 'Skip to content' for the outermost layout, none when nested
      */
-    blLaySkipLinkLabel?: string | null;
+    blLaySkipLinkLabel?: string | null | undefined;
   };
 
 /**

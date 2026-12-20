@@ -18,11 +18,11 @@ interface BackdropProps
   /**
    * Determines z-index dynamically based on stack position if needed
    */
-  bckZIndex?: number;
+  bckZIndex?: number | undefined;
   /**
    * Optional click handler for backdrop interactions (e.g., closing modals on click)
    */
-  bckOnClick?: (event: React.MouseEvent<HTMLDivElement>) => void;
+  bckOnClick?: ((event: React.MouseEvent<HTMLDivElement>) => void) | undefined;
 }
 
 const Backdrop: React.FC<BackdropProps> = ({

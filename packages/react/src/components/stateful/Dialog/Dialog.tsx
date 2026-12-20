@@ -26,11 +26,11 @@ type PanelProps = Omit<
 >;
 
 interface DialogPanelOptions {
-  id?: string;
-  isOpen?: boolean;
-  onOpenChange?: (isOpen: boolean) => void;
-  role?: 'dialog' | 'alertdialog';
-  isBackdropDismissable?: boolean;
+  id?: string | undefined;
+  isOpen?: boolean | undefined;
+  onOpenChange?: ((isOpen: boolean) => void) | undefined;
+  role?: 'dialog' | 'alertdialog' | undefined;
+  isBackdropDismissable?: boolean | undefined;
   placement: NonNullable<OverlayStyleProps['ovrPlacement']>;
   styleProps: DialogStyleProps;
 }
@@ -97,15 +97,15 @@ function DialogPanel({
 type DialogProps = PanelProps &
   Pick<DialogStyleProps, 'dlgSize'> & {
     /** Opens it from anywhere: `useOverlay(dlgId).open()`, when {dlgIsOpen} isn't given */
-    dlgId?: string;
+    dlgId?: string | undefined;
     /** Controlled open state */
-    dlgIsOpen?: boolean;
+    dlgIsOpen?: boolean | undefined;
     /** Escape, a backdrop click or `Dialog.CloseButton` asks to close: `false` */
-    dlgOnOpenChange?: (isOpen: boolean) => void;
+    dlgOnOpenChange?: ((isOpen: boolean) => void) | undefined;
     /** `alertdialog` for confirmations: a backdrop click doesn't close it @default 'dialog' */
-    dlgRole?: 'dialog' | 'alertdialog';
+    dlgRole?: 'dialog' | 'alertdialog' | undefined;
     /** @default true, `false` for an `alertdialog` */
-    dlgIsBackdropDismissable?: boolean;
+    dlgIsBackdropDismissable?: boolean | undefined;
   };
 
 /**
@@ -153,20 +153,21 @@ function DialogRoot({
 
 type DrawerProps = PanelProps & {
   /** Opens it from anywhere: `useOverlay(drwId).open()`, when {drwIsOpen} isn't given */
-  drwId?: string;
+  drwId?: string | undefined;
   /** Controlled open state */
-  drwIsOpen?: boolean;
+  drwIsOpen?: boolean | undefined;
   /** Escape, a backdrop click or `Drawer.CloseButton` asks to close: `false` */
-  drwOnOpenChange?: (isOpen: boolean) => void;
+  drwOnOpenChange?: ((isOpen: boolean) => void) | undefined;
   /**
    * The edge it slides in from: `start` / `end` follow `dir` (inline edges), `top` / `bottom`
    * @default 'end'
    */
-  drwPlacement?: Exclude<OverlayStyleProps['ovrPlacement'], 'center' | null>;
+  drwPlacement?:
+    Exclude<OverlayStyleProps['ovrPlacement'], 'center' | null> | undefined;
   /** Its width at `start` / `end`, its height at `top` / `bottom` @default 'base' */
-  drwSize?: DialogStyleProps['dlgSize'];
+  drwSize?: DialogStyleProps['dlgSize'] | undefined;
   /** @default true */
-  drwIsBackdropDismissable?: boolean;
+  drwIsBackdropDismissable?: boolean | undefined;
 };
 
 /**

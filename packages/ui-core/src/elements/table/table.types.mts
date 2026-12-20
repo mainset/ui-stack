@@ -8,7 +8,10 @@ import {
 type TableOption<
   K extends
     keyof (typeof TABLE__CLASS_NAME_CONFIG)['classNameDefinitionByPropName'],
-> = ExtractClassNameFromPropOptions<typeof TABLE__CLASS_NAME_CONFIG, K> | null;
+> =
+  | ExtractClassNameFromPropOptions<typeof TABLE__CLASS_NAME_CONFIG, K>
+  | null
+  | undefined;
 
 interface TableStyleProps {
   // boolean
@@ -24,19 +27,25 @@ interface TableStyleProps {
 
 interface TableCellStyleProps {
   // value-mapped
-  tblAlign?: ExtractClassNameFromPropOptions<
-    typeof TABLE_CELL__CLASS_NAME_CONFIG,
-    'tblAlign'
-  > | null;
+  tblAlign?:
+    | ExtractClassNameFromPropOptions<
+        typeof TABLE_CELL__CLASS_NAME_CONFIG,
+        'tblAlign'
+      >
+    | null
+    | undefined;
 }
 
 interface TableWrapperStyleProps {
   // boolean
   /** A rounded frame around the table, with lines between rows only */
-  tblIsFramed?: ExtractClassNameFromPropOptions<
-    typeof TABLE_WRAPPER__CLASS_NAME_CONFIG,
-    'tblIsFramed'
-  > | null;
+  tblIsFramed?:
+    | ExtractClassNameFromPropOptions<
+        typeof TABLE_WRAPPER__CLASS_NAME_CONFIG,
+        'tblIsFramed'
+      >
+    | null
+    | undefined;
 }
 
 /** `aria-sort` of a sortable column header */

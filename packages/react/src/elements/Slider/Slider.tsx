@@ -14,9 +14,9 @@ type SliderProps = Omit<
   /** The current value (controlled): the fill follows it; pair it with `onChange` */
   value: number;
   /** @default 0 */
-  min?: number;
+  min?: number | undefined;
   /** @default 100 */
-  max?: number;
+  max?: number | undefined;
 };
 
 /**

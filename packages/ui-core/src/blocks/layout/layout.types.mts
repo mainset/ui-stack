@@ -13,23 +13,23 @@ type BlockLayoutHeaderVariant =
 
 interface BlockLayoutStyleProps {
   // value-mapped (responsive)
-  blLayNavBarMode?: ResponsiveValue<BlockLayoutPanelMode> | null;
-  blLayAsideMode?: ResponsiveValue<BlockLayoutPanelMode> | null;
+  blLayNavBarMode?: ResponsiveValue<BlockLayoutPanelMode> | null | undefined;
+  blLayAsideMode?: ResponsiveValue<BlockLayoutPanelMode> | null | undefined;
   // value-mapped
-  blLayNavBarCollapsible?: BlockLayoutPanelCollapsible | null;
-  blLayAsideCollapsible?: BlockLayoutPanelCollapsible | null;
+  blLayNavBarCollapsible?: BlockLayoutPanelCollapsible | null | undefined;
+  blLayAsideCollapsible?: BlockLayoutPanelCollapsible | null | undefined;
   // boolean
-  blLayIsNavBarFullHeight?: boolean | null;
-  blLayIsNested?: boolean | null;
+  blLayIsNavBarFullHeight?: boolean | null | undefined;
+  blLayIsNested?: boolean | null | undefined;
 }
 
 interface BlockLayoutHeaderStyleProps {
   // value-mapped
-  blLayPosition?: 'static' | 'sticky' | 'fixed' | null;
-  blLayVariant?: BlockLayoutHeaderVariant | null;
-  blLayScrolledVariant?: BlockLayoutHeaderVariant | null;
+  blLayPosition?: 'static' | 'sticky' | 'fixed' | null | undefined;
+  blLayVariant?: BlockLayoutHeaderVariant | null | undefined;
+  blLayScrolledVariant?: BlockLayoutHeaderVariant | null | undefined;
   // boolean
-  blLayIsHiddenOnScroll?: boolean | null;
+  blLayIsHiddenOnScroll?: boolean | null | undefined;
 }
 
 export type {

@@ -23,10 +23,10 @@ interface ButtonIconProps {
 type ButtonRenderProps = Record<string, unknown> &
   ButtonIconProps &
   HoverStyleProps & {
-    btnAs?: React.ElementType;
-    btnIsDisabled?: boolean | null;
-    srfTheme?: Parameters<typeof toneRecipe>[0];
-    className?: string;
+    btnAs?: React.ElementType | undefined;
+    btnIsDisabled?: boolean | null | undefined;
+    srfTheme?: Parameters<typeof toneRecipe>[0] | undefined;
+    className?: string | undefined;
     children?: React.ReactNode;
   };
 

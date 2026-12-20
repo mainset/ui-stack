@@ -97,9 +97,9 @@ interface MainSetStore {
 
 type CreateMainSetStoreOptions = MainSetInitialStateOption & {
   /** Who is signed in: `createSession()` of `@mainset/web/session`, or any store of its shape */
-  session?: SessionStore<MainSetUser>;
+  session?: SessionStore<MainSetUser> | undefined;
   /** The runtime theme to start with (`createTheme()` options) */
-  theme?: MainSetTheme;
+  theme?: MainSetTheme | undefined;
 };
 
 const TOAST__MAX_VISIBLE = 5;
@@ -279,12 +279,17 @@ function createMainSetStore(
 
         // Older toasts beyond the visible maximum close
         if (!existing) {
-          const openIds = nextIds.filter((id) => !nextById[id].isClosing);
-          openIds
-            .slice(0, Math.max(0, openIds.length - TOAST__MAX_VISIBLE))
-            .forEach((id) => {
-              nextById[id] = { ...nextById[id], isClosing: true };
-            });
+          // NOTE: in `ids` order, oldest first (object keys aren't ordered for numeric ids)
+          const openEntries = nextIds.flatMap((id) => {
+            const open = nextById[id];
+            return open && !open.isClosing ? [open] : [];
+          });
+          for (const open of openEntries.slice(
+            0,
+            Math.max(0, openEntries.length - TOAST__MAX_VISIBLE),
+          )) {
+            nextById[open.tstId] = { ...open, isClosing: true };
+          }
         }
 
         return withUi(current, 'toast', {

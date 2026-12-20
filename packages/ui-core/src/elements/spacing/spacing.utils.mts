@@ -19,14 +19,16 @@ const BASE_CLASS = 'ms-spacing';
 const { spcScale: SCALE_DEFINITION, spcSize: SIZE_DEFINITION } =
   SPACING__CLASS_NAME_CONFIG.classNameDefinitionByPropName;
 
+/** What the spacing props add up to: their classes, and the CSS variables to set inline */
+type SpacingOutput = { classNames: string[]; style: ResponsiveStyle };
+
 // One spacing type (`ph`, `mt`, …): a plain size is a class; in a per-breakpoint map the `base`
 // size is that class too, every other breakpoint adds `ms-spacing--ph@md` + its CSS variable
 function pushSpacingSize(
+  { classNames, style }: SpacingOutput,
   type: string,
   scale: string,
   size: SpacingSize | null | undefined,
-  classNames: string[],
-  style: ResponsiveStyle,
 ) {
   if (size === null || size === undefined) return;
 
@@ -74,21 +76,20 @@ function extractSpacingClassNamesFromProps<TProps extends SpacingPropsInput>(
   props: TProps,
 ): [string[], Omit<TProps, SpacingPropName>, ResponsiveStyle] {
   const { spcType, spcScale, spcSize, spcSizes, ...restProps } = props;
-  const classNames: string[] = [];
-  const style: ResponsiveStyle = {};
+  const output: SpacingOutput = { classNames: [], style: {} };
 
   if (spcType && spcScale) {
     if (spcSizes && (spcType === 'm' || spcType === 'p')) {
       // `v` / `h` map to the block / inline axis classes (`mv`, `ph`, ...)
-      pushSpacingSize(`${spcType}v`, spcScale, spcSizes.v, classNames, style);
-      pushSpacingSize(`${spcType}h`, spcScale, spcSizes.h, classNames, style);
+      pushSpacingSize(output, `${spcType}v`, spcScale, spcSizes.v);
+      pushSpacingSize(output, `${spcType}h`, spcScale, spcSizes.h);
     } else {
       // NOTE: the `base` default applies only without a size; a map sets every breakpoint itself
-      pushSpacingSize(spcType, spcScale, spcSize ?? 'base', classNames, style);
+      pushSpacingSize(output, spcType, spcScale, spcSize ?? 'base');
     }
   }
 
-  return [classNames, restProps, style];
+  return [output.classNames, restProps, output.style];
 }
 
 /**

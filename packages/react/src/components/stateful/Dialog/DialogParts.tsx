@@ -18,7 +18,7 @@ function DialogHeader({ className, ...props }: DialogPartProps) {
 
 type DialogTitleProps = React.ComponentPropsWithRef<'h2'> & {
   /** The heading level @default 'h2' */
-  hAs?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
+  hAs?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | undefined;
 };
 
 /** Names the dialog: it's referenced by the dialog's `aria-labelledby` */

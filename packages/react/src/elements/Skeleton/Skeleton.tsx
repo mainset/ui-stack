@@ -7,9 +7,9 @@ import { splitStyleProps } from '../utils/index.mjs';
 type SkeletonProps = React.ComponentPropsWithRef<'span'> &
   SkeletonStyleProps & {
     /** While `false`, renders its children as they are @default true */
-    sklIsLoading?: boolean;
+    sklIsLoading?: boolean | undefined;
     /** Several `text` lines, the last one shorter */
-    sklLines?: number;
+    sklLines?: number | undefined;
   };
 
 /**

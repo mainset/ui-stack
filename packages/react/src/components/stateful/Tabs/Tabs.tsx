@@ -18,14 +18,14 @@ type TabsProps = Omit<React.ComponentPropsWithRef<'div'>, 'onChange'> &
     /** The tab selected first (uncontrolled) */
     tbsDefaultId: string;
     /** The selected tab (controlled); pair it with {tbsOnBtnTabChangeClick} */
-    tbsControllerId?: string;
-    tbsOnBtnTabChangeClick?: (id: string) => void;
+    tbsControllerId?: string | undefined;
+    tbsOnBtnTabChangeClick?: ((id: string) => void) | undefined;
     /**
      * `auto`: arrow keys select the tab they move to (panels that render fast);
      * `manual`: they only move the focus, Enter / Space select
      * @default 'auto'
      */
-    tbsActivation?: 'auto' | 'manual';
+    tbsActivation?: 'auto' | 'manual' | undefined;
   };
 
 /**

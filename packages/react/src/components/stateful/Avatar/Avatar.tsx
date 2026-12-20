@@ -14,13 +14,14 @@ import { avatarInitials } from './avatar-initials.mjs';
 type AvatarProps = React.ComponentPropsWithRef<'span'> &
   AvatarStyleProps & {
     /** The picture; until it loads, or when it fails, the fallback shows */
-    avtSrc?: string;
+    avtSrc?: string | undefined;
     /** Whose avatar it is: its accessible name, and the initials of the fallback */
-    avtName?: string;
+    avtName?: string | undefined;
     /** The fallback's tone @default the inherited one */
-    avtTone?: Tone;
+    avtTone?: Tone | undefined;
     /** More props of the `img` (`srcSet`, `loading`, `referrerPolicy`…) */
-    avtImgProps?: Omit<React.ComponentPropsWithRef<'img'>, 'src' | 'alt'>;
+    avtImgProps?:
+      Omit<React.ComponentPropsWithRef<'img'>, 'src' | 'alt'> | undefined;
     /** A fallback instead of the initials, e.g. an icon */
     children?: React.ReactNode;
   };

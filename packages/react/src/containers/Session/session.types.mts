@@ -9,7 +9,7 @@ type SessionState<TUser> =
   | { status: 'loading' }
   | { status: 'authenticated'; user: TUser }
   /** `reason`: none when nobody was signed in as the page loaded */
-  | { status: 'anonymous'; reason?: SignedOutReason }
+  | { status: 'anonymous'; reason?: SignedOutReason | undefined }
   | { status: 'unavailable'; error: unknown };
 
 /**

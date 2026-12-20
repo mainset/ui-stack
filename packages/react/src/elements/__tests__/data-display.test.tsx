@@ -3,7 +3,7 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { click, render } from '../../../test/dom.js';
+import { at, click, render } from '../../../test/dom.js';
 import { Progress } from '../Progress/index.mjs';
 import { Skeleton } from '../Skeleton/index.mjs';
 import { Table } from '../Table/index.mjs';
@@ -76,7 +76,9 @@ describe('Table', () => {
       </Table>,
     ));
 
-    const [name, date] = document.querySelectorAll('th');
+    const headers = document.querySelectorAll('th');
+    const name = at(headers, 0);
+    const date = at(headers, 1);
     expect(name.getAttribute('aria-sort')).toBe('descending');
     expect(date.hasAttribute('aria-sort')).toBe(false);
 

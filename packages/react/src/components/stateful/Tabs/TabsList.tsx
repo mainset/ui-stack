@@ -50,10 +50,10 @@ function TabsList({ className, onKeyDown, ...props }: TabsListProps) {
       End: tabs.length - 1,
     };
     const targetIndex = targetIndexByKey[event.key];
-    if (targetIndex === undefined) return;
+    const target = targetIndex === undefined ? undefined : tabs[targetIndex];
+    if (!target) return;
 
     event.preventDefault();
-    const target = tabs[targetIndex];
     target.focus();
     if (tbsActivation === 'auto') target.click();
   };

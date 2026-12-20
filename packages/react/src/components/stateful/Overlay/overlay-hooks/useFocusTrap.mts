@@ -51,15 +51,14 @@ const useFocusTrap = (
 
       // Find all valid focusable elements inside the modal
       const focusableNodes = getFocusableNodes(rootNode);
+      const firstNode = focusableNodes[0];
+      const lastNode = focusableNodes[focusableNodes.length - 1];
 
-      if (focusableNodes.length === 0) {
+      if (!firstNode || !lastNode) {
         // If there's nothing to focus, prevent default tabbing behavior
         e.preventDefault();
         return;
       }
-
-      const firstNode = focusableNodes[0];
-      const lastNode = focusableNodes[focusableNodes.length - 1];
 
       // If holding shift (tabbing backwards)
       if (e.shiftKey) {

@@ -3,7 +3,7 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { click, render } from '../../../../test/dom.js';
+import { at, click, render } from '../../../../test/dom.js';
 import { SegmentedControl } from '../SegmentedControl/index.mjs';
 
 const html = (element: React.ReactElement) => renderToStaticMarkup(element);
@@ -59,7 +59,7 @@ describe('SegmentedControl', () => {
     );
     unmount = view.unmount;
 
-    click(radios()[1]);
+    click(at(radios(), 1));
     expect(onChange).toHaveBeenCalledWith('orange');
     // no state of its own: the selection stays until the value changes
     expect(radios().map((radio) => radio.checked)).toEqual([
@@ -112,8 +112,8 @@ describe('SegmentedControl', () => {
     );
     unmount = view.unmount;
 
-    expect(radios()[2].disabled).toBe(true);
+    expect(at(radios(), 2).disabled).toBe(true);
     expect(new Set(radios().map((radio) => radio.name)).size).toBe(1);
-    expect(radios()[0].name).not.toBe('');
+    expect(at(radios(), 0).name).not.toBe('');
   });
 });

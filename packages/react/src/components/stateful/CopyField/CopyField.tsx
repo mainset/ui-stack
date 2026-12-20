@@ -21,7 +21,7 @@ type CopyFieldProps = Omit<React.ComponentPropsWithRef<'div'>, 'children'> &
     /** Help text under the field */
     cpfHint?: React.ReactNode;
     /** The copy button's accessible name @default 'Copy' */
-    cpyLabel?: string;
+    cpyLabel?: string | undefined;
   };
 
 /**

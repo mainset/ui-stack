@@ -3,18 +3,27 @@ import { LIST__CLASS_NAME_CONFIG } from './list.constants.mjs';
 
 interface ListStyleProps {
   // value-mapped
-  lstDirection?: ExtractClassNameFromPropOptions<
-    typeof LIST__CLASS_NAME_CONFIG,
-    'lstDirection'
-  > | null;
-  lstStyle?: ExtractClassNameFromPropOptions<
-    typeof LIST__CLASS_NAME_CONFIG,
-    'lstStyle'
-  > | null;
-  lstJustify?: ExtractClassNameFromPropOptions<
-    typeof LIST__CLASS_NAME_CONFIG,
-    'lstJustify'
-  > | null;
+  lstDirection?:
+    | ExtractClassNameFromPropOptions<
+        typeof LIST__CLASS_NAME_CONFIG,
+        'lstDirection'
+      >
+    | null
+    | undefined;
+  lstStyle?:
+    | ExtractClassNameFromPropOptions<
+        typeof LIST__CLASS_NAME_CONFIG,
+        'lstStyle'
+      >
+    | null
+    | undefined;
+  lstJustify?:
+    | ExtractClassNameFromPropOptions<
+        typeof LIST__CLASS_NAME_CONFIG,
+        'lstJustify'
+      >
+    | null
+    | undefined;
 }
 
 export type { ListStyleProps };

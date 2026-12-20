@@ -191,14 +191,11 @@ function compileConfigs(configs: ClassNameFromPropConfig[]): CompiledConfigs {
       : null;
     if (composed) compiled.composedConfigs.push(composed);
 
-    for (const name of Object.keys(classNameDefinitionByPropName)) {
+    for (const [name, definition] of Object.entries(
+      classNameDefinitionByPropName,
+    )) {
       const slot = composed ? -1 : slotTemplate.push(undefined) - 1;
-      const prop = compileProp(
-        baseClass,
-        name,
-        classNameDefinitionByPropName[name],
-        slot,
-      );
+      const prop = compileProp(baseClass, name, definition, slot);
 
       if (composed) composed.props.push(prop);
       if (prop.defaultClass) compiled.propsWithDefault.push(prop);
@@ -220,11 +217,11 @@ function getCompiledConfigs(
   let level = compiledByChain;
   let node: CacheNode | undefined;
 
-  for (let i = 0; i < configs.length; i++) {
-    node = level.get(configs[i]);
+  for (const config of configs) {
+    node = level.get(config);
     if (!node) {
       node = { compiled: null, next: new WeakMap() };
-      level.set(configs[i], node);
+      level.set(config, node);
     }
 
     level = node.next;
@@ -243,8 +240,7 @@ function composedClass(
 ): string {
   const combinedValues: (string | number)[] = [];
 
-  for (let i = 0; i < composed.props.length; i++) {
-    const { name, definition } = composed.props[i];
+  for (const { name, definition } of composed.props) {
     const propValue =
       props[name] === undefined ? definition.defaultValue : props[name];
 
@@ -349,19 +345,16 @@ function fillSlots(
     // `undefined` falls back to the default below, like a prop that isn't set
     if (propValue === undefined) continue;
 
-    for (let i = 0; i < definitions.length; i++) {
-      const prop = definitions[i];
+    for (const prop of definitions) {
       if (prop.slot !== -1) slots[prop.slot] = propSlot(prop, propValue, style);
     }
   }
 
-  for (let i = 0; i < compiled.propsWithDefault.length; i++) {
-    const prop = compiled.propsWithDefault[i];
+  for (const prop of compiled.propsWithDefault) {
     if (slots[prop.slot] === undefined) slots[prop.slot] = prop.defaultClass;
   }
 
-  for (let i = 0; i < compiled.composedConfigs.length; i++) {
-    const composed = compiled.composedConfigs[i];
+  for (const composed of compiled.composedConfigs) {
     slots[composed.slot] = composedClass(composed, props);
   }
 
@@ -385,12 +378,11 @@ function extractClassNamesFromProps(
   const slots = fillSlots(getCompiledConfigs(configs), props, style, restProps);
 
   const classes: string[] = [];
-  for (let i = 0; i < slots.length; i++) {
-    const slot = slots[i];
+  for (const slot of slots) {
     if (!slot) continue;
 
     if (typeof slot === 'string') classes.push(slot);
-    else for (let j = 0; j < slot.length; j++) classes.push(slot[j]);
+    else classes.push(...slot);
   }
 
   return [classes, restProps, style];
@@ -409,8 +401,7 @@ function composeClassNameString(
   const slots = fillSlots(getCompiledConfigs(configs), props, style, null);
 
   let className = '';
-  for (let i = 0; i < slots.length; i++) {
-    const slot = slots[i];
+  for (const slot of slots) {
     if (!slot) continue;
 
     const value = typeof slot === 'string' ? slot : slot.join(' ');

@@ -18,9 +18,9 @@ type ThemeCustomProperties = Partial<Record<ThemeCustomPropertyName, string>>;
 type ToneColorDefinition = {
   solid: string;
   /** default: light or dark text, whichever has more WCAG contrast on `solid` */
-  onSolid?: string;
-  text?: string;
-  accent?: string;
+  onSolid?: string | undefined;
+  text?: string | undefined;
+  accent?: string | undefined;
 };
 type ToneColorInput = string | ToneColorDefinition;
 /** The same color for both schemes, or one per scheme */
@@ -29,7 +29,8 @@ type ThemeToneInput =
 
 interface CreateThemeOptions {
   /** Brand colors per tone, e.g. `{ primary: '#0f766e' }` */
-  tones?: Partial<Record<Tone, ThemeToneInput | null>>;
+  // NOTE: `null` / `undefined` keep the built-in tone (handy for optional user settings)
+  tones?: { [tone in Tone]?: ThemeToneInput | null | undefined } | undefined;
   /**
    * Any other `--ms-*` values per scheme (canvas, text, borders, focus ring…). They are applied
    * after the tones, so they win. A `--ms-color-bg-default` color here is also used as the
@@ -37,8 +38,8 @@ interface CreateThemeOptions {
    * page and cards their `accent` keeps 3:1 on; and a `--ms-color-bg-fill` one as the quiet fill
    * their `text` keeps 4.5:1 on.
    */
-  light?: ThemeCustomProperties;
-  dark?: ThemeCustomProperties;
+  light?: ThemeCustomProperties | undefined;
+  dark?: ThemeCustomProperties | undefined;
 }
 
 type ThemeTokens = Record<ColorScheme, ThemeCustomProperties>;
@@ -85,7 +86,11 @@ function toneTokensForScheme(
   tone: string,
   input: ToneColorInput,
   scheme: ColorScheme,
-  surfaces: { canvas?: string; subtle?: string; surface?: string },
+  surfaces: {
+    canvas?: string | undefined;
+    subtle?: string | undefined;
+    surface?: string | undefined;
+  },
 ): ThemeCustomProperties {
   const definition = typeof input === 'string' ? { solid: input } : input;
   const parse = (value: string | undefined, role: string) =>
@@ -230,10 +235,10 @@ function createTheme(options: CreateThemeOptions = {}): string {
 
 type ApplyThemeOptions = {
   /** id of the `<style>` element, reused when it already exists (e.g. server-rendered) */
-  id?: string;
+  id?: string | undefined;
   /** CSP nonce for a newly created `<style>` element */
-  nonce?: string;
-  document?: Document;
+  nonce?: string | undefined;
+  document?: Document | undefined;
 };
 
 /**

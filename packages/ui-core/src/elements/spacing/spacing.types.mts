@@ -16,11 +16,14 @@ type SpacingStyleProps = {
 } & (
   | {
       spcType: 'm' | 'p';
-      spcSize?: SpacingSize | null;
-      spcSizes?: {
-        v?: SpacingSize;
-        h?: SpacingSize;
-      } | null;
+      spcSize?: SpacingSize | null | undefined;
+      spcSizes?:
+        | {
+            v?: SpacingSize | undefined;
+            h?: SpacingSize | undefined;
+          }
+        | null
+        | undefined;
     }
   | {
       spcType:
@@ -36,8 +39,8 @@ type SpacingStyleProps = {
         | 'pe'
         | 'pv'
         | 'ph';
-      spcSize?: SpacingSize | null;
-      spcSizes?: never;
+      spcSize?: SpacingSize | null | undefined;
+      spcSizes?: undefined;
     }
 );
 

@@ -19,8 +19,8 @@ type ButtonOwnProps = SurfaceStyleProps &
   ButtonStyleProps &
   ButtonIconProps &
   HoverStyleProps & {
-    btnIsPending?: boolean;
-    btnSize?: ElementPlainSize;
+    btnIsPending?: boolean | undefined;
+    btnSize?: ElementPlainSize | undefined;
   };
 
 // `btnAs="a"` / `btnAs={Link}` keeps the button look on a link

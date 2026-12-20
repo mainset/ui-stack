@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {
   allByRole,
+  at,
   byRole,
   byText,
   click,
@@ -198,7 +199,7 @@ describe('Menu', () => {
     press(document.activeElement!, 'ArrowUp');
     expect(focused()).toBe('English');
 
-    click(items[0]);
+    click(at(items, 0));
     expect(byRole('menu')).toBeNull();
 
     click(languageTrigger());

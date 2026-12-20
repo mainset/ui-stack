@@ -1,6 +1,6 @@
 interface LabelStyleProps {
   // boolean
-  lblIsRequired?: boolean | null;
+  lblIsRequired?: boolean | null | undefined;
 }
 
 export type { LabelStyleProps };

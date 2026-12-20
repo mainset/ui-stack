@@ -22,7 +22,7 @@ type VisuallyHiddenProps<C extends VisuallyHiddenElementType = 'span'> =
     C,
     {
       /** Shown while it (or something inside) has focus, e.g. a "Skip to content" link */
-      vhIsFocusable?: boolean;
+      vhIsFocusable?: boolean | undefined;
     }
   >;
 

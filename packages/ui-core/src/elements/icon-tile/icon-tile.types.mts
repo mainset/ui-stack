@@ -5,12 +5,18 @@ type IconTileConfig = typeof ICON_TILE__CLASS_NAME_CONFIG;
 
 interface IconTileStyleProps {
   // value-mapped
-  ictSize?: ExtractClassNameFromPropOptions<IconTileConfig, 'ictSize'> | null;
-  ictShape?: ExtractClassNameFromPropOptions<IconTileConfig, 'ictShape'> | null;
-  ictVariant?: ExtractClassNameFromPropOptions<
-    IconTileConfig,
-    'ictVariant'
-  > | null;
+  ictSize?:
+    | ExtractClassNameFromPropOptions<IconTileConfig, 'ictSize'>
+    | null
+    | undefined;
+  ictShape?:
+    | ExtractClassNameFromPropOptions<IconTileConfig, 'ictShape'>
+    | null
+    | undefined;
+  ictVariant?:
+    | ExtractClassNameFromPropOptions<IconTileConfig, 'ictVariant'>
+    | null
+    | undefined;
 }
 
 export type { IconTileStyleProps };

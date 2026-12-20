@@ -55,7 +55,7 @@ function useFloatingPosition({
   isOpen: boolean;
   side: FloatingSide;
   align: FloatingAlign;
-  distance?: number;
+  distance?: number | undefined;
 }) {
   const [isReferenceRtl, setIsReferenceRtl] = React.useState(false);
 

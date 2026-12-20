@@ -71,8 +71,24 @@ const byText = (text: string, root: Document | Element = document) =>
     (node) => node.textContent === text && node.children.length === 0,
   )!;
 
+/**
+ * The item at {index} of a list (negative counts from the end). Fails the test right there, with
+ * the list's length, when there's no such item, instead of a `TypeError` on `undefined` later.
+ */
+function at<T>(items: ArrayLike<T>, index: number): T {
+  const item = items[index < 0 ? items.length + index : index];
+  if (item === undefined) {
+    throw new Error(
+      `expected an item at ${index}, the list has ${items.length}`,
+    );
+  }
+
+  return item;
+}
+
 export {
   allByRole,
+  at,
   byRole,
   byText,
   click,

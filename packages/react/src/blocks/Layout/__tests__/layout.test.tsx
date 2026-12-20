@@ -132,7 +132,7 @@ describe('Layout', () => {
     expect(layout.id).toBe('main');
     expect(layout.navBar.mode).toBe('push');
     expect(layout.aside.mode).toBe('overlay');
-    expect(store.getState().ui.layout.byId.main.navBar).toEqual({
+    expect(store.getState().ui.layout.byId.main?.navBar).toEqual({
       isCollapsed: false,
       isOpen: false,
       mode: 'push',
@@ -259,7 +259,7 @@ describe('Layout', () => {
       React.act(() => layout.navBar.open());
 
       rerender(<MainSetProvider store={store}>{null}</MainSetProvider>);
-      expect(store.getState().ui.layout.byId.main.navBar).toMatchObject({
+      expect(store.getState().ui.layout.byId.main?.navBar).toMatchObject({
         isOpen: false,
         mode: null,
       });

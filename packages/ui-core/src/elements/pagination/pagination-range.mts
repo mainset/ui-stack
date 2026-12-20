@@ -5,9 +5,9 @@ interface PaginationRangeOptions {
   page: number;
   pageCount: number;
   /** Pages shown on each side of the current one @default 1 */
-  siblingCount?: number;
+  siblingCount?: number | undefined;
   /** Pages always shown at the start and at the end @default 1 */
-  boundaryCount?: number;
+  boundaryCount?: number | undefined;
 }
 
 const range = (start: number, end: number) =>

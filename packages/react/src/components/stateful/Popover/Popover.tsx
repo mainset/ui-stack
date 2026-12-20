@@ -38,14 +38,14 @@ const usePopover = () => {
 interface PopoverProps {
   children?: React.ReactNode;
   /** Controlled open state; pair it with {popOnOpenChange} */
-  popIsOpen?: boolean;
+  popIsOpen?: boolean | undefined;
   /** Open on first render (uncontrolled) */
-  popDefaultIsOpen?: boolean;
-  popOnOpenChange?: (isOpen: boolean) => void;
+  popDefaultIsOpen?: boolean | undefined;
+  popOnOpenChange?: ((isOpen: boolean) => void) | undefined;
   /** The side of the trigger it opens on; `start` / `end` follow `dir` @default 'bottom' */
-  popPlacement?: FloatingSide;
+  popPlacement?: FloatingSide | undefined;
   /** @default 'start' */
-  popAlign?: FloatingAlign;
+  popAlign?: FloatingAlign | undefined;
 }
 
 /**

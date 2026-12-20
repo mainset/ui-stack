@@ -10,15 +10,15 @@ type ProgressProps = Omit<
 > &
   Omit<ProgressStyleProps, 'prgIsIndeterminate'> & {
     /** How much is done, from {prgMin} to {prgMax}; unset or `null` while it's unknown */
-    prgValue?: number | null;
+    prgValue?: number | null | undefined;
     /** @default 0 */
-    prgMin?: number;
+    prgMin?: number | undefined;
     /** @default 100 */
-    prgMax?: number;
+    prgMax?: number | undefined;
     /** Read instead of the percentage, e.g. "3 of 8 files" */
-    prgValueText?: string;
+    prgValueText?: string | undefined;
     /** The bar's tone @default the inherited one */
-    prgTone?: Tone;
+    prgTone?: Tone | undefined;
   };
 
 /**

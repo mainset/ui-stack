@@ -1,6 +1,6 @@
+import type { PopperWrapperStyleProps } from '@mainset/ui-core';
 import {
   POPPER_WRAPPER__CLASS_NAME_CONFIG,
-  PopperWrapperStyleProps,
   cnx,
   extractClassNamesFromProps,
 } from '@mainset/ui-core';

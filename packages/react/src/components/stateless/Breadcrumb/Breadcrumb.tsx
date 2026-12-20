@@ -15,7 +15,7 @@ type BreadcrumbProps = React.ComponentPropsWithRef<'nav'> & {
    */
   brcSeparator?: React.ReactNode;
   /** @default 'Breadcrumb' */
-  brcLabel?: string;
+  brcLabel?: string | undefined;
 };
 
 /**
@@ -74,7 +74,7 @@ type BreadcrumbItemProps<C extends BreadcrumbItemElementType = 'a'> =
     C,
     {
       /** The page the user is on (`aria-current="page"`) */
-      brcIsCurrent?: boolean;
+      brcIsCurrent?: boolean | undefined;
     }
   >;
 

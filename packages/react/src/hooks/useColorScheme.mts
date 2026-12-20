@@ -10,7 +10,7 @@ type ResolvedColorScheme = 'light' | 'dark';
 
 interface UseColorSchemeOptions {
   /** `localStorage` key of the choice; the same key as in `colorSchemeScript()` */
-  storageKey?: string;
+  storageKey?: string | undefined;
 }
 
 const COLOR_SCHEME__STORAGE_KEY = 'ms-color-scheme';

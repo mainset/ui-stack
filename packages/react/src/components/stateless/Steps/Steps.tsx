@@ -10,7 +10,7 @@ type StepsProps = React.ComponentPropsWithRef<'ol'> & {
   /** The step the person is on, from 1; the ones before it are complete */
   stpCurrent: number;
   /** Read after a complete step's label, e.g. "Your name, completed" @default 'completed' */
-  stpCompletedLabel?: string;
+  stpCompletedLabel?: string | undefined;
 };
 
 const stepState = (step: number, current: number): StepState => {

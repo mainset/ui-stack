@@ -11,7 +11,7 @@ const { baseClass: CHECKBOX } = CHECKBOX__CLASS_NAME_CONFIG;
 
 type CheckboxProps = ChoiceProps & {
   /** "Some selected": shows a dash. It's a DOM property only, so it's set after render. */
-  chkIsIndeterminate?: boolean;
+  chkIsIndeterminate?: boolean | undefined;
 };
 
 /**

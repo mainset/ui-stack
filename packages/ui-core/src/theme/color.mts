@@ -31,13 +31,13 @@ function parseAlpha(token: string | undefined): number {
  */
 function parseColor(input: string): RgbaColor | null {
   const value = input.trim();
-  const hex = HEX_RE.exec(value);
 
-  if (hex) {
-    let digits = hex[1];
-    if (digits.length <= 4) {
-      digits = [...digits].map((digit) => digit + digit).join('');
-    }
+  if (HEX_RE.test(value)) {
+    const hexDigits = value.slice(1);
+    const digits =
+      hexDigits.length <= 4
+        ? [...hexDigits].map((digit) => digit + digit).join('')
+        : hexDigits;
 
     const channel = (index: number) =>
       parseInt(digits.slice(index * 2, index * 2 + 2), 16);
@@ -50,20 +50,32 @@ function parseColor(input: string): RgbaColor | null {
     };
   }
 
-  const rgb = RGB_RE.exec(value);
-  if (!rgb) return null;
+  const inner = RGB_RE.exec(value)?.[1];
+  if (inner === undefined) return null;
 
   // `r g b / a` (modern) or `r, g, b, a` (legacy)
-  const [channelsPart, alphaPart] = rgb[1].includes('/')
-    ? rgb[1].split('/')
-    : [rgb[1], undefined];
-  const tokens = channelsPart.split(/[\s,]+/).filter(Boolean);
-  const alphaToken = alphaPart?.trim() ?? tokens[3];
+  const [channelsPart = '', alphaPart, ...extraParts] = inner.split('/');
+  const [rToken, gToken, bToken, commaAlpha, ...extraTokens] = channelsPart
+    .split(/[\s,]+/)
+    .filter(Boolean);
 
-  if (tokens.length < 3 || tokens.length > (alphaPart ? 3 : 4)) return null;
+  if (rToken === undefined || gToken === undefined || bToken === undefined) {
+    return null;
+  }
 
-  const [r, g, b] = tokens.slice(0, 3).map(parseChannel);
-  const alpha = parseAlpha(alphaToken);
+  // one alpha at most: after the slash or as a fourth comma-separated token
+  if (
+    extraParts.length > 0 ||
+    extraTokens.length > 0 ||
+    (alphaPart !== undefined && commaAlpha !== undefined)
+  ) {
+    return null;
+  }
+
+  const r = parseChannel(rToken);
+  const g = parseChannel(gToken);
+  const b = parseChannel(bToken);
+  const alpha = parseAlpha(alphaPart?.trim() ?? commaAlpha);
 
   if ([r, g, b, alpha].some((number) => !Number.isFinite(number))) return null;
 
@@ -108,7 +120,9 @@ const toGamma = (c: number) =>
   (c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055) * 255;
 
 function toOklab({ r, g, b }: RgbaColor): Oklab {
-  const [lr, lg, lb] = [r, g, b].map(toLinear);
+  const lr = toLinear(r);
+  const lg = toLinear(g);
+  const lb = toLinear(b);
   const l = Math.cbrt(
     0.4122214708 * lr + 0.5363325363 * lg + 0.0514459929 * lb,
   );
@@ -146,14 +160,11 @@ function mixOklab(
   amount: number,
   target: RgbaColor,
 ): RgbaColor {
-  const from = toOklab(color);
-  const to = toOklab(target);
+  const [fromL, fromA, fromB] = toOklab(color);
+  const [toL, toA, toB] = toOklab(target);
+  const mix = (from: number, to: number) => from * amount + to * (1 - amount);
 
-  return fromOklab(
-    from.map(
-      (value, index) => value * amount + to[index] * (1 - amount),
-    ) as Oklab,
-  );
+  return fromOklab([mix(fromL, toL), mix(fromA, toA), mix(fromB, toB)]);
 }
 
 // ----- oklch -----
@@ -209,10 +220,12 @@ const relativeLuminance = ({ r, g, b }: RgbaColor) =>
 
 /** WCAG 2 contrast ratio, 1..21 */
 function contrastRatio(x: RgbaColor, y: RgbaColor): number {
-  const [high, low] = [relativeLuminance(x), relativeLuminance(y)].sort(
-    (p, q) => q - p,
+  const luminanceX = relativeLuminance(x);
+  const luminanceY = relativeLuminance(y);
+  return (
+    (Math.max(luminanceX, luminanceY) + 0.05) /
+    (Math.min(luminanceX, luminanceY) + 0.05)
   );
-  return (high + 0.05) / (low + 0.05);
 }
 
 /**

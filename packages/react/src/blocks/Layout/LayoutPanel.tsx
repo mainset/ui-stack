@@ -69,7 +69,7 @@ type LayoutPanelProps = React.ComponentPropsWithRef<'div'> & {
    * @default 'nav' for the navbar, 'aside' for the aside: landmarks its `aria-label` names (and
    * names the dialog it is in `overlay`); 'div' when it holds a landmark of its own
    */
-  blLayAs?: 'nav' | 'aside' | 'section' | 'div';
+  blLayAs?: 'nav' | 'aside' | 'section' | 'div' | undefined;
 };
 
 /**

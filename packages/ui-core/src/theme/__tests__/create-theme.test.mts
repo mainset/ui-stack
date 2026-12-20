@@ -113,4 +113,13 @@ describe('parseColor', () => {
     expect(parseColor('hsl(0 0% 0%)')).toBeNull();
     expect(parseColor('var(--x)')).toBeNull();
   });
+
+  it.each([
+    ['rgb(15 118)', 'too few channels'],
+    ['rgb(15 118 110 0.5 1)', 'too many channels'],
+    ['rgb(15 118 110 / 0.5 / 1)', 'two slashes'],
+    ['rgb(15, 118, 110, 0.5 / 1)', 'an alpha twice'],
+  ])('returns null for %s (%s)', (input) => {
+    expect(parseColor(input)).toBeNull();
+  });
 });

@@ -20,7 +20,7 @@ interface SecureRouteProps<TUser> {
    */
   redirectTo: string;
   /** `authenticated`: whether this user may open it, e.g. by role; `forbidden` renders if not */
-  isAllowed?: (user: TUser) => boolean;
+  isAllowed?: ((user: TUser) => boolean) | undefined;
   /** Shown to a signed-in user `isAllowed` refuses @default nothing */
   forbidden?: React.ReactNode;
   /** Shown while the session is loading @default nothing */
@@ -28,7 +28,7 @@ interface SecureRouteProps<TUser> {
   /** `authenticated`: shown when the session couldn't be checked (network, 5xx) @default nothing */
   unavailable?: React.ReactNode;
   /** The query parameter of the page to come back to @default 'next' */
-  returnToParam?: string;
+  returnToParam?: string | undefined;
   /** What it guards; without children, the child routes (`<Outlet />`) */
   children?: React.ReactNode;
 }

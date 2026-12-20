@@ -2,7 +2,7 @@
 import React from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { render } from '../../../../test/dom.js';
+import { at, render } from '../../../../test/dom.js';
 import type {
   SessionState,
   SessionStore,
@@ -216,8 +216,10 @@ describe('createMainSetStore', () => {
       );
       const { byId } = store.getState().ui.toast;
 
-      expect(byId[ids[0]].isClosing).toBe(true);
-      expect(ids.slice(1).every((id) => !byId[id].isClosing)).toBe(true);
+      expect(byId[at(ids, 0)]?.isClosing).toBe(true);
+      expect(ids.slice(1).every((id) => byId[id]?.isClosing === false)).toBe(
+        true,
+      );
     });
 
     it('dismisses (closing), then removes', () => {
@@ -225,7 +227,7 @@ describe('createMainSetStore', () => {
       const id = store.toast.show({ tstTitle: 'Saved' });
 
       store.toast.dismiss(id);
-      expect(store.getState().ui.toast.byId[id].isClosing).toBe(true);
+      expect(store.getState().ui.toast.byId[id]?.isClosing).toBe(true);
 
       store.toast.remove(id);
       expect(store.getState().ui.toast).toMatchObject({ byId: {}, ids: [] });
@@ -240,7 +242,7 @@ describe('createMainSetStore', () => {
       store.layout.setPanel('main', 'navBar', { isCollapsed: true });
       store.layout.init('main', LAYOUT);
 
-      expect(store.getState().ui.layout.byId.main.navBar.isCollapsed).toBe(
+      expect(store.getState().ui.layout.byId.main?.navBar.isCollapsed).toBe(
         true,
       );
     });
@@ -404,8 +406,8 @@ describe('MainSet hooks', () => {
     ({ unmount } = view);
     const buttons = view.container.querySelectorAll('button');
 
-    React.act(() => buttons[0].click());
-    React.act(() => buttons[2].click());
+    React.act(() => at(buttons, 0).click());
+    React.act(() => at(buttons, 2).click());
 
     expect(view.container.textContent).toBe('11shownshow');
   });

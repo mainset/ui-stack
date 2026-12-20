@@ -4,19 +4,25 @@ import { LAYOUT__CLASS_NAME_CONFIG } from './layout.constants.mjs';
 
 interface LayoutStyleProps {
   // value-mapped (responsive)
-  layJustify?: ResponsiveValue<
-    ExtractClassNameFromPropOptions<
-      typeof LAYOUT__CLASS_NAME_CONFIG,
-      'layJustify'
-    >
-  > | null;
-  layAlign?: ResponsiveValue<
-    ExtractClassNameFromPropOptions<
-      typeof LAYOUT__CLASS_NAME_CONFIG,
-      'layAlign'
-    >
-  > | null;
-  layGapSize?: ResponsiveValue<ElementPlainSize> | null;
+  layJustify?:
+    | ResponsiveValue<
+        ExtractClassNameFromPropOptions<
+          typeof LAYOUT__CLASS_NAME_CONFIG,
+          'layJustify'
+        >
+      >
+    | null
+    | undefined;
+  layAlign?:
+    | ResponsiveValue<
+        ExtractClassNameFromPropOptions<
+          typeof LAYOUT__CLASS_NAME_CONFIG,
+          'layAlign'
+        >
+      >
+    | null
+    | undefined;
+  layGapSize?: ResponsiveValue<ElementPlainSize> | null | undefined;
 }
 
 export type { LayoutStyleProps };

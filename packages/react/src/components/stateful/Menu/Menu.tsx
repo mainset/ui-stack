@@ -27,6 +27,7 @@ const { baseClass: POPOVER } = POPOVER__CLASS_NAME_CONFIG;
 
 // Typed characters within this time form one typeahead search
 const TYPEAHEAD__RESET_MS = 500;
+const REPEATED_LETTER_RE = /^(.)\1+$/;
 
 type InitialFocus = 'first' | 'last';
 
@@ -57,12 +58,12 @@ const useMenu = () => {
 interface MenuProps {
   children?: React.ReactNode;
   /** Controlled open state; pair it with {mnuOnOpenChange} */
-  mnuIsOpen?: boolean;
-  mnuOnOpenChange?: (isOpen: boolean) => void;
+  mnuIsOpen?: boolean | undefined;
+  mnuOnOpenChange?: ((isOpen: boolean) => void) | undefined;
   /** The side of the trigger it opens on; `start` / `end` follow `dir` @default 'bottom' */
-  mnuPlacement?: FloatingSide;
+  mnuPlacement?: FloatingSide | undefined;
   /** @default 'start' */
-  mnuAlign?: FloatingAlign;
+  mnuAlign?: FloatingAlign | undefined;
 }
 
 /**
@@ -276,14 +277,17 @@ function MenuList({
         // Moves on to what follows the trigger, as the menu sits right after it
         close(false);
         return;
-      case ' ':
+      case ' ': {
         // Links don't react to Space natively
-        if (currentIndex !== -1 && items[currentIndex].tagName !== 'BUTTON') {
-          items[currentIndex].click();
+        const currentItem = items[currentIndex];
+        if (currentItem && currentItem.tagName !== 'BUTTON') {
+          currentItem.click();
           break;
         }
 
         return;
+      }
+
       default: {
         if (
           event.key.length !== 1 ||
@@ -306,9 +310,8 @@ function MenuList({
           ...items.slice(0, currentIndex + 1),
         ];
         // NOTE: repeating one letter cycles through the items starting with it
-        const query = /^(.)\1+$/.test(typeahead.query)
-          ? typeahead.query[0]
-          : typeahead.query;
+        const query =
+          REPEATED_LETTER_RE.exec(typeahead.query)?.[1] ?? typeahead.query;
         ordered
           .find((item) =>
             item.textContent?.trim().toLowerCase().startsWith(query),
@@ -359,11 +362,11 @@ type MenuItemProps<C extends MenuItemElementType = 'button'> = PolymorphicProps<
   C,
   {
     /** Runs on a click / Enter / Space, then the menu closes; `preventDefault()` keeps it open */
-    mnuOnSelect?: (event: React.MouseEvent) => void;
+    mnuOnSelect?: ((event: React.MouseEvent) => void) | undefined;
     /** Focusable but not selectable (WAI-ARIA): announced as unavailable */
-    mnuIsDisabled?: boolean;
+    mnuIsDisabled?: boolean | undefined;
     /** Colors the item, e.g. `error` for a destructive action */
-    mnuTone?: Tone;
+    mnuTone?: Tone | undefined;
   }
 >;
 

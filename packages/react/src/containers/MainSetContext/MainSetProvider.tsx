@@ -24,11 +24,11 @@ interface MainSetProviderOwnProps {
    * of this prop (by content, not identity) resets it.
    * Invalid colors throw (see `createTheme` in `@mainset/ui-core/theme`).
    */
-  theme?: MainSetTheme;
+  theme?: MainSetTheme | undefined;
   /** CSP nonce for the theme `<style>` element */
-  themeNonce?: string;
+  themeNonce?: string | undefined;
   /** The name of the toast list for assistive tech, in the page's language @default 'Notifications' */
-  toastRegionLabel?: string;
+  toastRegionLabel?: string | undefined;
 }
 
 type MainSetProviderProps = MainSetProviderOwnProps &
@@ -39,7 +39,7 @@ type MainSetProviderProps = MainSetProviderOwnProps &
          * shape — mirrored into `state.auth` for `useSession()` and `SecureRoute`. It starts
          * loading once the provider mounts; a server render shows its current state (`loading`)
          */
-        session?: SessionStore<MainSetUser>;
+        session?: SessionStore<MainSetUser> | undefined;
         store?: undefined;
       } & MainSetInitialStateOption)
     | {
@@ -54,7 +54,7 @@ type MainSetProviderProps = MainSetProviderOwnProps &
   );
 
 // The runtime theme, as one `<style>`: re-renders alone when the theme changes
-function ThemeStyle({ nonce }: { nonce?: string }) {
+function ThemeStyle({ nonce }: { nonce?: string | undefined }) {
   const theme = useMainSetState((state) => state.ui.theme);
   const themeCss = React.useMemo(
     () => (theme ? createTheme(theme) : ''),

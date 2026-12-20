@@ -2,7 +2,7 @@
 import React from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { click, press, render } from '../../../../../test/dom.js';
+import { at, click, press, render } from '../../../../../test/dom.js';
 import { Accordion } from '../Accordion.js';
 
 function Faq(props: Partial<React.ComponentProps<typeof Accordion>>) {
@@ -39,7 +39,7 @@ describe('Accordion', () => {
   it('a button in a heading, its panel a region named by it', () => {
     ({ unmount } = render(<Faq accHeadingAs="h2" />));
 
-    const [shipping] = triggers();
+    const shipping = at(triggers(), 0);
     const panel = document.getElementById(
       shipping.getAttribute('aria-controls')!,
     )!;
@@ -50,7 +50,7 @@ describe('Accordion', () => {
     expect(panel.hasAttribute('inert')).toBe(false);
 
     const collapsed = document.getElementById(
-      triggers()[1].getAttribute('aria-controls')!,
+      at(triggers(), 1).getAttribute('aria-controls')!,
     )!;
     expect(collapsed.dataset.state).toBe('closed');
     expect(collapsed.hasAttribute('inert')).toBe(true);
@@ -59,18 +59,18 @@ describe('Accordion', () => {
   it('single: one open at a time, collapsible by default', () => {
     ({ unmount } = render(<Faq />));
 
-    click(triggers()[1]);
+    click(at(triggers(), 1));
     expect(expanded()).toEqual(['Returns']);
-    click(triggers()[1]);
+    click(at(triggers(), 1));
     expect(expanded()).toEqual([]);
   });
 
   it('single, not collapsible: the open item stays open', () => {
     ({ unmount } = render(<Faq accIsCollapsible={false} />));
 
-    click(triggers()[0]);
+    click(at(triggers(), 0));
     expect(expanded()).toEqual(['Shipping']);
-    expect(triggers()[0].getAttribute('aria-disabled')).toBe('true');
+    expect(at(triggers(), 0).getAttribute('aria-disabled')).toBe('true');
   });
 
   it('multiple: independent; controlled reports the ids', () => {
@@ -79,20 +79,20 @@ describe('Accordion', () => {
       <Faq accType="multiple" accOnOpenChange={onChange} />,
     ));
 
-    click(triggers()[1]);
+    click(at(triggers(), 1));
     expect(expanded()).toEqual(['Shipping', 'Returns']);
     expect(onChange).toHaveBeenLastCalledWith(['shipping', 'returns']);
   });
 
   it('Up / Down / Home / End move between enabled triggers', () => {
     ({ unmount } = render(<Faq />));
-    triggers()[0].focus();
+    at(triggers(), 0).focus();
 
     press(document.activeElement!, 'ArrowDown');
-    expect(document.activeElement).toBe(triggers()[1]);
+    expect(document.activeElement).toBe(at(triggers(), 1));
     press(document.activeElement!, 'ArrowDown');
-    expect(document.activeElement).toBe(triggers()[0]);
+    expect(document.activeElement).toBe(at(triggers(), 0));
     press(document.activeElement!, 'End');
-    expect(document.activeElement).toBe(triggers()[1]);
+    expect(document.activeElement).toBe(at(triggers(), 1));
   });
 });

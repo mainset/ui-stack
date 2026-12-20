@@ -27,13 +27,17 @@ interface StylesheetTokenOptions {
    * New `min-width`s of the built-in breakpoints, e.g. `{ md: '50rem' }`. The names stay (they
    * are the responsive props' keys); `base` stays 0; the widths must keep growing.
    */
-  breakpoints?: Partial<Record<Exclude<tokens.Breakpoint, 'base'>, string>>;
+  breakpoints?:
+    | {
+        [breakpoint in Exclude<tokens.Breakpoint, 'base'>]?: string | undefined;
+      }
+    | undefined;
   /**
    * Built-in tones with new colors, or new tones (`ms-tone-{name}` and every color prop's
    * option), in `createTheme()`'s format: one color, `{ solid, onSolid?, text?, accent? }`, or
    * one of those per scheme. The other roles are derived the same way as the built-in ones.
    */
-  tones?: Record<string, ThemeToneInput | null | undefined>;
+  tones?: Record<string, ThemeToneInput | null | undefined> | undefined;
 }
 
 // ----- Sass serialisation -----
@@ -89,9 +93,13 @@ const TONE_NAME_RE = /^[a-z][a-z\d]*(?:-[a-z\d]+)*$/;
 const BREAKPOINT_VALUE_RE = /^(\d*\.?\d+)(px|rem|em)$/;
 const PX_PER_REM = 16;
 
-const fail = (message: string): never => {
+// NOTE: a declaration, not an arrow: only then does a call narrow like `throw` does
+function fail(message: string): never {
   throw new TypeError(`@mainset/ui-core: ${message}`);
-};
+}
+
+const isBreakpoint = (name: string): name is tokens.Breakpoint =>
+  name in tokens.BREAKPOINT__TOKENS;
 
 const toPx = (value: string) => {
   const [, amount = '0', unit] = BREAKPOINT_VALUE_RE.exec(value) ?? [];
@@ -100,12 +108,14 @@ const toPx = (value: string) => {
 
 function resolveBreakpoints(
   overrides: StylesheetTokenOptions['breakpoints'] = {},
-): Record<string, string> {
-  const result: Record<string, string> = { ...tokens.BREAKPOINT__TOKENS };
+): Record<tokens.Breakpoint, string> {
+  const result: Record<tokens.Breakpoint, string> = {
+    ...tokens.BREAKPOINT__TOKENS,
+  };
 
   for (const [name, value] of Object.entries(overrides)) {
     if (value === undefined) continue;
-    if (!(name in result)) {
+    if (!isBreakpoint(name)) {
       fail(
         `unknown breakpoint "${name}", expected one of ${tokens.BREAKPOINT__OPTIONS.join(', ')}`,
       );
@@ -232,8 +242,7 @@ function schemeTokenMap(
   tones: ReturnType<typeof resolveTones>,
 ): Map<string, SassData> {
   const derivation = tokens.TONE_DERIVATION__TOKENS[scheme];
-  const neutrals: Record<string, tokens.PaletteColor> =
-    tokens.SCHEME__TOKENS[scheme];
+  const neutrals = tokens.SCHEME__TOKENS[scheme];
   const map = new Map<string, SassData>();
 
   for (const [name, ref] of Object.entries(neutrals)) {

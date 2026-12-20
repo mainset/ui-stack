@@ -26,7 +26,7 @@ const HEADER__SCROLL_TOLERANCE_PX = 6;
 type LayoutHeaderProps = React.ComponentPropsWithRef<'header'> &
   BlockLayoutHeaderStyleProps & {
     /** @default 'header' (the page's banner); 'div' in a nested layout */
-    blLayAs?: 'header' | 'div';
+    blLayAs?: 'header' | 'div' | undefined;
   };
 
 /**
@@ -135,7 +135,7 @@ function LayoutHeader({
 
 type LayoutContentProps = Omit<React.ComponentPropsWithRef<'main'>, 'id'> & {
   /** @default 'main' (the page's main content); 'div' in a nested layout */
-  blLayAs?: 'main' | 'div' | 'section' | 'article';
+  blLayAs?: 'main' | 'div' | 'section' | 'article' | undefined;
 };
 
 /**
@@ -156,7 +156,7 @@ function LayoutContent({ blLayAs, className, ...props }: LayoutContentProps) {
 
 type LayoutFooterProps = React.ComponentPropsWithRef<'footer'> & {
   /** @default 'footer' */
-  blLayAs?: 'footer' | 'div';
+  blLayAs?: 'footer' | 'div' | undefined;
 };
 
 /**
@@ -199,7 +199,7 @@ const TOGGLE__ICON: Record<LayoutPanelName, React.ReactNode> = {
 
 type LayoutToggleProps = Omit<ButtonProps<'button'>, 'btnAs'> & {
   /** The panel it shows and hides @default 'navBar' */
-  blLayPanel?: LayoutPanelName;
+  blLayPanel?: LayoutPanelName | undefined;
 };
 
 /**

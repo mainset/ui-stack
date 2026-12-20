@@ -38,7 +38,7 @@ type PolymorphicProps<
   C extends React.ElementType,
   OwnProps = object,
   // NOTE: with `ref` — a regular prop since React 19
-> = OwnProps & { [P in K]?: C } & Omit<
+> = OwnProps & { [P in K]?: C | undefined } & Omit<
     React.ComponentPropsWithRef<C>,
     keyof OwnProps | K
   >;

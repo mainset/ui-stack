@@ -15,6 +15,10 @@ type SplitStyleProps = [
   style: React.CSSProperties | undefined,
 ];
 
+type SplitStylePropsInput =
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- props are interfaces (no index signature)
+  Record<string, any> & { style?: React.CSSProperties | undefined };
+
 /**
  * One pass over a component's style props: the class-name {configs} plus the spacing (`spc*`)
  * and hover (`hvr*`) props. Returns the classes, the props left for the element, and its `style` with the CSS
@@ -22,8 +26,7 @@ type SplitStyleProps = [
  */
 function splitStyleProps(
   configs: ClassNameFromPropConfig[],
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- props are interfaces (no index signature)
-  { style, ...props }: Record<string, any> & { style?: React.CSSProperties },
+  { style, ...props }: SplitStylePropsInput,
 ): SplitStyleProps {
   const [classNames, withoutClassProps, responsiveStyle] =
     extractClassNamesFromProps(configs, props);

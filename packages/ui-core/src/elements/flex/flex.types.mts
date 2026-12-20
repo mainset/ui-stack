@@ -15,17 +15,22 @@ type FlexContainerOption<
 
 interface FlexContainerStyleProps {
   // css-based (responsive)
-  flxDisplay?: ResponsiveValue<FlexContainerOption<'flxDisplay'>> | null;
-  flxDirection?: ResponsiveValue<FlexContainerOption<'flxDirection'>> | null;
-  flxWrap?: ResponsiveValue<FlexContainerOption<'flxWrap'>> | null;
+  flxDisplay?:
+    ResponsiveValue<FlexContainerOption<'flxDisplay'>> | null | undefined;
+  flxDirection?:
+    ResponsiveValue<FlexContainerOption<'flxDirection'>> | null | undefined;
+  flxWrap?: ResponsiveValue<FlexContainerOption<'flxWrap'>> | null | undefined;
 }
 
 interface FlexItemStyleProps {
   // value-mapped
-  flxGrow?: ExtractClassNameFromPropOptions<
-    typeof FLEX_ITEM__CLASS_NAME_CONFIG,
-    'flxGrow'
-  > | null;
+  flxGrow?:
+    | ExtractClassNameFromPropOptions<
+        typeof FLEX_ITEM__CLASS_NAME_CONFIG,
+        'flxGrow'
+      >
+    | null
+    | undefined;
 }
 
 export type { FlexContainerStyleProps, FlexItemStyleProps };

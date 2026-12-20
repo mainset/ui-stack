@@ -7,7 +7,7 @@ type DisclosureProps = React.ComponentPropsWithRef<'details'> & {
   /** What is always shown; a click (or Enter / Space) on it opens and closes the rest */
   dscSummary: React.ReactNode;
   /** Props of the `<summary>` */
-  dscSummaryProps?: React.ComponentPropsWithRef<'summary'>;
+  dscSummaryProps?: React.ComponentPropsWithRef<'summary'> | undefined;
 };
 
 /**

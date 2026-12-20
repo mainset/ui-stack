@@ -3,7 +3,7 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { byText, click, render } from '../../../../test/dom.js';
+import { at, byText, click, render } from '../../../../test/dom.js';
 import { Alert } from '../../../components/stateless/Alert/index.mjs';
 import { MainSetProvider } from '../../MainSetContext/MainSetProvider.js';
 import type { UseToastValue } from '../useToast.mjs';
@@ -45,10 +45,10 @@ describe('useToast', () => {
     const region = document.querySelector('.ms-toast-region')!;
     expect(region.tagName).toBe('OL');
     expect(region.getAttribute('aria-label')).toBe('Notifications');
-    expect(toasts()[0].className).toBe(
+    expect(at(toasts(), 0).className).toBe(
       'ms-toast ms-alert ms-background ms-border ms-surface ms-surface--variant-soft ms-tone-success',
     );
-    expect(toasts()[0].getAttribute('role')).toBe('listitem');
+    expect(at(toasts(), 0).getAttribute('role')).toBe('listitem');
     expect(document.querySelector('[aria-live="polite"]')!.textContent).toBe(
       'Saved. All changes',
     );

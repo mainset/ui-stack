@@ -1,6 +1,9 @@
 // Central manager for the Dynamic Runtime SVG Sprite
 
 const SPRITE_CONTAINER_ID = 'ms-svg-sprite';
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const VIEW_BOX_RE = /viewBox="([^"]+)"/;
+const SVG_CONTENT_RE = /<svg[^>]*>([\s\S]*?)<\/svg>/i;
 const injectedIconIds = new Set<string>();
 
 /**
@@ -18,6 +21,28 @@ const hashString = (str: string) => {
 };
 
 /**
+ * The `<defs>` of the sprite, an invisible `<svg>` at the end of the body (created by the first
+ * icon, hidden from layout and screen readers).
+ */
+const getSpriteDefs = (): SVGDefsElement => {
+  const existing = document
+    .getElementById(SPRITE_CONTAINER_ID)
+    ?.querySelector('defs');
+  if (existing) return existing;
+
+  const sprite = document.createElementNS(SVG_NS, 'svg');
+  sprite.id = SPRITE_CONTAINER_ID;
+  sprite.setAttribute('aria-hidden', 'true');
+  sprite.style.display = 'none';
+
+  const defs = document.createElementNS(SVG_NS, 'defs');
+  sprite.append(defs);
+  document.body.append(sprite);
+
+  return defs;
+};
+
+/**
  * Parses a raw SVG string, extracts its viewBox, its inner content,
  * generates a deterministic ID, and injects it into the global Sprite.
  * Returns the generated ID so the <use> tag can reference it.
@@ -31,49 +56,22 @@ const injectToSprite = (rawSvgString: string): string => {
   }
 
   // 1. Extract viewBox (default to 0 0 24 24 if missing)
-  const viewBoxMatch = rawSvgString.match(/viewBox="([^"]+)"/);
-  const viewBox = viewBoxMatch ? viewBoxMatch[1] : '0 0 24 24';
+  const viewBox = VIEW_BOX_RE.exec(rawSvgString)?.[1] ?? '0 0 24 24';
 
   // 2. Extract inner content (everything inside the <svg>...</svg> tags)
   // This automatically ignores <?xml ...?> declarations and <svg> wrapper attributes.
-  const innerContentMatch = rawSvgString.match(/<svg[^>]*>([\s\S]*?)<\/svg>/i);
-  const innerContent = innerContentMatch ? innerContentMatch[1] : rawSvgString;
+  const innerContent = SVG_CONTENT_RE.exec(rawSvgString)?.[1] ?? rawSvgString;
 
-  let spriteSvg = document.getElementById(
-    SPRITE_CONTAINER_ID,
-  ) as unknown as SVGSVGElement;
+  // Create a <symbol> element for this specific icon shape
+  const symbol = document.createElementNS(SVG_NS, 'symbol');
+  symbol.setAttribute('id', iconId);
+  symbol.setAttribute('viewBox', viewBox);
 
-  // On the very first icon load, we create the invisible sprite container in the body
-  if (!spriteSvg) {
-    const div = document.createElement('div');
-    // Hide totally from layout and screen readers
-    div.innerHTML = `
-      <svg id="${SPRITE_CONTAINER_ID}" aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
-        <defs></defs>
-      </svg>
-    `;
-    document.body.append(div.firstElementChild!);
-    spriteSvg = document.getElementById(
-      SPRITE_CONTAINER_ID,
-    ) as unknown as SVGSVGElement;
-  }
+  // Inject the raw paths (e.g. <path d="..." />, <circle ... />) into the symbol
+  symbol.innerHTML = innerContent;
 
-  const defs = spriteSvg.querySelector('defs');
-  if (defs) {
-    // Create a <symbol> element for this specific icon shape
-    const symbol = document.createElementNS(
-      'http://www.w3.org/2000/svg',
-      'symbol',
-    );
-    symbol.setAttribute('id', iconId);
-    symbol.setAttribute('viewBox', viewBox);
-
-    // Inject the raw paths (e.g. <path d="..." />, <circle ... />) into the symbol
-    symbol.innerHTML = innerContent;
-
-    defs.appendChild(symbol);
-    injectedIconIds.add(iconId);
-  }
+  getSpriteDefs().appendChild(symbol);
+  injectedIconIds.add(iconId);
 
   return iconId;
 };

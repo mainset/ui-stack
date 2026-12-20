@@ -22,13 +22,13 @@ interface ConfirmDialogProps {
   /** @default 'Cancel' */
   cfmCancelLabel?: React.ReactNode;
   /** The confirm button's tone @default 'error' */
-  cfmTheme?: ButtonProps['srfTheme'];
+  cfmTheme?: ButtonProps['srfTheme'] | undefined;
   /** Asks to type this (a project's name) before confirming — for the worst actions */
-  cfmTypeToConfirm?: string;
+  cfmTypeToConfirm?: string | undefined;
   /** The label of that field @default 'Type “<cfmTypeToConfirm>” to confirm' */
   cfmTypeToConfirmLabel?: React.ReactNode;
   /** The action runs: the confirm button spins, nothing closes the dialog */
-  cfmIsPending?: boolean;
+  cfmIsPending?: boolean | undefined;
   /** Why the action failed, shown above the content */
   cfmError?: React.ReactNode;
   cfmOnConfirm: () => void;

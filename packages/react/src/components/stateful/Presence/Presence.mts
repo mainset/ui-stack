@@ -12,7 +12,7 @@ interface PresenceStyleProps extends React.PropsWithChildren {
    * This should match or slightly exceed the duration of your CSS exit animation.
    * @default 300
    */
-  prsUnmountDelay?: number;
+  prsUnmountDelay?: number | undefined;
 }
 
 /**

@@ -5,7 +5,7 @@ import React from 'react';
 import { mergeRefs } from '../../../elements/utils/index.mjs';
 
 type TriggerElement = React.ReactElement<
-  Record<string, unknown> & { ref?: React.Ref<HTMLElement> }
+  Record<string, unknown> & { ref?: React.Ref<HTMLElement> | undefined }
 >;
 
 type EventHandler = (event: React.SyntheticEvent) => void;

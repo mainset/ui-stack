@@ -11,9 +11,9 @@ import React from 'react';
 type AvatarGroupProps = React.ComponentPropsWithRef<'div'> &
   AvatarStyleProps & {
     /** Avatars shown; the rest are counted in a last "+N" avatar */
-    avtMax?: number;
+    avtMax?: number | undefined;
     /** @default (count) => `${count} more` */
-    avtGetMoreLabel?: (count: number) => string;
+    avtGetMoreLabel?: ((count: number) => string) | undefined;
   };
 
 /**

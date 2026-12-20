@@ -11,7 +11,7 @@ import { splitStyleProps } from '../utils/index.mjs';
 type IconTileProps = React.ComponentPropsWithRef<'span'> &
   IconTileStyleProps & {
     /** The tone it's painted with (default: the inherited one, `primary`) */
-    ictTheme?: ElementColor | null;
+    ictTheme?: ElementColor | null | undefined;
   };
 
 /**

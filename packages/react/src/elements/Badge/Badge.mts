@@ -12,7 +12,7 @@ import { Surface } from '../Surface/index.mjs';
 interface BadgeProps
   extends React.HTMLAttributes<HTMLDivElement>, SurfaceProps {
   /** `sm`: a compact label (counts, "New", a status), in small text */
-  bdgSize?: 'sm' | 'base';
+  bdgSize?: 'sm' | 'base' | undefined;
 }
 
 // NOTE: `sm` pads each axis on its own: a label is wider than it is tall

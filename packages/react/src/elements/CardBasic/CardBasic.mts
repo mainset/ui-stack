@@ -16,7 +16,7 @@ type CardBasicProps<C extends SurfaceElementType = 'div'> = SurfaceProps<C> &
      * The whole card is a link: put one `<Link lnkIsStretched>` inside (its title, usually). The
      * card is also a hover group, so `hvrEffect` on it or inside it (an arrow) plays on hover.
      */
-    crdIsInteractive?: boolean;
+    crdIsInteractive?: boolean | undefined;
   };
 
 /**

@@ -26,7 +26,7 @@ type TableProps = React.ComponentPropsWithRef<'table'> &
      * `tblIsStickyHeader`, or `tabIndex={0}` + `role="region"` + `aria-label` so keyboard users
      * can scroll it
      */
-    tblWrapperProps?: React.ComponentPropsWithRef<'div'>;
+    tblWrapperProps?: React.ComponentPropsWithRef<'div'> | undefined;
   };
 
 /**
@@ -89,14 +89,16 @@ const TableFoot = (props: TableSectionProps) => <tfoot {...props} />;
 
 type TableRowProps = React.ComponentPropsWithRef<'tr'> & {
   /** Highlights it in the current tone (`aria-selected`) */
-  tblIsSelected?: boolean;
+  tblIsSelected?: boolean | undefined;
 };
 
 function TableRow({ tblIsSelected, ...props }: TableRowProps) {
   return <tr aria-selected={tblIsSelected || undefined} {...props} />;
 }
 
-function cellClassNames(props: TableCellStyleProps & { className?: string }) {
+function cellClassNames(
+  props: TableCellStyleProps & { className?: string | undefined },
+) {
   const { className, ...rest } = props;
   const [classNames, cellProps] = extractClassNamesFromProps(
     [TABLE_CELL__CLASS_NAME_CONFIG],
@@ -126,9 +128,9 @@ function TableCell(props: TableCellProps) {
 
 type TableSortableHeaderCellProps = Omit<TableHeaderCellProps, 'aria-sort'> & {
   /** The current sort of this column; `null` / unset when the table is sorted by another one */
-  tblSortDirection?: TableSortDirection | null;
+  tblSortDirection?: TableSortDirection | null | undefined;
   /** The header button was pressed: sort by this column, or flip its direction */
-  tblOnSort?: React.MouseEventHandler<HTMLButtonElement>;
+  tblOnSort?: React.MouseEventHandler<HTMLButtonElement> | undefined;
 };
 
 /**

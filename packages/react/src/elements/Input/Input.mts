@@ -19,7 +19,7 @@ type InputType =
 
 type InputProps = Omit<React.ComponentPropsWithRef<'input'>, 'type'> &
   ControlStyleProps & {
-    type?: InputType;
+    type?: InputType | undefined;
   };
 
 /**

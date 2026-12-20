@@ -17,9 +17,9 @@ type AlertOwnProps = Pick<SurfaceRecipeProps, 'srfTheme' | 'srfVariant'> & {
   /** Buttons / links at the inline end */
   alrtActions?: React.ReactNode;
   /** Shows a close button that calls it */
-  alrtOnDismiss?: () => void;
+  alrtOnDismiss?: (() => void) | undefined;
   /** @default 'Dismiss' */
-  alrtDismissLabel?: string;
+  alrtDismissLabel?: string | undefined;
 };
 
 type AlertProps<C extends AlertElementType = 'div'> = PolymorphicProps<

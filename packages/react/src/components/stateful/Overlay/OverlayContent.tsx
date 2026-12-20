@@ -28,21 +28,21 @@ type OverlayContentProps = Omit<React.ComponentPropsWithRef<'div'>, 'role'> &
      * Opens it from anywhere with `useOverlay(ovrId).open()` / `store.overlay.open(ovrId)`,
      * when {ovrIsOpen} isn't given
      */
-    ovrId?: string;
+    ovrId?: string | undefined;
     /** Controlled open state; without it, the provider's state for {ovrId} */
-    ovrIsOpen?: boolean;
+    ovrIsOpen?: boolean | undefined;
     /** Escape, a backdrop click or a close button asks to close: `false` */
-    ovrOnOpenChange?: (isOpen: boolean) => void;
+    ovrOnOpenChange?: ((isOpen: boolean) => void) | undefined;
     /**
      * WAI-ARIA role; give it an accessible name (`aria-label` / `aria-labelledby`)
      * @default 'dialog'
      */
-    ovrRole?: 'dialog' | 'alertdialog';
+    ovrRole?: 'dialog' | 'alertdialog' | undefined;
     /**
      * Whether a backdrop click closes it
      * @default true, `false` for an `alertdialog`
      */
-    ovrIsBackdropDismissable?: boolean;
+    ovrIsBackdropDismissable?: boolean | undefined;
   };
 
 /**

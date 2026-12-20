@@ -14,8 +14,8 @@ type SegmentedControlOption<V extends string> = {
   value: V;
   label: React.ReactNode;
   /** The option's accessible name, when `label` is only an icon */
-  ariaLabel?: string;
-  isDisabled?: boolean;
+  ariaLabel?: string | undefined;
+  isDisabled?: boolean | undefined;
 };
 
 type SegmentedControlProps<V extends string> = Omit<
@@ -31,7 +31,7 @@ type SegmentedControlProps<V extends string> = Omit<
     sgcValue: V | null;
     sgcOnChange: (value: V) => void;
     /** The radios' `name`, the field it submits as in a form (default: generated) */
-    sgcName?: string;
+    sgcName?: string | undefined;
   };
 
 /**

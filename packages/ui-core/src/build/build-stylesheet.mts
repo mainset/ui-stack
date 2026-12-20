@@ -25,14 +25,14 @@ interface BuildStylesheetOptions extends StylesheetTokenOptions {
    * `styles/index.css` (without the typefaces: import `styles/fonts.css` beside it).
    * `'normalize'`: the headless layers only, like `styles/normalize.css`.
    */
-  bundle?: 'index' | 'normalize';
+  bundle?: 'index' | 'normalize' | undefined;
   /** Minify the output (default `false`: readable, your bundler minifies it) */
-  minify?: boolean;
+  minify?: boolean | undefined;
   /**
    * Browsers to compile for (a browserslist query). Default: the ones ui-core supports, so the
    * output uses no newer CSS than the shipped stylesheet.
    */
-  browserslist?: string | readonly string[];
+  browserslist?: string | readonly string[] | undefined;
 }
 
 // ----- Optional peer dependencies -----

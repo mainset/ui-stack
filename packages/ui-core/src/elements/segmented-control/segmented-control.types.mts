@@ -6,15 +6,15 @@ type SegmentedControlConfig = typeof SEGMENTED_CONTROL__CLASS_NAME_CONFIG;
 interface SegmentedControlStyleProps {
   // boolean
   /** The track fills its container, the segments share it equally */
-  sgcIsFullWidth?: ExtractClassNameFromPropOptions<
-    SegmentedControlConfig,
-    'sgcIsFullWidth'
-  > | null;
+  sgcIsFullWidth?:
+    | ExtractClassNameFromPropOptions<SegmentedControlConfig, 'sgcIsFullWidth'>
+    | null
+    | undefined;
   // value-mapped
-  sgcSize?: ExtractClassNameFromPropOptions<
-    SegmentedControlConfig,
-    'sgcSize'
-  > | null;
+  sgcSize?:
+    | ExtractClassNameFromPropOptions<SegmentedControlConfig, 'sgcSize'>
+    | null
+    | undefined;
 }
 
 export type { SegmentedControlStyleProps };

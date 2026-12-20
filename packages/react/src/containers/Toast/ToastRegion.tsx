@@ -100,7 +100,7 @@ function ToastItem({ entry, isPaused, onDismiss, onRemove }: ToastItemProps) {
 
 interface ToastRegionProps {
   /** The name of the toast list for assistive tech @default 'Notifications' */
-  toastRegionLabel?: string;
+  toastRegionLabel?: string | undefined;
 }
 
 /**
@@ -149,15 +149,20 @@ function ToastRegion({ toastRegionLabel = 'Notifications' }: ToastRegionProps) {
               setIsFocusWithin(false);
           }}
         >
-          {ids.map((id) => (
-            <ToastItem
-              key={id}
-              entry={byId[id]}
-              isPaused={isPaused}
-              onDismiss={store.toast.dismiss}
-              onRemove={store.toast.remove}
-            />
-          ))}
+          {ids.map((id) => {
+            const entry = byId[id];
+            return (
+              entry && (
+                <ToastItem
+                  key={id}
+                  entry={entry}
+                  isPaused={isPaused}
+                  onDismiss={store.toast.dismiss}
+                  onRemove={store.toast.remove}
+                />
+              )
+            );
+          })}
         </ol>
       )}
     </>

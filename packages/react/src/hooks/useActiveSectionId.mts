@@ -11,7 +11,7 @@ interface UseActiveSectionIdOptions {
    * How far below the viewport's top a section's top must pass to be the one being read.
    * Default: the root's `scroll-padding-top` (`--ms-scroll-offset`, e.g. a fixed header) + 64px.
    */
-  readingLinePx?: number;
+  readingLinePx?: number | undefined;
 }
 
 /**
@@ -57,9 +57,8 @@ function useActiveSectionId(
         nextId = section.id;
       }
 
-      if (isAtEnd && sections.length > 0) {
-        nextId = sections[sections.length - 1].id;
-      }
+      const lastSection = sections[sections.length - 1];
+      if (isAtEnd && lastSection) nextId = lastSection.id;
 
       setActiveId(nextId);
     };
