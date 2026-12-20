@@ -12,6 +12,8 @@ import { CopyButton } from '../components/stateful/CopyButton/index.mjs';
 import { Dialog } from '../components/stateful/Dialog/index.mjs';
 import { Menu } from '../components/stateful/Menu/index.mjs';
 import { Popover } from '../components/stateful/Popover/index.mjs';
+import { RecoveryCodes } from '../components/stateful/RecoveryCodes/index.mjs';
+import { SecretValue } from '../components/stateful/SecretValue/index.mjs';
 import { Tabs } from '../components/stateful/Tabs/index.mjs';
 import { Tooltip } from '../components/stateful/Tooltip/index.mjs';
 import { Alert } from '../components/stateless/Alert/index.mjs';
@@ -311,6 +313,14 @@ it('the data display and navigation examples compile and render', () => {
   );
 });
 
+// The secret value and recovery codes examples' names
+const secret = { name: 'API_KEY', version: 3 };
+const api = { revealSecret: async (name: string) => `${name}:${secretKey}` };
+const showError = (error: unknown) => error;
+const t = (key: string, { count }: { count: number }) => `${key} ${count}`;
+const codes = ['abcde-fghij', 'klmno-pqrst'];
+const email = 'ada@example.com';
+
 it('the overlay, disclosure and feedback examples compile and render', () => {
   const markup = renderToStaticMarkup(
     <MainSetProvider>
@@ -322,10 +332,25 @@ it('the overlay, disclosure and feedback examples compile and render', () => {
         btnIsIcon
         btnSize="sm"
       />
+      <SecretValue
+        key={secret.version}
+        scvLabel={secret.name}
+        scvOnReveal={() => api.revealSecret(secret.name)}
+        scvOnRevealError={showError}
+        scvTimerLabel={(seconds) => t('secrets.hidesIn', { count: seconds })}
+      />
+      <RecoveryCodes
+        rccCodes={codes}
+        rccFileName="mainset-recovery-codes.txt"
+        rccFileIntro={`mainset recovery codes for ${email}. Each works once.`}
+      />
     </MainSetProvider>,
   );
 
   expect(markup).toContain('aria-label="Copy key"');
+  expect(markup).toContain('aria-label="API_KEY"');
+  expect(markup).not.toContain(secretKey.slice(0, 8));
+  expect(markup).toContain('<code translate="no">abcde-fghij</code>');
 
   expect(markup).toContain('aria-haspopup="menu"');
   expect(markup).toContain('role="tablist"');

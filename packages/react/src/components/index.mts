@@ -86,6 +86,10 @@ export type {
   PopoverProps,
 } from './stateful/Popover/index.mjs';
 export { Presence } from './stateful/Presence/index.mjs';
+export { RecoveryCodes } from './stateful/RecoveryCodes/index.mjs';
+export type { RecoveryCodesProps } from './stateful/RecoveryCodes/index.mjs';
+export { SecretValue } from './stateful/SecretValue/index.mjs';
+export type { SecretValueProps } from './stateful/SecretValue/index.mjs';
 export { SVGIcon } from './stateful/SVGIcon/index.mjs';
 export { Tabs } from './stateful/Tabs/index.mjs';
 export { Tooltip } from './stateful/Tooltip/index.mjs';

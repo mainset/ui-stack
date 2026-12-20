@@ -534,6 +534,62 @@ with an icon `CopyButton` beside it. Focusing the input selects the whole value.
 Props: `cpfLabel`, `cpfValue`, `cpfHint` (it describes the input), and the copy button's
 `cpyLabel` (its `aria-label`, "Copy"), `cpyCopiedLabel`, `cpyFailedLabel` and `cpyOnCopy`.
 
+### Secret value
+
+A secret shown on request, never longer than it has to be (an API key, a password): masked until
+the person reveals it, then shown as text with a copy button and a visible countdown, and hidden
+again by itself.
+
+```tsx
+<SecretValue
+  key={secret.version}
+  scvLabel={secret.name}
+  scvOnReveal={() => api.revealSecret(secret.name)}
+  scvOnRevealError={showError}
+  scvTimerLabel={(seconds) => t('secrets.hidesIn', { count: seconds })}
+/>
+```
+
+`scvOnReveal` fetches the value when the person clicks "Reveal" (an API call, a step-up dialog
+on the way); without it there is no reveal button, for a value nobody can see again. The value
+stays for `scvHideAfterSeconds` (30), counted by the clock, so a throttled background tab still
+hides it in time; "Hide" hides it sooner. Hiding drops it from state, not just from view, and a
+value that arrives after the person hid it (or left the page) is dropped too.
+
+- **Never in an attribute:** the value is a text node only — no `title`, no input `value`, no
+  `data-*` — and the mask has one length whatever the value's.
+- **Screen readers:** the group is named by `scvLabel`; the mask reads `scvHiddenLabel`
+  ("Hidden"); the time left is a `timer`, announced once when the value appears (a polite
+  `status`), and "Hidden" when it goes, not every second. When the copy button leaves with the
+  value, the focus moves to the reveal button.
+- **A new version:** give it a `key` of the secret's version, so a replaced value can't show the
+  old one.
+
+Props: `scvLabel`, `scvOnReveal`, `scvHideAfterSeconds`, `scvRevealLabel` ("Reveal"),
+`scvHideLabel` ("Hide"), `scvHiddenLabel` ("Hidden"), `scvTimerLabel(seconds)` ("Hides in N s"),
+`scvOnRevealError(error)` (without it the error is thrown), `scvOnHide`, and the copy button's
+`cpyLabel` ("Copy"), `cpyCopiedLabel`, `cpyFailedLabel`, `cpyOnCopy`.
+
+### Recovery codes
+
+Codes to keep somewhere safe, shown once (recovery codes, backup codes): a numbered mono grid
+(`ms-code-list`) with "Copy all" and "Download".
+
+```tsx
+<RecoveryCodes
+  rccCodes={codes}
+  rccFileName="mainset-recovery-codes.txt"
+  rccFileIntro={`mainset recovery codes for ${email}. Each works once.`}
+/>
+```
+
+"Copy all" copies one code per line; "Download" saves a `.txt` made in the page (a `Blob`, its
+URL released right after), so the codes never go to a server or a URL anyone else can open.
+Props: `rccCodes`, `rccLabel` (the list's name, "Recovery codes"), `rccFileName`
+("recovery-codes.txt"), `rccFileIntro` (lines above the codes in the file), `rccDownloadLabel`
+("Download"), `rccOnDownload`, the copy button's `cpyLabel` ("Copy all"), `cpyCopiedLabel`,
+`cpyFailedLabel` and `cpyOnCopy`.
+
 ### Menu
 
 ```tsx
