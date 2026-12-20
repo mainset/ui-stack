@@ -374,6 +374,7 @@ describe('HtmlPreview', () => {
       [
         `<meta http-equiv="Content-Security-Policy" content="${CSP}">`,
         '<meta name="referrer" content="no-referrer">',
+        '<meta http-equiv="x-dns-prefetch-control" content="off">',
         '<base target="_blank">',
       ],
     );

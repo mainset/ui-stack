@@ -45,6 +45,9 @@ const toSrcDoc = (html: string, allowRemoteImages: boolean) =>
   '<!DOCTYPE html><html><head>' +
   `<meta http-equiv="Content-Security-Policy" content="${contentSecurityPolicy(allowRemoteImages)}">` +
   '<meta name="referrer" content="no-referrer">' +
+  // No DNS lookups ahead of time either: the policy doesn't cover them, and a
+  // per-message host would tell its sender the preview was opened.
+  '<meta http-equiv="x-dns-prefetch-control" content="off">' +
   '<base target="_blank">' +
   `</head><body>${html}</body></html>`;
 
