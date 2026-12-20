@@ -723,8 +723,8 @@ time, or a height animation, use `Accordion`.
 
 ## Data display
 
-`Table`, `Skeleton` and `Progress` are in `elements`; `Avatar`, `AvatarGroup`, `UsageMeter`, `Stat`
-and `Timeline` in `components`.
+`Table`, `Skeleton` and `Progress` are in `elements`; `Avatar`, `AvatarGroup`, `UsageMeter`, `Stat`,
+`Timeline` and `DnsRecords` in `components`.
 
 ### Table
 
@@ -890,6 +890,46 @@ Events one under the other, in order (a message's delivery, an audit log). `Time
 `tmlTone` (the marker's color: `success`, `warning`, `error`, `info`…; neutral without one), and
 `children` (the detail under the title). Format the time once, on the server or in the browser,
 not in both. For where someone is in a flow, use [Steps](#steps).
+
+### DNS records
+
+```tsx
+<DnsRecords
+  dnsRecords={domain.records}
+  dnsGetStatusLabel={(status) => t(`dns.status.${status}`)}
+/>
+```
+
+```ts
+const records: DnsRecord[] = [
+  {
+    type: 'MX',
+    name: 'send',
+    value: 'feedback.mail.example.com',
+    priority: 10,
+    status: 'verified',
+  },
+  {
+    type: 'TXT',
+    name: 'send',
+    value: 'v=spf1 include:_spf.example.com ~all',
+    status: 'pending',
+  },
+  { type: 'TXT', name: '_dmarc', value: 'v=DMARC1; p=none;', isOptional: true },
+];
+```
+
+The records a person has to publish at their DNS host (a domain's mail records, a custom domain):
+type, name, value, and the priority and status columns when any record has one. Names and values
+are mono, never cut (a long key wraps), and each has an icon `CopyButton` that says "Copied" for a
+moment, named after its record ("Copy the value of the TXT record send"); without a Clipboard API
+it says "Copy failed" and never throws. A status is a badge with a word (`pending` · `verified` ·
+`failed`), an optional record says "Optional". On narrow screens each record is a block of
+labelled rows. It's a framed `Table`, so its props work too. Props: `dnsRecords`, `dnsLabel` (the
+table's name, "DNS records"), the column names `dnsTypeLabel`, `dnsNameLabel`, `dnsValueLabel`,
+`dnsPriorityLabel`, `dnsStatusLabel`, `dnsOptionalLabel`, `dnsEmptyLabel` ("No records", shown
+when the list is empty), `dnsGetStatusLabel(status)`, `dnsGetCopyLabel(field, record)`, and the
+copy buttons' `cpyCopiedLabel`, `cpyFailedLabel`, `cpyOnCopy`.
 
 ## Navigation (`components`)
 

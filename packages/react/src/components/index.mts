@@ -81,6 +81,13 @@ export type {
   DialogTitleProps,
   DrawerProps,
 } from './stateful/Dialog/index.mjs';
+export { DnsRecords } from './stateful/DnsRecords/index.mjs';
+export type {
+  DnsRecord,
+  DnsRecordStatus,
+  DnsRecordsCopyField,
+  DnsRecordsProps,
+} from './stateful/DnsRecords/index.mjs';
 export { Menu } from './stateful/Menu/index.mjs';
 export type {
   MenuGroupProps,

@@ -11,6 +11,8 @@ import { Animate } from '../components/stateful/Animate/index.mjs';
 import { Avatar } from '../components/stateful/Avatar/index.mjs';
 import { CopyButton } from '../components/stateful/CopyButton/index.mjs';
 import { Dialog } from '../components/stateful/Dialog/index.mjs';
+import type { DnsRecord } from '../components/stateful/DnsRecords/index.mjs';
+import { DnsRecords } from '../components/stateful/DnsRecords/index.mjs';
 import { Menu } from '../components/stateful/Menu/index.mjs';
 import { Popover } from '../components/stateful/Popover/index.mjs';
 import { RecoveryCodes } from '../components/stateful/RecoveryCodes/index.mjs';
@@ -400,6 +402,54 @@ it('the usage meter, stat and timeline examples compile and render', () => {
   expect(markup).toContain('<dd class="ms-stat__value">0.4%</dd>');
   expect(markup).toContain(
     '<li class="ms-timeline__item ms-timeline__item--toned ms-tone-success">',
+  );
+});
+
+// The DNS records example's names
+function DomainRecords({
+  domain,
+  t,
+}: {
+  domain: { records: DnsRecord[] };
+  t: (key: string) => string;
+}) {
+  return (
+    <DnsRecords
+      dnsRecords={domain.records}
+      dnsGetStatusLabel={(status) => t(`dns.status.${status}`)}
+    />
+  );
+}
+
+it('the DNS records example compiles and renders', () => {
+  const records: DnsRecord[] = [
+    {
+      type: 'MX',
+      name: 'send',
+      value: 'feedback.mail.example.com',
+      priority: 10,
+      status: 'verified',
+    },
+    {
+      type: 'TXT',
+      name: 'send',
+      value: 'v=spf1 include:_spf.example.com ~all',
+      status: 'pending',
+    },
+    {
+      type: 'TXT',
+      name: '_dmarc',
+      value: 'v=DMARC1; p=none;',
+      isOptional: true,
+    },
+  ];
+  const markup = renderToStaticMarkup(
+    <DomainRecords domain={{ records }} t={(key) => key} />,
+  );
+
+  expect(markup).toContain('>dns.status.verified</div>');
+  expect(markup).toContain(
+    '<span class="ms-dns-records__marker">Optional</span>',
   );
 });
 
