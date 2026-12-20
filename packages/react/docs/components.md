@@ -723,7 +723,8 @@ time, or a height animation, use `Accordion`.
 
 ## Data display
 
-`Table`, `Skeleton` and `Progress` are in `elements`, `Avatar` and `AvatarGroup` in `components`.
+`Table`, `Skeleton` and `Progress` are in `elements`; `Avatar`, `AvatarGroup`, `UsageMeter`, `Stat`
+and `Timeline` in `components`.
 
 ### Table
 
@@ -806,6 +807,89 @@ With children, it takes their size. Size an empty `rect` with `style` or a class
 Props: `prgValue` (unset / `null`: indeterminate), `prgMin` (0), `prgMax` (100),
 `prgValueText` (read instead of the percentage, e.g. "3 of 8 files"), `prgSize` (`sm` · `base` ·
 `lg`), `prgTone`. It's a `role="progressbar"`: give it a name.
+
+### Usage meter
+
+```tsx
+<UsageMeter
+  usmLabel="Recipients this month"
+  usmValue={usage.recipients}
+  usmLimit={plan.recipientLimit}
+  usmUnit="recipients"
+  usmLocale={i18n.language}
+/>
+<UsageMeter
+  usmLabel="Storage"
+  usmValue={usage.storageGb}
+  usmFormatOptions={{ style: 'unit', unit: 'gigabyte' }}
+/>
+```
+
+An amount used against a limit: the label, the amount ("1,234 / 5,000 recipients") and a bar
+that turns `warning` from `usmWarningAt` (0.8 of the limit) and `error` from `usmErrorAt` (1).
+It's a `role="meter"`, not a `progressbar` (a measurement in a range, not a task that finishes),
+named by its label, with the amount as its `aria-valuetext`; over the limit its value stays at the
+maximum and the text tells the real amount. Without `usmLimit` it's the amount alone: no bar, no
+meter. Props: `usmLabel`, `usmValue`, `usmLimit`, `usmUnit`, `usmLocale` (give the page's
+language, so the server and the browser write numbers alike), `usmFormatOptions`
+(`Intl.NumberFormat` options), `usmWarningAt`, `usmErrorAt`, `usmTone` (the bar below the
+warning), `usmGetValueText({ value, limit })` (the amount's words, for a language where
+"value / limit unit" reads wrong).
+
+### Stat
+
+```tsx
+<Grid grdColumns={{ base: 1, sm: 2 }} layGapSize="base">
+  <CardBasic>
+    <Stat
+      sttLabel="Delivered"
+      sttValue={stats.delivered}
+      sttUnit="emails"
+      sttHint="+4% on last week"
+      sttHintTone="success"
+      sttLocale={i18n.language}
+    />
+  </CardBasic>
+  <CardBasic>
+    <Stat
+      sttLabel="Bounce rate"
+      sttValue={stats.bounceRate}
+      sttFormatOptions={{ style: 'percent', maximumFractionDigits: 1 }}
+      sttHint="Last 30 days"
+    />
+  </CardBasic>
+</Grid>
+```
+
+A labelled number for a dashboard: a `dl` of its own, so a screen reader reads "Delivered, 12,480
+emails". Props: `sttLabel`, `sttValue` (a number is written with `sttLocale` and
+`sttFormatOptions`; anything else is shown as it is), `sttUnit`, `sttHint` (a period, a change),
+`sttHintTone` (colors the hint; its words still say whether it's good news).
+
+### Timeline
+
+```tsx
+<Timeline aria-label="Delivery">
+  {events.map((event) => (
+    <Timeline.Item
+      key={event.id}
+      tmlTitle={event.title}
+      tmlTone={event.tone}
+      tmlTime={formatTime(event.at)}
+      tmlDateTime={event.at}
+    >
+      {event.detail}
+    </Timeline.Item>
+  ))}
+</Timeline>
+```
+
+Events one under the other, in order (a message's delivery, an audit log). `Timeline.Item`:
+`tmlTitle` (what happened: the marker is decorative, so "Bounced", not only a red dot), `tmlTime`
+(the time as shown), `tmlDateTime` (a string or a `Date`: the `datetime` of the `<time>`),
+`tmlTone` (the marker's color: `success`, `warning`, `error`, `info`…; neutral without one), and
+`children` (the detail under the title). Format the time once, on the server or in the browser,
+not in both. For where someone is in a flow, use [Steps](#steps).
 
 ## Navigation (`components`)
 

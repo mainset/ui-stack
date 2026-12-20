@@ -1,4 +1,5 @@
 // Compiles and renders the examples of docs/components.md, so the docs can't drift from the API
+import type { Tone } from '@mainset/ui-core';
 import { hoverRecipe } from '@mainset/ui-core';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -24,6 +25,9 @@ import { Disclosure } from '../components/stateless/Disclosure/index.mjs';
 import { Field } from '../components/stateless/Field/index.mjs';
 import { NavList } from '../components/stateless/NavList/index.mjs';
 import { Pagination } from '../components/stateless/Pagination/index.mjs';
+import { Stat } from '../components/stateless/Stat/index.mjs';
+import { Timeline } from '../components/stateless/Timeline/index.mjs';
+import { UsageMeter } from '../components/stateless/UsageMeter/index.mjs';
 import { useOverlay } from '../containers/MainSetContext/MainSetContext.mjs';
 import { MainSetProvider } from '../containers/MainSetContext/MainSetProvider.js';
 import { useToast } from '../containers/Toast/index.mjs';
@@ -31,6 +35,7 @@ import { CardBasic } from '../elements/CardBasic/index.mjs';
 import { Checkbox } from '../elements/Choice/index.mjs';
 import { Code } from '../elements/Code/index.mjs';
 import { Container } from '../elements/Container/index.mjs';
+import { Grid } from '../elements/Grid/index.mjs';
 import { IconTile } from '../elements/IconTile/index.mjs';
 import { Input, Select } from '../elements/Input/index.mjs';
 import { KeyboardKey } from '../elements/KeyboardKey/index.mjs';
@@ -310,6 +315,91 @@ it('the data display and navigation examples compile and render', () => {
   expect(markup).toContain('href="?page=2"');
   expect(markup).toContain(
     '<a href="/docs" class="ms-breadcrumb__link">Docs</a>',
+  );
+});
+
+// The usage meter, stat and timeline examples' names
+const usage = { recipients: 4200, storageGb: 1.5 };
+const plan = { recipientLimit: 5000 };
+const i18n = { language: 'en' };
+const stats = { delivered: 12480, bounceRate: 0.004 };
+const events: {
+  id: string;
+  title: string;
+  tone?: Tone;
+  at: string;
+  detail?: string;
+}[] = [
+  { id: 'sent', title: 'Sent', at: '2026-12-21T10:00:04Z' },
+  {
+    id: 'delivered',
+    title: 'Delivered',
+    tone: 'success',
+    at: '2026-12-21T10:00:06Z',
+    detail: 'Accepted by mx.example.com',
+  },
+];
+const formatTime = (at: string) => at.slice(11, 19);
+
+function UsageOverview() {
+  return (
+    <>
+      <UsageMeter
+        usmLabel="Recipients this month"
+        usmValue={usage.recipients}
+        usmLimit={plan.recipientLimit}
+        usmUnit="recipients"
+        usmLocale={i18n.language}
+      />
+      <UsageMeter
+        usmLabel="Storage"
+        usmValue={usage.storageGb}
+        usmFormatOptions={{ style: 'unit', unit: 'gigabyte' }}
+      />
+      <Grid grdColumns={{ base: 1, sm: 2 }} layGapSize="base">
+        <CardBasic>
+          <Stat
+            sttLabel="Delivered"
+            sttValue={stats.delivered}
+            sttUnit="emails"
+            sttHint="+4% on last week"
+            sttHintTone="success"
+            sttLocale={i18n.language}
+          />
+        </CardBasic>
+        <CardBasic>
+          <Stat
+            sttLabel="Bounce rate"
+            sttValue={stats.bounceRate}
+            sttFormatOptions={{ style: 'percent', maximumFractionDigits: 1 }}
+            sttHint="Last 30 days"
+          />
+        </CardBasic>
+      </Grid>
+      <Timeline aria-label="Delivery">
+        {events.map((event) => (
+          <Timeline.Item
+            key={event.id}
+            tmlTitle={event.title}
+            tmlTone={event.tone}
+            tmlTime={formatTime(event.at)}
+            tmlDateTime={event.at}
+          >
+            {event.detail}
+          </Timeline.Item>
+        ))}
+      </Timeline>
+    </>
+  );
+}
+
+it('the usage meter, stat and timeline examples compile and render', () => {
+  const markup = renderToStaticMarkup(<UsageOverview />);
+
+  expect(markup).toContain('aria-valuetext="4,200 / 5,000 recipients"');
+  expect(markup).toContain('<dd class="ms-stat__value">0.4%</dd>');
+  expect(markup).toContain(
+    '<li class="ms-timeline__item ms-timeline__item--toned ms-tone-success">',
   );
 });
 

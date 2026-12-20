@@ -39,8 +39,20 @@ export type {
   SegmentedControlOption,
   SegmentedControlProps,
 } from './stateless/SegmentedControl/index.mjs';
+export { Stat } from './stateless/Stat/index.mjs';
+export type { StatProps } from './stateless/Stat/index.mjs';
 export { Steps } from './stateless/Steps/index.mjs';
 export type { StepsItemProps, StepsProps } from './stateless/Steps/index.mjs';
+export { Timeline } from './stateless/Timeline/index.mjs';
+export type {
+  TimelineItemProps,
+  TimelineProps,
+} from './stateless/Timeline/index.mjs';
+export { UsageMeter } from './stateless/UsageMeter/index.mjs';
+export type {
+  UsageMeterFormatted,
+  UsageMeterProps,
+} from './stateless/UsageMeter/index.mjs';
 
 // ========== Stateful: they keep their own UI state (open, selected, loaded, copied) ==========
 
