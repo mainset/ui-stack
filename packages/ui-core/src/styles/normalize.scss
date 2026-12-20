@@ -17,6 +17,7 @@
 @use '../elements/card/card-normalize';
 @use '../elements/choice/choice-normalize';
 @use '../elements/code/code-normalize';
+@use '../elements/code-list/code-list-normalize';
 @use '../elements/container/container-normalize';
 @use '../elements/control/control-normalize';
 @use '../elements/dialog/dialog-normalize';
@@ -42,6 +43,7 @@
 @use '../elements/popper/popper-normalize';
 @use '../elements/progress/progress-normalize';
 @use '../elements/prose/prose-normalize';
+@use '../elements/secret-value/secret-value-normalize';
 @use '../elements/section/section';
 @use '../elements/segmented-control/segmented-control-normalize';
 @use '../elements/slider/slider-normalize';

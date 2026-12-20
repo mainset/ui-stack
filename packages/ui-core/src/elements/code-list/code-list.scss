@@ -1,0 +1,25 @@
+@use '../../styles/options';
+
+// Theme layer (mainset look) on top of `code-list-normalize.scss`: mono codes on a sunken panel,
+// muted numbers
+$code-list: '.ms-code-list';
+
+#{options.where($code-list)} {
+  font-family: var(--ms-font-family-text-mono);
+  font-size: var(--ms-font-size-text-base);
+  line-height: var(--ms-line-height-text-base);
+  background-color: var(--ms-code-list-bg);
+  border: var(--ms-code-list-border-width) solid
+    var(--ms-code-list-border-color);
+  border-radius: var(--ms-code-list-border-radius);
+}
+
+#{options.where('#{$code-list}__item')}::before {
+  font-size: var(--ms-font-size-text-xs);
+  color: var(--ms-code-list-marker-color);
+}
+
+#{options.where('#{$code-list}__item > code')} {
+  font-family: inherit;
+  letter-spacing: 0.02em;
+}

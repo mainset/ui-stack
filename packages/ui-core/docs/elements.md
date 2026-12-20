@@ -927,6 +927,55 @@ The bar fills from the inline start to `--ms-progress-value` (0–1), in the cur
 `ms-progress--indeterminate` (no `aria-valuenow`) runs a bar across instead; slower under reduced
 motion.
 
+### Secret value
+
+```html
+<div
+  class="ms-secret-value"
+  data-state="hidden"
+  role="group"
+  aria-label="API_KEY"
+>
+  <span class="ms-secret-value__value" translate="no">
+    <span class="ms-secret-value__mask" aria-hidden="true">••••••••••••</span>
+    <span class="ms-visually-hidden">Hidden</span>
+  </span>
+  <button class="ms-button …" type="button">Reveal</button>
+</div>
+
+<div
+  class="ms-secret-value"
+  data-state="revealed"
+  role="group"
+  aria-label="API_KEY"
+  style="--ms-secret-value-duration: 30s"
+>
+  <span class="ms-secret-value__value" translate="no">sk_live_…</span>
+  <span class="ms-secret-value__timer" role="timer">Hides in 30 s</span>
+  <button class="ms-button …" type="button">Hide</button>
+</div>
+```
+
+A secret shown on request: `data-state` is `hidden`, `revealing` or `revealed`. While hidden,
+the box holds a fixed-length `__mask` (it must not tell the value's length) and a visually hidden
+word for screen readers. Once revealed, the value is the box's text (never an attribute: no
+`title`, no input `value`), a click selects all of it, and a bar along the box's bottom edge runs
+out over `--ms-secret-value-duration`, in the tone (`ms-tone-*`). The script hides the value
+again and removes it from the page: the bar only shows the time left.
+
+### Code list
+
+```html
+<ol class="ms-code-list" aria-label="Recovery codes">
+  <li class="ms-code-list__item"><code translate="no">abcde-fghij</code></li>
+  <li class="ms-code-list__item"><code translate="no">klmno-pqrst</code></li>
+</ol>
+```
+
+Short codes to keep or type in (recovery codes, backup codes, license keys), numbered, in as many
+columns as fit (`--ms-code-list-column-min-size`, 16ch), mono on a sunken panel. The numbers come
+from a CSS counter; the list itself says the order to a screen reader.
+
 ## Navigation
 
 ### Pagination
