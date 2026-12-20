@@ -24,6 +24,8 @@ export type { CloseButtonProps } from './stateless/CloseButton/index.mjs';
 export { Disclosure } from './stateless/Disclosure/index.mjs';
 export type { DisclosureProps } from './stateless/Disclosure/index.mjs';
 export { Field } from './stateless/Field/index.mjs';
+export { HtmlPreview } from './stateless/HtmlPreview/index.mjs';
+export type { HtmlPreviewProps } from './stateless/HtmlPreview/index.mjs';
 export { NavList } from './stateless/NavList/index.mjs';
 export type {
   NavListGroupProps,

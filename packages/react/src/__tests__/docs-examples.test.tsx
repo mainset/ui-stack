@@ -25,6 +25,7 @@ import { Breadcrumb } from '../components/stateless/Breadcrumb/index.mjs';
 import { Button } from '../components/stateless/Button/index.mjs';
 import { Disclosure } from '../components/stateless/Disclosure/index.mjs';
 import { Field } from '../components/stateless/Field/index.mjs';
+import { HtmlPreview } from '../components/stateless/HtmlPreview/index.mjs';
 import { NavList } from '../components/stateless/NavList/index.mjs';
 import { Pagination } from '../components/stateless/Pagination/index.mjs';
 import { Stat } from '../components/stateless/Stat/index.mjs';
@@ -451,6 +452,24 @@ it('the DNS records example compiles and renders', () => {
   expect(markup).toContain(
     '<span class="ms-dns-records__marker">Optional</span>',
   );
+});
+
+// The HTML preview example's names
+const message = { html: '<p>Welcome aboard</p>', subject: 'Welcome' };
+const viewport = 'mobile';
+
+it('the HTML preview example compiles and renders', () => {
+  const markup = renderToStaticMarkup(
+    <HtmlPreview
+      hpvHtml={message.html}
+      hpvTitle={`Preview: ${message.subject}`}
+      hpvViewport={viewport}
+      hpvHeight={640}
+    />,
+  );
+
+  expect(markup).toContain('sandbox=""');
+  expect(markup).toContain('--ms-html-preview-height:640px');
 });
 
 // The secret value and recovery codes examples' names

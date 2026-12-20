@@ -724,7 +724,7 @@ time, or a height animation, use `Accordion`.
 ## Data display
 
 `Table`, `Skeleton` and `Progress` are in `elements`; `Avatar`, `AvatarGroup`, `UsageMeter`, `Stat`,
-`Timeline` and `DnsRecords` in `components`.
+`Timeline`, `DnsRecords` and `HtmlPreview` in `components`.
 
 ### Table
 
@@ -930,6 +930,28 @@ table's name, "DNS records"), the column names `dnsTypeLabel`, `dnsNameLabel`, `
 `dnsPriorityLabel`, `dnsStatusLabel`, `dnsOptionalLabel`, `dnsEmptyLabel` ("No records", shown
 when the list is empty), `dnsGetStatusLabel(status)`, `dnsGetCopyLabel(field, record)`, and the
 copy buttons' `cpyCopiedLabel`, `cpyFailedLabel`, `cpyOnCopy`.
+
+### HTML preview
+
+```tsx
+<HtmlPreview
+  hpvHtml={message.html}
+  hpvTitle={`Preview: ${message.subject}`}
+  hpvViewport={viewport}
+  hpvHeight={640}
+/>
+```
+
+HTML nobody vetted (an email body), shown safely: never put in the page, but in a sandboxed
+`iframe` (`sandbox=""`: no scripts, forms, popups or navigating the page, and an origin of its own)
+whose document starts with a Content-Security-Policy that forbids every resource but inline
+styles and `data:` images, so opening the preview tells no tracking pixel the message was read.
+The HTML goes into the body after the policy, so nothing in it can come first; its links don't
+open. Props: `hpvHtml`, `hpvTitle` (the frame's name, "Preview"), `hpvViewport` (`desktop`, the
+whole width · `mobile`, a phone's), `hpvHeight` (a number is px; default 600px), and
+`hpvAllowRemoteImages` (lets `https:` images in: off by default). The height is fixed and the HTML
+scrolls inside it: a sandboxed frame of another origin can't be measured from the page. Other
+props go to the box around the frame; the frame itself takes none, so nothing can loosen it.
 
 ## Navigation (`components`)
 

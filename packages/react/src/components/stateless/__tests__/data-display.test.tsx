@@ -4,6 +4,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { at, render } from '../../../../test/dom.js';
+import { HtmlPreview } from '../HtmlPreview/index.mjs';
 import { Stat } from '../Stat/index.mjs';
 import { Timeline } from '../Timeline/index.mjs';
 import { UsageMeter } from '../UsageMeter/index.mjs';
@@ -326,5 +327,134 @@ describe('Timeline', () => {
     expect(html(<Timeline aria-label="Delivery" />)).toBe(
       '<ol class="ms-timeline" aria-label="Delivery"></ol>',
     );
+  });
+});
+
+describe('HtmlPreview', () => {
+  const CSP =
+    "default-src 'none'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'";
+
+  const frameOf = (element: React.ReactElement) =>
+    mount(element).querySelector('iframe')!;
+  const parse = (srcdoc: string) =>
+    new DOMParser().parseFromString(srcdoc, 'text/html');
+
+  it('frames the HTML in a sandboxed iframe with exactly these attributes', () => {
+    const frame = frameOf(
+      <HtmlPreview hpvHtml="<p>Hello</p>" hpvTitle="Email preview" />,
+    );
+
+    expect(frame.getAttributeNames().sort()).toEqual([
+      'class',
+      'loading',
+      'referrerpolicy',
+      'sandbox',
+      'srcdoc',
+      'title',
+    ]);
+    // An empty sandbox: no scripts, no same origin, no forms, popups or top navigation
+    expect(frame.getAttribute('sandbox')).toBe('');
+    expect(frame.getAttribute('referrerpolicy')).toBe('no-referrer');
+    expect(frame.getAttribute('loading')).toBe('lazy');
+    expect(frame.getAttribute('title')).toBe('Email preview');
+    expect(frame.className).toBe('ms-html-preview__frame');
+  });
+
+  it('puts the policy first in a head of its own, and the HTML after it in the body', () => {
+    const srcdoc = frameOf(<HtmlPreview hpvHtml="<p>Hello</p>" />).getAttribute(
+      'srcdoc',
+    )!;
+    const doc = parse(srcdoc);
+
+    const policy = doc.head.firstElementChild!;
+    expect(policy.tagName).toBe('META');
+    expect(policy.getAttribute('http-equiv')).toBe('Content-Security-Policy');
+    expect(policy.getAttribute('content')).toBe(CSP);
+    expect(Array.from(doc.head.children).map((node) => node.outerHTML)).toEqual(
+      [
+        `<meta http-equiv="Content-Security-Policy" content="${CSP}">`,
+        '<meta name="referrer" content="no-referrer">',
+        '<base target="_blank">',
+      ],
+    );
+    expect(doc.body.innerHTML).toBe('<p>Hello</p>');
+  });
+
+  it("can't be talked out of its policy by the HTML", () => {
+    const hostile =
+      '<!DOCTYPE html><html><head>' +
+      '<meta http-equiv="Content-Security-Policy" content="default-src *">' +
+      '<base href="https://evil.example/">' +
+      '</head><body><img src="https://tracker.example/open.gif">' +
+      '<script>parent.alert(1)</script></body></html>';
+    const srcdoc = frameOf(<HtmlPreview hpvHtml={hostile} />).getAttribute(
+      'srcdoc',
+    )!;
+    const doc = parse(srcdoc);
+
+    // The policy is still the first element of the head, and the only policy there
+    expect(doc.head.firstElementChild!.getAttribute('content')).toBe(CSP);
+    expect(
+      doc.head.querySelectorAll('meta[http-equiv="Content-Security-Policy"]'),
+    ).toHaveLength(1);
+    // The HTML's own head lands in the body, where a policy meta does nothing
+    const injected = doc.querySelector('meta[content="default-src *"]')!;
+    expect(doc.body.contains(injected)).toBe(true);
+    expect(doc.head.querySelector('base[href]')).toBeNull();
+    // Nothing of the HTML comes before the policy in the source either
+    expect(srcdoc.indexOf(CSP)).toBeLessThan(srcdoc.indexOf(hostile));
+    expect(srcdoc.indexOf(hostile)).toBeGreaterThan(srcdoc.indexOf('<body>'));
+  });
+
+  it('lets https images in only when asked', () => {
+    const policyOf = (element: React.ReactElement) =>
+      parse(
+        frameOf(element).getAttribute('srcdoc')!,
+      ).head.firstElementChild!.getAttribute('content');
+
+    expect(policyOf(<HtmlPreview hpvHtml="" />)).toContain('img-src data:;');
+    unmount();
+    expect(policyOf(<HtmlPreview hpvHtml="" hpvAllowRemoteImages />)).toBe(
+      CSP.replace('img-src data:', 'img-src data: https:'),
+    );
+  });
+
+  it('never puts the HTML in the page, even rendered on the server', () => {
+    const hostile = '"><script>alert(1)</script><img src=x onerror=alert(2)>';
+    const preview = mount(<HtmlPreview hpvHtml={hostile} />);
+
+    expect(
+      Array.from(preview.querySelectorAll('*')).map((node) => node.tagName),
+    ).toEqual(['IFRAME']);
+
+    const markup = html(<HtmlPreview hpvHtml={hostile} />);
+    expect(markup).not.toContain('<script');
+    expect(markup).not.toContain('<img');
+    expect(markup.match(/<iframe /g)).toHaveLength(1);
+  });
+
+  it('is as wide as its viewport and as tall as asked', () => {
+    const preview = mount(
+      <HtmlPreview hpvHtml="" hpvViewport="mobile" hpvHeight={640} />,
+    );
+    expect(preview.className).toBe(
+      'ms-html-preview ms-html-preview--viewport-mobile',
+    );
+    expect(preview.style.getPropertyValue('--ms-html-preview-height')).toBe(
+      '640px',
+    );
+    unmount();
+
+    const tall = mount(<HtmlPreview hpvHtml="" hpvHeight="40rem" />);
+    expect(tall.className).toBe(
+      'ms-html-preview ms-html-preview--viewport-desktop',
+    );
+    expect(tall.style.getPropertyValue('--ms-html-preview-height')).toBe(
+      '40rem',
+    );
+    unmount();
+
+    // Without a height, the token's (600px)
+    expect(mount(<HtmlPreview hpvHtml="" />).getAttribute('style')).toBeNull();
   });
 });
