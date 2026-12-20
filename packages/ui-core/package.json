@@ -64,10 +64,10 @@
     }
   },
   "devDependencies": {
-    "@mainset/builder-rslib": "^0.3.4",
-    "@mainset/cli": "^0.7.9",
-    "@mainset/dev-stack-fe": "^0.2.5",
-    "@mainset/toolkit-js": "^0.2.1",
+    "@mainset/builder-rslib": "^0.4.0",
+    "@mainset/cli": "^0.8.0",
+    "@mainset/dev-stack-fe": "^0.3.0",
+    "@mainset/toolkit-js": "^0.2.2",
     "@types/node": "^26.6.12",
     "browserslist": "^4.29.6",
     "lightningcss": "^1.33.0",

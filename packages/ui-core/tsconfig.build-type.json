@@ -1,11 +1,8 @@
 {
   "extends": ["@mainset/dev-stack-fe/tsconfig--type-only"],
   "compilerOptions": {
-    "rootDir": ".",
-    "outDir": "./dist/types",
-    // NOTE: same built-in APIs as `tsconfig--bundler` (the 2021 browser baseline); the shared
-    // type-only config leaves `lib` implicit, which falls back to es2016 (no `Object.entries`)
-    "lib": ["ES2021", "DOM", "DOM.Iterable"]
+    // the declarations keep their `src/` folder: `dist/types/src/*`, as package.json's exports expect
+    "rootDir": "."
   },
   "include": ["src/**/*", "@types/**/*"],
   "exclude": ["src/**/__tests__/**"]
