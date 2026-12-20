@@ -48,6 +48,7 @@ export type {
 export { CLOSE_ICON__SVG, DIALOG__CLASS_NAME_CONFIG } from './dialog/index.mjs';
 export type { DialogStyleProps } from './dialog/index.mjs';
 export { DISCLOSURE__CLASS_NAME_CONFIG } from './disclosure/index.mjs';
+export { DNS_RECORDS__CLASS_NAME_CONFIG } from './dns-records/index.mjs';
 export {
   FIELD__CLASS_NAME_CONFIG,
   LABEL__CLASS_NAME_CONFIG,

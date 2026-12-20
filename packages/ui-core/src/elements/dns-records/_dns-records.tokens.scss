@@ -1,0 +1,17 @@
+// Component tokens (Tier 3) of a list of DNS records to publish
+:where(:root) {
+  // between a name / value and its copy button, a type and its marker
+  --ms-dns-records-gap: var(--ms-spacing-scale-element-lg);
+
+  // Narrow screens, where each record is a block of labelled rows: the labels' column, the room
+  // above and below each field, and around each record
+  --ms-dns-records-label-size: 6rem;
+  --ms-dns-records-field-padding-block: var(--ms-spacing-scale-element-xs);
+  --ms-dns-records-record-padding-block: var(--ms-spacing-scale-element-base);
+}
+
+// NOTE: on every theme root: they point at scheme colors
+:where(:root, [data-theme]) {
+  --ms-dns-records-label-color: var(--ms-color-text-muted);
+  --ms-dns-records-marker-color: var(--ms-color-text-muted);
+}

@@ -976,6 +976,88 @@ Short codes to keep or type in (recovery codes, backup codes, license keys), num
 columns as fit (`--ms-code-list-column-min-size`, 16ch), mono on a sunken panel. The numbers come
 from a CSS counter; the list itself says the order to a screen reader.
 
+### DNS records
+
+```html
+<div class="ms-table-wrapper ms-table-wrapper--framed">
+  <table
+    class="ms-table ms-table--size-base ms-dns-records"
+    aria-label="DNS records"
+  >
+    <thead>
+      <tr>
+        <th class="ms-table__cell" scope="col">Type</th>
+        <th class="ms-table__cell" scope="col">Name</th>
+        <th class="ms-table__cell" scope="col">Value</th>
+        <th class="ms-table__cell" scope="col">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="ms-table__cell">
+          <span class="ms-dns-records__label">Type</span>
+          <div class="ms-dns-records__field">
+            <code class="ms-dns-records__code" translate="no">TXT</code>
+            <span class="ms-dns-records__marker">Optional</span>
+          </div>
+        </td>
+        <td class="ms-table__cell">
+          <span class="ms-dns-records__label">Name</span>
+          <div class="ms-dns-records__field">
+            <code class="ms-dns-records__code" translate="no">_dmarc</code>
+            <button
+              class="… ms-button ms-button--icon"
+              type="button"
+              aria-label="Copy the name of the TXT record _dmarc"
+            >
+              …
+            </button>
+          </div>
+        </td>
+        <td class="ms-table__cell">
+          <span class="ms-dns-records__label">Value</span>
+          <div class="ms-dns-records__field">
+            <code
+              class="ms-dns-records__code ms-dns-records__code--value"
+              translate="no"
+            >
+              v=DMARC1; p=none;
+            </code>
+            <button
+              class="… ms-button ms-button--icon"
+              type="button"
+              aria-label="Copy the value of the TXT record _dmarc"
+            >
+              …
+            </button>
+          </div>
+        </td>
+        <td class="ms-table__cell">
+          <span class="ms-dns-records__label">Status</span>
+          <div class="ms-dns-records__field">
+            <div
+              class="ms-background ms-border ms-surface ms-surface--variant-soft ms-tone-success …"
+            >
+              Verified
+            </div>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+```
+
+The records a person has to publish at their DNS host (a domain's mail records, a custom
+domain), on an `ms-table`. Types, names and values are mono. A value (`__code--value`) breaks
+anywhere, so a 400-character key wraps inside its column; a type or a name keeps its column as
+wide as itself. A status is a badge with a word in it (not a color alone), an optional record
+says "Optional" in its `__marker`. Below `md` each record is a block of labelled rows: the column
+headers are gone and each cell shows its own `__label`, but an empty cell (a record without a
+priority) shows nothing; from `md` up the labels are gone and it's a table. It only sets
+`display` and the table's tokens, so it works whichever stylesheet loads first. An empty list is
+one row whose `td.ms-dns-records__empty` spans the columns. Tokens: `--ms-dns-records-*`.
+
 ## Navigation
 
 ### Pagination
