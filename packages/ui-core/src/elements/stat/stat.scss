@@ -1,0 +1,40 @@
+@use '../../styles/options';
+
+// Theme layer (mainset look) on top of `stat-normalize.scss`: a muted label over a large, bold
+// value, a small muted unit beside it, and the hint muted, or in a tone (`__hint--toned` +
+// `ms-tone-*`) for a change that's good or bad news
+$stat: '.ms-stat';
+
+#{options.where($stat)} {
+  font-size: var(--ms-font-size-text-sm);
+  letter-spacing: var(--ms-letter-spacing-text-sm);
+  line-height: var(--ms-line-height-text-sm);
+}
+
+#{options.where('#{$stat}__label')} {
+  color: var(--ms-stat-label-color);
+}
+
+#{options.where('#{$stat}__value')} {
+  font-size: var(--ms-stat-value-font-size);
+  font-weight: var(--ms-font-weight-semibold);
+  line-height: var(--ms-stat-value-line-height);
+  letter-spacing: var(--ms-stat-value-letter-spacing);
+  color: var(--ms-stat-value-color);
+}
+
+#{options.where('#{$stat}__unit')} {
+  font-size: var(--ms-font-size-text-sm);
+  font-weight: var(--ms-font-weight-regular);
+  line-height: var(--ms-line-height-text-sm);
+  letter-spacing: var(--ms-letter-spacing-text-sm);
+  color: var(--ms-stat-unit-color);
+}
+
+#{options.where('#{$stat}__hint')} {
+  color: var(--ms-stat-hint-color);
+}
+
+#{options.where('#{$stat}__hint--toned')} {
+  color: var(--ms-tone-text);
+}

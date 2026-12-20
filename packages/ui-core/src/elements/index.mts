@@ -126,6 +126,7 @@ export { SLIDER__CLASS_NAME_CONFIG, sliderProgress } from './slider/index.mjs';
 export type { SectionStyleProps } from './section/index.mjs';
 export { SKELETON__CLASS_NAME_CONFIG } from './skeleton/index.mjs';
 export type { SkeletonStyleProps } from './skeleton/index.mjs';
+export { STAT__CLASS_NAME_CONFIG } from './stat/index.mjs';
 export { STEPS__CLASS_NAME_CONFIG } from './steps/index.mjs';
 export type { StepState } from './steps/index.mjs';
 export {

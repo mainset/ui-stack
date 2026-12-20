@@ -86,6 +86,7 @@ export {
   HTML_PREVIEW__CLASS_NAME_CONFIG,
   USAGE_METER__CLASS_NAME_CONFIG,
   TIMELINE__CLASS_NAME_CONFIG,
+  STAT__CLASS_NAME_CONFIG,
 } from './elements/index.mjs';
 export type {
   BackdropStyleProps,
