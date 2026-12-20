@@ -11,7 +11,7 @@ interface UseActiveSectionIdOptions {
    * How far below the viewport's top a section's top must pass to be the one being read.
    * Default: the root's `scroll-padding-top` (`--ms-scroll-offset`, e.g. a fixed header) + 64px.
    */
-  readingLinePx?: number | undefined;
+  readingLinePx?: number;
 }
 
 /**

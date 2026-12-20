@@ -8,6 +8,7 @@ import {
   type ToneDefinition,
 } from '../tokens/color.tokens.mjs';
 import { parseColor, parseColorOrThrow } from './color.mjs';
+import type { DeriveToneRolesInput } from './derive.mjs';
 import { deriveToneRoles } from './derive.mjs';
 
 /** A `--ms-*` custom property, e.g. `--ms-color-bg-default` or `--ms-border-radius-sm` */
@@ -18,9 +19,9 @@ type ThemeCustomProperties = Partial<Record<ThemeCustomPropertyName, string>>;
 type ToneColorDefinition = {
   solid: string;
   /** default: light or dark text, whichever has more WCAG contrast on `solid` */
-  onSolid?: string | undefined;
-  text?: string | undefined;
-  accent?: string | undefined;
+  onSolid?: string;
+  text?: string;
+  accent?: string;
 };
 type ToneColorInput = string | ToneColorDefinition;
 /** The same color for both schemes, or one per scheme */
@@ -30,7 +31,7 @@ type ThemeToneInput =
 interface CreateThemeOptions {
   /** Brand colors per tone, e.g. `{ primary: '#0f766e' }` */
   // NOTE: `null` / `undefined` keep the built-in tone (handy for optional user settings)
-  tones?: { [tone in Tone]?: ThemeToneInput | null | undefined } | undefined;
+  tones?: { [tone in Tone]?: ThemeToneInput | null | undefined };
   /**
    * Any other `--ms-*` values per scheme (canvas, text, borders, focus ring…). They are applied
    * after the tones, so they win. A `--ms-color-bg-default` color here is also used as the
@@ -38,8 +39,8 @@ interface CreateThemeOptions {
    * page and cards their `accent` keeps 3:1 on; and a `--ms-color-bg-fill` one as the quiet fill
    * their `text` keeps 4.5:1 on.
    */
-  light?: ThemeCustomProperties | undefined;
-  dark?: ThemeCustomProperties | undefined;
+  light?: ThemeCustomProperties;
+  dark?: ThemeCustomProperties;
 }
 
 type ThemeTokens = Record<ColorScheme, ThemeCustomProperties>;
@@ -82,34 +83,45 @@ function isPerScheme(
   return typeof input === 'object' && 'light' in input && 'dark' in input;
 }
 
+/** A tone's roles that may be given instead of derived */
+const EXPLICIT_ROLES = ['onSolid', 'text', 'accent'] as const;
+
+/** The surfaces a tone's roles are derived against, and the custom property that overrides each */
+const SURFACE_ROLE_PROPERTIES = [
+  ['canvas', '--ms-color-bg-default'],
+  ['contrastSurface', '--ms-color-bg-fill'],
+  ['surface', '--ms-color-bg-raised'],
+] as const;
+
 function toneTokensForScheme(
   tone: string,
   input: ToneColorInput,
   scheme: ColorScheme,
-  surfaces: {
-    canvas?: string | undefined;
-    subtle?: string | undefined;
-    surface?: string | undefined;
-  },
+  /** The scheme's overrides: its surfaces (`SURFACE_ROLE_PROPERTIES`) replace the built-in ones */
+  overrides: ThemeCustomProperties = {},
 ): ThemeCustomProperties {
   const definition = typeof input === 'string' ? { solid: input } : input;
-  const parse = (value: string | undefined, role: string) =>
-    value === undefined
-      ? undefined
-      : parseColorOrThrow(value, `${tone} ${role} color`);
-  // NOTE: an override that isn't a parseable color (e.g. a `var()`) keeps the built-in surface
-  const surface = (value: string | undefined) =>
-    (value === undefined ? null : parseColor(value)) ?? undefined;
-
-  const roles = deriveToneRoles(scheme, {
+  const rolesInput: DeriveToneRolesInput = {
     solid: parseColorOrThrow(definition.solid, `${tone} color`),
-    onSolid: parse(definition.onSolid, 'onSolid'),
-    text: parse(definition.text, 'text'),
-    accent: parse(definition.accent, 'accent'),
-    canvas: surface(surfaces.canvas),
-    contrastSurface: surface(surfaces.subtle),
-    surface: surface(surfaces.surface),
-  });
+  };
+
+  for (const role of EXPLICIT_ROLES) {
+    const value = definition[role];
+
+    if (value !== undefined) {
+      rolesInput[role] = parseColorOrThrow(value, `${tone} ${role} color`);
+    }
+  }
+
+  for (const [role, property] of SURFACE_ROLE_PROPERTIES) {
+    const value = overrides[property];
+    // NOTE: an override that isn't a parseable color (e.g. a `var()`) keeps the built-in surface
+    const color = value === undefined ? null : parseColor(value);
+
+    if (color) rolesInput[role] = color;
+  }
+
+  const roles = deriveToneRoles(scheme, rolesInput);
 
   return Object.fromEntries(
     Object.entries(roles).map(([role, value]) => [
@@ -132,7 +144,6 @@ function deriveToneCustomProperties(
     tone,
     isPerScheme(input) ? input[scheme] : input,
     scheme,
-    {},
   );
 }
 
@@ -163,19 +174,18 @@ function createThemeTokens(options: CreateThemeOptions = {}): ThemeTokens {
         );
       }
 
+      // NOTE: a tone that sits on a surface of its own (`inverse`, on a `base` band) keeps it
+      const canvas = toneCanvas(tone, scheme);
+
       Object.assign(
         result[scheme],
         toneTokensForScheme(
           tone,
           isPerScheme(input) ? input[scheme] : input,
           scheme,
-          {
-            // NOTE: a tone that sits on a surface of its own (`inverse`, on a `base` band) keeps it
-            canvas:
-              toneCanvas(tone, scheme) ?? overrides['--ms-color-bg-default'],
-            subtle: overrides['--ms-color-bg-fill'],
-            surface: overrides['--ms-color-bg-raised'],
-          },
+          canvas
+            ? { ...overrides, '--ms-color-bg-default': canvas }
+            : overrides,
         ),
       );
     }
@@ -235,10 +245,10 @@ function createTheme(options: CreateThemeOptions = {}): string {
 
 type ApplyThemeOptions = {
   /** id of the `<style>` element, reused when it already exists (e.g. server-rendered) */
-  id?: string | undefined;
+  id?: string;
   /** CSP nonce for a newly created `<style>` element */
-  nonce?: string | undefined;
-  document?: Document | undefined;
+  nonce?: string;
+  document?: Document;
 };
 
 /**

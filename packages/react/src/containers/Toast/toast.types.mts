@@ -7,11 +7,11 @@ interface ToastOptions extends Pick<
   'srfTheme' | 'srfVariant' | 'alrtIcon'
 > {
   /** Shows it again in place of the toast with the same id (e.g. "Saving…" → "Saved") */
-  tstId?: string | undefined;
+  tstId?: string;
   tstTitle: React.ReactNode;
   tstDescription?: React.ReactNode;
   /** How long it stays, in ms; `Infinity` until dismissed. Paused while hovered / focused. @default 5000 */
-  tstDuration?: number | undefined;
+  tstDuration?: number;
   /** One action button; clicking it also dismisses the toast */
   tstAction?: { label: React.ReactNode; onClick: () => void };
 }

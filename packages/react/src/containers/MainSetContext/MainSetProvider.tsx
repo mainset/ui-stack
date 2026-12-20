@@ -96,7 +96,7 @@ function MainSetProvider({
       storeProps.store ??
       createMainSetStore({
         ...(storeProps as MainSetInitialStateOption),
-        session: storeProps.session,
+        ...(storeProps.session && { session: storeProps.session }),
         theme,
       }),
   );

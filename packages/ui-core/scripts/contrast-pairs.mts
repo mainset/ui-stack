@@ -8,6 +8,7 @@ import {
   contrastRatio,
   parseColorOrThrow,
 } from '../src/theme/color.mjs';
+import type { DeriveToneRolesInput } from '../src/theme/derive.mjs';
 import { deriveToneRoles, paletteColor } from '../src/theme/derive.mjs';
 import {
   COLOR_SCHEME__OPTIONS,
@@ -20,6 +21,14 @@ import {
 } from '../src/tokens/color.tokens.mjs';
 
 type ContrastKind = 'text' | 'ui';
+
+/** A built-in tone's explicit roles: its `text` / `accent` only where it sets them */
+const toneRolesInput = (definition: ToneDefinition): DeriveToneRolesInput => ({
+  solid: paletteColor(definition.solid),
+  onSolid: paletteColor(definition['on-solid']),
+  ...(definition.text && { text: paletteColor(definition.text) }),
+  ...(definition.accent && { accent: paletteColor(definition.accent) }),
+});
 
 type ContrastPair = {
   scheme: ColorScheme;
@@ -93,12 +102,7 @@ function contrastPairs(): ContrastPair[] {
 
     for (const tone of PAGE_TONES as Tone[]) {
       const definition: ToneDefinition = TONE__TOKENS[tone][scheme];
-      const roles = deriveToneRoles(scheme, {
-        solid: paletteColor(definition.solid),
-        onSolid: paletteColor(definition['on-solid']),
-        text: definition.text && paletteColor(definition.text),
-        accent: definition.accent && paletteColor(definition.accent),
-      });
+      const roles = deriveToneRoles(scheme, toneRolesInput(definition));
       const color = (role: keyof typeof roles) =>
         parseColorOrThrow(roles[role]);
 
@@ -130,10 +134,7 @@ function contrastPairs(): ContrastPair[] {
       inverse.canvas ?? TONE__TOKENS.base[scheme].solid,
     );
     const inverseRoles = deriveToneRoles(scheme, {
-      solid: paletteColor(inverse.solid),
-      onSolid: paletteColor(inverse['on-solid']),
-      text: inverse.text && paletteColor(inverse.text),
-      accent: inverse.accent && paletteColor(inverse.accent),
+      ...toneRolesInput(inverse),
       canvas: band,
     });
     for (const [on, background] of [

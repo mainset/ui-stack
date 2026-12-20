@@ -27,17 +27,13 @@ interface StylesheetTokenOptions {
    * New `min-width`s of the built-in breakpoints, e.g. `{ md: '50rem' }`. The names stay (they
    * are the responsive props' keys); `base` stays 0; the widths must keep growing.
    */
-  breakpoints?:
-    | {
-        [breakpoint in Exclude<tokens.Breakpoint, 'base'>]?: string | undefined;
-      }
-    | undefined;
+  breakpoints?: Partial<Record<Exclude<tokens.Breakpoint, 'base'>, string>>;
   /**
    * Built-in tones with new colors, or new tones (`ms-tone-{name}` and every color prop's
    * option), in `createTheme()`'s format: one color, `{ solid, onSolid?, text?, accent? }`, or
    * one of those per scheme. The other roles are derived the same way as the built-in ones.
    */
-  tones?: Record<string, ThemeToneInput | null | undefined> | undefined;
+  tones?: Record<string, ThemeToneInput | null | undefined>;
 }
 
 // ----- Sass serialisation -----

@@ -46,8 +46,8 @@
   "peerDependencies": {
     "browserslist": "^4.24.0",
     "lightningcss": "^1.29.0",
-    "sass": "^1.80.0",
-    "sass-embedded": "^1.80.0"
+    "sass": "^1.80.0 || ^2.0.0",
+    "sass-embedded": "^1.80.0 || ^2.0.0"
   },
   "peerDependenciesMeta": {
     "browserslist": {
@@ -64,7 +64,7 @@
     }
   },
   "devDependencies": {
-    "@mainset/builder-rslib": "^0.4.0",
+    "@mainset/builder-rslib": "^0.4.1",
     "@mainset/cli": "^0.8.0",
     "@mainset/dev-stack-fe": "^0.3.0",
     "@mainset/toolkit-js": "^0.2.2",

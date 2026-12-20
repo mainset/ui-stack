@@ -97,9 +97,9 @@ interface MainSetStore {
 
 type CreateMainSetStoreOptions = MainSetInitialStateOption & {
   /** Who is signed in: `createSession()` of `@mainset/web/session`, or any store of its shape */
-  session?: SessionStore<MainSetUser> | undefined;
+  session?: SessionStore<MainSetUser>;
   /** The runtime theme to start with (`createTheme()` options) */
-  theme?: MainSetTheme | undefined;
+  theme?: MainSetTheme;
 };
 
 const TOAST__MAX_VISIBLE = 5;

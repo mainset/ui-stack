@@ -6,7 +6,7 @@ type CopyStatus = 'idle' | 'copied' | 'failed';
 
 interface UseCopyToClipboardOptions {
   /** How long `status` stays `copied` / `failed` before it's `idle` again, in ms @default 2000 */
-  resetAfterMs?: number | undefined;
+  resetAfterMs?: number;
 }
 
 /**

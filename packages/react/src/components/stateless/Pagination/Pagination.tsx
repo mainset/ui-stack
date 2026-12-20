@@ -70,11 +70,12 @@ function Pagination({
 }: PaginationProps) {
   const pageCount = Math.max(pgnPageCount, 1);
   const current = Math.min(Math.max(pgnPage, 1), pageCount);
+  // NOTE: the counts only when given: `paginationRange` owns their defaults
   const items = paginationRange({
     page: current,
     pageCount,
-    siblingCount: pgnSiblingCount,
-    boundaryCount: pgnBoundaryCount,
+    ...(pgnSiblingCount !== undefined && { siblingCount: pgnSiblingCount }),
+    ...(pgnBoundaryCount !== undefined && { boundaryCount: pgnBoundaryCount }),
   });
   const btnSize: ElementPlainSize = pgnSize ?? 'base';
 

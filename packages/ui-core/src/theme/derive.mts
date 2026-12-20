@@ -57,7 +57,7 @@ const CONTRAST_SEARCH__STEPS = 16;
 type ContrastGoal = {
   surfaces: readonly RgbaColor[];
   minContrast: number;
-  hueShift?: number | undefined;
+  hueShift?: number;
 };
 
 function reachContrast(
@@ -112,19 +112,19 @@ function pickOnSolid(solid: RgbaColor): RgbaColor {
 type DeriveToneRolesInput = {
   solid: RgbaColor;
   /** default: the better-contrast of `gray-50` / `gray-900` */
-  onSolid?: RgbaColor | undefined;
+  onSolid?: RgbaColor;
   /** explicit roles skip derivation (neutral tones keep text / accent = solid) */
-  text?: RgbaColor | undefined;
-  accent?: RgbaColor | undefined;
+  text?: RgbaColor;
+  accent?: RgbaColor;
   /**
    * the page `subtle` roles are mixed against and `accent` must contrast with; default: the
    * scheme's built-in `bg-default`
    */
-  canvas?: RgbaColor | undefined;
+  canvas?: RgbaColor;
   /** the surface `text` must contrast with; default: the scheme's built-in `bg-fill` */
-  contrastSurface?: RgbaColor | undefined;
+  contrastSurface?: RgbaColor;
   /** the card background `accent` must contrast with (with `canvas`); default: `bg-raised` */
-  surface?: RgbaColor | undefined;
+  surface?: RgbaColor;
 };
 
 /**
