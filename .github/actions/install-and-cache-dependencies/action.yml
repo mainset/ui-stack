@@ -16,11 +16,12 @@ runs:
       with:
         cache: true
 
-    # The version is package.json's engines.node
+    # NOTE: the exact Node package.json's engines.node names (>=26.15.1): read
+    # from there, a range would get the newest Node that matches it instead.
     - name: Set up Node.js
       uses: actions/setup-node@v7
       with:
-        node-version-file: package.json
+        node-version: 26.15.1
         registry-url: ${{ inputs.node-registry-url }}
 
     - name: Install dependencies
