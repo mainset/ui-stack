@@ -1,0 +1,78 @@
+// Component tokens: data read by both layers, overridable like every token
+@forward './timeline.tokens';
+@use '../../styles/options';
+
+// Normalize layer: events one under the other, each a marker at the inline start and its text
+// beside it; a line runs from each marker down to the next one. The title and the time share a
+// row (the time at the inline end, under the title when there's no room), the detail goes below
+$timeline: '.ms-timeline';
+
+#{options.where($timeline)} {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#{options.where('#{$timeline}__item')} {
+  position: relative;
+  display: flex;
+  gap: var(--ms-timeline-marker-gap);
+  padding-block-end: var(--ms-timeline-gap);
+}
+
+#{options.where('#{$timeline}__item:last-child')} {
+  padding-block-end: 0;
+}
+
+// The line to the next event: from under this marker to the top of the next one
+#{options.where('#{$timeline}__item:not(:last-child)')}::before {
+  content: '';
+  position: absolute;
+  inset-block: calc(
+      var(--ms-timeline-marker-offset) + var(--ms-timeline-marker-size)
+    )
+    calc(-1 * var(--ms-timeline-marker-offset));
+  inset-inline-start: calc(
+    (var(--ms-timeline-marker-size) - var(--ms-timeline-line-width)) / 2
+  );
+  inline-size: var(--ms-timeline-line-width);
+}
+
+#{options.where('#{$timeline}__marker')} {
+  flex-shrink: 0;
+  box-sizing: border-box;
+  inline-size: var(--ms-timeline-marker-size);
+  block-size: var(--ms-timeline-marker-size);
+  margin-block-start: var(--ms-timeline-marker-offset);
+}
+
+#{options.where('#{$timeline}__content')} {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--ms-timeline-content-gap);
+  min-inline-size: 0;
+}
+
+#{options.where('#{$timeline}__title')} {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+#{options.where('#{$timeline}__time')} {
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+#{options.where('#{$timeline}__detail')} {
+  flex-basis: 100%;
+  min-inline-size: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,22 @@
+// Component tokens (Tier 3) of a vertical list of events
+:where(:root) {
+  // between one event and the next, the marker and the event's text, the title and the time
+  --ms-timeline-gap: var(--ms-spacing-scale-component-sm);
+  --ms-timeline-marker-gap: var(--ms-spacing-scale-component-xs);
+  --ms-timeline-content-gap: var(--ms-spacing-scale-element-sm);
+  --ms-timeline-marker-size: 0.625rem;
+  --ms-timeline-line-width: var(--ms-border-width-base);
+
+  // From the event's top to its marker: centers the marker on the title's first line (20px).
+  // Change it together with the marker's size
+  --ms-timeline-marker-offset: 0.3125rem;
+}
+
+// NOTE: on every theme root: they point at scheme colors
+:where(:root, [data-theme]) {
+  // the marker of an event without a tone
+  --ms-timeline-marker-color: var(--ms-color-border-strong);
+  --ms-timeline-line-color: var(--ms-color-border-default);
+  --ms-timeline-time-color: var(--ms-color-text-muted);
+  --ms-timeline-detail-color: var(--ms-color-text-muted);
+}
