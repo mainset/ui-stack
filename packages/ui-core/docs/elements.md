@@ -1058,6 +1058,47 @@ priority) shows nothing; from `md` up the labels are gone and it's a table. It o
 `display` and the table's tokens, so it works whichever stylesheet loads first. An empty list is
 one row whose `td.ms-dns-records__empty` spans the columns. Tokens: `--ms-dns-records-*`.
 
+### HTML preview
+
+```html
+<div
+  class="ms-html-preview ms-html-preview--viewport-mobile"
+  style="--ms-html-preview-height: 640px"
+>
+  <iframe
+    class="ms-html-preview__frame"
+    title="Email preview"
+    sandbox=""
+    referrerpolicy="no-referrer"
+    loading="lazy"
+    srcdoc='<!DOCTYPE html><html><head><meta http-equiv="Content-Security-Policy" content="default-src &apos;none&apos;; style-src &apos;unsafe-inline&apos;; img-src data:; form-action &apos;none&apos;; base-uri &apos;none&apos;"><meta name="referrer" content="no-referrer"><base target="_blank"></head><body>…the HTML, as it is…</body></html>'
+  ></iframe>
+</div>
+```
+
+An HTML document nobody vetted (an email body) in a frame: as wide as `hpvViewport` says
+(`desktop`, the whole box, or `mobile`, a phone's 375px centered on a sunken backdrop), on a white
+canvas in both schemes, as mail clients show it. The classes only frame it; the safety is the
+frame's attributes and its `srcdoc`, all of them needed:
+
+- **`sandbox=""`**: no scripts, no forms, no popups, no navigating the page, and an origin of its
+  own, so nothing in it can reach the page, its cookies or its storage. Never add `allow-scripts`
+  together with `allow-same-origin`: that undoes the sandbox.
+- **The policy first:** the `srcdoc` starts with a `<head>` whose first element is the
+  Content-Security-Policy `meta`, and the HTML goes into the `<body>` after it, as it is. So nothing
+  in it comes before the policy: a `<head>` or a `<meta>` in it lands in the body, where a policy
+  `meta` does nothing (and a second policy could only forbid more). The policy allows inline styles
+  and `data:` images only: no scripts, frames, objects, fonts, forms, `<base href>`, and no remote
+  resources, so opening the preview tells no tracking pixel that the message was read. To show
+  remote images, its `img-src` is `data: https:`.
+- **No referrer:** `referrerpolicy` on the frame and the `referrer` `meta` inside it, so a remote
+  image (once allowed) doesn't learn the page's address.
+- **Links don't open:** `<base target="_blank">` with no `allow-popups` in the sandbox.
+
+The frame has a fixed height (`--ms-html-preview-height`, 600px) and scrolls: a sandboxed frame of
+another origin can't be measured from the page, and nothing runs inside it to tell its height.
+Tokens: `--ms-html-preview-*`.
+
 ## Navigation
 
 ### Pagination

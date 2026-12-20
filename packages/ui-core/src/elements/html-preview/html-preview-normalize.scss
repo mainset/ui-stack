@@ -1,0 +1,34 @@
+// Component tokens: data read by both layers, overridable like every token
+@forward './html-preview.tokens';
+@use '../../styles/options';
+
+// Normalize layer: a box that clips its frame to its corners; the frame (an `iframe`) without the
+// browser's border, `--ms-html-preview-height` tall, as wide as `hpvViewport` says and centered,
+// never wider than the box
+$html-preview: '.ms-html-preview';
+
+#{options.where($html-preview)} {
+  --ms-html-preview-width: var(--ms-html-preview-width-desktop);
+
+  display: flex;
+  justify-content: center;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  overflow: hidden;
+}
+
+@include options.each-class('ms-html-preview', 'hpvViewport') using
+  ($viewport, $value) {
+  --ms-html-preview-width: var(--ms-html-preview-width-#{$viewport});
+}
+
+#{options.where('#{$html-preview}__frame')} {
+  display: block;
+  box-sizing: border-box;
+  inline-size: var(--ms-html-preview-width);
+  max-inline-size: 100%;
+  block-size: var(--ms-html-preview-height);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}

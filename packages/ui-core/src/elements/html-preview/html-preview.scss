@@ -1,0 +1,22 @@
+@use '../../styles/options';
+
+// Theme layer (mainset look) on top of `html-preview-normalize.scss`: a framed, rounded box on a
+// sunken backdrop; the document on a white canvas, whatever the page's scheme
+$html-preview: '.ms-html-preview';
+
+#{options.where($html-preview)} {
+  background-color: var(--ms-html-preview-background);
+  border: var(--ms-html-preview-border-width) solid
+    var(--ms-html-preview-border-color);
+  border-radius: var(--ms-html-preview-radius);
+}
+
+#{options.where('#{$html-preview}__frame')} {
+  background-color: var(--ms-html-preview-canvas);
+}
+
+// A phone's width: a line on each side sets it off the backdrop
+#{options.where('#{$html-preview}--viewport-mobile > #{$html-preview}__frame')} {
+  border-inline: var(--ms-html-preview-border-width) solid
+    var(--ms-html-preview-border-color);
+}

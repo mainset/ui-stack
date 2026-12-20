@@ -1093,6 +1093,19 @@ $class-name-config-map: (
       ),
     ),
   ),
+  'ms-html-preview': (
+    'composed': false,
+    'props': (
+      'hpvViewport': (
+        'modifier': 'viewport',
+        'options': (
+          'desktop',
+          'mobile',
+        ),
+        'responsive': false,
+      ),
+    ),
+  ),
   'ms-icon-tile': (
     'composed': false,
     'props': (
