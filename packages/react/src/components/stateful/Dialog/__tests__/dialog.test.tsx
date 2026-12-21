@@ -99,6 +99,28 @@ describe('Dialog', () => {
     expect(document.body.style.overflow).toBe('');
   });
 
+  it('gives the focus back to its trigger when a field inside took it with autoFocus', async () => {
+    ({ unmount } = render(
+      <MainSetProvider>
+        <OpenButton id="rename">Rename</OpenButton>
+        <Dialog dlgId="rename" aria-label="Rename">
+          <Dialog.Body>
+            <input aria-label="Name" autoFocus />
+          </Dialog.Body>
+        </Dialog>
+      </MainSetProvider>,
+    ));
+    const trigger = byText('Rename').closest('button')!;
+    trigger.focus();
+    click(trigger);
+    await nextFrame();
+    expect(document.activeElement!.getAttribute('aria-label')).toBe('Name');
+
+    press(document.activeElement!, 'Escape');
+    expect(byRole('dialog')).toBeNull();
+    expect(document.activeElement).toBe(trigger);
+  });
+
   it('stacks: Escape closes the top one, focus returns inside the one below', async () => {
     ({ unmount } = render(<App />));
     click(byText('Open settings').closest('button')!);
