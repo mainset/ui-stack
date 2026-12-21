@@ -723,7 +723,8 @@ time, or a height animation, use `Accordion`.
 
 ## Data display
 
-`Table`, `Skeleton` and `Progress` are in `elements`, `Avatar` and `AvatarGroup` in `components`.
+`Table`, `Skeleton` and `Progress` are in `elements`; `Avatar`, `AvatarGroup`, `UsageMeter`, `Stat`,
+`Timeline`, `DnsRecords` and `HtmlPreview` in `components`.
 
 ### Table
 
@@ -806,6 +807,151 @@ With children, it takes their size. Size an empty `rect` with `style` or a class
 Props: `prgValue` (unset / `null`: indeterminate), `prgMin` (0), `prgMax` (100),
 `prgValueText` (read instead of the percentage, e.g. "3 of 8 files"), `prgSize` (`sm` · `base` ·
 `lg`), `prgTone`. It's a `role="progressbar"`: give it a name.
+
+### Usage meter
+
+```tsx
+<UsageMeter
+  usmLabel="Recipients this month"
+  usmValue={usage.recipients}
+  usmLimit={plan.recipientLimit}
+  usmUnit="recipients"
+  usmLocale={i18n.language}
+/>
+<UsageMeter
+  usmLabel="Storage"
+  usmValue={usage.storageGb}
+  usmFormatOptions={{ style: 'unit', unit: 'gigabyte' }}
+/>
+```
+
+An amount used against a limit: the label, the amount ("1,234 / 5,000 recipients") and a bar
+that turns `warning` from `usmWarningAt` (0.8 of the limit) and `error` from `usmErrorAt` (1).
+It's a `role="meter"`, not a `progressbar` (a measurement in a range, not a task that finishes),
+named by its label, with the amount as its `aria-valuetext`; over the limit its value stays at the
+maximum and the text tells the real amount. Without `usmLimit` it's the amount alone: no bar, no
+meter. Props: `usmLabel`, `usmValue`, `usmLimit`, `usmUnit`, `usmLocale` (give the page's
+language, so the server and the browser write numbers alike), `usmFormatOptions`
+(`Intl.NumberFormat` options), `usmWarningAt`, `usmErrorAt`, `usmTone` (the bar below the
+warning), `usmGetValueText({ value, limit })` (the amount's words, for a language where
+"value / limit unit" reads wrong).
+
+### Stat
+
+```tsx
+<Grid grdColumns={{ base: 1, sm: 2 }} layGapSize="base">
+  <CardBasic>
+    <Stat
+      sttLabel="Delivered"
+      sttValue={stats.delivered}
+      sttUnit="emails"
+      sttHint="+4% on last week"
+      sttHintTone="success"
+      sttLocale={i18n.language}
+    />
+  </CardBasic>
+  <CardBasic>
+    <Stat
+      sttLabel="Bounce rate"
+      sttValue={stats.bounceRate}
+      sttFormatOptions={{ style: 'percent', maximumFractionDigits: 1 }}
+      sttHint="Last 30 days"
+    />
+  </CardBasic>
+</Grid>
+```
+
+A labelled number for a dashboard: a `dl` of its own, so a screen reader reads "Delivered, 12,480
+emails". Props: `sttLabel`, `sttValue` (a number is written with `sttLocale` and
+`sttFormatOptions`; anything else is shown as it is), `sttUnit`, `sttHint` (a period, a change),
+`sttHintTone` (colors the hint; its words still say whether it's good news).
+
+### Timeline
+
+```tsx
+<Timeline aria-label="Delivery">
+  {events.map((event) => (
+    <Timeline.Item
+      key={event.id}
+      tmlTitle={event.title}
+      tmlTone={event.tone}
+      tmlTime={formatTime(event.at)}
+      tmlDateTime={event.at}
+    >
+      {event.detail}
+    </Timeline.Item>
+  ))}
+</Timeline>
+```
+
+Events one under the other, in order (a message's delivery, an audit log). `Timeline.Item`:
+`tmlTitle` (what happened: the marker is decorative, so "Bounced", not only a red dot), `tmlTime`
+(the time as shown), `tmlDateTime` (a string or a `Date`: the `datetime` of the `<time>`),
+`tmlTone` (the marker's color: `success`, `warning`, `error`, `info`…; neutral without one), and
+`children` (the detail under the title). Format the time once, on the server or in the browser,
+not in both. For where someone is in a flow, use [Steps](#steps).
+
+### DNS records
+
+```tsx
+<DnsRecords
+  dnsRecords={domain.records}
+  dnsGetStatusLabel={(status) => t(`dns.status.${status}`)}
+/>
+```
+
+```ts
+const records: DnsRecord[] = [
+  {
+    type: 'MX',
+    name: 'send',
+    value: 'feedback.mail.example.com',
+    priority: 10,
+    status: 'verified',
+  },
+  {
+    type: 'TXT',
+    name: 'send',
+    value: 'v=spf1 include:_spf.example.com ~all',
+    status: 'pending',
+  },
+  { type: 'TXT', name: '_dmarc', value: 'v=DMARC1; p=none;', isOptional: true },
+];
+```
+
+The records a person has to publish at their DNS host (a domain's mail records, a custom domain):
+type, name, value, and the priority and status columns when any record has one. Names and values
+are mono, never cut (a long key wraps), and each has an icon `CopyButton` that says "Copied" for a
+moment, named after its record ("Copy the value of the TXT record send"); without a Clipboard API
+it says "Copy failed" and never throws. A status is a badge with a word (`pending` · `verified` ·
+`failed`), an optional record says "Optional". On narrow screens each record is a block of
+labelled rows. It's a framed `Table`, so its props work too. Props: `dnsRecords`, `dnsLabel` (the
+table's name, "DNS records"), the column names `dnsTypeLabel`, `dnsNameLabel`, `dnsValueLabel`,
+`dnsPriorityLabel`, `dnsStatusLabel`, `dnsOptionalLabel`, `dnsEmptyLabel` ("No records", shown
+when the list is empty), `dnsGetStatusLabel(status)`, `dnsGetCopyLabel(field, record)`, and the
+copy buttons' `cpyCopiedLabel`, `cpyFailedLabel`, `cpyOnCopy`.
+
+### HTML preview
+
+```tsx
+<HtmlPreview
+  hpvHtml={message.html}
+  hpvTitle={`Preview: ${message.subject}`}
+  hpvViewport={viewport}
+  hpvHeight={640}
+/>
+```
+
+HTML nobody vetted (an email body), shown safely: never put in the page, but in a sandboxed
+`iframe` (`sandbox=""`: no scripts, forms, popups or navigating the page, and an origin of its own)
+whose document starts with a Content-Security-Policy that forbids every resource but inline
+styles and `data:` images, so opening the preview tells no tracking pixel the message was read.
+The HTML goes into the body after the policy, so nothing in it can come first; its links don't
+open. Props: `hpvHtml`, `hpvTitle` (the frame's name, "Preview"), `hpvViewport` (`desktop`, the
+whole width · `mobile`, a phone's), `hpvHeight` (a number is px; default 600px), and
+`hpvAllowRemoteImages` (lets `https:` images in: off by default). The height is fixed and the HTML
+scrolls inside it: a sandboxed frame of another origin can't be measured from the page. Other
+props go to the box around the frame; the frame itself takes none, so nothing can loosen it.
 
 ## Navigation (`components`)
 

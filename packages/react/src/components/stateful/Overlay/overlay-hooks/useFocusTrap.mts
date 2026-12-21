@@ -98,10 +98,22 @@ const useFocusTrap = (
  * WAI-ARIA dialog pattern asks.
  */
 const useFocusReturn = (isOpen: boolean) => {
+  const returnNodeRef = React.useRef<HTMLElement | null>(null);
+  const wasOpenRef = React.useRef(false);
+
+  // !IMPORTANT: noted while rendering the opening, not in an effect — a child's `autoFocus` is
+  // applied as the children mount, before this component's effects run, and would be noted
+  // instead of the trigger (then gone on close, so the focus fell to <body>)
+  if (isOpen && !wasOpenRef.current && typeof document !== 'undefined') {
+    returnNodeRef.current = document.activeElement as HTMLElement | null;
+  }
+
+  wasOpenRef.current = isOpen;
+
   React.useEffect(() => {
     if (!isOpen) return;
 
-    const previouslyFocusedNode = document.activeElement as HTMLElement | null;
+    const previouslyFocusedNode = returnNodeRef.current;
 
     return () => {
       // NOTE: not when the node is gone, or focus would jump to <body>

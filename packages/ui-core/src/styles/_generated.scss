@@ -855,6 +855,10 @@ $class-name-config-map: (
     'composed': false,
     'props': (),
   ),
+  'ms-dns-records': (
+    'composed': false,
+    'props': (),
+  ),
   'ms-field': (
     'composed': false,
     'props': (),
@@ -1084,6 +1088,19 @@ $class-name-config-map: (
         'options': (
           true,
           false,
+        ),
+        'responsive': false,
+      ),
+    ),
+  ),
+  'ms-html-preview': (
+    'composed': false,
+    'props': (
+      'hpvViewport': (
+        'modifier': 'viewport',
+        'options': (
+          'desktop',
+          'mobile',
         ),
         'responsive': false,
       ),
@@ -1460,6 +1477,10 @@ $class-name-config-map: (
       ),
     ),
   ),
+  'ms-stat': (
+    'composed': false,
+    'props': (),
+  ),
   'ms-steps': (
     'composed': false,
     'props': (),
@@ -1725,11 +1746,19 @@ $class-name-config-map: (
       ),
     ),
   ),
+  'ms-timeline': (
+    'composed': false,
+    'props': (),
+  ),
   'ms-toast': (
     'composed': false,
     'props': (),
   ),
   'ms-tooltip': (
+    'composed': false,
+    'props': (),
+  ),
+  'ms-usage-meter': (
     'composed': false,
     'props': (),
   ),

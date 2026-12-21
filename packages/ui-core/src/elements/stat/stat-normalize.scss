@@ -1,0 +1,28 @@
+// Component tokens: data read by both layers, overridable like every token
+@forward './stat.tokens';
+@use '../../styles/options';
+
+// Normalize layer: a `dl` of one term (the label) and its descriptions (the value, a hint), one
+// under the other, without the list's margins and indent; the unit follows the value on its line
+$stat: '.ms-stat';
+
+#{options.where($stat)} {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ms-stat-gap);
+  min-inline-size: 0;
+  margin: 0;
+}
+
+#{options.where('#{$stat}__label, #{$stat}__value, #{$stat}__hint')} {
+  min-inline-size: 0;
+  margin: 0;
+}
+
+#{options.where('#{$stat}__value')} {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--ms-stat-unit-gap);
+  font-variant-numeric: tabular-nums;
+}

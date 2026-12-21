@@ -24,6 +24,8 @@ export type { CloseButtonProps } from './stateless/CloseButton/index.mjs';
 export { Disclosure } from './stateless/Disclosure/index.mjs';
 export type { DisclosureProps } from './stateless/Disclosure/index.mjs';
 export { Field } from './stateless/Field/index.mjs';
+export { HtmlPreview } from './stateless/HtmlPreview/index.mjs';
+export type { HtmlPreviewProps } from './stateless/HtmlPreview/index.mjs';
 export { NavList } from './stateless/NavList/index.mjs';
 export type {
   NavListGroupProps,
@@ -39,8 +41,20 @@ export type {
   SegmentedControlOption,
   SegmentedControlProps,
 } from './stateless/SegmentedControl/index.mjs';
+export { Stat } from './stateless/Stat/index.mjs';
+export type { StatProps } from './stateless/Stat/index.mjs';
 export { Steps } from './stateless/Steps/index.mjs';
 export type { StepsItemProps, StepsProps } from './stateless/Steps/index.mjs';
+export { Timeline } from './stateless/Timeline/index.mjs';
+export type {
+  TimelineItemProps,
+  TimelineProps,
+} from './stateless/Timeline/index.mjs';
+export { UsageMeter } from './stateless/UsageMeter/index.mjs';
+export type {
+  UsageMeterFormatted,
+  UsageMeterProps,
+} from './stateless/UsageMeter/index.mjs';
 
 // ========== Stateful: they keep their own UI state (open, selected, loaded, copied) ==========
 
@@ -69,6 +83,13 @@ export type {
   DialogTitleProps,
   DrawerProps,
 } from './stateful/Dialog/index.mjs';
+export { DnsRecords } from './stateful/DnsRecords/index.mjs';
+export type {
+  DnsRecord,
+  DnsRecordStatus,
+  DnsRecordsCopyField,
+  DnsRecordsProps,
+} from './stateful/DnsRecords/index.mjs';
 export { Menu } from './stateful/Menu/index.mjs';
 export type {
   MenuGroupProps,

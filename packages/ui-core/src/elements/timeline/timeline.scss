@@ -1,0 +1,39 @@
+@use '../../styles/options';
+
+// Theme layer (mainset look) on top of `timeline-normalize.scss`: round markers, neutral unless
+// the event has a tone (`__item--toned` + `ms-tone-*`), a quiet line between them, the title in
+// the body color, the time and the detail muted
+$timeline: '.ms-timeline';
+
+#{options.where($timeline)} {
+  font-size: var(--ms-font-size-text-sm);
+  letter-spacing: var(--ms-letter-spacing-text-sm);
+  line-height: var(--ms-line-height-text-sm);
+}
+
+#{options.where('#{$timeline}__item')}::before {
+  background-color: var(--ms-timeline-line-color);
+}
+
+#{options.where('#{$timeline}__marker')} {
+  background-color: var(--ms-timeline-marker-color);
+  border-radius: var(--ms-border-radius-circle);
+}
+
+#{options.where('#{$timeline}__item--toned > #{$timeline}__marker')} {
+  background-color: var(--ms-tone-solid);
+}
+
+#{options.where('#{$timeline}__title')} {
+  font-weight: var(--ms-font-weight-medium);
+}
+
+#{options.where('#{$timeline}__time')} {
+  font-size: var(--ms-font-size-text-xs);
+  line-height: var(--ms-line-height-text-xs);
+  color: var(--ms-timeline-time-color);
+}
+
+#{options.where('#{$timeline}__detail')} {
+  color: var(--ms-timeline-detail-color);
+}

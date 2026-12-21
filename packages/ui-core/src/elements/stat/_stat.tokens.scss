@@ -1,0 +1,17 @@
+// Component tokens (Tier 3) of a labelled number on a dashboard
+:where(:root) {
+  // between the label, the value and the hint, and between the value and its unit
+  --ms-stat-gap: var(--ms-spacing-scale-element-sm);
+  --ms-stat-unit-gap: var(--ms-spacing-scale-element-base);
+  --ms-stat-value-font-size: var(--ms-font-size-text-xl);
+  --ms-stat-value-line-height: var(--ms-line-height-text-xl);
+  --ms-stat-value-letter-spacing: var(--ms-letter-spacing-text-xl);
+}
+
+// NOTE: on every theme root: they point at scheme colors
+:where(:root, [data-theme]) {
+  --ms-stat-label-color: var(--ms-color-text-muted);
+  --ms-stat-value-color: var(--ms-color-text-base);
+  --ms-stat-unit-color: var(--ms-color-text-muted);
+  --ms-stat-hint-color: var(--ms-color-text-muted);
+}

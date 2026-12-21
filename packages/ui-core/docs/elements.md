@@ -927,6 +927,68 @@ The bar fills from the inline start to `--ms-progress-value` (0–1), in the cur
 `ms-progress--indeterminate` (no `aria-valuenow`) runs a bar across instead; slower under reduced
 motion.
 
+### Usage meter
+
+```html
+<div
+  class="ms-usage-meter"
+  role="meter"
+  aria-labelledby="recipients-label"
+  aria-valuemin="0"
+  aria-valuemax="5000"
+  aria-valuenow="4200"
+  aria-valuetext="4,200 / 5,000 recipients"
+>
+  <span class="ms-usage-meter__label" id="recipients-label">This month</span>
+  <span class="ms-usage-meter__value">4,200 / 5,000 recipients</span>
+  <div
+    class="ms-progress ms-progress--size-sm ms-tone-warning"
+    style="--ms-progress-value: 0.84"
+  >
+    <span class="ms-progress__bar"></span>
+  </div>
+</div>
+```
+
+An amount used against a limit (recipients this month, storage): the label and the amount on one
+row, an `ms-progress` bar under them in a tone (`warning` from 80% of the limit, `error` at it).
+It's a `meter`, not a `progressbar`: a measurement within a range, not a task that finishes. Its
+label and amount are inside it, so it's named by the label and read once, with the amount as its
+`aria-valuetext`. Over the limit, `aria-valuenow` stays at the maximum and the text tells the
+real amount ("5,500 / 5,000"). Without a limit it's the label and the amount only, with no role
+and no bar. Tokens: `--ms-usage-meter-*`.
+
+### Stat
+
+```html
+<div
+  class="ms-grid ms-grid--display-grid ms-grid--columns-1 ms-grid--columns@sm ms-layout ms-layout--gap-size-base"
+  style="--ms-grid-columns-at-sm: repeat(2, minmax(0, 1fr))"
+>
+  <dl class="ms-card ms-surface ms-stat">
+    <dt class="ms-stat__label">Delivered</dt>
+    <dd class="ms-stat__value">
+      12,480 <span class="ms-stat__unit">emails</span>
+    </dd>
+    <dd class="ms-stat__hint ms-stat__hint--toned ms-tone-success">
+      +4% on last week
+    </dd>
+  </dl>
+  <dl class="ms-card ms-surface ms-stat">
+    <dt class="ms-stat__label">Bounce rate</dt>
+    <dd class="ms-stat__value">0.4%</dd>
+    <dd class="ms-stat__hint">Last 30 days</dd>
+  </dl>
+</div>
+```
+
+A labelled number for a dashboard: a muted label over a large value, an optional unit after it
+and a hint under it (a period, a change). It's a `dl` of its own (the label is the term, the
+value and the hint describe it), so a screen reader reads "Delivered, 12,480 emails", and one
+stat needs no list around it. `__hint--toned` with a tone colors a change that is good or bad
+news; its words carry the news ("+4%", "−2%"), the color only adds to them. Lay several out with
+the [grid](#grid), on [cards](#card) or not. Tokens: `--ms-stat-*`.
+
 ### Secret value
 
 ```html
@@ -975,6 +1037,163 @@ again and removes it from the page: the bar only shows the time left.
 Short codes to keep or type in (recovery codes, backup codes, license keys), numbered, in as many
 columns as fit (`--ms-code-list-column-min-size`, 16ch), mono on a sunken panel. The numbers come
 from a CSS counter; the list itself says the order to a screen reader.
+
+### DNS records
+
+```html
+<div class="ms-table-wrapper ms-table-wrapper--framed">
+  <table
+    class="ms-table ms-table--size-base ms-dns-records"
+    aria-label="DNS records"
+  >
+    <thead>
+      <tr>
+        <th class="ms-table__cell" scope="col">Type</th>
+        <th class="ms-table__cell" scope="col">Name</th>
+        <th class="ms-table__cell" scope="col">Value</th>
+        <th class="ms-table__cell" scope="col">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="ms-table__cell">
+          <span class="ms-dns-records__label">Type</span>
+          <div class="ms-dns-records__field">
+            <code class="ms-dns-records__code" translate="no">TXT</code>
+            <span class="ms-dns-records__marker">Optional</span>
+          </div>
+        </td>
+        <td class="ms-table__cell">
+          <span class="ms-dns-records__label">Name</span>
+          <div class="ms-dns-records__field">
+            <code class="ms-dns-records__code" translate="no">_dmarc</code>
+            <button
+              class="… ms-button ms-button--icon"
+              type="button"
+              aria-label="Copy the name of the TXT record _dmarc"
+            >
+              …
+            </button>
+          </div>
+        </td>
+        <td class="ms-table__cell">
+          <span class="ms-dns-records__label">Value</span>
+          <div class="ms-dns-records__field">
+            <code
+              class="ms-dns-records__code ms-dns-records__code--value"
+              translate="no"
+            >
+              v=DMARC1; p=none;
+            </code>
+            <button
+              class="… ms-button ms-button--icon"
+              type="button"
+              aria-label="Copy the value of the TXT record _dmarc"
+            >
+              …
+            </button>
+          </div>
+        </td>
+        <td class="ms-table__cell">
+          <span class="ms-dns-records__label">Status</span>
+          <div class="ms-dns-records__field">
+            <div
+              class="ms-background ms-border ms-surface ms-surface--variant-soft ms-tone-success …"
+            >
+              Verified
+            </div>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+```
+
+The records a person has to publish at their DNS host (a domain's mail records, a custom
+domain), on an `ms-table`. Types, names and values are mono. A value (`__code--value`) breaks
+anywhere, so a 400-character key wraps inside its column; a type or a name keeps its column as
+wide as itself. A status is a badge with a word in it (not a color alone), an optional record
+says "Optional" in its `__marker`. Below `md` each record is a block of labelled rows: the column
+headers are gone and each cell shows its own `__label`, but an empty cell (a record without a
+priority) shows nothing; from `md` up the labels are gone and it's a table. It only sets
+`display` and the table's tokens, so it works whichever stylesheet loads first. An empty list is
+one row whose `td.ms-dns-records__empty` spans the columns. Tokens: `--ms-dns-records-*`.
+
+### HTML preview
+
+```html
+<div
+  class="ms-html-preview ms-html-preview--viewport-mobile"
+  style="--ms-html-preview-height: 640px"
+>
+  <iframe
+    class="ms-html-preview__frame"
+    title="Email preview"
+    sandbox=""
+    referrerpolicy="no-referrer"
+    loading="lazy"
+    srcdoc='<!DOCTYPE html><html><head><meta http-equiv="Content-Security-Policy" content="default-src &apos;none&apos;; style-src &apos;unsafe-inline&apos;; img-src data:; form-action &apos;none&apos;; base-uri &apos;none&apos;"><meta name="referrer" content="no-referrer"><base target="_blank"></head><body>…the HTML, as it is…</body></html>'
+  ></iframe>
+</div>
+```
+
+An HTML document nobody vetted (an email body) in a frame: as wide as `hpvViewport` says
+(`desktop`, the whole box, or `mobile`, a phone's 375px centered on a sunken backdrop), on a white
+canvas in both schemes, as mail clients show it. The classes only frame it; the safety is the
+frame's attributes and its `srcdoc`, all of them needed:
+
+- **`sandbox=""`**: no scripts, no forms, no popups, no navigating the page, and an origin of its
+  own, so nothing in it can reach the page, its cookies or its storage. Never add `allow-scripts`
+  together with `allow-same-origin`: that undoes the sandbox.
+- **The policy first:** the `srcdoc` starts with a `<head>` whose first element is the
+  Content-Security-Policy `meta`, and the HTML goes into the `<body>` after it, as it is. So nothing
+  in it comes before the policy: a `<head>` or a `<meta>` in it lands in the body, where a policy
+  `meta` does nothing (and a second policy could only forbid more). The policy allows inline styles
+  and `data:` images only: no scripts, frames, objects, fonts, forms, `<base href>`, and no remote
+  resources, so opening the preview tells no tracking pixel that the message was read. To show
+  remote images, its `img-src` is `data: https:`.
+- **No referrer:** `referrerpolicy` on the frame and the `referrer` `meta` inside it, so a remote
+  image (once allowed) doesn't learn the page's address.
+- **Links don't open:** `<base target="_blank">` with no `allow-popups` in the sandbox.
+
+The frame has a fixed height (`--ms-html-preview-height`, 600px) and scrolls: a sandboxed frame of
+another origin can't be measured from the page, and nothing runs inside it to tell its height.
+Tokens: `--ms-html-preview-*`.
+
+### Timeline
+
+```html
+<ol class="ms-timeline" aria-label="Delivery">
+  <li class="ms-timeline__item">
+    <span class="ms-timeline__marker" aria-hidden="true"></span>
+    <div class="ms-timeline__content">
+      <p class="ms-timeline__title">Sent</p>
+      <time class="ms-timeline__time" datetime="2026-12-21T10:00:04Z">
+        10:00:04
+      </time>
+    </div>
+  </li>
+  <li class="ms-timeline__item ms-timeline__item--toned ms-tone-success">
+    <span class="ms-timeline__marker" aria-hidden="true"></span>
+    <div class="ms-timeline__content">
+      <p class="ms-timeline__title">Delivered</p>
+      <time class="ms-timeline__time" datetime="2026-12-21T10:00:06Z">
+        10:00:06
+      </time>
+      <div class="ms-timeline__detail">Accepted by mx.example.com</div>
+    </div>
+  </li>
+</ol>
+```
+
+Events one under the other, in order (a message's delivery, an audit log): a round marker at the
+inline start, a line from each marker to the next, the title with its time beside it (under it
+when there's no room) and an optional detail below. `__item--toned` with a tone (`ms-tone-success`,
+`ms-tone-error`…) colors the marker; without it the marker is neutral. The marker is decorative
+(`aria-hidden`): the title says what happened ("Bounced", not only a red dot). The time is a
+`<time datetime>`, so it's machine-readable whatever its text. For where someone is in a flow (a
+wizard), use [Steps](#steps). Tokens: `--ms-timeline-*`.
 
 ## Navigation
 
