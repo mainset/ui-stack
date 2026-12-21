@@ -1,0 +1,17 @@
+// Component tokens (Tier 3) of a list of short codes
+:where(:root) {
+  --ms-code-list-column-min-size: 16ch;
+  --ms-code-list-gap-block: var(--ms-spacing-scale-element-sm);
+  --ms-code-list-gap-inline: var(--ms-spacing-scale-element-xl);
+  --ms-code-list-padding: var(--ms-spacing-scale-element-lg);
+  --ms-code-list-marker-gap: var(--ms-spacing-scale-element-sm);
+  --ms-code-list-border-width: var(--ms-border-width-base);
+  --ms-code-list-border-radius: var(--ms-border-radius-sm);
+}
+
+// NOTE: on every theme root: they point at scheme colors
+:where(:root, [data-theme]) {
+  --ms-code-list-bg: var(--ms-color-bg-sunken);
+  --ms-code-list-border-color: var(--ms-color-border-subtle);
+  --ms-code-list-marker-color: var(--ms-color-text-muted);
+}

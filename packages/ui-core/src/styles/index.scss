@@ -28,6 +28,8 @@
 @use '../elements/choice/choice';
 @use '../elements/code/code-normalize';
 @use '../elements/code/code';
+@use '../elements/code-list/code-list-normalize';
+@use '../elements/code-list/code-list';
 @use '../elements/container/container-normalize';
 @use '../elements/control/control-normalize';
 @use '../elements/control/control';
@@ -70,6 +72,8 @@
 @use '../elements/progress/progress';
 @use '../elements/prose/prose-normalize';
 @use '../elements/prose/prose';
+@use '../elements/secret-value/secret-value-normalize';
+@use '../elements/secret-value/secret-value';
 @use '../elements/section/section';
 @use '../elements/segmented-control/segmented-control-normalize';
 @use '../elements/segmented-control/segmented-control';

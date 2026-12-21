@@ -27,6 +27,7 @@ export {
   SWITCH__CLASS_NAME_CONFIG,
 } from './choice/index.mjs';
 export { CODE__CLASS_NAME_CONFIG } from './code/index.mjs';
+export { CODE_LIST__CLASS_NAME_CONFIG } from './code-list/index.mjs';
 export { CONTAINER__CLASS_NAME_CONFIG } from './container/index.mjs';
 export type { ContainerStyleProps } from './container/index.mjs';
 export { CONTROL__CLASS_NAME_CONFIG } from './control/index.mjs';
@@ -113,6 +114,8 @@ export type { PopperWrapperStyleProps } from './popper/index.mjs';
 export { PROGRESS__CLASS_NAME_CONFIG } from './progress/index.mjs';
 export type { ProgressStyleProps } from './progress/index.mjs';
 export { PROSE__CLASS_NAME_CONFIG } from './prose/index.mjs';
+export { SECRET_VALUE__CLASS_NAME_CONFIG } from './secret-value/index.mjs';
+export type { SecretValueState } from './secret-value/index.mjs';
 export { SECTION__CLASS_NAME_CONFIG } from './section/index.mjs';
 export { SEGMENTED_CONTROL__CLASS_NAME_CONFIG } from './segmented-control/index.mjs';
 export type { SegmentedControlStyleProps } from './segmented-control/index.mjs';
