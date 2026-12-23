@@ -57,6 +57,11 @@ input#{options.where($input)} {
   opacity: var(--ms-opacity-disabled);
 }
 
+// Faded with the group already
+#{options.where('#{$group}--disabled .ms-button:disabled, fieldset:disabled #{$group} .ms-button:disabled')} {
+  opacity: 1;
+}
+
 // NOTE: its own rule: a browser without `:focus-visible` drops a selector list using it
 #{options.where('#{$group}__start > :focus-visible, #{$group}__end > :focus-visible')} {
   outline-offset: 0;

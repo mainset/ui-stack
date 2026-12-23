@@ -510,6 +510,34 @@ a small button. As tall as an input of the same size, and it looks like one in e
 - Customize: `--ms-input-*` for the frame,
   `--ms-input-group-*` [tokens](./component-tokens.md#input-group) for the add-ons.
 
+### Number input
+
+A number typed as text, with − / + buttons in the frame of an [input group](#input-group).
+
+```html
+<div class="ms-control ms-control--size-base ms-input-group ms-number-input">
+  <input
+    class="ms-control ms-control--size-base ms-input"
+    role="spinbutton"
+    inputmode="numeric"
+    aria-label="Replicas"
+    aria-valuenow="2"
+    aria-valuemin="1"
+    aria-valuemax="10"
+    value="2"
+  />
+  <span class="ms-input-group__frame" aria-hidden="true"></span>
+  <span class="ms-input-group__end">
+    <!-- buttonRecipe({ btnIsIcon: true, ctlSize: 'xs' }) + "ms-number-input__step" -->
+    <button type="button" tabindex="-1" aria-label="Decrease" …>…</button>
+    <button type="button" tabindex="-1" aria-label="Increase" …>…</button>
+  </span>
+</div>
+```
+
+The stepping, the arrow keys and reading the typed number are your script's (`NumberInput` in
+React). Without one, use `<input type="number" class="… ms-input">`.
+
 ### Checkbox, radio, switch
 
 ```html

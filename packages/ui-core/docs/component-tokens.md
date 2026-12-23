@@ -476,6 +476,14 @@ Tokens of navigation lists.
 | `--ms-nav-list-group-label-color`        | `var(--ms-color-text-base)`            | per scheme |                                                                     |
 | `--ms-nav-list-guide-color`              | `var(--ms-color-border-subtle)`        | per scheme |                                                                     |
 
+## Number input
+
+Tokens of number inputs. Everything else: the `--ms-input-*` ones.
+
+| Token                        | Default                              | Scope  | Note |
+| ---------------------------- | ------------------------------------ | ------ | ---- |
+| `--ms-number-input-step-gap` | `var(--ms-spacing-scale-element-xs)` | global |      |
+
 ## Overlay
 
 Tokens of overlays (dialogs, drawers).

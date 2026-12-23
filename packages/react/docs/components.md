@@ -6,7 +6,7 @@ behaviour. For customizing the looks (tokens, tones, dark mode), see [Theming in
 ## Conventions
 
 - **Prefixed props.** Each component family has a prefix (`btn*`, `srf*`, `spc*`, `flx*`,
-  `lay*`, `grd*`, `ctn*`, `txt*`, `lnk*`, `ctl*`, `fld*`, `ing*`, `anm*`, `hvr*`…), so props are easy to grep and never
+  `lay*`, `grd*`, `ctn*`, `txt*`, `lnk*`, `ctl*`, `fld*`, `ing*`, `nmb*`, `anm*`, `hvr*`…), so props are easy to grep and never
   collide with HTML attributes.
 - **`*As` picks the tag**: `btnAs`, `srfAs`, `boxAs`, `stkAs`, `flxAs`, `grdAs`, `secAs`,
   `ctnAs`, `spcAs`, `txtAs`, `lnkAs`, `vhAs`, `hAs`, `alrtAs`, `mnuAs`, `anmAs`. Each allows only the tags that make sense
@@ -188,6 +188,7 @@ name it with an `aria-label`. The example is a split button: the action, and a m
 | `Field`                         | `components` | `fldLabel`, `fldHint`, `fldError`, `fldIsRequired`, `fldControlId`; one control as child                                                                                              |
 | `Fieldset`                      | `components` | `fdsLegend`, `fdsHint`, `fdsError`, `fdsIsRequired`; checkboxes, radios or fields as children                                                                                         |
 | `InputGroup`                    | `components` | `ingStart`, `ingEnd`, `ingOnClear`, `ingClearLabel`, `ctlSize`; one `Input` as child                                                                                                  |
+| `NumberInput`                   | `components` | `nmbDefaultValue` / `nmbValue` + `nmbOnValueChange`, `nmbMin`, `nmbMax`, `nmbStep`, `nmbLocale`, `nmbFormatOptions`, labels, `ctlSize`, native attributes                             |
 | `SegmentedControl`              | `components` | `sgcOptions` (`value`, `label`, `ariaLabel` for an icon-only option, `isDisabled`), `sgcValue` (`null`: none yet), `sgcOnChange` (controlled), `sgcName`, `sgcSize`, `sgcIsFullWidth` |
 | `Slider`                        | `elements`   | `value` (controlled), `min` (0), `max` (100), `onChange`, native range attributes                                                                                                     |
 
@@ -317,6 +318,42 @@ function PasswordField() {
   );
 }
 ```
+
+### Number input
+
+A number typed as people write it: `1250,5` and `1.250,50 €` both work in German, and the field
+puts it in order when it's left (or on Enter). It's a WAI-ARIA spinbutton: Up / Down step,
+Page Up / Page Down step ten times as far, Home / End go to the limits. The − / + buttons step
+too, and go on while they're held. The mouse wheel never changes it.
+
+```tsx
+<Field fldLabel="Replicas" fldHint="From 1 to 10">
+  <NumberInput name="replicas" nmbDefaultValue={2} nmbMin={1} nmbMax={10} />
+</Field>
+<Field fldLabel="Spending limit">
+  <NumberInput
+    name="limit"
+    nmbLocale="de"
+    nmbValue={limit}
+    nmbOnValueChange={setLimit}
+    nmbMin={0}
+    nmbStep={50}
+    nmbFormatOptions={{ style: 'currency', currency: 'EUR' }}
+  />
+</Field>
+```
+
+- **Value:** a `number`, or `null` while the field is empty: `nmbDefaultValue`, or `nmbValue` +
+  `nmbOnValueChange`. A number out of range becomes the nearest limit; what isn't a number brings
+  the last one back.
+- **In a form:** `name` submits the plain number (`1250.5`), whatever the notation; `form.reset()`
+  brings the first value back.
+- **Notation:** `nmbLocale` (give the page's language) and `nmbFormatOptions` (those of
+  `Intl.NumberFormat`: a currency, a unit, a percentage). It keeps the decimals it shows: those
+  of `nmbStep` (default 1), unless the options or the currency say otherwise.
+- **Phones** show a numeric keyboard when `nmbMin` is 0 or more; the iOS one has no minus.
+- **Labels:** `nmbDecrementLabel` ("Decrease"), `nmbIncrementLabel` ("Increase").
+- `ctlSize`, `disabled`, `readOnly`, `placeholder` and the other attributes are the input's.
 
 ### Segmented control and slider
 

@@ -3,6 +3,7 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, it } from 'vitest';
 
+import { NumberInput } from '../components/stateful/NumberInput/index.mjs';
 import { Button } from '../components/stateless/Button/index.mjs';
 import { Field } from '../components/stateless/Field/index.mjs';
 import { InputGroup } from '../components/stateless/InputGroup/index.mjs';
@@ -68,4 +69,39 @@ it('input group', () => {
 
   expect(html).toContain('ms-input-group__start');
   expect(html).toContain('type="password"');
+});
+
+function ReplicasAndLimit() {
+  const [limit, setLimit] = React.useState<number | null>(1250);
+
+  return (
+    <>
+      <Field fldLabel="Replicas" fldHint="From 1 to 10">
+        <NumberInput
+          name="replicas"
+          nmbDefaultValue={2}
+          nmbMin={1}
+          nmbMax={10}
+        />
+      </Field>
+      <Field fldLabel="Spending limit">
+        <NumberInput
+          name="limit"
+          nmbLocale="de"
+          nmbValue={limit}
+          nmbOnValueChange={setLimit}
+          nmbMin={0}
+          nmbStep={50}
+          nmbFormatOptions={{ style: 'currency', currency: 'EUR' }}
+        />
+      </Field>
+    </>
+  );
+}
+
+it('number input', () => {
+  const html = renderToStaticMarkup(<ReplicasAndLimit />);
+
+  expect(html).toContain('value="1.250,00\u00a0€"');
+  expect(html).toContain('<input type="hidden" name="limit" value="1250"/>');
 });
