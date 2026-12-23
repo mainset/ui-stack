@@ -3,6 +3,7 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, it } from 'vitest';
 
+import { CodeBlock } from '../components/stateful/CodeBlock/index.mjs';
 import { Button } from '../components/stateless/Button/index.mjs';
 import { EmptyState } from '../components/stateless/EmptyState/index.mjs';
 import { Fieldset } from '../components/stateless/Fieldset/index.mjs';
@@ -116,4 +117,25 @@ it('the fieldset example compiles and renders', () => {
   );
 
   expect(markup).toContain('>Choose at least one</p></fieldset>');
+});
+
+// The code block examples' names
+const config = 'region = "fra"';
+const highlight = (code: string) => <span className="token">{code}</span>;
+
+it('the code block examples compile and render', () => {
+  const markup = renderToStaticMarkup(
+    <>
+      <CodeBlock
+        cdbCode="npx kontora deploy --prod"
+        cpyLabel="Copy the command"
+      />
+      <CodeBlock cdbTitle="kontora.toml" cdbCode={config}>
+        {highlight(config)}
+      </CodeBlock>
+    </>,
+  );
+
+  expect(markup).toContain('aria-label="Copy the command"');
+  expect(markup).toContain('<span class="token">region = ');
 });

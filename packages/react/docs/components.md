@@ -526,6 +526,24 @@ click, and the button is pending until it's there. The logic alone is `useCopyTo
 `const { copy, status } = useCopyToClipboard({ resetAfterMs })` — `copy(text)` resolves to
 whether it worked, `status` is `idle` · `pending` · `copied` · `failed`.
 
+### Code block
+
+```tsx
+<CodeBlock cdbCode="npx kontora deploy --prod" cpyLabel="Copy the command" />
+
+<CodeBlock cdbTitle="kontora.toml" cdbCode={config}>
+  {highlight(config)}
+</CodeBlock>
+```
+
+A command or a file, with a copy button (a [`CopyButton`](#copy-button), icon only). Props: `cdbCode`
+(what is shown and copied), `children` (the same code marked up by a syntax highlighter; there's none
+built in), `cdbTitle` (a file name or a language, in a header), `cdbIsWrapped` (long lines wrap
+instead of scrolling), `cdbHasCopyButton` (`true`), and the copy button's `cpyLabel`, `cpyCopiedLabel`,
+`cpyFailedLabel` and `cpyOnCopy`. Code that scrolls gets a Tab stop, so a keyboard scrolls it too, named
+by the title or by `cdbLabel` ("Code"); code that fits gets none. It reads left to right in an RTL
+section as well.
+
 ### Copy field
 
 A value to paste elsewhere (an id, a URL, a command), labelled like a `Field`: a read-only input

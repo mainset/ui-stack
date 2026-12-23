@@ -798,6 +798,19 @@ $class-name-config-map: (
       ),
     ),
   ),
+  'ms-code-block': (
+    'composed': false,
+    'props': (
+      'cdbIsWrapped': (
+        'modifier': 'wrapped',
+        'options': (
+          true,
+          false,
+        ),
+        'responsive': false,
+      ),
+    ),
+  ),
   'ms-code': (
     'composed': false,
     'props': (),

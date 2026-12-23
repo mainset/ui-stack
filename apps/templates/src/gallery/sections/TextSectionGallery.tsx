@@ -1,4 +1,6 @@
+import { CodeBlock } from '@mainset/react/components';
 import {
+  CardBasic,
   Code,
   Heading,
   KeyboardKey,
@@ -10,6 +12,33 @@ import {
 import React from 'react';
 
 import { Example } from '../Example';
+
+const DEPLOY__COMMAND =
+  'npx kontora deploy --prod --service storefront --region fra --message "Keep the basket when a session expires"';
+
+const KONTORA_TOML = `[service]
+name = "storefront"
+region = "fra" # next to the database
+
+[build]
+command = "pnpm install --frozen-lockfile && pnpm run build"
+output = "dist"
+
+[[routes]]
+pattern = "shop.kontora.eu/*"
+`;
+
+/** What a highlighter would return: here, only the comments muted */
+const highlightComments = (code: string) =>
+  code.split(/(#.*)/).map((part, index) =>
+    part.startsWith('#') ? (
+      <TextSection key={index} txtColor="subtle">
+        {part}
+      </TextSection>
+    ) : (
+      part
+    ),
+  );
 
 const TextSectionGallery = () => (
   <Stack layGapSize="lg">
@@ -50,6 +79,21 @@ const TextSectionGallery = () => (
       <TextSection txtAs="p" txtSize="xs" txtColor="subtle">
         Extra small and subtle: timestamps, group labels.
       </TextSection>
+    </Example>
+    <Example title="Code blocks: one line, a file, wrapped">
+      <CodeBlock cdbCode="npm create kontora" cpyLabel="Copy the command" />
+      <CodeBlock cdbCode={DEPLOY__COMMAND} cpyLabel="Copy the command" />
+      <CodeBlock cdbTitle="kontora.toml" cdbCode={KONTORA_TOML}>
+        {highlightComments(KONTORA_TOML)}
+      </CodeBlock>
+      <CardBasic>
+        <CodeBlock
+          cdbTitle="Shell"
+          cdbCode={DEPLOY__COMMAND}
+          cdbIsWrapped
+          cdbHasCopyButton={false}
+        />
+      </CardBasic>
     </Example>
     <Example title="List">
       <ListBasic lstStyle="unordered">

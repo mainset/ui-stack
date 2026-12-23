@@ -308,7 +308,41 @@ area need `position: relative` and a `z-index` to stay clickable. Round the ring
 text size; broken over lines, it keeps its padding on each. `ms-keyboard-key`: a key or a shortcut, never
 broken over lines; one element per key of a combination
 (`<kbd class="ms-keyboard-key">Ctrl</kbd> + <kbd class="ms-keyboard-key">K</kbd>`). Tokens: `--ms-code-*`,
-`--ms-keyboard-key-*`. A code block is left to the app (syntax highlighting differs per app).
+`--ms-keyboard-key-*`.
+
+### Code block
+
+```html
+<div class="ms-code-block">
+  <div class="ms-code-block__header">
+    <span class="ms-code-block__title" id="config">kontora.toml</span>
+    <button class="… ms-button ms-button--icon" aria-label="Copy">…</button>
+  </div>
+  <pre
+    class="ms-code-block__pre"
+    dir="ltr"
+    tabindex="0"
+    role="region"
+    aria-labelledby="config"
+  ><code class="ms-code-block__code" translate="no">region = "fra"</code></pre>
+</div>
+
+<!-- no header: the copy button after the code, in a column of its own -->
+<div class="ms-code-block">
+  <pre
+    class="ms-code-block__pre"
+    dir="ltr"
+  ><code class="ms-code-block__code" translate="no">npx kontora deploy --prod</code></pre>
+  <div class="ms-code-block__copy">
+    <button class="… ms-button ms-button--icon" aria-label="Copy">…</button>
+  </div>
+</div>
+```
+
+Mono text on a sunken panel. Long lines scroll inside it; `ms-code-block--wrapped` wraps them. The copy
+button never covers the code. Give the `pre` a `tabindex`, a `role` and a name where the code scrolls,
+so a keyboard can scroll it (the React `CodeBlock` does it when needed). It has no colors for syntax:
+put a highlighter's markup in the `code`. Tokens: `--ms-code-block-*`.
 
 ### Prose
 

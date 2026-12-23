@@ -86,6 +86,7 @@ export {
   EMPTY_STATE__CLASS_NAME_CONFIG,
   DESCRIPTION_LIST__CLASS_NAME_CONFIG,
   FIELDSET__CLASS_NAME_CONFIG,
+  CODE_BLOCK__CLASS_NAME_CONFIG,
 } from './elements/index.mjs';
 export type {
   BackdropStyleProps,
@@ -139,6 +140,7 @@ export type {
   NavListStyleProps,
   EmptyStateStyleProps,
   DescriptionListStyleProps,
+  CodeBlockStyleProps,
 } from './elements/index.mjs';
 export {
   BLOCK_LAYOUT__CLASS_NAME_CONFIG,

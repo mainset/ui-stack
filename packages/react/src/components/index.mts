@@ -70,6 +70,8 @@ export { Animate } from './stateful/Animate/index.mjs';
 export type { AnimateProps } from './stateful/Animate/index.mjs';
 export { Avatar, avatarInitials } from './stateful/Avatar/index.mjs';
 export type { AvatarProps } from './stateful/Avatar/index.mjs';
+export { CodeBlock } from './stateful/CodeBlock/index.mjs';
+export type { CodeBlockProps } from './stateful/CodeBlock/index.mjs';
 export { ConfirmDialog } from './stateful/ConfirmDialog/index.mjs';
 export type { ConfirmDialogProps } from './stateful/ConfirmDialog/index.mjs';
 export { CopyButton } from './stateful/CopyButton/index.mjs';

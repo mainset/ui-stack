@@ -1,0 +1,72 @@
+// Component tokens: data read by both layers, overridable like every token
+@forward './code-block.tokens';
+@use '../../styles/options';
+
+// Normalize layer: the `pre` scrolls inside the block, or wraps. The copy button has a column of its
+// own beside it (or sits in the header above), so it never covers the code
+$code-block: '.ms-code-block';
+$copy-size: var(--ms-control-height-sm);
+
+#{options.where($code-block)} {
+  // NOTE: the box of the copy button's visually hidden status, which would widen the page instead
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+}
+
+#{options.where('#{$code-block}__header')} {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ms-spacing-scale-element-lg);
+  box-sizing: border-box;
+
+  // as tall with a copy button as without one
+  min-block-size: calc(#{$copy-size} + 2 * var(--ms-spacing-scale-element-sm));
+  padding-block: var(--ms-spacing-scale-element-sm);
+  padding-inline: var(--ms-code-block-padding-inline)
+    var(--ms-spacing-scale-element-sm);
+}
+
+#{options.where('#{$code-block}__title')} {
+  min-inline-size: 0;
+  overflow-wrap: break-word;
+}
+
+#{options.where('#{$code-block}__pre')} {
+  box-sizing: border-box;
+  margin: 0;
+  padding: var(--ms-code-block-padding-block)
+    var(--ms-code-block-padding-inline);
+  overflow: auto;
+  tab-size: var(--ms-code-block-tab-size);
+  white-space: pre;
+}
+
+#{options.where('#{$code-block}__header ~ #{$code-block}__pre')} {
+  grid-column: 1 / -1;
+}
+
+// NOTE: as wide as its longest line, so the padding after it is there when scrolled to the end
+#{options.where('#{$code-block}__code')} {
+  display: block;
+  inline-size: max-content;
+  min-inline-size: 100%;
+}
+
+#{options.where('#{$code-block}--wrapped > #{$code-block}__pre')} {
+  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+#{options.where('#{$code-block}--wrapped > #{$code-block}__pre > #{$code-block}__code')} {
+  inline-size: auto;
+}
+
+#{options.where('#{$code-block}__copy')} {
+  margin-block: var(--ms-code-block-copy-margin, 0);
+  margin-inline-end: var(--ms-code-block-copy-margin, 0);
+}

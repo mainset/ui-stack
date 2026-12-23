@@ -1,0 +1,55 @@
+@use '../../styles/options';
+
+// Theme layer (mainset look) on top of `code-block-normalize.scss`: mono text on a sunken panel with a
+// hairline around it, and one under the header
+$code-block: '.ms-code-block';
+$line: var(--ms-code-block-border-width) solid var(--ms-code-block-border-color);
+
+#{options.where($code-block)} {
+  // the copy button: centered on a block of a single line, as far from the end as from the top
+  --ms-code-block-line-box: calc(
+    var(--ms-code-block-font-size) * var(--ms-code-block-line-height)
+  );
+  --ms-code-block-copy-inset: calc(
+    0.5 * (var(--ms-code-block-line-box) - var(--ms-control-height-sm))
+  );
+  --ms-code-block-copy-margin: calc(
+    var(--ms-code-block-padding-block) + var(--ms-code-block-copy-inset)
+  );
+
+  color: var(--ms-code-block-color);
+  background-color: var(--ms-code-block-bg);
+  border: $line;
+  border-radius: var(--ms-code-block-border-radius);
+}
+
+#{options.where('#{$code-block}__header')} {
+  border-block-end: $line;
+}
+
+#{options.where('#{$code-block}__title')} {
+  font-size: var(--ms-font-size-text-xs);
+  letter-spacing: var(--ms-letter-spacing-text-xs);
+  line-height: var(--ms-line-height-text-xs);
+  color: var(--ms-code-block-title-color);
+}
+
+// NOTE: the focus ring inside, along the block's own edge
+#{options.where('#{$code-block}__pre')} {
+  font-family: var(--ms-font-family-text-mono);
+  font-size: var(--ms-code-block-font-size);
+  letter-spacing: 0;
+  line-height: var(--ms-code-block-line-height);
+  border-radius: calc(
+    var(--ms-code-block-border-radius) - var(--ms-code-block-border-width)
+  );
+  outline-offset: calc(-1 * var(--ms-focus-ring-width));
+}
+
+#{options.where('#{$code-block}__code')} {
+  font: inherit;
+}
+
+#{options.where('#{$code-block}__copy, #{$code-block}__header > .ms-button')} {
+  color: var(--ms-code-block-title-color);
+}

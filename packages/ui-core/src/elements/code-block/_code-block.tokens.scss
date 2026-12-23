@@ -1,0 +1,18 @@
+// Component tokens (Tier 3) of code blocks
+:where(:root) {
+  --ms-code-block-font-size: 0.8125rem;
+  --ms-code-block-line-height: 1.54; // 20px at 13px
+  --ms-code-block-padding-block: var(--ms-spacing-scale-component-xs);
+  --ms-code-block-padding-inline: var(--ms-spacing-scale-component-sm);
+  --ms-code-block-tab-size: 2;
+  --ms-code-block-border-width: var(--ms-border-width-base);
+  --ms-code-block-border-radius: var(--ms-border-radius-sm);
+}
+
+// NOTE: on every theme root: they point at scheme colors
+:where(:root, [data-theme]) {
+  --ms-code-block-bg: var(--ms-color-bg-sunken);
+  --ms-code-block-border-color: var(--ms-color-border-subtle);
+  --ms-code-block-color: var(--ms-color-text-base);
+  --ms-code-block-title-color: var(--ms-color-text-muted);
+}

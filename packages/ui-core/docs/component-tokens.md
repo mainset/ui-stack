@@ -154,6 +154,24 @@ Tokens of inline code. In `em`, so it fits the text around it.
 | `--ms-code-bg`             | `var(--ms-color-bg-fill)`       | per scheme |      |
 | `--ms-code-border-color`   | `var(--ms-color-border-subtle)` | per scheme |      |
 
+## Code block
+
+Tokens of code blocks.
+
+| Token                            | Default                                | Scope      | Note         |
+| -------------------------------- | -------------------------------------- | ---------- | ------------ |
+| `--ms-code-block-font-size`      | `0.8125rem`                            | global     |              |
+| `--ms-code-block-line-height`    | `1.54`                                 | global     | 20px at 13px |
+| `--ms-code-block-padding-block`  | `var(--ms-spacing-scale-component-xs)` | global     |              |
+| `--ms-code-block-padding-inline` | `var(--ms-spacing-scale-component-sm)` | global     |              |
+| `--ms-code-block-tab-size`       | `2`                                    | global     |              |
+| `--ms-code-block-border-width`   | `var(--ms-border-width-base)`          | global     |              |
+| `--ms-code-block-border-radius`  | `var(--ms-border-radius-sm)`           | global     |              |
+| `--ms-code-block-bg`             | `var(--ms-color-bg-sunken)`            | per scheme |              |
+| `--ms-code-block-border-color`   | `var(--ms-color-border-subtle)`        | per scheme |              |
+| `--ms-code-block-color`          | `var(--ms-color-text-base)`            | per scheme |              |
+| `--ms-code-block-title-color`    | `var(--ms-color-text-muted)`           | per scheme |              |
+
 ## Control
 
 Tokens shared by every interactive control: buttons, inputs, selects and textareas, so all controls of a size line up. No fixed heights: a control is as tall as its text (font size × line height) plus its block padding. The padding counts the border in (`.ms-control` subtracts the border width), so a bordered and a borderless control of one size are equally tall: xs 16 + 2×4 = 24 · sm 20 + 2×4 = 28 · base 20 + 2×8 = 36 · lg 24 + 2×10 = 44 · xl 28 + 2×12 = 52 On a touch screen the two everyday sizes grow for fingers: sm 32, base 40. Resize a control through these, e.g. `--ms-control-padding-block-base: var(--ms-space-1_5)` (32px).
