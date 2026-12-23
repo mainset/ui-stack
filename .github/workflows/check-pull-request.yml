@@ -35,3 +35,7 @@ jobs:
 
       - name: Test
         run: pnpm run test
+
+      # The templates are built from the workspace packages, so a change that breaks them is caught
+      - name: Build the templates
+        run: pnpm run build:apps

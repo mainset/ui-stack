@@ -1,0 +1,134 @@
+import {
+  Accordion,
+  Avatar,
+  AvatarGroup,
+  Stat,
+  Timeline,
+} from '@mainset/react/components';
+import {
+  CardBasic,
+  Grid,
+  Heading,
+  IconTile,
+  Link,
+  Stack,
+  Table,
+  TextSection,
+} from '@mainset/react/elements';
+import { FileText } from 'lucide-react';
+import React from 'react';
+
+import { Example } from '../Example';
+
+const INVOICES = [
+  ['INV-0412', 'Studio Vlna', '14 Jan 2027', '€ 4,280.00'],
+  ['INV-0411', 'Hafen & Söhne', '9 Jan 2027', '€ 960.00'],
+  ['INV-0410', 'Pekarnia Rano', '2 Jan 2027', '€ 12,415.50'],
+] as const;
+
+const DataSection = () => (
+  <Stack layGapSize="lg">
+    <Example title="Cards">
+      <Grid grdColumns={{ base: 1, sm: 3 }} layGapSize="base">
+        <CardBasic>
+          <Heading hAs="h3">Plain card</Heading>
+          <TextSection txtAs="p" txtSize="sm" txtColor="muted">
+            Holds one thing, on the page.
+          </TextSection>
+        </CardBasic>
+        <CardBasic srfHover="border" crdIsInteractive>
+          <Heading hAs="h3">
+            <Link
+              href="#/gallery/data"
+              lnkIsStretched
+              lnkUnderline="none"
+              txtColor="base"
+            >
+              Whole card is a link
+            </Link>
+          </Heading>
+          <TextSection txtAs="p" txtSize="sm" txtColor="muted">
+            Its edge answers to the pointer.
+          </TextSection>
+        </CardBasic>
+        <CardBasic>
+          <IconTile>
+            <FileText />
+          </IconTile>
+          <Stat
+            sttLabel="Unpaid"
+            sttValue={17655.5}
+            sttLocale="en"
+            sttFormatOptions={{ style: 'currency', currency: 'EUR' }}
+            sttHint="3 invoices"
+          />
+        </CardBasic>
+      </Grid>
+    </Example>
+    <Example title="Table">
+      <Table tblIsFramed tblIsHoverable aria-label="Invoices">
+        <Table.Head>
+          <Table.Row>
+            <Table.HeaderCell>Invoice</Table.HeaderCell>
+            <Table.HeaderCell>Client</Table.HeaderCell>
+            <Table.HeaderCell>Due</Table.HeaderCell>
+            <Table.HeaderCell tblAlign="end">Amount</Table.HeaderCell>
+          </Table.Row>
+        </Table.Head>
+        <Table.Body>
+          {INVOICES.map(([id, client, due, amount], index) => (
+            <Table.Row key={id} tblIsSelected={index === 1}>
+              <Table.HeaderCell scope="row">{id}</Table.HeaderCell>
+              <Table.Cell>{client}</Table.Cell>
+              <Table.Cell>{due}</Table.Cell>
+              <Table.Cell tblAlign="end">{amount}</Table.Cell>
+            </Table.Row>
+          ))}
+        </Table.Body>
+      </Table>
+    </Example>
+    <Example title="Accordion in a card">
+      <CardBasic crdIsFlush>
+        <Accordion accDefaultOpenIds={['late']}>
+          <Accordion.Item accId="late">
+            <Accordion.Trigger>
+              What happens when a client pays late?
+            </Accordion.Trigger>
+            <Accordion.Panel>
+              They get a reminder after three days, and you get a note.
+            </Accordion.Panel>
+          </Accordion.Item>
+          <Accordion.Item accId="currency">
+            <Accordion.Trigger>
+              Can I invoice in another currency?
+            </Accordion.Trigger>
+            <Accordion.Panel>
+              Yes, at the rate of the day you send it.
+            </Accordion.Panel>
+          </Accordion.Item>
+        </Accordion>
+      </CardBasic>
+    </Example>
+    <Example title="Timeline and avatars">
+      <Timeline aria-label="Invoice INV-0412">
+        <Timeline.Item
+          tmlTitle="Paid"
+          tmlTone="success"
+          tmlTime="14 Jan, 09:12"
+        >
+          Bank transfer, € 4,280.00
+        </Timeline.Item>
+        <Timeline.Item tmlTitle="Opened" tmlTime="3 Jan, 16:40" />
+        <Timeline.Item tmlTitle="Sent" tmlTime="3 Jan, 16:22" />
+      </Timeline>
+      <AvatarGroup aria-label="Team" avtMax={3}>
+        <Avatar avtName="Olena Marchuk" />
+        <Avatar avtName="Tomasz Wrona" />
+        <Avatar avtName="Priya Raman" />
+        <Avatar avtName="Jonas Lindqvist" />
+      </AvatarGroup>
+    </Example>
+  </Stack>
+);
+
+export { DataSection };
