@@ -14,7 +14,7 @@ import React from 'react';
 
 import { DEPLOYS } from '../console/console.data';
 
-const COMMAND = 'npx kontora deploy';
+const COMMAND = 'kolvane deploy';
 
 const STATUS__TONES = {
   live: 'success',
@@ -47,7 +47,7 @@ const LandingHero = () => (
           txtIsReadableWidth
           txtWrap="pretty"
         >
-          Kontora builds, ships and watches your services in Frankfurt and
+          Kolvane builds, ships and watches your services in Frankfurt and
           Warsaw. When a release goes wrong, the last good one is a click away.
         </TextSection>
         <Cluster layGapSize="sm">

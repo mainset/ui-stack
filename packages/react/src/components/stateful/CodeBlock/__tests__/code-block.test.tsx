@@ -86,7 +86,7 @@ describe('CodeBlock', () => {
   });
 
   it('the copy button is in the header, or after the code without one', () => {
-    const titled = html(<CodeBlock cdbCode="x" cdbTitle="kontora.toml" />);
+    const titled = html(<CodeBlock cdbCode="x" cdbTitle="kolvane.toml" />);
     expect(titled.indexOf('<button')).toBeLessThan(titled.indexOf('<pre'));
     expect(titled).not.toContain('ms-code-block__copy');
 
@@ -109,12 +109,12 @@ describe('CodeBlock', () => {
     expect(byRole('region', view.container)).toBe(pre);
     expect(pre.getAttribute('aria-label')).toBe('Command');
 
-    view.rerender(<CodeBlock cdbCode="x" cdbTitle="kontora.toml" />);
+    view.rerender(<CodeBlock cdbCode="x" cdbTitle="kolvane.toml" />);
     expect(pre.hasAttribute('aria-label')).toBe(false);
     expect(
       document.getElementById(pre.getAttribute('aria-labelledby')!)!
         .textContent,
-    ).toBe('kontora.toml');
+    ).toBe('kolvane.toml');
 
     setScrollWidth(pre, 0);
     expect(pre.hasAttribute('tabindex')).toBe(false);

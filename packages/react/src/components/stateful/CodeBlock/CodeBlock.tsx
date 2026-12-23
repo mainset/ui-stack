@@ -63,8 +63,8 @@ type CodeBlockProps = Omit<React.ComponentPropsWithRef<'div'>, 'title'> &
  * nothing itself: give a highlighter's markup as `children`.
  *
  * @example
- * <CodeBlock cdbCode="npx kontora deploy --prod" cpyLabel="Copy the command" />
- * <CodeBlock cdbTitle="kontora.toml" cdbCode={config}>{highlight(config)}</CodeBlock>
+ * <CodeBlock cdbCode="kolvane deploy --prod" cpyLabel="Copy the command" />
+ * <CodeBlock cdbTitle="kolvane.toml" cdbCode={config}>{highlight(config)}</CodeBlock>
  */
 function CodeBlock({
   cdbCode,

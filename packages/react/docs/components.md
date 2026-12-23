@@ -532,7 +532,7 @@ typed word, ignoring case and accents, those where a word starts with it first.
 | `cmbValue` + `cmbOnValueChange`, or `cmbDefaultValue`                            | what is chosen: a `value` or `null`                                                                                                                                |
 | `cmbIsMultiple`                                                                  | several, as tags in the field, which grows with them; the three above are arrays then                                                                              |
 | `cmbIsSearchable={false}`                                                        | a custom select: nothing to type in, for options with icons or a second line                                                                                       |
-| `cmbAllowsCustomValue`                                                           | a last row, `Add “anna@kontora.eu”`, chooses the typed text itself                                                                                                 |
+| `cmbAllowsCustomValue`                                                           | a last row, `Add “anna@kolvane.example”`, chooses the typed text itself                                                                                            |
 | `cmbIsClearable`                                                                 | a × in the field takes the choice away                                                                                                                             |
 | `cmbFilter`                                                                      | `(options, query) => options` instead of the search above; `null` when the options are the results already                                                         |
 | `cmbInputValue` + `cmbOnInputChange`, `cmbIsLoading`                             | the typed text, and a spinner while the app looks it up                                                                                                            |
@@ -899,9 +899,9 @@ whether it worked, `status` is `idle` · `pending` · `copied` · `failed`.
 ### Code block
 
 ```tsx
-<CodeBlock cdbCode="npx kontora deploy --prod" cpyLabel="Copy the command" />
+<CodeBlock cdbCode="kolvane deploy --prod" cpyLabel="Copy the command" />
 
-<CodeBlock cdbTitle="kontora.toml" cdbCode={config}>
+<CodeBlock cdbTitle="kolvane.toml" cdbCode={config}>
   {highlight(config)}
 </CodeBlock>
 ```

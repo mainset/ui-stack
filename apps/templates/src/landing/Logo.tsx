@@ -9,7 +9,7 @@ const Logo = () => (
         fill="currentColor"
       />
     </svg>
-    <TextSection txtWeight="semibold">Kontora</TextSection>
+    <TextSection txtWeight="semibold">Kolvane</TextSection>
   </HStack>
 );
 

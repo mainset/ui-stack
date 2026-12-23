@@ -83,14 +83,30 @@ const REGIONS = [
 ];
 
 const MEMBERS = [
-  { value: 'olena', label: 'Olena Marchuk', description: 'olena@kontora.eu' },
-  { value: 'tomasz', label: 'Tomasz Wrona', description: 'tomasz@kontora.eu' },
-  { value: 'priya', label: 'Priya Raman', description: 'priya@kontora.eu' },
-  { value: 'jonas', label: 'Jonas Lindqvist', description: 'jonas@kontora.eu' },
+  {
+    value: 'olena',
+    label: 'Olena Marchuk',
+    description: 'olena@kolvane.example',
+  },
+  {
+    value: 'tomasz',
+    label: 'Tomasz Wrona',
+    description: 'tomasz@kolvane.example',
+  },
+  {
+    value: 'priya',
+    label: 'Priya Raman',
+    description: 'priya@kolvane.example',
+  },
+  {
+    value: 'jonas',
+    label: 'Jonas Lindqvist',
+    description: 'jonas@kolvane.example',
+  },
   {
     value: 'finance',
     label: 'Buchhaltung und Rechnungswesen (Hafen & Söhne)',
-    description: 'rechnungen@hafen-soehne.de',
+    description: 'rechnungen@hafen-soehne.example',
   },
 ];
 
@@ -111,7 +127,7 @@ const REPOSITORIES = [
   'status-page',
 ].map((repository) => ({
   value: repository,
-  label: `kontora/${repository}`,
+  label: `kolvane/${repository}`,
   icon: <FolderGit2 />,
 }));
 
@@ -158,7 +174,7 @@ const RepositoryField = () => {
           setIsLoading(true);
         }}
         cmbIsLoading={isLoading}
-        cmbPlaceholder="kontora/…"
+        cmbPlaceholder="kolvane/…"
       />
     </Field>
   );

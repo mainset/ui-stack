@@ -68,9 +68,9 @@ const SettingsPage = () => (
         </Field>
         <Field
           fldLabel="Contact email"
-          fldError="Enter an address with a domain, like team@kontora.eu"
+          fldError="Enter an address with a domain, like team@kolvane.example"
         >
-          <Input name="email" type="email" defaultValue="team@kontora" />
+          <Input name="email" type="email" defaultValue="team@kolvane" />
         </Field>
         <CopyField cpfLabel="Project id" cpfValue="prj_4mT8vQ2xL0" />
       </SettingsSection>

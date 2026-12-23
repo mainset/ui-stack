@@ -26,7 +26,7 @@ const FormsSection = () => {
     <Stack layGapSize="lg">
       <Grid grdColumns={{ base: 1, sm: 2 }} layGapSize="base">
         <Field fldLabel="Name" fldHint="As on the invoice.">
-          <Input defaultValue="Kontora sp. z o.o." />
+          <Input defaultValue="Kolvane sp. z o.o." />
         </Field>
         <Field fldLabel="VAT number" fldIsRequired>
           <Input placeholder="PL 000 000 00 00" />
@@ -51,7 +51,7 @@ const FormsSection = () => {
         </Field>
         <CopyField
           cpfLabel="Webhook URL"
-          cpfValue="https://api.kontora.eu/hooks"
+          cpfValue="https://api.kolvane.example/hooks"
         />
       </Grid>
       <InputGroupExamples />

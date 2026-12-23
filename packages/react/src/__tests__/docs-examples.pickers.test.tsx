@@ -82,7 +82,10 @@ function RepositoryField() {
 }
 
 function NotifyField() {
-  const [notified, setNotified] = React.useState(['olena', 'ops@kontora.eu']);
+  const [notified, setNotified] = React.useState([
+    'olena',
+    'ops@kolvane.example',
+  ]);
 
   return (
     <Field fldLabel="Notify" fldHint="They get an email when a deploy fails.">
@@ -105,7 +108,7 @@ it('the combobox examples with loaded and with several options compile and rende
 
   const markup = renderToStaticMarkup(<NotifyField />);
   expect(markup).toContain('>Olena Marchuk</span>');
-  expect(markup).toContain('>ops@kontora.eu</span>');
+  expect(markup).toContain('>ops@kolvane.example</span>');
 });
 
 // A router's link that takes `to`, as the docs wrap it
@@ -211,7 +214,7 @@ it('the context menu example compiles and renders its row', () => {
           deploy={{
             id: 'dpl_8Qv2',
             message: 'Keep the basket when a session expires',
-            previewUrl: 'https://preview.kontora.eu/8qv2',
+            previewUrl: 'https://preview.kolvane.example/8qv2',
           }}
         />
       </Table.Body>

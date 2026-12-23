@@ -130,11 +130,8 @@ const highlight = (code: string) => <span className="token">{code}</span>;
 it('the code block examples compile and render', () => {
   const markup = renderToStaticMarkup(
     <>
-      <CodeBlock
-        cdbCode="npx kontora deploy --prod"
-        cpyLabel="Copy the command"
-      />
-      <CodeBlock cdbTitle="kontora.toml" cdbCode={config}>
+      <CodeBlock cdbCode="kolvane deploy --prod" cpyLabel="Copy the command" />
+      <CodeBlock cdbTitle="kolvane.toml" cdbCode={config}>
         {highlight(config)}
       </CodeBlock>
     </>,

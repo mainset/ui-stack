@@ -124,7 +124,7 @@ const LandingPage = () => (
               ))}
             </Grid>
             <TextSection txtAs="p" txtSize="xs" txtColor="subtle">
-              © 2026 Kontora sp. z o.o., Warsaw
+              © 2026 Kolvane sp. z o.o., Warsaw
             </TextSection>
           </Stack>
         </Container>

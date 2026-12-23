@@ -46,7 +46,7 @@ const InputGroupExamples = () => (
       </Field>
       <Field fldLabel="Domain" fldHint="Without www, we add it for you.">
         <InputGroup ingStart="https://" ingOnClear={() => undefined}>
-          <Input name="domain" defaultValue="shop.kontora.eu" />
+          <Input name="domain" defaultValue="shop.kolvane.example" />
         </InputGroup>
       </Field>
       <Field fldLabel="Monthly spending limit" fldIsRequired>
@@ -61,7 +61,7 @@ const InputGroupExamples = () => (
       >
         <InputGroup
           ingStart={<Globe aria-hidden />}
-          ingEnd=".kontora.app"
+          ingEnd=".kolvane.example"
           ingOnClear={() => undefined}
         >
           <Input defaultValue="billing" />
@@ -74,12 +74,12 @@ const InputGroupExamples = () => (
       </Field>
       <Field fldLabel="Disabled">
         <InputGroup ingStart="https://">
-          <Input disabled defaultValue="status.kontora.eu" />
+          <Input disabled defaultValue="status.kolvane.example" />
         </InputGroup>
       </Field>
       <Field fldLabel="Read-only">
-        <InputGroup ingStart={<Globe aria-hidden />} ingEnd=".kontora.app">
-          <Input readOnly defaultValue="kontora-api-production" />
+        <InputGroup ingStart={<Globe aria-hidden />} ingEnd=".kolvane.example">
+          <Input readOnly defaultValue="kolvane-api-production" />
         </InputGroup>
       </Field>
       <Box>

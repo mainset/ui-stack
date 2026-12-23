@@ -81,7 +81,7 @@ const SHOTS = [
   ...[
     ['region', openCombobox('Region')],
     ['several', openCombobox('Notify')],
-    ['custom-value', openCombobox('Notify', 'anna@kontora.eu')],
+    ['custom-value', openCombobox('Notify', 'anna@kolvane.example')],
     ['thousand', openCombobox('Domain', 'gd')],
     ['select', openCombobox('Runtime')],
     ['loading', openCombobox('Repository', 'billing')],
@@ -111,7 +111,7 @@ const SHOTS = [
   })),
   ...[
     ['row', 'console/deploys', 'Retry failed card payments after 24 hours'],
-    ['card', 'gallery/overlays', 'KON-2026-118'],
+    ['card', 'gallery/overlays', 'KOL-2026-118'],
   ].map(([name, route, text]) => ({
     name: `context-menu-${name}`,
     route,

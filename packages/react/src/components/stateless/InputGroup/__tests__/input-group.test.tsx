@@ -89,7 +89,7 @@ describe('InputGroup', () => {
     const onClear = vi.fn();
     ({ unmount } = render(
       <InputGroup ingOnClear={onClear}>
-        <Input defaultValue="kontora.eu" />
+        <Input defaultValue="kolvane.example" />
       </InputGroup>,
     ));
     // the × shows while the placeholder doesn't
@@ -129,7 +129,7 @@ describe('InputGroup', () => {
     (props) => {
       ({ unmount } = render(
         <InputGroup ingOnClear={() => undefined}>
-          <Input defaultValue="kontora.eu" {...props} />
+          <Input defaultValue="kolvane.example" {...props} />
         </InputGroup>,
       ));
       expect(clearButton()).toBeNull();

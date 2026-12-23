@@ -113,15 +113,15 @@ const RowSelectionExample = () => {
 
 const DOMAINS = [
   {
-    name: 'shop.hafen-soehne.de',
+    name: 'shop.hafen-soehne.example',
     certificate: '14. März 2027',
-    target: 'storefront-production.fra1.kontora.app',
+    target: 'storefront-production.fra1.kolvane.example',
     checked: 'vor 4 Minuten',
   },
   {
-    name: 'rechnungsportal-geschaeftskunden.hafen-soehne.de',
+    name: 'rechnungsportal-geschaeftskunden.hafen-soehne.example',
     certificate: undefined,
-    target: 'billing-production.fra1.kontora.app',
+    target: 'billing-production.fra1.kolvane.example',
     checked: 'vor 2 Stunden',
   },
 ] as const;
@@ -257,13 +257,13 @@ const DataSection = () => (
       <CardBasic>
         <DescriptionList dlsIsDivided lang="de">
           <DescriptionList.Item dlsTerm="Umsatzsteuer-Identifikationsnummer">
-            PL 525 271 88 04
+            PL 123 456 78 90
           </DescriptionList.Item>
           <DescriptionList.Item dlsTerm="Webhook-URL">
-            https://api.kontora.eu/hooks/v2/deployments/prj_4mT8vQ2xL0?signature=9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08
+            https://api.kolvane.example/hooks/v2/deployments/prj_4mT8vQ2xL0?signature=9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08
           </DescriptionList.Item>
           <DescriptionList.Item dlsTerm="Rechnungsadresse">
-            Hafen &amp; Söhne, Am Sandtorkai 41, 20457 Hamburg
+            Hafen &amp; Söhne, Musterstraße 1, 12345 Musterstadt
           </DescriptionList.Item>
         </DescriptionList>
       </CardBasic>

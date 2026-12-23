@@ -20,11 +20,11 @@ const ConsoleLayout = () => (
             btnSize="sm"
             btnIconEnd={<ChevronsUpDown aria-hidden />}
           >
-            Kontora
+            Kolvane
           </Button>
         </Menu.Trigger>
         <Menu.List>
-          <Menu.Item>Kontora</Menu.Item>
+          <Menu.Item>Kolvane</Menu.Item>
           <Menu.Item>Personal</Menu.Item>
           <Menu.Separator />
           <Menu.Item>Create a workspace</Menu.Item>

@@ -321,7 +321,7 @@ broken over lines; one element per key of a combination
 ```html
 <div class="ms-code-block">
   <div class="ms-code-block__header">
-    <span class="ms-code-block__title" id="config">kontora.toml</span>
+    <span class="ms-code-block__title" id="config">kolvane.toml</span>
     <button class="… ms-button ms-button--icon" aria-label="Copy">…</button>
   </div>
   <pre
@@ -338,7 +338,7 @@ broken over lines; one element per key of a combination
   <pre
     class="ms-code-block__pre"
     dir="ltr"
-  ><code class="ms-code-block__code" translate="no">npx kontora deploy --prod</code></pre>
+  ><code class="ms-code-block__code" translate="no">kolvane deploy --prod</code></pre>
   <div class="ms-code-block__copy">
     <button class="… ms-button ms-button--icon" aria-label="Copy">…</button>
   </div>

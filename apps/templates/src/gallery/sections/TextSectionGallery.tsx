@@ -14,9 +14,9 @@ import React from 'react';
 import { Example } from '../Example';
 
 const DEPLOY__COMMAND =
-  'npx kontora deploy --prod --service storefront --region fra --message "Keep the basket when a session expires"';
+  'kolvane deploy --prod --service storefront --region fra --message "Keep the basket when a session expires"';
 
-const KONTORA_TOML = `[service]
+const KOLVANE_TOML = `[service]
 name = "storefront"
 region = "fra" # next to the database
 
@@ -25,7 +25,7 @@ command = "pnpm install --frozen-lockfile && pnpm run build"
 output = "dist"
 
 [[routes]]
-pattern = "shop.kontora.eu/*"
+pattern = "shop.kolvane.example/*"
 `;
 
 /** What a highlighter would return: here, only the comments muted */
@@ -81,10 +81,13 @@ const TextSectionGallery = () => (
       </TextSection>
     </Example>
     <Example title="Code blocks: one line, a file, wrapped">
-      <CodeBlock cdbCode="npm create kontora" cpyLabel="Copy the command" />
+      <CodeBlock
+        cdbCode="npm install @mainset/react"
+        cpyLabel="Copy the command"
+      />
       <CodeBlock cdbCode={DEPLOY__COMMAND} cpyLabel="Copy the command" />
-      <CodeBlock cdbTitle="kontora.toml" cdbCode={KONTORA_TOML}>
-        {highlightComments(KONTORA_TOML)}
+      <CodeBlock cdbTitle="kolvane.toml" cdbCode={KOLVANE_TOML}>
+        {highlightComments(KOLVANE_TOML)}
       </CodeBlock>
       <CardBasic>
         <CodeBlock

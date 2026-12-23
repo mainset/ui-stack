@@ -31,7 +31,7 @@ const FeedbackSection = () => (
         alrtIcon={<CircleCheck aria-hidden />}
         alrtTitle="Domain verified"
       >
-        Mail from kontora.eu can go out now.
+        Mail from kolvane.example can go out now.
       </Alert>
       <Alert
         srfTheme="warning"

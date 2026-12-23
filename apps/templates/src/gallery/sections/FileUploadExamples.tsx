@@ -13,7 +13,7 @@ interface UploadedFile {
 }
 
 const FILES: UploadedFile[] = [
-  { name: 'kontora-2026-11-backup.sql.gz', size: 48_200_000, progress: 64 },
+  { name: 'kolvane-2026-11-backup.sql.gz', size: 48_200_000, progress: 64 },
   { name: 'redirects.csv', size: 12_400 },
   {
     name: 'Rahmenvertrag-Auftragsverarbeitung-2026-unterschrieben.pdf',

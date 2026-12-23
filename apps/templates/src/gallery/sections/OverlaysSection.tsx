@@ -25,7 +25,7 @@ import { Example } from '../Example';
 const RENAME__DIALOG_ID = 'gallery-rename';
 
 const InvoiceActions = () => (
-  <Menu.List aria-label="Invoice KON-2026-118">
+  <Menu.List aria-label="Invoice KOL-2026-118">
     <Menu.Item>Download the PDF</Menu.Item>
     <Menu.Item>Send a reminder</Menu.Item>
     <Menu.Separator />
@@ -41,7 +41,7 @@ const ContextMenuExample = () => (
           <HStack layGapSize="sm" layJustify="space-between">
             <div>
               <TextSection txtAs="div" txtSize="sm" txtWeight="medium">
-                KON-2026-118
+                KOL-2026-118
               </TextSection>
               <TextSection txtAs="div" txtSize="xs" txtColor="muted">
                 Studio Vlna · €1,240.00 · due 31 December
@@ -52,7 +52,7 @@ const ContextMenuExample = () => (
                 <Button
                   btnIsIcon
                   btnSize="sm"
-                  aria-label="Actions for KON-2026-118"
+                  aria-label="Actions for KOL-2026-118"
                 >
                   <Ellipsis aria-hidden />
                 </Button>
