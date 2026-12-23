@@ -36,6 +36,8 @@ export type {
 } from './stateless/NavList/index.mjs';
 export { Pagination } from './stateless/Pagination/index.mjs';
 export type { PaginationProps } from './stateless/Pagination/index.mjs';
+export { RadioCard } from './stateless/RadioCard/index.mjs';
+export type { RadioCardProps } from './stateless/RadioCard/index.mjs';
 export { SegmentedControl } from './stateless/SegmentedControl/index.mjs';
 export type {
   SegmentedControlOption,

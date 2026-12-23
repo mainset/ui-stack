@@ -11,6 +11,13 @@
   // the thumb slides with a soft, springy landing
   --ms-switch-duration: var(--ms-duration-base);
   --ms-switch-easing: var(--ms-easing-emphasized);
+
+  // a radio as a card
+  --ms-choice-card-padding-block: 0.625rem;
+  --ms-choice-card-padding-inline: 0.75rem;
+  --ms-choice-card-radio-offset: 0.125rem; // a 16px radio in the middle of a 20px line
+  --ms-choice-card-border-radius: var(--ms-border-radius-base);
+  --ms-choice-card-checked-border-width: 0.125rem;
 }
 
 // NOTE: scheme colors, so declared on every theme root (see `_input.tokens.scss`)
@@ -21,4 +28,7 @@
   // light in both states and both schemes (the tone's on-solid), so it reads as one physical knob
   --ms-switch-thumb-color: var(--ms-tone-on-solid);
   --ms-switch-thumb-shadow: var(--ms-shadow-xs);
+  --ms-choice-card-border-color: var(--ms-color-border-default);
+  --ms-choice-card-background: var(--ms-color-bg-raised);
+  --ms-choice-card-background-hover: var(--ms-color-bg-fill);
 }

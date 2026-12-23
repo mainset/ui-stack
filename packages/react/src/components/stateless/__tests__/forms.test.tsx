@@ -4,6 +4,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { at, click, render } from '../../../../test/dom.js';
+import { RadioCard } from '../RadioCard/index.mjs';
 import { SegmentedControl } from '../SegmentedControl/index.mjs';
 
 const html = (element: React.ReactElement) => renderToStaticMarkup(element);
@@ -115,5 +116,32 @@ describe('SegmentedControl', () => {
     expect(at(radios(), 2).disabled).toBe(true);
     expect(new Set(radios().map((radio) => radio.name)).size).toBe(1);
     expect(at(radios(), 0).name).not.toBe('');
+  });
+});
+
+describe('RadioCard', () => {
+  it('is a labelled native radio with its hint, the text right after the radio', () => {
+    expect(
+      html(
+        <RadioCard name="machine" value="standard" rdcHint="2 CPU, 4 GB">
+          Standard
+        </RadioCard>,
+      ),
+    ).toBe(
+      '<label class="ms-choice ms-choice--card"><input type="radio" class="ms-radio" name="machine" value="standard"/><span>Standard<span class="ms-choice__hint">2 CPU, 4 GB</span></span></label>',
+    );
+  });
+
+  it('is picked by a click anywhere on it', () => {
+    const onChange = vi.fn();
+    ({ unmount } = render(
+      <RadioCard name="machine" rdcHint="8 CPU, 16 GB" onChange={onChange}>
+        Large
+      </RadioCard>,
+    ));
+
+    click(document.querySelector<HTMLElement>('.ms-choice__hint')!);
+    expect(onChange).toHaveBeenCalledTimes(1);
+    expect(at(radios(), 0).checked).toBe(true);
   });
 });

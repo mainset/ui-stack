@@ -118,19 +118,27 @@ Tokens of cards.
 
 Tokens of checkboxes, radios and switches.
 
-| Token                      | Default                                                             | Scope      | Note                                                                                          |
-| -------------------------- | ------------------------------------------------------------------- | ---------- | --------------------------------------------------------------------------------------------- |
-| `--ms-choice-size`         | `1rem`                                                              | global     |                                                                                               |
-| `--ms-switch-width`        | `2.25rem`                                                           | global     | 36px                                                                                          |
-| `--ms-switch-height`       | `1.25rem`                                                           | global     | 20px                                                                                          |
-| `--ms-switch-thumb-offset` | `0.125rem`                                                          | global     | 2px: a 16px thumb                                                                             |
-| `--ms-switch-thumb-size`   | `calc(var(--ms-switch-height) - 2 * var(--ms-switch-thumb-offset))` | global     |                                                                                               |
-| `--ms-switch-duration`     | `var(--ms-duration-base)`                                           | global     | the thumb slides with a soft, springy landing                                                 |
-| `--ms-switch-easing`       | `var(--ms-easing-emphasized)`                                       | global     |                                                                                               |
-| `--ms-choice-border-color` | `var(--ms-color-border-strong)`                                     | per scheme |                                                                                               |
-| `--ms-switch-track-color`  | `var(--ms-color-border-strong)`                                     | per scheme |                                                                                               |
-| `--ms-switch-thumb-color`  | `var(--ms-tone-on-solid)`                                           | per scheme | light in both states and both schemes (the tone's on-solid), so it reads as one physical knob |
-| `--ms-switch-thumb-shadow` | `var(--ms-shadow-xs)`                                               | per scheme |                                                                                               |
+| Token                                   | Default                                                             | Scope      | Note                                                                                          |
+| --------------------------------------- | ------------------------------------------------------------------- | ---------- | --------------------------------------------------------------------------------------------- |
+| `--ms-choice-size`                      | `1rem`                                                              | global     |                                                                                               |
+| `--ms-switch-width`                     | `2.25rem`                                                           | global     | 36px                                                                                          |
+| `--ms-switch-height`                    | `1.25rem`                                                           | global     | 20px                                                                                          |
+| `--ms-switch-thumb-offset`              | `0.125rem`                                                          | global     | 2px: a 16px thumb                                                                             |
+| `--ms-switch-thumb-size`                | `calc(var(--ms-switch-height) - 2 * var(--ms-switch-thumb-offset))` | global     |                                                                                               |
+| `--ms-switch-duration`                  | `var(--ms-duration-base)`                                           | global     | the thumb slides with a soft, springy landing                                                 |
+| `--ms-switch-easing`                    | `var(--ms-easing-emphasized)`                                       | global     |                                                                                               |
+| `--ms-choice-card-padding-block`        | `0.625rem`                                                          | global     | a radio as a card                                                                             |
+| `--ms-choice-card-padding-inline`       | `0.75rem`                                                           | global     |                                                                                               |
+| `--ms-choice-card-radio-offset`         | `0.125rem`                                                          | global     | a 16px radio in the middle of a 20px line                                                     |
+| `--ms-choice-card-border-radius`        | `var(--ms-border-radius-base)`                                      | global     |                                                                                               |
+| `--ms-choice-card-checked-border-width` | `0.125rem`                                                          | global     |                                                                                               |
+| `--ms-choice-border-color`              | `var(--ms-color-border-strong)`                                     | per scheme |                                                                                               |
+| `--ms-switch-track-color`               | `var(--ms-color-border-strong)`                                     | per scheme |                                                                                               |
+| `--ms-switch-thumb-color`               | `var(--ms-tone-on-solid)`                                           | per scheme | light in both states and both schemes (the tone's on-solid), so it reads as one physical knob |
+| `--ms-switch-thumb-shadow`              | `var(--ms-shadow-xs)`                                               | per scheme |                                                                                               |
+| `--ms-choice-card-border-color`         | `var(--ms-color-border-default)`                                    | per scheme |                                                                                               |
+| `--ms-choice-card-background`           | `var(--ms-color-bg-raised)`                                         | per scheme |                                                                                               |
+| `--ms-choice-card-background-hover`     | `var(--ms-color-bg-fill)`                                           | per scheme |                                                                                               |
 
 ## Code
 

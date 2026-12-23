@@ -787,7 +787,16 @@ $class-name-config-map: (
   ),
   'ms-choice': (
     'composed': false,
-    'props': (),
+    'props': (
+      'chcIsCard': (
+        'modifier': 'card',
+        'options': (
+          true,
+          false,
+        ),
+        'responsive': false,
+      ),
+    ),
   ),
   'ms-code': (
     'composed': false,

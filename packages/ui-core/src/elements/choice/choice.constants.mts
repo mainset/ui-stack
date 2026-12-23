@@ -25,10 +25,19 @@ const SWITCH__CLASS_NAME_CONFIG = {
   classNameDefinitionByPropName: {},
 } as const satisfies ClassNameFromPropConfig;
 
-/** A `<label>` laying out a checkbox / radio / switch next to its text */
+/**
+ * A `<label>` laying out a checkbox / radio / switch next to its text. `--card`: a radio and what it
+ * stands for (a `__hint` under its name), framed, the picked one in the tone
+ */
 const CHOICE__CLASS_NAME_CONFIG = {
   baseClass: 'ms-choice',
-  classNameDefinitionByPropName: {},
+  classNameDefinitionByPropName: {
+    // boolean
+    chcIsCard: {
+      modifier: 'card',
+      options: [true, false],
+    },
+  },
 } as const satisfies ClassNameFromPropConfig;
 
 /**
