@@ -430,6 +430,21 @@ An icon before or after the label goes in an `ms-button__icon` span, sized to th
 </a>
 ```
 
+### Button group
+
+```html
+<div class="ms-button-group" role="group" aria-label="Release">
+  <button class="… ms-button">View logs</button>
+  <button class="… ms-button">Roll back</button>
+</div>
+```
+
+Buttons of one size that belong together, joined with a hairline between them. The group rounds the
+corners and draws the frame, the buttons in it are square; the focus ring lies inside the focused
+one, so nothing clips it. `--vertical` puts them one under the other. In a line too short for all of
+them the labels wrap. Tokens: `--ms-button-group-radius` (8px; set 6px for `sm` buttons beside
+others of that size), `--ms-button-group-line-color` and `-line-opacity` (the frame and the lines).
+
 ## Forms
 
 Native elements, uncontrolled: they submit, reset and validate like plain HTML.

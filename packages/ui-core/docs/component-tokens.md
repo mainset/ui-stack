@@ -102,6 +102,18 @@ Tokens of buttons. Size and radius: the `--ms-control-*` ones.
 | `--ms-button-border-color`     | `var(--ms-color-border-default)`                | per scheme |                                                                                     |
 | `--ms-button-shadow`           | `var(--ms-shadow-xs)`                           | per scheme |                                                                                     |
 
+## Button group
+
+Tokens of button groups.
+
+| Token                                  | Default                       | Scope      | Note                                                                                                                                                                 |
+| -------------------------------------- | ----------------------------- | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--ms-button-group-radius`             | `var(--ms-control-radius)`    | global     |                                                                                                                                                                      |
+| `--ms-button-group-line-width`         | `var(--ms-border-width-base)` | global     |                                                                                                                                                                      |
+| `--ms-button-group-line-opacity`       | `0.18`                        | global     | how much of their color the frame and the lines between the buttons take: on a light fill they look like a plain button's hairline, on a solid one like a quiet edge |
+| `--ms-button-group-solid-line-opacity` | `0.32`                        | global     | the lines between solid buttons, in the color of their label                                                                                                         |
+| `--ms-button-group-line-color`         | `var(--ms-color-text-base)`   | per scheme |                                                                                                                                                                      |
+
 ## Card
 
 Tokens of cards.

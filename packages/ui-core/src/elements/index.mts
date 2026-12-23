@@ -19,6 +19,8 @@ export { BORDER__CLASS_NAME_CONFIG } from './border/index.mjs';
 export type { BorderStyleProps } from './border/index.mjs';
 export { BUTTON__CLASS_NAME_CONFIG } from './button/index.mjs';
 export type { ButtonStyleProps } from './button/index.mjs';
+export { BUTTON_GROUP__CLASS_NAME_CONFIG } from './button-group/index.mjs';
+export type { ButtonGroupStyleProps } from './button-group/index.mjs';
 export { CARD__CLASS_NAME_CONFIG } from './card/index.mjs';
 export type { CardStyleProps } from './card/index.mjs';
 export {

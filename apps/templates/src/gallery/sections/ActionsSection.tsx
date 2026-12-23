@@ -1,10 +1,21 @@
 import {
   Button,
+  ButtonGroup,
   CopyButton,
+  Menu,
   SegmentedControl,
 } from '@mainset/react/components';
 import { Badge, Cluster, Stack } from '@mainset/react/elements';
-import { ArrowRight, Bell, Plus, Settings } from 'lucide-react';
+import {
+  ArrowRight,
+  Bell,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  Minus,
+  Plus,
+  Settings,
+} from 'lucide-react';
 import React from 'react';
 
 import { Example } from '../Example';
@@ -19,6 +30,31 @@ const TONES = [
   'error',
   'info',
 ] as const;
+
+/** An action and the menu of its variants */
+const SplitButton = ({ srfVariant }: { srfVariant?: 'solid' }) => (
+  <ButtonGroup aria-label="Deploy">
+    <Button srfVariant={srfVariant}>Deploy</Button>
+    <Menu mnuAlign="end">
+      <Menu.Trigger>
+        <Button
+          srfVariant={srfVariant}
+          btnIsIcon
+          aria-label={
+            srfVariant ? 'More ways to deploy' : 'More ways to deploy, plain'
+          }
+        >
+          <ChevronDown aria-hidden />
+        </Button>
+      </Menu.Trigger>
+      <Menu.List>
+        <Menu.Item>Deploy without the cache</Menu.Item>
+        <Menu.Item>Deploy to a preview</Menu.Item>
+        <Menu.Item>Schedule for tonight</Menu.Item>
+      </Menu.List>
+    </Menu>
+  </ButtonGroup>
+);
 
 const ActionsSection = () => {
   const [period, setPeriod] = React.useState('week');
@@ -60,6 +96,40 @@ const ActionsSection = () => {
           </Button>
           <CopyButton cpyText="sample" btnIsIcon />
           <CopyButton cpyText="sample" />
+        </Cluster>
+      </Example>
+      <Example title="Button group">
+        <Cluster layGapSize="sm">
+          <ButtonGroup aria-label="Release dpl_7Lx9">
+            <Button>View logs</Button>
+            <Button>Compare</Button>
+            <Button srfTheme="error">Roll back</Button>
+          </ButtonGroup>
+          <SplitButton srfVariant="solid" />
+          <SplitButton />
+          <ButtonGroup aria-label="Week">
+            <Button btnIsIcon aria-label="Previous week">
+              <ChevronLeft aria-hidden />
+            </Button>
+            <Button>Today</Button>
+            <Button btnIsIcon aria-label="Next week" btnIsDisabled>
+              <ChevronRight aria-hidden />
+            </Button>
+          </ButtonGroup>
+        </Cluster>
+        <Cluster layGapSize="sm" layAlign="flex-start">
+          <ButtonGroup aria-label="Bereitstellung" lang="de">
+            <Button>Bereitstellungsprotokolle anzeigen</Button>
+            <Button>Wiederherstellen</Button>
+          </ButtonGroup>
+          <ButtonGroup aria-label="Zoom" btgIsVertical>
+            <Button btnIsIcon aria-label="Zoom in">
+              <Plus aria-hidden />
+            </Button>
+            <Button btnIsIcon aria-label="Zoom out">
+              <Minus aria-hidden />
+            </Button>
+          </ButtonGroup>
         </Cluster>
       </Example>
       <Example title="Sizes">

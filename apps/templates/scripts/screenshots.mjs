@@ -44,6 +44,12 @@ const SHOTS = [
   { name: 'gallery-feedback', route: 'gallery/feedback' },
   { name: 'gallery-data', route: 'gallery/data' },
   { name: 'gallery-navigation', route: 'gallery/navigation' },
+  {
+    name: 'actions-split-button',
+    route: 'gallery/actions',
+    prepare: openWith('More ways to deploy'),
+    isViewportOnly: true,
+  },
   ...['Dialog', 'Confirm', 'Menu', 'Popover', 'Toast'].map((name) => ({
     name: `overlay-${name.toLowerCase()}`,
     route: 'gallery/overlays',

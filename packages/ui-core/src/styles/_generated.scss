@@ -739,6 +739,19 @@ $class-name-config-map: (
     'composed': false,
     'props': (),
   ),
+  'ms-button-group': (
+    'composed': false,
+    'props': (
+      'btgIsVertical': (
+        'modifier': 'vertical',
+        'options': (
+          true,
+          false,
+        ),
+        'responsive': false,
+      ),
+    ),
+  ),
   'ms-button': (
     'composed': false,
     'props': (

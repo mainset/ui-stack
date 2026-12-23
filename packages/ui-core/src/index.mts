@@ -87,6 +87,7 @@ export {
   DESCRIPTION_LIST__CLASS_NAME_CONFIG,
   FIELDSET__CLASS_NAME_CONFIG,
   CODE_BLOCK__CLASS_NAME_CONFIG,
+  BUTTON_GROUP__CLASS_NAME_CONFIG,
 } from './elements/index.mjs';
 export type {
   BackdropStyleProps,
@@ -141,6 +142,7 @@ export type {
   EmptyStateStyleProps,
   DescriptionListStyleProps,
   CodeBlockStyleProps,
+  ButtonGroupStyleProps,
 } from './elements/index.mjs';
 export {
   BLOCK_LAYOUT__CLASS_NAME_CONFIG,

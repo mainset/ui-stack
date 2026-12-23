@@ -19,6 +19,8 @@ export type {
   BreadcrumbProps,
 } from './stateless/Breadcrumb/index.mjs';
 export { Button } from './stateless/Button/index.mjs';
+export { ButtonGroup } from './stateless/ButtonGroup/index.mjs';
+export type { ButtonGroupProps } from './stateless/ButtonGroup/index.mjs';
 export { CloseButton } from './stateless/CloseButton/index.mjs';
 export type { CloseButtonProps } from './stateless/CloseButton/index.mjs';
 export { Disclosure } from './stateless/Disclosure/index.mjs';

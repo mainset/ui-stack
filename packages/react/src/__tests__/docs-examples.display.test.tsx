@@ -4,7 +4,9 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, it } from 'vitest';
 
 import { CodeBlock } from '../components/stateful/CodeBlock/index.mjs';
+import { Menu } from '../components/stateful/Menu/index.mjs';
 import { Button } from '../components/stateless/Button/index.mjs';
+import { ButtonGroup } from '../components/stateless/ButtonGroup/index.mjs';
 import { EmptyState } from '../components/stateless/EmptyState/index.mjs';
 import { Fieldset } from '../components/stateless/Fieldset/index.mjs';
 import { Badge } from '../elements/Badge/index.mjs';
@@ -138,4 +140,35 @@ it('the code block examples compile and render', () => {
 
   expect(markup).toContain('aria-label="Copy the command"');
   expect(markup).toContain('<span class="token">region = ');
+});
+
+// The button group example's names
+const ChevronDown = Icon;
+const deploy = noop;
+const deployWithoutCache = noop;
+
+it('the button group example compiles and renders', () => {
+  const markup = renderToStaticMarkup(
+    <ButtonGroup aria-label="Deploy">
+      <Button srfVariant="solid" onClick={deploy}>
+        Deploy
+      </Button>
+      <Menu mnuAlign="end">
+        <Menu.Trigger>
+          <Button srfVariant="solid" btnIsIcon aria-label="More ways to deploy">
+            <ChevronDown />
+          </Button>
+        </Menu.Trigger>
+        <Menu.List>
+          <Menu.Item mnuOnSelect={deployWithoutCache}>
+            Deploy without the cache
+          </Menu.Item>
+        </Menu.List>
+      </Menu>
+    </ButtonGroup>,
+  );
+
+  expect(markup).toContain(
+    '<div role="group" class="ms-button-group" aria-label="Deploy">',
+  );
 });

@@ -147,6 +147,34 @@ at; give it an `aria-label`.
 </Button>
 ```
 
+### Button group
+
+```tsx
+<ButtonGroup aria-label="Deploy">
+  <Button srfVariant="solid" onClick={deploy}>
+    Deploy
+  </Button>
+  <Menu mnuAlign="end">
+    <Menu.Trigger>
+      <Button srfVariant="solid" btnIsIcon aria-label="More ways to deploy">
+        <ChevronDown />
+      </Button>
+    </Menu.Trigger>
+    <Menu.List>
+      <Menu.Item mnuOnSelect={deployWithoutCache}>
+        Deploy without the cache
+      </Menu.Item>
+    </Menu.List>
+  </Menu>
+</ButtonGroup>
+```
+
+`Button`s of one size that belong together, joined with a hairline between them: a `role="group"`, so
+name it with an `aria-label`. The example is a split button: the action, and a menu of its variants.
+`btgIsVertical` puts them one under the other. The buttons keep their props; without a
+`srfVariant` the group looks like one plain button in parts. For one choice out of a few, use a
+[`SegmentedControl`](#segmented-control-and-slider).
+
 ## Forms
 
 | Component                       | From         | Props                                                                                                                                                                                 |
