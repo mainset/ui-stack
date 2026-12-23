@@ -36,6 +36,8 @@ const SHOTS = [
     route: 'console/settings',
     prepare: (page) => page.getByRole('radio', { name: 'Teal' }).check(),
   },
+  { name: 'landing', route: 'landing' },
+  { name: 'sign-in', route: 'sign-in' },
   { name: 'gallery-text', route: 'gallery/text' },
   { name: 'gallery-actions', route: 'gallery/actions' },
   { name: 'gallery-forms', route: 'gallery/forms' },

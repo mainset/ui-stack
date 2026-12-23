@@ -1,3 +1,4 @@
+import { SettingsSection } from '@mainset/react/blocks';
 import { RadioCard, SegmentedControl } from '@mainset/react/components';
 import { useTheme } from '@mainset/react/containers';
 import { Grid, HStack, Stack, TextSection } from '@mainset/react/elements';
@@ -8,8 +9,6 @@ import {
   createThemeTokens,
 } from '@mainset/ui-core/theme';
 import React from 'react';
-
-import { SettingsSection } from './SettingsSection';
 
 const SCHEME__OPTIONS = [
   { value: 'system', label: 'System' },
@@ -45,8 +44,8 @@ const AppearanceSection = () => {
 
   return (
     <SettingsSection
-      title="Appearance"
-      lead="Only for you, in this browser. Your team keeps its own."
+      blStsTitle="Appearance"
+      blStsLead="Only for you, in this browser. Your team keeps its own."
     >
       <Stack layGapSize="xs">
         <TextSection txtSize="sm">Scheme</TextSection>

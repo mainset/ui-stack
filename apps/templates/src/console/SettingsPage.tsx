@@ -1,3 +1,4 @@
+import { PageHeader, SettingsSection } from '@mainset/react/blocks';
 import {
   Button,
   CopyField,
@@ -11,8 +12,6 @@ import {
   Container,
   DescriptionList,
   Grid,
-  HStack,
-  Heading,
   Input,
   Select,
   Stack,
@@ -22,7 +21,6 @@ import {
 import React from 'react';
 
 import { AppearanceSection } from './AppearanceSection';
-import { SettingsSection } from './SettingsSection';
 
 const DETAILS = [
   ['Created', '14 March 2025 by Olena Marchuk'],
@@ -34,7 +32,7 @@ const DETAILS = [
 const SettingsPage = () => (
   <Container ctnSize="base" spcType="pv" spcScale="block" spcSize="xs">
     <Stack layGapSize="base">
-      <Heading hAs="h1">Settings</Heading>
+      <PageHeader blPghTitle="Settings" />
       <Tabs tbsDefaultId="general">
         <Tabs.List aria-label="Settings">
           <Tabs.Trigger tbsId="general">General</Tabs.Trigger>
@@ -45,8 +43,19 @@ const SettingsPage = () => (
       </Tabs>
 
       <SettingsSection
-        title="Project"
-        lead="Shown to everyone in the workspace."
+        blStsAs="form"
+        blStsTitle="Project"
+        blStsLead="Shown to everyone in the workspace."
+        blStsNote="Last saved on 3 December."
+        blStsActions={
+          <>
+            <Button type="reset">Discard</Button>
+            <Button type="submit" srfVariant="solid">
+              Save changes
+            </Button>
+          </>
+        }
+        onSubmit={(event) => event.preventDefault()}
       >
         <Field fldLabel="Name" fldIsRequired>
           <Input name="name" defaultValue="storefront" />
@@ -64,15 +73,11 @@ const SettingsPage = () => (
           <Input name="email" type="email" defaultValue="team@kontora" />
         </Field>
         <CopyField cpfLabel="Project id" cpfValue="prj_4mT8vQ2xL0" />
-        <HStack layGapSize="sm">
-          <Button srfVariant="solid">Save changes</Button>
-          <Button>Discard</Button>
-        </HStack>
       </SettingsSection>
 
       <SettingsSection
-        title="Builds"
-        lead="What starts a deploy, and where it runs."
+        blStsTitle="Builds"
+        blStsLead="What starts a deploy, and where it runs."
       >
         <Field fldLabel="Production branch">
           <Select defaultValue="main">
@@ -107,7 +112,10 @@ const SettingsPage = () => (
 
       <AppearanceSection />
 
-      <SettingsSection title="Details" lead="Set when the project was created.">
+      <SettingsSection
+        blStsTitle="Details"
+        blStsLead="Set when the project was created."
+      >
         <DescriptionList>
           {DETAILS.map(([term, description]) => (
             <DescriptionList.Item key={term} dlsTerm={term}>
@@ -118,13 +126,10 @@ const SettingsPage = () => (
       </SettingsSection>
 
       <SettingsSection
-        title="Delete project"
-        lead="Its deploys, domains and databases go with it. This can’t be undone."
-      >
-        <HStack>
-          <Button srfTheme="error">Delete project</Button>
-        </HStack>
-      </SettingsSection>
+        blStsTitle="Delete project"
+        blStsLead="Its deploys, domains and databases go with it. This can’t be undone."
+        blStsActions={<Button srfTheme="error">Delete project</Button>}
+      />
     </Stack>
   </Container>
 );

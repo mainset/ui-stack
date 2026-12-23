@@ -1,11 +1,17 @@
-import { Alert, Button, Menu, Pagination } from '@mainset/react/components';
+import { PageHeader } from '@mainset/react/blocks';
+import {
+  Button,
+  EmptyState,
+  Menu,
+  Pagination,
+} from '@mainset/react/components';
 import {
   Badge,
+  CardBasic,
   Cluster,
   Code,
   Container,
   HStack,
-  Heading,
   Input,
   Select,
   Stack,
@@ -86,18 +92,17 @@ const DeploysPage = () => {
   return (
     <Container ctnSize="xl" spcType="pv" spcScale="block" spcSize="xs">
       <Stack layGapSize="base">
-        <HStack layJustify="space-between" flxWrap="wrap">
-          <Stack layGapSize="xs">
-            <Heading hAs="h1">Deploys</Heading>
-            <TextSection txtAs="p" txtSize="sm" txtColor="muted">
-              Every release of this project, newest first.
-            </TextSection>
-          </Stack>
-          <Cluster layGapSize="sm">
-            <Button>Deploy settings</Button>
-            <Button srfVariant="solid">Deploy</Button>
-          </Cluster>
-        </HStack>
+        <PageHeader
+          blPghTitle="Deploys"
+          blPghActions={
+            <>
+              <Button>Deploy settings</Button>
+              <Button srfVariant="solid">Deploy</Button>
+            </>
+          }
+        >
+          Every release of this project, newest first.
+        </PageHeader>
 
         <Cluster layGapSize="sm">
           <div style={{ inlineSize: '18rem', maxInlineSize: '100%' }}>
@@ -160,7 +165,15 @@ const DeploysPage = () => {
           />
         </HStack>
 
-        <Alert srfTheme="info">No scheduled deploys yet.</Alert>
+        <CardBasic crdIsFlush>
+          <EmptyState
+            empSize="sm"
+            empTitle="No scheduled deploys"
+            empActions={<Button btnSize="sm">Schedule one</Button>}
+          >
+            Pick a time, and the release goes out while you sleep.
+          </EmptyState>
+        </CardBasic>
       </Stack>
     </Container>
   );
