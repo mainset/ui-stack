@@ -828,6 +828,27 @@ $class-name-config-map: (
     'composed': false,
     'props': (),
   ),
+  'ms-combobox': (
+    'composed': false,
+    'props': (
+      'cmbIsMultiple': (
+        'modifier': 'multiple',
+        'options': (
+          true,
+          false,
+        ),
+        'responsive': false,
+      ),
+      'cmbIsDisabled': (
+        'modifier': 'disabled',
+        'options': (
+          true,
+          false,
+        ),
+        'responsive': false,
+      ),
+    ),
+  ),
   'ms-container': (
     'composed': false,
     'props': (

@@ -186,6 +186,16 @@ Tokens of code blocks.
 | `--ms-code-block-color`          | `var(--ms-color-text-base)`            | per scheme |              |
 | `--ms-code-block-title-color`    | `var(--ms-color-text-muted)`           | per scheme |              |
 
+## Combobox
+
+Tokens of comboboxes. The field's look: the `--ms-input-*` and `--ms-control-*` ones, the popup's: `--ms-popover-*` and `--ms-menu-*`.
+
+| Token                           | Default                              | Scope  | Note                                                                           |
+| ------------------------------- | ------------------------------------ | ------ | ------------------------------------------------------------------------------ |
+| `--ms-combobox-tag-gap`         | `var(--ms-spacing-scale-element-sm)` | global |                                                                                |
+| `--ms-combobox-tag-height-sm`   | `1.25rem`                            | global | A row of tags inside the field (`ms-tag`): small ones in the fields up to `sm` |
+| `--ms-combobox-tag-height-base` | `1.5rem`                             | global |                                                                                |
+
 ## Control
 
 Tokens shared by every interactive control: buttons, inputs, selects and textareas, so all controls of a size line up. No fixed heights: a control is as tall as its text (font size × line height) plus its block padding. The padding counts the border in (`.ms-control` subtracts the border width), so a bordered and a borderless control of one size are equally tall: xs 16 + 2×4 = 24 · sm 20 + 2×4 = 28 · base 20 + 2×8 = 36 · lg 24 + 2×10 = 44 · xl 28 + 2×12 = 52 On a touch screen the two everyday sizes grow for fingers: sm 32, base 40. Resize a control through these, e.g. `--ms-control-padding-block-base: var(--ms-space-1_5)` (32px).
@@ -454,6 +464,7 @@ Tokens of menus.
 | `--ms-menu-item-background-highlight` | `var(--ms-color-bg-fill)`              | per scheme |                                                                    |
 | `--ms-menu-separator-color`           | `var(--ms-color-border-subtle)`        | per scheme |                                                                    |
 | `--ms-menu-group-label-color`         | `var(--ms-color-text-subtle)`          | per scheme |                                                                    |
+| `--ms-menu-item-description-color`    | `var(--ms-color-text-muted)`           | per scheme |                                                                    |
 | `--ms-menu-item-icon-color`           | `var(--ms-color-text-muted)`           | per scheme |                                                                    |
 | `--ms-menu-item-indicator-color`      | `var(--ms-tone-text)`                  | per scheme |                                                                    |
 

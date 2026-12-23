@@ -78,6 +78,12 @@ export { Avatar, avatarInitials } from './stateful/Avatar/index.mjs';
 export type { AvatarProps } from './stateful/Avatar/index.mjs';
 export { CodeBlock } from './stateful/CodeBlock/index.mjs';
 export type { CodeBlockProps } from './stateful/CodeBlock/index.mjs';
+export { Combobox } from './stateful/Combobox/index.mjs';
+export type {
+  ComboboxFilter,
+  ComboboxOption,
+  ComboboxProps,
+} from './stateful/Combobox/index.mjs';
 export { ConfirmDialog } from './stateful/ConfirmDialog/index.mjs';
 export type { ConfirmDialogProps } from './stateful/ConfirmDialog/index.mjs';
 export { CopyButton } from './stateful/CopyButton/index.mjs';

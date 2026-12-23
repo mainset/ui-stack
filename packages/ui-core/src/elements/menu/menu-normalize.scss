@@ -13,7 +13,12 @@ $menu: menuVars.$class-selector;
   display: flex;
   flex-direction: column;
   min-inline-size: var(--ms-menu-min-width);
-  max-block-size: var(--ms-menu-max-height);
+
+  // NOTE: `--ms-popover-available-height` is the room on screen, set by the positioning script
+  max-block-size: min(
+    var(--ms-menu-max-height),
+    var(--ms-popover-available-height, 100vh)
+  );
   overflow-y: auto;
 }
 
@@ -43,12 +48,24 @@ $menu: menuVars.$class-selector;
   block-size: var(--ms-menu-item-icon-size);
 }
 
+// A label that wraps, and a description under it
+#{options.where('#{$menu}__item-text')} {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+#{options.where('#{$menu}__item-description')} {
+  display: block;
+}
+
 // NOTE: disabled items stay focusable (WAI-ARIA menu), so `aria-disabled`, not `disabled`
 #{options.where('#{$menu}__item[aria-disabled="true"]')} {
   cursor: not-allowed;
 }
 
-// The check mark of a `menuitemradio`, at the item's end; only the checked item shows it
+// The check mark of a `menuitemradio` or an `option`, at the item's end; only the chosen one shows it
 #{options.where('#{$menu}__item-indicator')} {
   flex-shrink: 0;
   inline-size: var(--ms-menu-item-indicator-size);
@@ -57,7 +74,7 @@ $menu: menuVars.$class-selector;
   visibility: hidden;
 }
 
-#{options.where('#{$menu}__item[aria-checked="true"] > #{$menu}__item-indicator')} {
+#{options.where('#{$menu}__item[aria-checked="true"] > #{$menu}__item-indicator, #{$menu}__item[aria-selected="true"] > #{$menu}__item-indicator')} {
   visibility: visible;
 }
 
@@ -68,6 +85,11 @@ $menu: menuVars.$class-selector;
   margin: var(--ms-menu-padding) calc(-1 * var(--ms-menu-padding));
 }
 
-#{options.where('#{$menu}__group-label')} {
+#{options.where('#{$menu}__group-label, #{$menu}__message')} {
   padding: var(--ms-menu-item-padding-block) var(--ms-menu-item-padding-inline);
+}
+
+// Groups one after the other, without a separator between them
+#{options.where('#{$menu} [role="group"] + [role="group"]')} {
+  margin-block-start: var(--ms-menu-padding);
 }

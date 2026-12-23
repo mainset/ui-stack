@@ -37,6 +37,9 @@
 @use '../elements/icon-tile/icon-tile-normalize';
 @use '../elements/input/input-normalize';
 @use '../elements/input-group/input-group-normalize';
+
+// NOTE: the combobox after the control, whose padding it changes
+@use '../elements/combobox/combobox-normalize';
 @use '../elements/keyboard-key/keyboard-key-normalize';
 @use '../elements/layout/layout';
 @use '../elements/link/link-normalize';

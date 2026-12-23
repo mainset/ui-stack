@@ -6,6 +6,7 @@ import {
   flip,
   offset,
   shift,
+  size,
   useFloating,
 } from '@floating-ui/react-dom';
 import React from 'react';
@@ -69,6 +70,22 @@ function useFloatingPosition({
       offset(distance),
       flip({ padding: VIEWPORT__PADDING }),
       shift({ padding: VIEWPORT__PADDING }),
+      // For the CSS of a list: as wide as its field, no taller than the room on screen (which
+      // the keyboard of a phone takes from)
+      size({
+        padding: VIEWPORT__PADDING,
+        apply({ rects, availableHeight, elements }) {
+          const { style } = elements.floating;
+          style.setProperty(
+            '--ms-popover-anchor-width',
+            `${rects.reference.width}px`,
+          );
+          style.setProperty(
+            '--ms-popover-available-height',
+            `${Math.max(availableHeight, 0)}px`,
+          );
+        },
+      }),
     ],
     whileElementsMounted: isOpen ? autoUpdate : undefined,
   });

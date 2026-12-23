@@ -1,0 +1,61 @@
+@use '../../styles/options';
+@use '../input/input.mixins' as inputMixin;
+
+// Theme layer (mainset look) on top of `combobox-normalize.scss`: a field that looks like
+// `.ms-input` in every state
+$combobox: '.ms-combobox';
+$input: '#{$combobox}__input';
+
+#{options.where('#{$combobox}__field')} {
+  color: var(--ms-color-text-base);
+}
+
+#{options.where('#{$combobox}__box')} {
+  @include inputMixin.box;
+
+  // NOTE: the radius of the field's size, as `.ms-control` hands it on
+  border-radius: var(--ms-surface-radius);
+}
+
+@media (any-hover: hover) {
+  #{options.where('#{$combobox}__field:hover #{$input}:not(:disabled) ~ #{$combobox}__box')} {
+    @include inputMixin.box-hover;
+  }
+}
+
+#{options.where('#{$input}[aria-readonly="true"] ~ #{$combobox}__box')} {
+  @include inputMixin.box-readonly;
+}
+
+#{options.where('#{$input}:focus ~ #{$combobox}__box')} {
+  @include inputMixin.box-focus;
+}
+
+// NOTE: one rule per state, as for `.ms-control`: `:user-invalid` is newer than the baseline
+@each $state in ('[aria-invalid="true"]', ':user-invalid') {
+  #{options.where('#{$combobox}__values > #{$state} ~ #{$combobox}__box')} {
+    border-color: var(--ms-color-error-accent);
+    outline-color: var(--ms-color-error-accent);
+  }
+}
+
+#{options.where('#{$combobox}--disabled > #{$combobox}__field, fieldset:disabled #{$combobox}__field')} {
+  opacity: var(--ms-opacity-disabled);
+}
+
+// NOTE: no ring of its own, the box draws it
+#{options.where($input)} {
+  letter-spacing: inherit;
+  outline: none;
+}
+
+#{options.where($input)}::placeholder,
+#{options.where('#{$combobox}__placeholder')} {
+  color: var(--ms-input-placeholder-color);
+  opacity: 1;
+}
+
+// What isn't the value itself is quieter, as the chevron is
+#{options.where('#{$combobox}__icon, #{$combobox}__field > .ms-spinner, #{$combobox}__field > .ms-button--icon')} {
+  color: var(--ms-color-text-muted);
+}

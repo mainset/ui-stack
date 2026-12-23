@@ -57,6 +57,10 @@
 @use '../elements/input/input';
 @use '../elements/input-group/input-group-normalize';
 @use '../elements/input-group/input-group';
+
+// NOTE: the combobox after the control, whose padding it changes
+@use '../elements/combobox/combobox-normalize';
+@use '../elements/combobox/combobox';
 @use '../elements/keyboard-key/keyboard-key-normalize';
 @use '../elements/keyboard-key/keyboard-key';
 @use '../elements/layout/layout';

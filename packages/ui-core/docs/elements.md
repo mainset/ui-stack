@@ -616,6 +616,77 @@ works with the keyboard, takes drops and submits with its form without a script.
 - `title=""` keeps the browser's "No file chosen" tooltip away.
 - Customize: `--ms-file-upload-*` [tokens](./component-tokens.md#file-upload).
 
+### Combobox
+
+A field that picks from a list, one value or several. It looks like `ms-input` in every state and has
+the chevron of `ms-select`; the list is a [menu](#menu) panel with a `listbox` in it. The markup is
+below, the behaviour (filtering, `aria-activedescendant`, position) is yours in plain HTML; the React
+`Combobox` brings it.
+
+```html
+<div class="ms-select ms-combobox ms-combobox--multiple">
+  <div class="ms-combobox__field ms-control ms-control--size-base">
+    <div class="ms-combobox__values">
+      <span class="ms-tag ms-tag--size-base">
+        <span class="ms-tag__label">Warsaw</span>
+      </span>
+      <input
+        class="ms-combobox__input"
+        role="combobox"
+        aria-label="Regions"
+        aria-autocomplete="list"
+        aria-expanded="true"
+        aria-controls="regions"
+        aria-activedescendant="regions-fra"
+        size="1"
+      />
+      <span class="ms-combobox__box"></span>
+    </div>
+  </div>
+  <div class="ms-popover ms-menu ms-combobox__popup">
+    <div
+      role="listbox"
+      id="regions"
+      aria-label="Regions"
+      aria-multiselectable="true"
+    >
+      <div class="ms-menu__item" role="option" aria-selected="true">
+        <span class="ms-menu__item-text">Warsaw</span>
+        <svg
+          class="ms-menu__item-indicator"
+          viewBox="0 0 16 16"
+          aria-hidden="true"
+        >
+          <path d="M3.75 8.25l2.75 2.75 5.75-6" />
+        </svg>
+      </div>
+      <div
+        class="ms-menu__item"
+        id="regions-fra"
+        role="option"
+        aria-selected="false"
+        data-active="true"
+      >
+        <span class="ms-menu__item-text">
+          Frankfurt
+          <span class="ms-menu__item-description">eu-central-1 · 19 ms</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+- `__box`, after the input, draws the field (edge, fill, focus ring) from the input's own state:
+  `:focus`, `aria-invalid="true"`, `:user-invalid`, `aria-readonly="true"`. Keep it last in `__values`.
+- `--multiple` (`cmbIsMultiple`): the tags wrap and the field grows by whole rows. Small tags
+  (`ms-tag--size-sm`) in the sizes `xs` and `sm`.
+- `--disabled` (`cmbIsDisabled`) dims the whole field; a disabled `<fieldset>` does it too.
+- `__icon` before the input is the chosen option's icon. A custom select has a `<button>` for its
+  `__input`, with a `__placeholder` in it while nothing is chosen.
+- The popup is as wide as `--ms-popover-anchor-width` and at most `--ms-popover-available-height`
+  tall: set them where you position it.
+
 ### Checkbox, radio, switch
 
 ```html
@@ -899,6 +970,11 @@ A single choice (a language) is a group of `menuitemradio`s; the checked one sho
   </button>
 </div>
 ```
+
+In a listbox (`role="option"`: [combobox](#combobox)) the focus is elsewhere: `data-active="true"`
+highlights a row, and `aria-selected="true"` shows its check mark. A longer row has its text in
+`ms-menu__item-text`, with a second line in `ms-menu__item-description`; `ms-menu__message` stands in
+for the rows when there are none ("No results").
 
 ## Disclosure
 

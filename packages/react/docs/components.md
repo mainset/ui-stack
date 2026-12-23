@@ -191,6 +191,7 @@ name it with an `aria-label`. The example is a split button: the action, and a m
 | `NumberInput`                   | `components` | `nmbDefaultValue` / `nmbValue` + `nmbOnValueChange`, `nmbMin`, `nmbMax`, `nmbStep`, `nmbLocale`, `nmbFormatOptions`, labels, `ctlSize`, native attributes                             |
 | `OneTimeCodeInput`              | `components` | `otcLength`, `otcCharacters`, `otcIsSplit`, `otcDefaultValue` / `otcValue` + `otcOnValueChange`, `otcOnComplete`, `ctlSize`, native attributes                                        |
 | `FileUpload`                    | `components` | `accept`, `multiple`, `name`, `fluTitle`, `fluHint`, `fluMaxSize`, `fluOnFilesAdd`, `fluOnFilesReject`; `FileUpload.List`, `FileUpload.Item`                                          |
+| `Combobox`                      | `components` | a field that picks from a list: [below](#combobox)                                                                                                                                    |
 | `SegmentedControl`              | `components` | `sgcOptions` (`value`, `label`, `ariaLabel` for an icon-only option, `isDisabled`), `sgcValue` (`null`: none yet), `sgcOnChange` (controlled), `sgcName`, `sgcSize`, `sgcIsFullWidth` |
 | `Slider`                        | `elements`   | `value` (controlled), `min` (0), `max` (100), `onChange`, native range attributes                                                                                                     |
 
@@ -424,6 +425,92 @@ it in the `fldError` of the `Field`. `fluTitle` is "Choose a file or drop it her
 An item shows `fluName`, `fluSize` (bytes, written in `fluLocale`), a progress bar for
 `fluProgress` (0–100; leave it out once done) or `fluError` in its place, and a × with
 `fluOnRemove` (`fluRemoveLabel`, "Remove").
+
+### Combobox
+
+A field that finds one option, or several, in a list too long to scan: regions, domains, people.
+For up to about ten plain options a native `Select` is better, on a phone above all.
+
+```tsx
+import { Combobox, Field } from '@mainset/react/components';
+
+const regions = [
+  { value: 'waw', label: 'Warsaw', description: '12 ms', group: 'Europe' },
+  { value: 'fra', label: 'Frankfurt', description: '19 ms', group: 'Europe' },
+  { value: 'iad', label: 'Ashburn', description: '98 ms', group: 'America' },
+];
+
+<Field fldLabel="Region" fldIsRequired>
+  <Combobox name="region" cmbOptions={regions} cmbDefaultValue="fra" />
+</Field>;
+```
+
+An option has a `value` (unique), a `label`, and optionally a `description` (a second line), an
+`icon`, the `group` it's listed under, and `isDisabled`. Typing keeps the options whose label has every
+typed word, ignoring case and accents, those where a word starts with it first.
+
+| Props                                                                            |                                                                                                                                                                    |
+| -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `cmbValue` + `cmbOnValueChange`, or `cmbDefaultValue`                            | what is chosen: a `value` or `null`                                                                                                                                |
+| `cmbIsMultiple`                                                                  | several, as tags in the field, which grows with them; the three above are arrays then                                                                              |
+| `cmbIsSearchable={false}`                                                        | a custom select: nothing to type in, for options with icons or a second line                                                                                       |
+| `cmbAllowsCustomValue`                                                           | a last row, `Add “anna@kontora.eu”`, chooses the typed text itself                                                                                                 |
+| `cmbIsClearable`                                                                 | a × in the field takes the choice away                                                                                                                             |
+| `cmbFilter`                                                                      | `(options, query) => options` instead of the search above; `null` when the options are the results already                                                         |
+| `cmbInputValue` + `cmbOnInputChange`, `cmbIsLoading`                             | the typed text, and a spinner while the app looks it up                                                                                                            |
+| `ctlSize`, `cmbPlaceholder`, `name`, `form`, `required`, `disabled`, `readOnly`… | as on an `Input`; attributes and `ref` go to the input, `className` and `style` to the whole field                                                                 |
+| the texts                                                                        | `cmbEmptyLabel`, `cmbLoadingLabel`, `cmbClearLabel`, `cmbRemoveLabel` (a tag's ×), `cmbGetCustomLabel(text)`, `cmbGetResultsLabel(count)` (announced as one types) |
+
+**Options from a server.** Keep the typed text, load, and pass what came back; `cmbFilter={null}`
+shows it as it is. The text is `''` again when the search is over. An error, or "Type at least two
+letters", is a `cmbEmptyLabel`. The label of a value chosen before the first load isn't known yet:
+have its option in `cmbOptions`.
+
+```tsx
+function RepositoryField() {
+  const [text, setText] = React.useState('');
+  const { data = [], isFetching } = useRepositories(text);
+
+  return (
+    <Field fldLabel="Repository">
+      <Combobox
+        name="repository"
+        cmbOptions={data}
+        cmbFilter={null}
+        cmbInputValue={text}
+        cmbOnInputChange={setText}
+        cmbIsLoading={isFetching}
+      />
+    </Field>
+  );
+}
+```
+
+**Several values, with new ones.**
+
+```tsx
+<Field fldLabel="Notify" fldHint="They get an email when a deploy fails.">
+  <Combobox
+    name="notify"
+    cmbIsMultiple
+    cmbAllowsCustomValue
+    cmbOptions={members}
+    cmbValue={notified}
+    cmbOnValueChange={setNotified}
+  />
+</Field>
+```
+
+- In a form it submits its `name` as a native field does: one entry per value, `''` for an empty single
+  choice; and it goes back to `cmbDefaultValue` when the form is reset.
+- Keyboard (WAI-ARIA editable combobox with a listbox popup; the focus stays in the input): ↓ / ↑ open
+  the list and move, Home / End, Enter chooses, Escape closes the list and, when it's closed, clears a
+  clearable field; Tab moves on without choosing. Backspace in an empty input removes the last tag; the
+  × of each tag is a Tab stop. Without the input (`cmbIsSearchable={false}`) letters jump to an option,
+  Space opens and chooses.
+- All rows are in the DOM: a thousand open and filter at once, several thousand are for the server to
+  search. Keep the `cmbOptions` array the same between renders (a constant, state, `useMemo`), or all
+  of its rows render each time.
 
 ### Segmented control and slider
 

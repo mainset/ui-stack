@@ -21,13 +21,10 @@ import type {
 } from '../utils/use-floating-position.mjs';
 import { useFloatingPosition } from '../utils/use-floating-position.mjs';
 import { useTriggerElement } from '../utils/use-trigger-props.mjs';
+import { isCharacterKey, useTypeahead } from '../utils/use-typeahead.mjs';
 
 const { baseClass: MENU } = MENU__CLASS_NAME_CONFIG;
 const { baseClass: POPOVER } = POPOVER__CLASS_NAME_CONFIG;
-
-// Typed characters within this time form one typeahead search
-const TYPEAHEAD__RESET_MS = 500;
-const REPEATED_LETTER_RE = /^(.)\1+$/;
 
 type InitialFocus = 'first' | 'last';
 
@@ -203,10 +200,7 @@ function MenuList({
     () => mergeRefs(listRef, floating.refs.setFloating, ref),
     [floating.refs.setFloating, ref],
   );
-  const typeaheadRef = React.useRef({
-    query: '',
-    timeoutId: undefined as ReturnType<typeof setTimeout> | undefined,
-  });
+  const findByTyping = useTypeahead();
 
   // The first / last item gets the focus once it's open; opened from the top, the checked radio
   // item does, if there is one (where the choice already is)
@@ -245,8 +239,6 @@ function MenuList({
     document.addEventListener('pointerdown', handlePointerDown);
     return () => document.removeEventListener('pointerdown', handlePointerDown);
   }, [isOpen, close, triggerRef]);
-
-  React.useEffect(() => () => clearTimeout(typeaheadRef.current.timeoutId), []);
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     onKeyDown?.(event);
@@ -288,36 +280,15 @@ function MenuList({
         return;
       }
 
-      default: {
-        if (
-          event.key.length !== 1 ||
-          event.ctrlKey ||
-          event.metaKey ||
-          event.altKey
-        )
-          return;
+      default:
+        if (!isCharacterKey(event)) return;
 
-        // Typeahead: the next item whose text starts with what was typed
-        const typeahead = typeaheadRef.current;
-        clearTimeout(typeahead.timeoutId);
-        typeahead.query += event.key.toLowerCase();
-        typeahead.timeoutId = setTimeout(() => {
-          typeahead.query = '';
-        }, TYPEAHEAD__RESET_MS);
-
-        const ordered = [
-          ...items.slice(currentIndex + 1),
-          ...items.slice(0, currentIndex + 1),
-        ];
-        // NOTE: repeating one letter cycles through the items starting with it
-        const query =
-          REPEATED_LETTER_RE.exec(typeahead.query)?.[1] ?? typeahead.query;
-        ordered
-          .find((item) =>
-            item.textContent?.trim().toLowerCase().startsWith(query),
-          )
-          ?.focus();
-      }
+        findByTyping(
+          event.key,
+          items,
+          currentIndex,
+          (item) => item.textContent ?? '',
+        )?.focus();
     }
 
     event.preventDefault();

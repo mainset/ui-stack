@@ -28,6 +28,15 @@ const openWith = (name) => async (page) => {
   await page.getByRole('button', { name, exact: true }).click();
 };
 
+// Opens the combobox with this label and types into it, if there's something to type
+const openCombobox =
+  (label, text = '') =>
+  async (page) => {
+    const combobox = page.getByRole('combobox', { name: label, exact: true });
+    await combobox.click();
+    if (text) await combobox.fill(text);
+  };
+
 const SHOTS = [
   { name: 'console-deploys', route: 'console/deploys' },
   { name: 'console-settings', route: 'console/settings' },
@@ -45,6 +54,27 @@ const SHOTS = [
   { name: 'gallery-feedback', route: 'gallery/feedback' },
   { name: 'gallery-data', route: 'gallery/data' },
   { name: 'gallery-navigation', route: 'gallery/navigation' },
+  ...[
+    ['region', openCombobox('Region')],
+    ['several', openCombobox('Notify')],
+    ['custom-value', openCombobox('Notify', 'anna@kontora.eu')],
+    ['thousand', openCombobox('Domain', 'gd')],
+    ['select', openCombobox('Runtime')],
+    ['loading', openCombobox('Repository', 'billing')],
+    ['no-results', openCombobox('Reviewers', 'Zofia')],
+    [
+      'dialog',
+      async (page) => {
+        await page.getByRole('button', { name: 'Move the service' }).click();
+        await openCombobox('New region')(page);
+      },
+    ],
+  ].map(([name, prepare]) => ({
+    name: `combobox-${name}`,
+    route: 'gallery/pickers',
+    prepare,
+    isViewportOnly: true,
+  })),
   {
     name: 'actions-split-button',
     route: 'gallery/actions',

@@ -45,6 +45,19 @@ function click(target: Element) {
   React.act(() => (target as HTMLElement).click());
 }
 
+/** Replaces the text of an input, as typing does (React ignores a plain `input.value = …`) */
+function typeText(input: Element, text: string) {
+  const { set } = Object.getOwnPropertyDescriptor(
+    HTMLInputElement.prototype,
+    'value',
+  )!;
+
+  React.act(() => {
+    set!.call(input, text);
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+}
+
 function pointerDown(target: Element) {
   React.act(() => {
     target.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true }));
@@ -96,4 +109,5 @@ export {
   pointerDown,
   press,
   render,
+  typeText,
 };

@@ -8,8 +8,9 @@ $menu: menuVars.$class-selector;
   border-radius: var(--ms-menu-item-radius);
 }
 
-// The highlight follows the focus (arrow keys, and the pointer moves it)
-#{options.where('#{$menu}__item:focus')} {
+// The highlight follows the focus (arrow keys, and the pointer moves it), or `data-active` in a
+// listbox, where the focus stays in the input
+#{options.where('#{$menu}__item:focus, #{$menu}__item[data-active="true"]')} {
   outline: none;
   background-color: var(--ms-menu-item-background-highlight);
 }
@@ -20,6 +21,13 @@ $menu: menuVars.$class-selector;
 
 #{options.where('#{$menu}__item > svg')} {
   color: var(--ms-menu-item-icon-color);
+}
+
+#{options.where('#{$menu}__item-description')} {
+  color: var(--ms-menu-item-description-color);
+  font-size: var(--ms-font-size-text-xs);
+  letter-spacing: var(--ms-letter-spacing-text-xs);
+  line-height: var(--ms-line-height-text-xs);
 }
 
 #{options.where('#{$menu}__item--toned, #{$menu}__item--toned > svg')} {
@@ -49,4 +57,10 @@ $menu: menuVars.$class-selector;
   font-weight: var(--ms-font-weight-medium);
   letter-spacing: var(--ms-letter-spacing-text-xs);
   line-height: var(--ms-line-height-text-xs);
+}
+
+// What stands in for the items when there are none: "No results", "Loading"
+#{options.where('#{$menu}__message')} {
+  margin: 0;
+  color: var(--ms-menu-group-label-color);
 }
