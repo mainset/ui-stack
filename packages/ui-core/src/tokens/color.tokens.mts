@@ -14,7 +14,8 @@ import {
 /**
  * The lightness ramp every generated scale shares (OKLCH L per step), so step N has about the same
  * contrast in every hue, and the share of each scale's peak chroma per step (low at the ends).
- *   500: the solids. White text on it has 4.5:1 and it has 3:1 on a dark card, in every hue
+ *   500: the solids. White text on it has 4.5:1 in every hue
+ *   475: 500 for a dark card, where violet, magenta and red need a hair more light for 3:1
  *   600: a solid one step deeper, for a light page
  * The neutrals have a ramp of their own (`NEUTRAL_RAMP__TOKENS`).
  */
@@ -28,6 +29,7 @@ const SCALE_RAMP__TOKENS = {
     300: 0.855,
     400: 0.74,
     450: 0.665,
+    475: 0.564,
     500: 0.546,
     600: 0.505,
     700: 0.43,
@@ -44,6 +46,7 @@ const SCALE_RAMP__TOKENS = {
     300: 0.56,
     400: 0.85,
     450: 1,
+    475: 1,
     500: 1,
     600: 0.94,
     700: 0.85,
@@ -58,10 +61,11 @@ const SCALE_RAMP__TOKENS = {
  * those roles need them, not on the hue ramp above. Its chroma grows toward the dark end, where the
  * eye sees less of it, so every step reads as the same gray with a trace of the brand's hue.
  *   light: raised white · page 50 · sunken 100 · fill 150 · borders 200 / 300 / 450 · text 900 / 600 / 500
- *   dark:  sunken 975 · page 950 · raised 900 · fill 800 · borders 750 / 700 / 500 · text 100 / 400 / 450
- * NOTE: checked at every hue, since a runtime theme's grays take its brand's (`createTheme()`). 450 is
- * on the edge from both sides: the light scheme's control border (3:1 on its fill) and
- * the dark scheme's subtle text (4.5:1 on its fill), so moving it breaks one of them
+ *   dark:  sunken 950 · page 900 · raised 850 · fill 800 · borders 750 / 700 / 475 · text 100 / 400 / 425
+ * The dark page is a dark gray, not a black: there the hue shows, and a card has room to be lighter.
+ * NOTE: checked at every hue, since a runtime theme's grays take its brand's (`createTheme()`). The
+ * pairs 425 / 450 and 475 / 500 are one role each, in the dark and the light scheme: the same step
+ * can't be 4.5:1 (or 3:1) on the quiet fill of both
  */
 const NEUTRAL_RAMP__TOKENS = {
   lightness: {
@@ -71,15 +75,17 @@ const NEUTRAL_RAMP__TOKENS = {
     200: 0.925,
     300: 0.87,
     400: 0.74,
+    425: 0.668,
     450: 0.634,
+    475: 0.568,
     500: 0.535,
     600: 0.455,
-    700: 0.35,
-    750: 0.295,
-    800: 0.255,
-    900: 0.205,
-    950: 0.165,
-    975: 0.125,
+    700: 0.382,
+    750: 0.33,
+    800: 0.292,
+    850: 0.247,
+    900: 0.21,
+    950: 0.175,
   },
   // of the peak chroma (0.016 at the dark steps): 0.003 on a light page
   chromaShare: {
@@ -89,15 +95,17 @@ const NEUTRAL_RAMP__TOKENS = {
     200: 0.36,
     300: 0.45,
     400: 0.6,
+    425: 0.7,
     450: 0.7,
+    475: 0.8,
     500: 0.8,
     600: 0.85,
     700: 0.95,
     750: 1,
     800: 1,
+    850: 1,
     900: 1,
-    950: 0.95,
-    975: 0.8,
+    950: 0.9,
   },
 } as const satisfies ScaleRamp<number>;
 
@@ -138,6 +146,7 @@ const PALETTE__TOKENS = {
   ...generatePalette(NEUTRAL_SCALE__SOURCES, NEUTRAL_RAMP__TOKENS),
   ...generatePalette(SCALE__SOURCES, SCALE_RAMP__TOKENS),
   ...generatePaletteStep(STATUS__SOURCES, SCALE_RAMP__TOKENS, 500),
+  ...generatePaletteStep({ red: STATUS__SOURCES.red }, SCALE_RAMP__TOKENS, 475),
   // the one light solid: an amber only looks like a warning when it's bright, so it stands above
   // the ramp and takes dark text
   'amber-400': 'rgb(247 174 27)',
@@ -180,11 +189,12 @@ type ToneDefinition = {
 };
 
 const TONE__TOKENS = {
-  // the brand, the one accent: the main action, links, selection and focus. #8b14fd (500) itself in
-  // the dark; a step deeper on a light page, where a large fill of it glows
+  // the brand, the one accent: the main action, links, selection and focus. #8b14fd (500) a hair
+  // lighter in the dark, to stand out on a card; a step deeper on a light page, where a large fill
+  // of it glows
   primary: {
     light: { solid: 'violet-600', 'on-solid': 'white' },
-    dark: { solid: 'violet-500', 'on-solid': 'white' },
+    dark: { solid: 'violet-475', 'on-solid': 'white' },
   },
   // calm emphasis in the brand's family: deep ink on light, lavender on dark (it flips like the
   // neutrals, so its solid stands out on either page)
@@ -196,11 +206,11 @@ const TONE__TOKENS = {
   // action
   tertiary: {
     light: { solid: 'magenta-500', 'on-solid': 'white' },
-    dark: { solid: 'magenta-500', 'on-solid': 'white' },
+    dark: { solid: 'magenta-475', 'on-solid': 'white' },
   },
   error: {
     light: { solid: 'red-500', 'on-solid': 'white' },
-    dark: { solid: 'red-500', 'on-solid': 'white' },
+    dark: { solid: 'red-475', 'on-solid': 'white' },
   },
   info: {
     light: { solid: 'blue-500', 'on-solid': 'white' },
@@ -239,7 +249,7 @@ const TONE__TOKENS = {
     },
     dark: {
       solid: 'gray-400',
-      'on-solid': 'gray-950',
+      'on-solid': 'gray-900',
       text: 'gray-400',
       accent: 'gray-400',
     },
@@ -255,10 +265,10 @@ const TONE__TOKENS = {
       canvas: 'gray-900',
     },
     dark: {
-      solid: 'gray-950',
+      solid: 'gray-900',
       'on-solid': 'gray-50',
-      text: 'gray-950',
-      accent: 'gray-950',
+      text: 'gray-900',
+      accent: 'gray-900',
       canvas: 'gray-100',
     },
   },
@@ -291,18 +301,18 @@ const SCHEME__TOKENS = {
     'focus-ring': 'violet-500',
   },
   dark: {
-    'bg-sunken': 'gray-975',
-    'bg-default': 'gray-950',
-    'bg-raised': 'gray-900',
+    'bg-sunken': 'gray-950',
+    'bg-default': 'gray-900',
+    'bg-raised': 'gray-850',
     'bg-fill': 'gray-800',
     'text-base': 'gray-100',
     'text-muted': 'gray-400',
-    'text-subtle': 'gray-450',
+    'text-subtle': 'gray-425',
     'text-disabled': 'gray-600',
     'text-inverse': 'gray-900',
     'border-subtle': 'gray-750',
     'border-default': 'gray-700',
-    'border-strong': 'gray-500',
+    'border-strong': 'gray-475',
     // lighter than the brand, for 3:1 on every dark surface
     'focus-ring': 'violet-450',
   },
@@ -369,7 +379,7 @@ const TONE_DERIVATION__TOKENS = {
     accentContrast: 3, // WCAG large text and non-text contrast (borders, icons)
     transparentHoverAlpha: 0.06,
     // faint on its own: every elevation is two or three of them on top of each other
-    shadowColor: 'rgb(15 13 20 / 6%)', // gray-950
+    shadowColor: 'rgb(15 13 20 / 6%)', // near black, with the grays' trace of violet
   },
   dark: {
     hoverTarget: 'white',

@@ -85,7 +85,7 @@ with its WCAG ratio and APCA Lc (advisory, a perceptual second opinion) after a 
 const TONE__TOKENS = {
   primary: {
     light: { solid: 'teal-700', 'on-solid': 'white' },
-    dark: { solid: 'teal-500', 'on-solid': 'gray-950' },
+    dark: { solid: 'teal-500', 'on-solid': 'gray-900' },
   },
   …
 };

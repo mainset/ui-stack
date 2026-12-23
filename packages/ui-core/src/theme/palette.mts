@@ -8,7 +8,7 @@ import {
 
 /** Steps of the hue scales: light → dark (a ramp may have steps of its own: the neutral one does) */
 const SCALE_STEP__OPTIONS = [
-  25, 50, 75, 100, 200, 300, 400, 450, 500, 600, 700, 800, 900, 950,
+  25, 50, 75, 100, 200, 300, 400, 450, 475, 500, 600, 700, 800, 900, 950,
 ] as const;
 type ScaleStep = (typeof SCALE_STEP__OPTIONS)[number];
 

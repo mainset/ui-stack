@@ -14,9 +14,12 @@ read.
 ## Decision
 
 - Violet stays the brand and becomes rare: the main action, links, selection, focus.
-- It's a step deeper on a light page (`#7d08e6`), where a large fill of `#8b14fd` glows.
+- It's a step deeper on a light page (`#7d08e6`), where a large fill of `#8b14fd` glows, and a hair lighter in
+  the dark (`#8f29ff`), to stand out on a card.
 - The grays keep the hue at half the strength, and read as neutral.
 - A light page is faintly tinted, and what stands on it is white. Higher is lighter in both schemes.
+- A dark page is a dark gray (`#19171f`), as light as the pages of other tools people keep open all day. On a near-black
+  one the violet in the grays can't be seen, and a card has no room to be lighter.
 - Status colors come from the same ramp as the brand.
 - Contrast has no exceptions: 4.5:1 for text, 3:1 for edges, icons and focus.
 
@@ -31,4 +34,5 @@ read.
 
 - **Indigo or blue instead**: safer, and everyone has it.
 - **Pure grays**: next to a violet they look greenish.
+- **A near-black dark page** (`#0f0d14`): darker than GitHub's, Cloudflare's or VS Code's, and tiring next to them.
 - **White page, gray cards**: what we had; a card then looks like a hole.

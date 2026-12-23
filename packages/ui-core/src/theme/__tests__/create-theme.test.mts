@@ -18,16 +18,16 @@ describe('createThemeTokens', () => {
     });
     expect(teal.dark).toMatchObject({
       '--ms-color-primary-solid-hover': '#428a82',
-      '--ms-color-primary-subtle': '#122322',
-      '--ms-color-primary-subtle-hover': '#152e2b',
-      '--ms-color-primary-accent': '#0f766e',
-      '--ms-color-primary-text': '#3f988c',
+      '--ms-color-primary-subtle': '#1b2c2a',
+      '--ms-color-primary-subtle-hover': '#1d3633',
+      '--ms-color-primary-accent': '#12786f',
+      '--ms-color-primary-text': '#4aa194',
     });
   });
 
   it('the focus ring follows primary unless set', () => {
     expect(teal.light['--ms-color-focus-ring']).toBe('#0f766e');
-    expect(teal.dark['--ms-color-focus-ring']).toBe('#3f988c');
+    expect(teal.dark['--ms-color-focus-ring']).toBe('#4aa194');
     expect(
       createThemeTokens({
         tones: { primary: '#0f766e' },
@@ -41,15 +41,15 @@ describe('createThemeTokens', () => {
       createThemeTokens({ tones: { warning: '#eab308' } }).light[
         '--ms-color-warning-on-solid'
       ],
-    ).toBe('#18161e');
+    ).toBe('#19171f');
   });
 
   it('mixes the inverse soft fill against the base band, like the shipped CSS', () => {
     // the built-in inverse solids: its soft fill must match `_generated.scss`
     const inverse = createThemeTokens({
-      tones: { inverse: { light: '#fafafc', dark: '#0f0d14' } },
+      tones: { inverse: { light: '#fafafc', dark: '#19171f' } },
     });
-    expect(inverse.light['--ms-color-inverse-subtle']).toBe('#28262e');
+    expect(inverse.light['--ms-color-inverse-subtle']).toBe('#29272f');
     expect(inverse.dark['--ms-color-inverse-subtle']).toBe('#eae9ec');
   });
 

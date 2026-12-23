@@ -2,11 +2,19 @@ import { SCALE_RAMP__TOKENS } from '../tokens/color.tokens.mjs';
 import type { CreateThemeOptions } from './create-theme.mjs';
 import { generateScale } from './palette.mjs';
 
-/** A brand of any hue on the built-in ramp: as deep as the built-in violet, so it contrasts alike */
-function brand(hue: number, chroma: number): CreateThemeOptions {
+/**
+ * A brand of any hue on the built-in ramp: as deep as the built-in violet, so it contrasts alike.
+ * `darkStep`: 475 for a hue from violet to red, which needs it for 3:1 on a dark card; with the
+ * others, white text would lose its 4.5:1
+ */
+function brand(
+  hue: number,
+  chroma: number,
+  darkStep: 475 | 500 = 500,
+): CreateThemeOptions {
   const scale = generateScale({ hue, chroma }, SCALE_RAMP__TOKENS);
 
-  return { tones: { primary: { light: scale[600], dark: scale[500] } } };
+  return { tones: { primary: { light: scale[600], dark: scale[darkStep] } } };
 }
 
 /**
@@ -24,7 +32,7 @@ const THEME__PRESETS = {
   blue: brand(260, 0.2),
   teal: brand(190, 0.1),
   orange: brand(42, 0.17),
-  rose: brand(8, 0.2),
+  rose: brand(8, 0.2, 475),
 } as const satisfies Record<string, CreateThemeOptions>;
 
 type ThemePreset = keyof typeof THEME__PRESETS;

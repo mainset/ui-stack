@@ -13,25 +13,26 @@ overridden on `:root` alone.
 ### Palette (Tier 1): global
 
 Literal colors. Elements never read them directly; semantic tokens point at them. `violet-500`
-(`#8b14fd`) is the mainset brand violet: the default `primary` in the dark, one step deeper
-(`violet-600`, `#7d08e6`) on a light page.
+(`#8b14fd`) is the mainset brand violet. The default `primary` is a step deeper on a light page
+(`violet-600`, `#7d08e6`) and a hair lighter in the dark (`violet-475`, `#8f29ff`), to stand out on a card.
 
 The scales are generated in OKLCH from one lightness ramp (so step N contrasts about alike in
 every hue) and emitted as `rgb()`; see [Maintaining tokens](./maintaining-tokens.md#the-palette-generator).
-Steps: `25 50 75 100 200 300 400 450 500 600 700 800 900 950`. `gray` has a ramp of its own
-(`NEUTRAL_RAMP__TOKENS`: `50 100 150 200 300 400 450 500 600 700 750 800 900 950 975`): its steps are
+Steps: `25 50 75 100 200 300 400 450 475 500 600 700 800 900 950`. `gray` has a ramp of its own
+(`NEUTRAL_RAMP__TOKENS`: `50 100 150 200 300 400 425 450 475 500 600 700 750 800 850 900 950`): its steps are
 the surfaces, borders and text of both schemes. It carries only a trace of the brand's hue, so it
 reads as gray next to white and next to the violet. Neither end of a page is pure: `50` (`#fafafc`) is
-the light one, `950` (`#0f0d14`) the dark one.
+the light one, `900` (`#19171f`) the dark one.
 
 | Token                           | Value                                                                              |
 | ------------------------------- | ---------------------------------------------------------------------------------- |
 | `--ms-palette-white` / `-black` | `rgb(255 255 255)` / `rgb(0 0 0)`                                                  |
-| `--ms-palette-gray-{step}`      | neutral with a trace of the brand hue (297.5°): near white (50) → near black (975) |
+| `--ms-palette-gray-{step}`      | neutral with a trace of the brand hue (297.5°): near white (50) → near black (950) |
 | `--ms-palette-ink-{step}`       | a calm violet, more tinted than the grays: the `secondary` tone                    |
 | `--ms-palette-violet-{step}`    | the brand scale, `#8b14fd` exactly at 500                                          |
 | `--ms-palette-magenta-{step}`   | the highlight next to the brand: the `tertiary` tone                               |
 | `--ms-palette-red-500`          | `#cb2433`, on the shared ramp, so the status solids weigh the same as the brand    |
+| `--ms-palette-red-475`          | `#d12c39`: the same red on a dark card                                             |
 | `--ms-palette-green-500`        | `#028747`                                                                          |
 | `--ms-palette-blue-500`         | `#146bdc`                                                                          |
 | `--ms-palette-amber-400`        | `rgb(247 174 27)`: the one light solid, with dark text on it                       |
@@ -46,18 +47,18 @@ long page, or a well.
 
 | Token                       | Light                | Dark               | Used for                                                |
 | --------------------------- | -------------------- | ------------------ | ------------------------------------------------------- |
-| `--ms-color-bg-sunken`      | gray-100             | gray-975           | alternating page sections, wells (segmented tracks)     |
-| `--ms-color-bg-default`     | gray-50              | gray-950           | the page / theme root                                   |
-| `--ms-color-bg-raised`      | white                | gray-900           | cards, inputs, popovers, dialogs                        |
+| `--ms-color-bg-sunken`      | gray-100             | gray-950           | alternating page sections, wells (segmented tracks)     |
+| `--ms-color-bg-default`     | gray-50              | gray-900           | the page / theme root                                   |
+| `--ms-color-bg-raised`      | white                | gray-850           | cards, inputs, popovers, dialogs                        |
 | `--ms-color-bg-fill`        | gray-150             | gray-800           | a quiet fill: hover, table stripes, inline code         |
 | `--ms-color-text-base`      | gray-900             | gray-100           | body text                                               |
 | `--ms-color-text-muted`     | gray-600             | gray-400           | secondary text                                          |
-| `--ms-color-text-subtle`    | gray-500             | gray-450           | captions, meta (still AA)                               |
+| `--ms-color-text-subtle`    | gray-500             | gray-425           | captions, meta (still AA)                               |
 | `--ms-color-text-disabled`  | gray-400             | gray-600           |                                                         |
 | `--ms-color-text-inverse`   | gray-50              | gray-900           | text on inverted fills                                  |
 | `--ms-color-border-subtle`  | gray-200             | gray-750           | hairlines: cards, table rows, separators                |
 | `--ms-color-border-default` | gray-300             | gray-700           | a line that has to be noticed: a plain button's edge    |
-| `--ms-color-border-strong`  | gray-450             | gray-500           | the edge of a field or a checkbox: 3:1 on every surface |
+| `--ms-color-border-strong`  | gray-450             | gray-475           | the edge of a field or a checkbox: 3:1 on every surface |
 | `--ms-color-focus-ring`     | violet-500           | violet-450         | `:focus-visible` outline                                |
 | `--ms-shadow-color`         | `rgb(15 13 20 / 6%)` | `rgb(0 0 0 / 50%)` | one layer of `--ms-shadow-*`, which stack two or three  |
 
@@ -71,16 +72,16 @@ long page, or a well.
 
 | Tone      | `solid` (light / dark)  | `on-solid` (light / dark) |
 | --------- | ----------------------- | ------------------------- |
-| primary   | violet-600 / violet-500 | white                     |
+| primary   | violet-600 / violet-475 | white                     |
 | secondary | ink-700 / ink-300       | white / gray-900          |
-| tertiary  | magenta-500             | white                     |
-| error     | red-500                 | white                     |
+| tertiary  | magenta-500 / -475      | white                     |
+| error     | red-500 / -475          | white                     |
 | info      | blue-500                | white                     |
 | success   | green-500               | white                     |
 | warning   | amber-400               | gray-900                  |
 | base      | gray-900 / gray-100     | white / gray-900          |
-| muted     | gray-600 / gray-400     | white / gray-950          |
-| inverse   | gray-50 / gray-950      | gray-900 / gray-50        |
+| muted     | gray-600 / gray-400     | white / gray-900          |
+| inverse   | gray-50 / gray-900      | gray-900 / gray-50        |
 
 `solid` and `on-solid` (and `text` / `accent` for the neutral tones) point at palette variables.
 The neutral tones are named after text, so `base` fills with the text color and `inverse` with the

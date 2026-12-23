@@ -82,23 +82,30 @@ describe('the grays of a brand', () => {
   it('keep the contrast of the built-in ones at every hue', () => {
     const failing = Array.from({ length: 24 }, (_, index) => index * 15)
       .map((h) =>
-        // As deep as the built-in solids
-        formatHex(
-          oklchToSrgb({ l: SCALE_RAMP__TOKENS.lightness[500], c: 0.25, h }),
+        // As deep as the built-in solids: a hue needs one of the two on a dark card
+        ([500, 475] as const).map((step) =>
+          formatHex(
+            oklchToSrgb({ l: SCALE_RAMP__TOKENS.lightness[step], c: 0.25, h }),
+          ),
         ),
       )
-      .flatMap((primary) =>
-        COLOR_SCHEME__OPTIONS.flatMap((scheme) =>
-          failingPairs({ tones: { primary } }, scheme),
-        ),
-      );
+      .flatMap(([deep, lifted]) => {
+        const failingWith = (primary: string, scheme: ColorScheme) =>
+          failingPairs({ tones: { primary } }, scheme);
+        const inDark = failingWith(deep!, 'dark');
+
+        return [
+          ...failingWith(deep!, 'light'),
+          ...(inDark.length ? failingWith(lifted!, 'dark') : []),
+        ];
+      });
 
     expect(failing).toEqual([]);
   });
 
   it("are the built-in ones for the built-in brand's color", () => {
     const { light, dark } = createThemeTokens({
-      tones: { primary: { light: '#7d08e6', dark: '#8b14fd' } },
+      tones: { primary: { light: '#7d08e6', dark: '#8f29ff' } },
     });
 
     for (const [name, value] of Object.entries(PALETTE__TOKENS)) {
@@ -112,7 +119,7 @@ describe('the grays of a brand', () => {
     const page = (primary: string) =>
       parseColor(
         createThemeTokens({ tones: { primary } }).dark[
-          '--ms-palette-gray-950'
+          '--ms-palette-gray-900'
         ]!,
       )!;
 
