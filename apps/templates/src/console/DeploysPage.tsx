@@ -2,15 +2,16 @@ import { PageHeader } from '@mainset/react/blocks';
 import {
   Button,
   EmptyState,
+  InputGroup,
   Menu,
   Pagination,
 } from '@mainset/react/components';
 import {
   Badge,
   CardBasic,
-  Cluster,
   Code,
   Container,
+  Grid,
   HStack,
   Input,
   Select,
@@ -18,7 +19,7 @@ import {
   Table,
   TextSection,
 } from '@mainset/react/elements';
-import { Ellipsis } from 'lucide-react';
+import { Ellipsis, Search } from 'lucide-react';
 import React from 'react';
 
 import type { Deploy, DeployStatus } from './console.data';
@@ -113,15 +114,17 @@ const DeploysPage = () => {
           Every release of this project, newest first.
         </PageHeader>
 
-        <Cluster layGapSize="sm">
-          <div style={{ inlineSize: '18rem', maxInlineSize: '100%' }}>
-            <Input
-              type="search"
-              aria-label="Search deploys"
-              placeholder="Search by message or commit"
-            />
-          </div>
-          <div style={{ inlineSize: '11rem' }}>
+        <Grid grdColumns={12} layGapSize="sm">
+          <Grid.Item grdColSpan={{ base: 12, sm: 6, lg: 4 }}>
+            <InputGroup ingStart={<Search aria-hidden />}>
+              <Input
+                type="search"
+                aria-label="Search deploys"
+                placeholder="Search by message or commit"
+              />
+            </InputGroup>
+          </Grid.Item>
+          <Grid.Item grdColSpan={{ base: 12, sm: 4, lg: 2 }}>
             <Select
               aria-label="Service"
               value={service}
@@ -132,13 +135,13 @@ const DeploysPage = () => {
                 <option key={name}>{name}</option>
               ))}
             </Select>
-          </div>
-        </Cluster>
+          </Grid.Item>
+        </Grid>
 
         <Table
           tblIsFramed
           tblIsHoverable
-          tblStackedBelow="md"
+          tblStackedBelow="lg"
           aria-label="Deploys"
         >
           <Table.Head>

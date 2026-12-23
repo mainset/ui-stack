@@ -21,6 +21,7 @@ const { values: options } = parseArgs({
 
 const VIEWPORTS = {
   desktop: { width: 1280, height: 800 },
+  tablet: { width: 768, height: 1024 },
   phone: { width: 390, height: 844 },
 };
 
@@ -170,8 +171,8 @@ try {
           viewport: VIEWPORTS[size],
           colorScheme: scheme,
           deviceScaleFactor: 2,
-          hasTouch: size === 'phone',
-          isMobile: size === 'phone',
+          hasTouch: size !== 'desktop',
+          isMobile: size !== 'desktop',
           reducedMotion: 'reduce',
         });
         // NOTE: one page at a time on purpose, so the browser isn't flooded

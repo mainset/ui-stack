@@ -65,7 +65,11 @@ const LandingHero = () => (
           </HStack>
         </Cluster>
       </Stack>
-      <Table tblIsFramed aria-label="Deploys in the console">
+      <Table
+        tblIsFramed
+        tblStackedBelow="md"
+        aria-label="Deploys in the console"
+      >
         <Table.Head>
           <Table.Row>
             <Table.HeaderCell>Release</Table.HeaderCell>
@@ -83,7 +87,7 @@ const LandingHero = () => (
                   {deploy.message}
                 </TextSection>
               </Table.HeaderCell>
-              <Table.Cell>
+              <Table.Cell tblLabel="Status">
                 <Badge
                   bdgSize="sm"
                   srfVariant="soft"
@@ -92,13 +96,17 @@ const LandingHero = () => (
                   {STATUS__LABELS[deploy.status]}
                 </Badge>
               </Table.Cell>
-              <Table.Cell>
+              <Table.Cell tblLabel="Branch">
                 <TextSection txtWrap="nowrap">
                   <Code>{deploy.branch}</Code>
                 </TextSection>
               </Table.Cell>
-              <Table.Cell tblAlign="end">{deploy.duration}</Table.Cell>
-              <Table.Cell tblAlign="end">{deploy.createdAt}</Table.Cell>
+              <Table.Cell tblAlign="end" tblLabel="Duration">
+                {deploy.duration}
+              </Table.Cell>
+              <Table.Cell tblAlign="end" tblLabel="Started">
+                {deploy.createdAt}
+              </Table.Cell>
             </Table.Row>
           ))}
         </Table.Body>
