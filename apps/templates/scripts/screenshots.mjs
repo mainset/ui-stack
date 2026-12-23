@@ -229,6 +229,8 @@ try {
             path: path.join(options.out, `${label}.png`),
             fullPage: !isViewportOnly,
           });
+          // a theme picked in one shot is kept in the browser: the next one starts without it
+          await page.evaluate(() => localStorage.clear());
           await page.close();
         }
 
