@@ -24,6 +24,8 @@ export type { CloseButtonProps } from './stateless/CloseButton/index.mjs';
 export { Disclosure } from './stateless/Disclosure/index.mjs';
 export type { DisclosureProps } from './stateless/Disclosure/index.mjs';
 export { Field } from './stateless/Field/index.mjs';
+export { Meter } from './stateless/Meter/index.mjs';
+export type { MeterFormatted, MeterProps } from './stateless/Meter/index.mjs';
 export { NavList } from './stateless/NavList/index.mjs';
 export type {
   NavListGroupProps,
@@ -48,11 +50,6 @@ export type {
   TimelineItemProps,
   TimelineProps,
 } from './stateless/Timeline/index.mjs';
-export { UsageMeter } from './stateless/UsageMeter/index.mjs';
-export type {
-  UsageMeterFormatted,
-  UsageMeterProps,
-} from './stateless/UsageMeter/index.mjs';
 
 // ========== Stateful: they keep their own UI state (open, selected, loaded, copied) ==========
 

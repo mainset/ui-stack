@@ -37,7 +37,7 @@ const SHOTS = [
   { name: 'gallery-feedback', route: 'gallery/feedback' },
   { name: 'gallery-data', route: 'gallery/data' },
   { name: 'gallery-navigation', route: 'gallery/navigation' },
-  ...['Dialog', 'Menu', 'Popover', 'Toast'].map((name) => ({
+  ...['Dialog', 'Confirm', 'Menu', 'Popover', 'Toast'].map((name) => ({
     name: `overlay-${name.toLowerCase()}`,
     route: 'gallery/overlays',
     prepare: openWith(name),

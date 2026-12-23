@@ -11,8 +11,8 @@ let unmount: () => void = () => undefined;
 afterEach(() => unmount());
 
 const setup = (props: Partial<ConfirmDialogProps> = {}) => {
-  const onConfirm = vi.fn();
-  const onCancel = vi.fn();
+  const onConfirm = vi.fn<() => unknown>();
+  const onOpenChange = vi.fn();
   const element = (next: Partial<ConfirmDialogProps> = {}) => (
     <MainSetProvider>
       <ConfirmDialog
@@ -20,7 +20,7 @@ const setup = (props: Partial<ConfirmDialogProps> = {}) => {
         cfmTitle="Delete the project?"
         cfmConfirmLabel="Delete"
         cfmOnConfirm={onConfirm}
-        cfmOnCancel={onCancel}
+        cfmOnOpenChange={onOpenChange}
         {...props}
         {...next}
       >
@@ -33,7 +33,7 @@ const setup = (props: Partial<ConfirmDialogProps> = {}) => {
 
   return {
     onConfirm,
-    onCancel,
+    onOpenChange,
     rerender: (next: Partial<ConfirmDialogProps>) =>
       view.rerender(element(next)),
   };
@@ -50,8 +50,8 @@ const type = (input: HTMLInputElement, value: string) =>
   });
 
 describe('ConfirmDialog', () => {
-  it('is an alertdialog named by its question; confirm submits, cancel cancels', () => {
-    const { onConfirm, onCancel } = setup();
+  it('is an alertdialog named by its question; confirm submits, cancel asks to close', () => {
+    const { onConfirm, onOpenChange } = setup();
     const dialog = byRole('alertdialog')!;
     expect(dialog.getAttribute('aria-labelledby')).toBe(
       dialog.querySelector('h2')!.id,
@@ -63,9 +63,11 @@ describe('ConfirmDialog', () => {
     expect(confirm.className).toContain('ms-tone-error');
     click(confirm);
     expect(onConfirm).toHaveBeenCalledTimes(1);
+    // It returned nothing: closing is the app's
+    expect(onOpenChange).not.toHaveBeenCalled();
 
     click(byText('Cancel')!.closest('button')!);
-    expect(onCancel).toHaveBeenCalledTimes(1);
+    expect(onOpenChange).toHaveBeenCalledExactlyOnceWith(false);
   });
 
   it('waits for the typed name before it lets the action run', () => {
@@ -84,16 +86,64 @@ describe('ConfirmDialog', () => {
   });
 
   it('while pending: shows why it failed, keeps cancel off and the action from running twice', () => {
-    const { onConfirm, onCancel, rerender } = setup();
+    const { onConfirm, onOpenChange, rerender } = setup();
     rerender({ cfmIsPending: true });
     expect(byText('Cancel')!.closest('button')!.disabled).toBe(true);
     click(byText('Delete')!.closest('button')!);
     expect(onConfirm).not.toHaveBeenCalled();
-    expect(onCancel).not.toHaveBeenCalled();
+    expect(onOpenChange).not.toHaveBeenCalled();
 
     rerender({ cfmIsPending: false, cfmError: 'The project is in use' });
     const error = byText('The project is in use')!.closest('.ms-alert')!;
     expect(error.className).toContain('ms-tone-error');
     expect(byText('Cancel')!.closest('button')!.disabled).toBe(false);
+  });
+
+  it('waits for the promise of the action: pending, then asks to close', async () => {
+    let finish: () => void = () => undefined;
+    const { onConfirm, onOpenChange } = setup();
+    onConfirm.mockReturnValue(
+      new Promise<void>((resolve) => {
+        finish = resolve;
+      }),
+    );
+
+    const confirm = byText('Delete')!.closest('button')!;
+    confirm.focus();
+    click(confirm);
+    expect(confirm.getAttribute('aria-busy')).toBe('true');
+    expect(byText('Cancel')!.closest('button')!.disabled).toBe(true);
+    // The focus stays on it, and a second click does nothing
+    expect(document.activeElement).toBe(confirm);
+    click(confirm);
+    expect(onConfirm).toHaveBeenCalledTimes(1);
+    expect(onOpenChange).not.toHaveBeenCalled();
+
+    await React.act(async () => finish());
+    expect(onOpenChange).toHaveBeenCalledExactlyOnceWith(false);
+    expect(confirm.hasAttribute('aria-busy')).toBe(false);
+  });
+
+  it('stays open and tells why the action failed, in its words or yours', async () => {
+    const { onConfirm, onOpenChange, rerender } = setup();
+    onConfirm.mockRejectedValue(new Error('409'));
+    const confirm = byText('Delete')!.closest('button')!;
+
+    await React.act(async () => confirm.click());
+    expect(byRole('alert')!.textContent).toBe(
+      'Something went wrong. Try again.',
+    );
+    expect(onOpenChange).not.toHaveBeenCalled();
+
+    rerender({
+      cfmGetErrorText: (error) => `Not deleted: ${(error as Error).message}`,
+    });
+    await React.act(async () => confirm.click());
+    expect(byRole('alert')!.textContent).toBe('Not deleted: 409');
+
+    // A cancelled step isn't a failure
+    rerender({ cfmGetErrorText: () => null });
+    await React.act(async () => confirm.click());
+    expect(byRole('alert')).toBeNull();
   });
 });

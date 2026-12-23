@@ -115,11 +115,11 @@ about 70 characters per line, tables and code keep the full width. See
 
 ## Actions (`components` / `elements`)
 
-| Component     | Props                                                                                                                                         |
-| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Button`      | `btnAs`, `btnSize`, `btnIsPending` (`aria-busy`), `btnIsDisabled`, `btnIconStart`, `btnIconEnd`, `srfTheme`, `srfVariant`, `srfHover`, `hvr*` |
-| `ButtonBasic` | the same, unsized (no control height / padding)                                                                                               |
-| `CloseButton` | an icon button (×), `aria-label` "Close" by default; `children` replace the icon                                                              |
+| Component     | Props                                                                                                                                                                                                       |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Button`      | `btnAs`, `btnSize`, `btnIsPending` (a spinner over the label, `aria-busy`; clicks do nothing, the focus stays), `btnIsDisabled`, `btnIconStart`, `btnIconEnd`, `srfTheme`, `srfVariant`, `srfHover`, `hvr*` |
+| `ButtonBasic` | the same, unsized (no control height / padding)                                                                                                                                                             |
+| `CloseButton` | an icon button (×), `aria-label` "Close" by default; `children` replace the icon                                                                                                                            |
 
 A `Button` without a `srfVariant` is plain: a light fill, a hairline, dark text. It's the one to
 reach for; `srfVariant="solid"` marks the main action, one per view. `srfTheme="error"` on a plain
@@ -424,19 +424,18 @@ function DeleteProject({ onDelete }: { onDelete: () => void }) {
 ### Confirm dialog
 
 A destructive action, asked once more: an `alertdialog` whose confirm button is in the error
-tone. For the worst actions, `cfmTypeToConfirm` asks to type a name first. It's controlled: open
-it, run the action on `cfmOnConfirm`, close it when the action is done.
+tone. For the worst actions, `cfmTypeToConfirm` asks to type a name first. Return the action's
+promise from `cfmOnConfirm`: the dialog waits for it, then closes, or stays open and says it
+failed.
 
 ```tsx
 <ConfirmDialog
   cfmIsOpen={isDeleting}
+  cfmOnOpenChange={setIsDeleting}
   cfmTitle="Delete the project?"
   cfmConfirmLabel="Delete"
   cfmTypeToConfirm={project.name}
-  cfmIsPending={isPending}
-  cfmError={error}
-  cfmOnConfirm={deleteProject}
-  cfmOnCancel={() => setIsDeleting(false)}
+  cfmOnConfirm={() => api.deleteProject(project.id)}
 >
   Its deploys and data go with it. This can’t be undone.
 </ConfirmDialog>
@@ -445,9 +444,12 @@ it, run the action on `cfmOnConfirm`, close it when the action is done.
 - **Labels:** `cfmCancelLabel` ("Cancel") and `cfmTypeToConfirmLabel` ("Type “…” to confirm"); pass
   translated ones.
 - **The confirm button's tone:** `cfmTheme` (default `error`).
-- **Pending** (`cfmIsPending`): the confirm button spins, and nothing closes the dialog, neither
-  Cancel nor Escape.
-- **Errors:** `cfmError` shows above the content.
+- **Pending:** the confirm button shows a spinner, and nothing closes the dialog, neither Cancel
+  nor Escape.
+- **Errors:** `cfmGetErrorText(error)` says what went wrong, above the content ("Something went
+  wrong. Try again."). Return `null` for what isn't a failure, like a cancelled step.
+- **Your own state** (a mutation library's): return nothing from `cfmOnConfirm`, pass
+  `cfmIsPending` and `cfmError`, and close the dialog yourself.
 
 ### Popover
 
@@ -494,9 +496,10 @@ and to screen readers (a polite `status` next to it). When the browser refuses (
 context, no permission) it reads "Copy failed" instead; it never throws. Props: `cpyText`,
 `cpyLabel` ("Copy"), `cpyCopiedLabel` ("Copied"), `cpyFailedLabel` ("Copy failed"),
 `cpyOnCopy(isCopied)`, and the `Button` props; with `btnIsIcon` the label becomes its
-`aria-label`. The logic alone is `useCopyToClipboard()` (`hooks`):
+`aria-label`. A value that isn't on the page yet: `cpyText={() => api.createLink()}` gets it on the
+click, and the button is pending until it's there. The logic alone is `useCopyToClipboard()` (`hooks`):
 `const { copy, status } = useCopyToClipboard({ resetAfterMs })` — `copy(text)` resolves to
-whether it worked, `status` is `idle` · `copied` · `failed`.
+whether it worked, `status` is `idle` · `pending` · `copied` · `failed`.
 
 ### Copy field
 
@@ -518,8 +521,8 @@ Props: `cpfLabel`, `cpfValue`, `cpfHint` (it describes the input), and the copy 
 ### Secret value
 
 A secret shown on request, never longer than it has to be (an API key, a password): masked until
-the person reveals it, then shown as text with a copy button and a visible countdown, and hidden
-again by itself.
+the person reveals it, then shown as text with a visible countdown, and hidden again by itself.
+The copy button copies it without showing it.
 
 ```tsx
 <SecretValue
@@ -531,23 +534,23 @@ again by itself.
 />
 ```
 
-`scvOnReveal` fetches the value when the person clicks "Reveal" (an API call, a step-up dialog
-on the way); without it there is no reveal button, for a value nobody can see again. The value
-stays for `scvHideAfterSeconds` (30), counted by the clock, so a throttled background tab still
-hides it in time; "Hide" hides it sooner. Hiding drops it from state, not just from view, and a
-value that arrives after the person hid it (or left the page) is dropped too.
+`scvOnReveal` gets the value when the person clicks "Reveal" or copies it (an API call, a step-up
+dialog on the way, or the value itself); without it there are no buttons, for a value nobody can
+see again. The value stays for `scvHideAfterSeconds` (30), counted by the clock, so a throttled
+background tab still hides it in time; `null` leaves it until the person clicks "Hide". Hiding
+drops it from state, not just from view.
 
 - **Never in an attribute:** the value is a text node only — no `title`, no input `value`, no
   `data-*` — and the mask has one length whatever the value's.
 - **Screen readers:** the group is named by `scvLabel`; the mask reads `scvHiddenLabel`
   ("Hidden"); the time left is a `timer`, announced once when the value appears (a polite
-  `status`), and "Hidden" when it goes, not every second. When the copy button leaves with the
-  value, the focus moves to the reveal button.
+  `status`), and "Hidden" when it goes, not every second.
 - **A new version:** give it a `key` of the secret's version, so a replaced value can't show the
   old one.
 
 Props: `scvLabel`, `scvOnReveal`, `scvHideAfterSeconds`, `scvRevealLabel` ("Reveal"),
 `scvHideLabel` ("Hide"), `scvHiddenLabel` ("Hidden"), `scvTimerLabel(seconds)` ("Hides in N s"),
+`scvShownLabel` ("Shown": announced where there's no timer),
 `scvOnRevealError(error)` (without it the error is thrown), `scvOnHide`, and the copy button's
 `cpyLabel` ("Copy"), `cpyCopiedLabel`, `cpyFailedLabel`, `cpyOnCopy`.
 
@@ -684,7 +687,7 @@ time, or a height animation, use `Accordion`.
 
 ## Data display
 
-`Table`, `Skeleton` and `Progress` are in `elements`; `Avatar`, `AvatarGroup`, `UsageMeter`, `Stat`
+`Table`, `Skeleton` and `Progress` are in `elements`; `Avatar`, `AvatarGroup`, `Meter`, `Stat`
 and `Timeline` in `components`.
 
 ### Table
@@ -769,32 +772,33 @@ Props: `prgValue` (unset / `null`: indeterminate), `prgMin` (0), `prgMax` (100),
 `prgValueText` (read instead of the percentage, e.g. "3 of 8 files"), `prgSize` (`sm` · `base` ·
 `lg`), `prgTone`. It's a `role="progressbar"`: give it a name.
 
-### Usage meter
+### Meter
 
 ```tsx
-<UsageMeter
-  usmLabel="Recipients this month"
-  usmValue={usage.recipients}
-  usmLimit={plan.recipientLimit}
-  usmUnit="recipients"
-  usmLocale={i18n.language}
+<Meter
+  mtrLabel="Recipients this month"
+  mtrValue={usage.recipients}
+  mtrLimit={plan.recipientLimit}
+  mtrUnit="recipients"
+  mtrLocale={i18n.language}
 />
-<UsageMeter
-  usmLabel="Storage"
-  usmValue={usage.storageGb}
-  usmFormatOptions={{ style: 'unit', unit: 'gigabyte' }}
+<Meter
+  mtrLabel="Storage"
+  mtrValue={usage.storageGb}
+  mtrFormatOptions={{ style: 'unit', unit: 'gigabyte' }}
 />
 ```
 
 An amount used against a limit: the label, the amount ("1,234 / 5,000 recipients") and a bar
-that turns `warning` from `usmWarningAt` (0.8 of the limit) and `error` from `usmErrorAt` (1).
+that turns `warning` from `mtrWarningAt` (0.8 of the limit) and `error` from `mtrErrorAt` (1);
+`Infinity` turns either off, for an amount where more is good.
 It's a `role="meter"`, not a `progressbar` (a measurement in a range, not a task that finishes),
 named by its label, with the amount as its `aria-valuetext`; over the limit its value stays at the
-maximum and the text tells the real amount. Without `usmLimit` it's the amount alone: no bar, no
-meter. Props: `usmLabel`, `usmValue`, `usmLimit`, `usmUnit`, `usmLocale` (give the page's
-language, so the server and the browser write numbers alike), `usmFormatOptions`
-(`Intl.NumberFormat` options), `usmWarningAt`, `usmErrorAt`, `usmTone` (the bar below the
-warning), `usmGetValueText({ value, limit })` (the amount's words, for a language where
+maximum and the text tells the real amount. Without `mtrLimit` it's the amount alone: no bar, no
+meter. Props: `mtrLabel`, `mtrValue`, `mtrLimit`, `mtrUnit`, `mtrLocale` (give the page's
+language, so the server and the browser write numbers alike), `mtrFormatOptions`
+(`Intl.NumberFormat` options), `mtrWarningAt`, `mtrErrorAt`, `mtrTone` (the bar below the
+warning), `mtrGetValueText({ value, limit })` (the amount's words, for a language where
 "value / limit unit" reads wrong).
 
 ### Stat

@@ -346,6 +346,17 @@ Tokens of menus.
 | `--ms-menu-item-icon-color`           | `var(--ms-color-text-muted)`           | per scheme |                                                                    |
 | `--ms-menu-item-indicator-color`      | `var(--ms-tone-text)`                  | per scheme |                                                                    |
 
+## Meter
+
+Tokens of an amount used against a limit.
+
+| Token                    | Default                                | Scope      | Note                                                           |
+| ------------------------ | -------------------------------------- | ---------- | -------------------------------------------------------------- |
+| `--ms-meter-gap-inline`  | `var(--ms-spacing-scale-element-xl)`   | global     | between the label and the amount, and between them and the bar |
+| `--ms-meter-gap-block`   | `var(--ms-spacing-scale-element-base)` | global     |                                                                |
+| `--ms-meter-label-color` | `var(--ms-color-text-base)`            | per scheme |                                                                |
+| `--ms-meter-value-color` | `var(--ms-color-text-muted)`           | per scheme |                                                                |
+
 ## Nav list
 
 Tokens of navigation lists.
@@ -437,20 +448,20 @@ Tokens of prose (rich text).
 
 Tokens of a secret shown on request.
 
-| Token                               | Default                              | Scope      | Note                                                                                      |
-| ----------------------------------- | ------------------------------------ | ---------- | ----------------------------------------------------------------------------------------- |
-| `--ms-secret-value-gap`             | `var(--ms-spacing-scale-element-sm)` | global     |                                                                                           |
-| `--ms-secret-value-padding-block`   | `0.25rem`                            | global     |                                                                                           |
-| `--ms-secret-value-padding-inline`  | `0.5rem`                             | global     |                                                                                           |
-| `--ms-secret-value-min-inline-size` | `12ch`                               | global     |                                                                                           |
-| `--ms-secret-value-border-width`    | `var(--ms-border-width-base)`        | global     |                                                                                           |
-| `--ms-secret-value-border-radius`   | `var(--ms-border-radius-xs)`         | global     |                                                                                           |
-| `--ms-secret-value-timer-bar-size`  | `2px`                                | global     |                                                                                           |
-| `--ms-secret-value-duration`        | `30s`                                | global     | How long the value stays shown: the bar runs out over it. Set it where the value is shown |
-| `--ms-secret-value-bg`              | `var(--ms-color-bg-fill)`            | per scheme |                                                                                           |
-| `--ms-secret-value-border-color`    | `var(--ms-color-border-subtle)`      | per scheme |                                                                                           |
-| `--ms-secret-value-mask-color`      | `var(--ms-color-text-muted)`         | per scheme |                                                                                           |
-| `--ms-secret-value-timer-color`     | `var(--ms-color-text-muted)`         | per scheme |                                                                                           |
+| Token                               | Default                              | Scope      | Note                                                                                                                           |
+| ----------------------------------- | ------------------------------------ | ---------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `--ms-secret-value-gap`             | `var(--ms-spacing-scale-element-lg)` | global     |                                                                                                                                |
+| `--ms-secret-value-padding-block`   | `0.25rem`                            | global     |                                                                                                                                |
+| `--ms-secret-value-padding-inline`  | `0.5rem`                             | global     |                                                                                                                                |
+| `--ms-secret-value-min-inline-size` | `12ch`                               | global     |                                                                                                                                |
+| `--ms-secret-value-border-width`    | `var(--ms-border-width-base)`        | global     |                                                                                                                                |
+| `--ms-secret-value-border-radius`   | `var(--ms-border-radius-xs)`         | global     |                                                                                                                                |
+| `--ms-secret-value-timer-bar-size`  | `2px`                                | global     |                                                                                                                                |
+| `--ms-secret-value-duration`        | `0s`                                 | global     | How long the value stays shown: a bar runs out over it. Set it where the value is shown; `0s` (until it's hidden) draws no bar |
+| `--ms-secret-value-bg`              | `var(--ms-color-bg-fill)`            | per scheme |                                                                                                                                |
+| `--ms-secret-value-border-color`    | `var(--ms-color-border-subtle)`      | per scheme |                                                                                                                                |
+| `--ms-secret-value-mask-color`      | `var(--ms-color-text-muted)`         | per scheme |                                                                                                                                |
+| `--ms-secret-value-timer-color`     | `var(--ms-color-text-muted)`         | per scheme |                                                                                                                                |
 
 ## Segmented control
 
@@ -635,14 +646,3 @@ Tokens of tooltips.
 | `--ms-tooltip-radius`         | `var(--ms-border-radius-xs)`         | global     |      |
 | `--ms-tooltip-background`     | `var(--ms-color-base-solid)`         | per scheme |      |
 | `--ms-tooltip-color`          | `var(--ms-color-base-on-solid)`      | per scheme |      |
-
-## Usage meter
-
-Tokens of an amount used against a limit.
-
-| Token                          | Default                                | Scope      | Note                                                           |
-| ------------------------------ | -------------------------------------- | ---------- | -------------------------------------------------------------- |
-| `--ms-usage-meter-gap-inline`  | `var(--ms-spacing-scale-element-xl)`   | global     | between the label and the amount, and between them and the bar |
-| `--ms-usage-meter-gap-block`   | `var(--ms-spacing-scale-element-base)` | global     |                                                                |
-| `--ms-usage-meter-label-color` | `var(--ms-color-text-base)`            | per scheme |                                                                |
-| `--ms-usage-meter-value-color` | `var(--ms-color-text-muted)`           | per scheme |                                                                |

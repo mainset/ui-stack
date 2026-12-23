@@ -55,6 +55,8 @@
 @use '../elements/list/list';
 @use '../elements/menu/menu-normalize';
 @use '../elements/menu/menu';
+@use '../elements/meter/meter-normalize';
+@use '../elements/meter/meter';
 @use '../elements/nav-list/nav-list-normalize';
 @use '../elements/nav-list/nav-list';
 @use '../elements/overlay/overlay-normalize';
@@ -102,8 +104,6 @@
 @use '../elements/toast/toast';
 @use '../elements/tooltip/tooltip-normalize';
 @use '../elements/tooltip/tooltip';
-@use '../elements/usage-meter/usage-meter-normalize';
-@use '../elements/usage-meter/usage-meter';
 
 // Blocks: compositions of elements, after them
 @use '../blocks/layout/layout-normalize' as block-layout-normalize;

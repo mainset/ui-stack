@@ -4,9 +4,9 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { at, render } from '../../../../test/dom.js';
+import { Meter } from '../Meter/index.mjs';
 import { Stat } from '../Stat/index.mjs';
 import { Timeline } from '../Timeline/index.mjs';
-import { UsageMeter } from '../UsageMeter/index.mjs';
 
 const html = (element: React.ReactElement) => renderToStaticMarkup(element);
 
@@ -21,19 +21,19 @@ function mount(element: React.ReactElement) {
   return container.firstElementChild as HTMLElement;
 }
 
-describe('UsageMeter', () => {
+describe('Meter', () => {
   it('is a meter named by its label, the amount as its value text, and a bar', () => {
     const meter = mount(
-      <UsageMeter
-        usmLabel="Recipients this month"
-        usmValue={1234}
-        usmLimit={5000}
-        usmUnit="recipients"
-        usmLocale="en-US"
+      <Meter
+        mtrLabel="Recipients this month"
+        mtrValue={1234}
+        mtrLimit={5000}
+        mtrUnit="recipients"
+        mtrLocale="en-US"
       />,
     );
 
-    expect(meter.className).toBe('ms-usage-meter');
+    expect(meter.className).toBe('ms-meter');
     expect(meter.getAttribute('role')).toBe('meter');
     expect(meter.getAttribute('aria-valuemin')).toBe('0');
     expect(meter.getAttribute('aria-valuemax')).toBe('5000');
@@ -42,11 +42,11 @@ describe('UsageMeter', () => {
       '1,234 / 5,000 recipients',
     );
 
-    const label = meter.querySelector('.ms-usage-meter__label')!;
+    const label = meter.querySelector('.ms-meter__label')!;
     expect(label.id).not.toBe('');
     expect(meter.getAttribute('aria-labelledby')).toBe(label.id);
     expect(label.textContent).toBe('Recipients this month');
-    expect(meter.querySelector('.ms-usage-meter__value')!.textContent).toBe(
+    expect(meter.querySelector('.ms-meter__value')!.textContent).toBe(
       '1,234 / 5,000 recipients',
     );
 
@@ -59,7 +59,7 @@ describe('UsageMeter', () => {
 
   it('turns the bar to warning from 80% and to error at the limit', () => {
     const toneOf = (value: number) =>
-      mount(<UsageMeter usmLabel="Sent" usmValue={value} usmLimit={100} />)
+      mount(<Meter mtrLabel="Sent" mtrValue={value} mtrLimit={100} />)
         .querySelector('.ms-progress')!
         .className.replace('ms-progress ms-progress--size-sm', '')
         .trim();
@@ -74,13 +74,13 @@ describe('UsageMeter', () => {
   it('takes its own thresholds and tone', () => {
     const bar = (value: number) =>
       mount(
-        <UsageMeter
-          usmLabel="Sent"
-          usmValue={value}
-          usmLimit={10}
-          usmWarningAt={0.5}
-          usmErrorAt={0.9}
-          usmTone="success"
+        <Meter
+          mtrLabel="Sent"
+          mtrValue={value}
+          mtrLimit={10}
+          mtrWarningAt={0.5}
+          mtrErrorAt={0.9}
+          mtrTone="success"
         />,
       ).querySelector('.ms-progress')!.className;
 
@@ -93,11 +93,11 @@ describe('UsageMeter', () => {
 
   it('over the limit: the value stays at the maximum, the text tells the real amount', () => {
     const meter = mount(
-      <UsageMeter
-        usmLabel="Sent"
-        usmValue={5500}
-        usmLimit={5000}
-        usmLocale="en-US"
+      <Meter
+        mtrLabel="Sent"
+        mtrValue={5500}
+        mtrLimit={5000}
+        mtrLocale="en-US"
       />,
     );
 
@@ -109,9 +109,7 @@ describe('UsageMeter', () => {
   });
 
   it('at zero: an empty bar; a limit of 0 is full once anything is used', () => {
-    const empty = mount(
-      <UsageMeter usmLabel="Sent" usmValue={0} usmLimit={5000} />,
-    );
+    const empty = mount(<Meter mtrLabel="Sent" mtrValue={0} mtrLimit={5000} />);
     expect(empty.getAttribute('aria-valuenow')).toBe('0');
     expect(
       empty
@@ -121,16 +119,14 @@ describe('UsageMeter', () => {
     unmount();
 
     const noneAllowed = mount(
-      <UsageMeter usmLabel="Sent" usmValue={0} usmLimit={0} />,
+      <Meter mtrLabel="Sent" mtrValue={0} mtrLimit={0} />,
     );
     expect(noneAllowed.querySelector('.ms-progress')!.className).not.toContain(
       'ms-tone',
     );
     unmount();
 
-    const overNone = mount(
-      <UsageMeter usmLabel="Sent" usmValue={3} usmLimit={0} />,
-    );
+    const overNone = mount(<Meter mtrLabel="Sent" mtrValue={3} mtrLimit={0} />);
     expect(overNone.getAttribute('aria-valuenow')).toBe('0');
     expect(overNone.getAttribute('aria-valuemax')).toBe('0');
     const bar = overNone.querySelector<HTMLElement>('.ms-progress')!;
@@ -140,11 +136,11 @@ describe('UsageMeter', () => {
 
   it('without a limit: the label and the amount only, no meter, no bar', () => {
     const usage = mount(
-      <UsageMeter
-        usmLabel="Sent this month"
-        usmValue={1234}
-        usmUnit="emails"
-        usmLocale="en-US"
+      <Meter
+        mtrLabel="Sent this month"
+        mtrValue={1234}
+        mtrUnit="emails"
+        mtrLocale="en-US"
       />,
     );
 
@@ -157,12 +153,12 @@ describe('UsageMeter', () => {
   it('writes the numbers in its locale and format, or as it is told', () => {
     expect(
       mount(
-        <UsageMeter
-          usmLabel="Storage"
-          usmValue={1234.5}
-          usmLimit={5000}
-          usmLocale="de-DE"
-          usmFormatOptions={{ maximumFractionDigits: 0 }}
+        <Meter
+          mtrLabel="Storage"
+          mtrValue={1234.5}
+          mtrLimit={5000}
+          mtrLocale="de-DE"
+          mtrFormatOptions={{ maximumFractionDigits: 0 }}
         />,
       ).getAttribute('aria-valuetext'),
     ).toBe('1.235 / 5.000');
@@ -170,11 +166,11 @@ describe('UsageMeter', () => {
 
     expect(
       mount(
-        <UsageMeter
-          usmLabel="Отримувачі"
-          usmValue={12}
-          usmLimit={100}
-          usmGetValueText={({ value, limit }) => `${value} з ${limit}`}
+        <Meter
+          mtrLabel="Отримувачі"
+          mtrValue={12}
+          mtrLimit={100}
+          mtrGetValueText={({ value, limit }) => `${value} з ${limit}`}
         />,
       ).getAttribute('aria-valuetext'),
     ).toBe('12 з 100');
@@ -182,10 +178,10 @@ describe('UsageMeter', () => {
 
   it('lets its props name it otherwise and reach the root', () => {
     const meter = mount(
-      <UsageMeter
-        usmLabel="Sent"
-        usmValue={1}
-        usmLimit={2}
+      <Meter
+        mtrLabel="Sent"
+        mtrValue={1}
+        mtrLimit={2}
         aria-labelledby="heading"
         className="my-meter"
         data-testid="usage"
@@ -193,7 +189,7 @@ describe('UsageMeter', () => {
     );
 
     expect(meter.getAttribute('aria-labelledby')).toBe('heading');
-    expect(meter.className).toBe('my-meter ms-usage-meter');
+    expect(meter.className).toBe('my-meter ms-meter');
     expect(meter.dataset.testid).toBe('usage');
   });
 });

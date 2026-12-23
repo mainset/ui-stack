@@ -22,11 +22,11 @@ import { Breadcrumb } from '../components/stateless/Breadcrumb/index.mjs';
 import { Button } from '../components/stateless/Button/index.mjs';
 import { Disclosure } from '../components/stateless/Disclosure/index.mjs';
 import { Field } from '../components/stateless/Field/index.mjs';
+import { Meter } from '../components/stateless/Meter/index.mjs';
 import { NavList } from '../components/stateless/NavList/index.mjs';
 import { Pagination } from '../components/stateless/Pagination/index.mjs';
 import { Stat } from '../components/stateless/Stat/index.mjs';
 import { Timeline } from '../components/stateless/Timeline/index.mjs';
-import { UsageMeter } from '../components/stateless/UsageMeter/index.mjs';
 import { useOverlay } from '../containers/MainSetContext/MainSetContext.mjs';
 import { MainSetProvider } from '../containers/MainSetContext/MainSetProvider.js';
 import { useToast } from '../containers/Toast/index.mjs';
@@ -298,7 +298,7 @@ it('the data display and navigation examples compile and render', () => {
   );
 });
 
-// The usage meter, stat and timeline examples' names
+// The meter, stat and timeline examples' names
 const usage = { recipients: 4200, storageGb: 1.5 };
 const plan = { recipientLimit: 5000 };
 const i18n = { language: 'en' };
@@ -324,17 +324,17 @@ const formatTime = (at: string) => at.slice(11, 19);
 function UsageOverview() {
   return (
     <>
-      <UsageMeter
-        usmLabel="Recipients this month"
-        usmValue={usage.recipients}
-        usmLimit={plan.recipientLimit}
-        usmUnit="recipients"
-        usmLocale={i18n.language}
+      <Meter
+        mtrLabel="Recipients this month"
+        mtrValue={usage.recipients}
+        mtrLimit={plan.recipientLimit}
+        mtrUnit="recipients"
+        mtrLocale={i18n.language}
       />
-      <UsageMeter
-        usmLabel="Storage"
-        usmValue={usage.storageGb}
-        usmFormatOptions={{ style: 'unit', unit: 'gigabyte' }}
+      <Meter
+        mtrLabel="Storage"
+        mtrValue={usage.storageGb}
+        mtrFormatOptions={{ style: 'unit', unit: 'gigabyte' }}
       />
       <Grid grdColumns={{ base: 1, sm: 2 }} layGapSize="base">
         <CardBasic>
@@ -374,7 +374,7 @@ function UsageOverview() {
   );
 }
 
-it('the usage meter, stat and timeline examples compile and render', () => {
+it('the meter, stat and timeline examples compile and render', () => {
   const markup = renderToStaticMarkup(<UsageOverview />);
 
   expect(markup).toContain('aria-valuetext="4,200 / 5,000 recipients"');

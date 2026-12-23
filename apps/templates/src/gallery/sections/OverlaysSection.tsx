@@ -1,5 +1,6 @@
 import {
   Button,
+  ConfirmDialog,
   Dialog,
   Field,
   Menu,
@@ -17,12 +18,14 @@ const RENAME__DIALOG_ID = 'gallery-rename';
 const OverlaysSection = () => {
   const renameDialog = useOverlay(RENAME__DIALOG_ID);
   const { toast } = useToast();
+  const [isVoiding, setIsVoiding] = React.useState(false);
 
   return (
     <Stack layGapSize="lg">
       <Example title="Open them from here">
         <Cluster layGapSize="sm">
           <Button onClick={renameDialog.open}>Dialog</Button>
+          <Button onClick={() => setIsVoiding(true)}>Confirm</Button>
           <Menu>
             <Menu.Trigger>
               <Button>Menu</Button>
@@ -62,6 +65,22 @@ const OverlaysSection = () => {
           </Button>
         </Cluster>
       </Example>
+
+      <ConfirmDialog
+        cfmIsOpen={isVoiding}
+        cfmOnOpenChange={setIsVoiding}
+        cfmTitle="Void INV-0412?"
+        cfmConfirmLabel="Void the invoice"
+        cfmTypeToConfirm="INV-0412"
+        cfmOnConfirm={() =>
+          new Promise((resolve) => {
+            setTimeout(resolve, 1500);
+          })
+        }
+      >
+        Studio Vlna can no longer pay it. A voided invoice stays in your
+        records.
+      </ConfirmDialog>
 
       <Dialog dlgId={RENAME__DIALOG_ID} dlgSize="sm">
         <Dialog.Header>

@@ -2,6 +2,8 @@ import {
   Accordion,
   Avatar,
   AvatarGroup,
+  Meter,
+  SecretValue,
   Stat,
   Timeline,
 } from '@mainset/react/components';
@@ -111,6 +113,40 @@ const DataSection = () => (
           </Accordion.Item>
         </Accordion>
       </CardBasic>
+    </Example>
+    <Example title="Meters and secrets">
+      <Grid grdColumns={{ base: 1, sm: 2 }} layGapSize="base">
+        <CardBasic>
+          <Stack>
+            <Meter
+              mtrLabel="Invoices this month"
+              mtrValue={41}
+              mtrLimit={50}
+              mtrLocale="en"
+            />
+            <Meter
+              mtrLabel="Storage"
+              mtrValue={1.2}
+              mtrLimit={5}
+              mtrFormatOptions={{ style: 'unit', unit: 'gigabyte' }}
+              mtrLocale="en"
+            />
+          </Stack>
+        </CardBasic>
+        <CardBasic>
+          <Stack>
+            <SecretValue
+              scvLabel="API key"
+              scvOnReveal={() => 'rk_sample_9fQ2vL7xT0'}
+            />
+            <SecretValue
+              scvLabel="Webhook signing key"
+              scvOnReveal={() => 'whk_sample_Kd83nPz1'}
+              scvHideAfterSeconds={null}
+            />
+          </Stack>
+        </CardBasic>
+      </Grid>
     </Example>
     <Example title="Timeline and avatars">
       <Timeline aria-label="Invoice INV-0412">

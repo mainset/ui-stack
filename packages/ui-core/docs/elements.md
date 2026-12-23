@@ -357,6 +357,10 @@ is plain: a light fill, a hairline, dark text (`--ms-button-background`, `-borde
 the one most people came for, and leave the rest plain: that's what keeps the brand color meaning
 something. A pressed button shrinks a little (`--ms-button-press-scale`).
 
+A button whose action runs has `aria-busy="true"` (`btnIsPending`): a spinner takes the label's
+place, which keeps its width, so nothing moves. It isn't `disabled`, which would drop the focus: give
+it `aria-disabled="true"` and ignore its clicks.
+
 ### Icon button
 
 `ms-button--icon` (`btnIsIcon`) makes a button a square of the control height, for an icon
@@ -972,11 +976,11 @@ The bar fills from the inline start to `--ms-progress-value` (0–1), in the cur
 `ms-progress--indeterminate` (no `aria-valuenow`) runs a bar across instead; slower under reduced
 motion.
 
-### Usage meter
+### Meter
 
 ```html
 <div
-  class="ms-usage-meter"
+  class="ms-meter"
   role="meter"
   aria-labelledby="recipients-label"
   aria-valuemin="0"
@@ -984,8 +988,8 @@ motion.
   aria-valuenow="4200"
   aria-valuetext="4,200 / 5,000 recipients"
 >
-  <span class="ms-usage-meter__label" id="recipients-label">This month</span>
-  <span class="ms-usage-meter__value">4,200 / 5,000 recipients</span>
+  <span class="ms-meter__label" id="recipients-label">This month</span>
+  <span class="ms-meter__value">4,200 / 5,000 recipients</span>
   <div
     class="ms-progress ms-progress--size-sm ms-tone-warning"
     style="--ms-progress-value: 0.84"
@@ -1001,7 +1005,7 @@ It's a `meter`, not a `progressbar`: a measurement within a range, not a task th
 label and amount are inside it, so it's named by the label and read once, with the amount as its
 `aria-valuetext`. Over the limit, `aria-valuenow` stays at the maximum and the text tells the
 real amount ("5,500 / 5,000"). Without a limit it's the label and the amount only, with no role
-and no bar. Tokens: `--ms-usage-meter-*`.
+and no bar. Tokens: `--ms-meter-*`.
 
 ### Stat
 
@@ -1066,9 +1070,10 @@ the [grid](#grid), on [cards](#card) or not. Tokens: `--ms-stat-*`.
 A secret shown on request: `data-state` is `hidden`, `revealing` or `revealed`. While hidden,
 the box holds a fixed-length `__mask` (it must not tell the value's length) and a visually hidden
 word for screen readers. Once revealed, the value is the box's text (never an attribute: no
-`title`, no input `value`), a click selects all of it, and a bar along the box's bottom edge runs
-out over `--ms-secret-value-duration`, in the tone (`ms-tone-*`). The script hides the value
-again and removes it from the page: the bar only shows the time left.
+`title`, no input `value`) and a click selects all of it. When it hides by itself, a `__timer` tells
+the time left, and a bar along the box's bottom edge runs out over `--ms-secret-value-duration`, in
+the tone (`ms-tone-*`): the script hides the value and removes it from the page, the bar only
+shows the time. Without a duration there's no bar.
 
 ### Timeline
 

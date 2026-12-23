@@ -11,6 +11,7 @@ export type { UseActiveSectionIdOptions } from './useActiveSectionId.mjs';
 export { useCopyToClipboard } from './useCopyToClipboard.mjs';
 export type {
   CopyStatus,
+  CopyText,
   UseCopyToClipboardOptions,
 } from './useCopyToClipboard.mjs';
 export {

@@ -1,112 +1,112 @@
 import type { Tone } from '@mainset/ui-core';
 import {
+  METER__CLASS_NAME_CONFIG,
   PROGRESS__CLASS_NAME_CONFIG,
-  USAGE_METER__CLASS_NAME_CONFIG,
   cnx,
   composeClassNames,
   toneRecipe,
 } from '@mainset/ui-core';
 import React from 'react';
 
-const { baseClass: USAGE_METER } = USAGE_METER__CLASS_NAME_CONFIG;
+const { baseClass: METER } = METER__CLASS_NAME_CONFIG;
 
 /** The amount and the limit, written in the meter's locale */
-interface UsageMeterFormatted {
+interface MeterFormatted {
   value: string;
   /** `undefined` without a limit */
   limit: string | undefined;
 }
 
-type UsageMeterProps = Omit<
+type MeterProps = Omit<
   React.ComponentPropsWithRef<'div'>,
   'children' | 'role'
 > & {
   /** What is counted, e.g. "Recipients this month": the meter's accessible name */
-  usmLabel: React.ReactNode;
+  mtrLabel: React.ReactNode;
   /** The amount used */
-  usmValue: number;
+  mtrValue: number;
   /** The most there can be; without it, the amount alone: no bar, no meter */
-  usmLimit?: number | null | undefined;
+  mtrLimit?: number | null | undefined;
   /** Written after the numbers, e.g. "recipients" */
-  usmUnit?: string | undefined;
+  mtrUnit?: string | undefined;
   /**
    * The locale the numbers are written in. Give the page's language: the default is the
    * runtime's, which may differ between the server and the browser
    */
-  usmLocale?: string | undefined;
+  mtrLocale?: string | undefined;
   /** How the numbers are written, e.g. `{ style: 'unit', unit: 'gigabyte' }` */
-  usmFormatOptions?: Intl.NumberFormatOptions | undefined;
-  /** The share of the limit from which the bar is a warning @default 0.8 */
-  usmWarningAt?: number | undefined;
-  /** The share of the limit from which the bar is an error @default 1 */
-  usmErrorAt?: number | undefined;
-  /** The bar's tone below `usmWarningAt` @default the inherited one */
-  usmTone?: Tone | undefined;
+  mtrFormatOptions?: Intl.NumberFormatOptions | undefined;
+  /** The share of the limit from which the bar is a warning, `Infinity` for never @default 0.8 */
+  mtrWarningAt?: number | undefined;
+  /** The share of the limit from which the bar is an error, `Infinity` for never @default 1 */
+  mtrErrorAt?: number | undefined;
+  /** The bar's tone below `mtrWarningAt` @default the inherited one */
+  mtrTone?: Tone | undefined;
   /**
    * The amount as text, shown and read as the meter's value
-   * @default ({ value, limit }) => `${value} / ${limit} ${usmUnit}` (`${value} ${usmUnit}` without a limit)
+   * @default ({ value, limit }) => `${value} / ${limit} ${mtrUnit}` (`${value} ${mtrUnit}` without a limit)
    */
-  usmGetValueText?: ((formatted: UsageMeterFormatted) => string) | undefined;
+  mtrGetValueText?: ((formatted: MeterFormatted) => string) | undefined;
 };
 
 const valueTextWith =
   (unit: string | undefined) =>
-  ({ value, limit }: UsageMeterFormatted) =>
+  ({ value, limit }: MeterFormatted) =>
     [limit === undefined ? value : `${value} / ${limit}`, unit]
       .filter(Boolean)
       .join(' ');
 
 /**
  * An amount used against a limit (recipients this month, storage): the label and the amount
- * ("1,234 / 5,000 recipients", in `usmLocale`), and a bar that turns `warning` from 80% of the
+ * ("1,234 / 5,000 recipients", in `mtrLocale`), and a bar that turns `warning` from 80% of the
  * limit and `error` at it. It's a `role="meter"` (a measurement in a range, not a task's
  * progress) named by its label; over the limit its value stays at the maximum and the text tells
- * the real amount. Without `usmLimit` it shows the amount alone.
+ * the real amount. Without `mtrLimit` it shows the amount alone.
  *
  * @example
- * <UsageMeter usmLabel="This month" usmValue={sent} usmLimit={plan.limit} usmUnit="recipients" />
+ * <Meter mtrLabel="This month" mtrValue={sent} mtrLimit={plan.limit} mtrUnit="recipients" />
  */
-function UsageMeter({
-  usmLabel,
-  usmValue,
-  usmLimit,
-  usmUnit,
-  usmLocale,
-  usmFormatOptions,
-  usmWarningAt = 0.8,
-  usmErrorAt = 1,
-  usmTone,
-  usmGetValueText = valueTextWith(usmUnit),
+function Meter({
+  mtrLabel,
+  mtrValue,
+  mtrLimit,
+  mtrUnit,
+  mtrLocale,
+  mtrFormatOptions,
+  mtrWarningAt = 0.8,
+  mtrErrorAt = 1,
+  mtrTone,
+  mtrGetValueText = valueTextWith(mtrUnit),
 
   className,
   ...props
-}: UsageMeterProps) {
+}: MeterProps) {
   const labelId = React.useId();
-  const numberFormat = new Intl.NumberFormat(usmLocale, usmFormatOptions);
-  const value = Math.max(0, usmValue);
+  const numberFormat = new Intl.NumberFormat(mtrLocale, mtrFormatOptions);
+  const value = Math.max(0, mtrValue);
   const limit =
-    usmLimit === undefined || usmLimit === null
+    mtrLimit === undefined || mtrLimit === null
       ? undefined
-      : Math.max(0, usmLimit);
-  const valueText = usmGetValueText({
+      : Math.max(0, mtrLimit);
+  const valueText = mtrGetValueText({
     value: numberFormat.format(value),
     limit: limit === undefined ? undefined : numberFormat.format(limit),
   });
 
   if (limit === undefined) {
     return (
-      <div className={cnx(className, USAGE_METER)} {...props}>
-        <span className={`${USAGE_METER}__label`}>{usmLabel}</span>
-        <span className={`${USAGE_METER}__value`}>{valueText}</span>
+      <div className={cnx(className, METER)} {...props}>
+        <span className={`${METER}__label`}>{mtrLabel}</span>
+        <span className={`${METER}__value`}>{valueText}</span>
       </div>
     );
   }
 
   // NOTE: a used-up limit of 0 is full, an unused one empty
   const ratio = limit > 0 ? value / limit : value > 0 ? 1 : 0;
-  let tone = usmTone;
-  if (ratio >= usmErrorAt) tone = 'error';
-  else if (ratio >= usmWarningAt) tone = 'warning';
+  let tone = mtrTone;
+  if (ratio >= mtrErrorAt) tone = 'error';
+  else if (ratio >= mtrWarningAt) tone = 'warning';
 
   return (
     <div
@@ -116,13 +116,13 @@ function UsageMeter({
       aria-valuemax={limit}
       aria-valuenow={Math.min(value, limit)}
       aria-valuetext={valueText}
-      className={cnx(className, USAGE_METER)}
+      className={cnx(className, METER)}
       {...props}
     >
-      <span className={`${USAGE_METER}__label`} id={labelId}>
-        {usmLabel}
+      <span className={`${METER}__label`} id={labelId}>
+        {mtrLabel}
       </span>
-      <span className={`${USAGE_METER}__value`}>{valueText}</span>
+      <span className={`${METER}__value`}>{valueText}</span>
       <div
         className={cnx(
           composeClassNames([PROGRESS__CLASS_NAME_CONFIG], { prgSize: 'sm' }),
@@ -138,5 +138,5 @@ function UsageMeter({
   );
 }
 
-export { UsageMeter };
-export type { UsageMeterFormatted, UsageMeterProps };
+export { Meter };
+export type { MeterFormatted, MeterProps };

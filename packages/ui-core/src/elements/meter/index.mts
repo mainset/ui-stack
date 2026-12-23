@@ -1,1 +1,1 @@
-export * from './usage-meter.constants.mjs';
+export * from './meter.constants.mjs';
