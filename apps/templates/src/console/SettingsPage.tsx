@@ -1,12 +1,17 @@
-import { Button, CopyField, Field, Tabs } from '@mainset/react/components';
 import {
-  CardBasic,
+  Button,
+  CopyField,
+  Field,
+  RadioCard,
+  Tabs,
+} from '@mainset/react/components';
+import {
   Checkbox,
   Container,
+  Grid,
   HStack,
   Heading,
   Input,
-  Radio,
   Select,
   Stack,
   Switch,
@@ -15,36 +20,15 @@ import {
 } from '@mainset/react/elements';
 import React from 'react';
 
+import { AppearanceSection } from './AppearanceSection';
+import { SettingsSection } from './SettingsSection';
+
 const DETAILS = [
   ['Created', '14 March 2025 by Olena Marchuk'],
   ['Region', 'Frankfurt (eu-central)'],
   ['Runtime', 'Node.js 26'],
   ['Plan', 'Team, renews on 1 January'],
 ] as const;
-
-const SettingsSection = ({
-  title,
-  lead,
-  children,
-}: {
-  title: string;
-  lead: string;
-  children: React.ReactNode;
-}) => (
-  <CardBasic srfAs="section">
-    <Stack layGapSize="base">
-      <Stack layGapSize="xs">
-        <Heading hAs="h2" txtSize="base">
-          {title}
-        </Heading>
-        <TextSection txtAs="p" txtSize="sm" txtColor="muted">
-          {lead}
-        </TextSection>
-      </Stack>
-      {children}
-    </Stack>
-  </CardBasic>
-);
 
 const SettingsPage = () => (
   <Container ctnSize="base" spcType="pv" spcScale="block" spcSize="xs">
@@ -103,13 +87,27 @@ const SettingsPage = () => (
           </Checkbox>
           <Checkbox>Skip builds when only docs change</Checkbox>
         </Stack>
-        <Stack layGapSize="sm" role="radiogroup" aria-label="Machine">
-          <Radio name="machine" defaultChecked>
-            Standard, 2 CPU and 4 GB
-          </Radio>
-          <Radio name="machine">Large, 8 CPU and 16 GB</Radio>
-        </Stack>
+        <Grid
+          grdColumns={{ base: 1, sm: 2 }}
+          layGapSize="sm"
+          role="radiogroup"
+          aria-label="Machine"
+        >
+          <RadioCard
+            name="machine"
+            value="standard"
+            rdcHint="2 CPU, 4 GB"
+            defaultChecked
+          >
+            Standard
+          </RadioCard>
+          <RadioCard name="machine" value="large" rdcHint="8 CPU, 16 GB">
+            Large
+          </RadioCard>
+        </Grid>
       </SettingsSection>
+
+      <AppearanceSection />
 
       <SettingsSection title="Details" lead="Set when the project was created.">
         <Stack layGapSize="sm">

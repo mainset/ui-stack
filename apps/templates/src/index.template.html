@@ -9,6 +9,21 @@
     <title>mainset templates</title>
 
     <!-- styles -->
+
+    <!-- The output of `colorSchemeScript()`: the scheme picked in Settings → Appearance, before the
+         first paint. The page is empty until React mounts, so the theme needs no script of its own;
+         a server-rendered one adds `savedThemeScript()` here -->
+    <script>
+      try {
+        var s = localStorage.getItem('ms-color-scheme');
+        document.documentElement.dataset.theme =
+          s === 'light' || s === 'dark'
+            ? s
+            : matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light';
+      } catch (e) {}
+    </script>
   </head>
 
   <body>

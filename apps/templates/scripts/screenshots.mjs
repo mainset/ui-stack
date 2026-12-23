@@ -31,6 +31,11 @@ const openWith = (name) => async (page) => {
 const SHOTS = [
   { name: 'console-deploys', route: 'console/deploys' },
   { name: 'console-settings', route: 'console/settings' },
+  {
+    name: 'console-theme-teal',
+    route: 'console/settings',
+    prepare: (page) => page.getByRole('radio', { name: 'Teal' }).check(),
+  },
   { name: 'gallery-text', route: 'gallery/text' },
   { name: 'gallery-actions', route: 'gallery/actions' },
   { name: 'gallery-forms', route: 'gallery/forms' },
@@ -121,6 +126,7 @@ try {
           await page.waitForSelector('h1');
           await page.evaluate(() => document.fonts.ready);
           await prepare?.(page);
+          await page.evaluate(() => window.scrollTo(0, 0));
           const overflow = await page.evaluate(
             () =>
               document.documentElement.scrollWidth -
