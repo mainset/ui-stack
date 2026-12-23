@@ -34,7 +34,9 @@ const SettingsSection = ({
   <CardBasic srfAs="section">
     <Stack layGapSize="base">
       <Stack layGapSize="xs">
-        <Heading hAs="h2">{title}</Heading>
+        <Heading hAs="h2" txtSize="base">
+          {title}
+        </Heading>
         <TextSection txtAs="p" txtSize="sm" txtColor="muted">
           {lead}
         </TextSection>

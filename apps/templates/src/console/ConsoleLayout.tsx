@@ -64,9 +64,6 @@ const ConsoleLayout = () => (
       </Menu>
       <HStack layGapSize="sm" style={{ marginInlineStart: 'auto' }}>
         <Button
-          srfVariant="outlined"
-          srfTheme="base"
-          srfHover="border"
           btnSize="sm"
           btnIconStart={<Search aria-hidden />}
           btnIconEnd={<KeyboardKey>⌘K</KeyboardKey>}
@@ -84,15 +81,15 @@ const ConsoleLayout = () => (
               txtSize="xs"
               txtColor="subtle"
               spcType="ph"
-              spcSize="sm"
+              spcScale="element"
+              spcSize="lg"
             >
               {group.label}
             </TextSection>
             <NavList>
               {group.links.map(({ to, label, Icon }) => (
                 <NavList.Item key={to}>
-                  <NavList.Link navAs={NavLink} to={to}>
-                    <Icon aria-hidden size={16} />
+                  <NavList.Link navAs={NavLink} to={to} navIconStart={<Icon />}>
                     {label}
                   </NavList.Link>
                 </NavList.Item>

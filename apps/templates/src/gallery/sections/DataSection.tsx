@@ -8,6 +8,7 @@ import {
 import {
   CardBasic,
   Grid,
+  HStack,
   Heading,
   IconTile,
   Link,
@@ -52,16 +53,18 @@ const DataSection = () => (
           </TextSection>
         </CardBasic>
         <CardBasic>
-          <IconTile>
-            <FileText />
-          </IconTile>
-          <Stat
-            sttLabel="Unpaid"
-            sttValue={17655.5}
-            sttLocale="en"
-            sttFormatOptions={{ style: 'currency', currency: 'EUR' }}
-            sttHint="3 invoices"
-          />
+          <HStack layGapSize="sm" layAlign="flex-start">
+            <IconTile>
+              <FileText />
+            </IconTile>
+            <Stat
+              sttLabel="Unpaid"
+              sttValue={17655.5}
+              sttLocale="en"
+              sttFormatOptions={{ style: 'currency', currency: 'EUR' }}
+              sttHint="3 invoices"
+            />
+          </HStack>
         </CardBasic>
       </Grid>
     </Example>

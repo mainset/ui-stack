@@ -12,7 +12,7 @@ import {
   Table,
   TextSection,
 } from '@mainset/react/elements';
-import { Ellipsis, GitBranch } from 'lucide-react';
+import { Ellipsis } from 'lucide-react';
 import React from 'react';
 
 import type { Deploy, DeployStatus } from './console.data';
@@ -32,14 +32,12 @@ const DeployRow = ({ deploy }: { deploy: Deploy }) => {
   return (
     <Table.Row>
       <Table.HeaderCell scope="row">
-        <Stack layGapSize="xs">
-          <TextSection txtSize="sm" txtWeight="medium">
-            {deploy.message}
-          </TextSection>
-          <TextSection txtSize="xs" txtColor="muted">
-            {deploy.service} · {deploy.author}
-          </TextSection>
-        </Stack>
+        <TextSection txtAs="div" txtSize="sm" txtWeight="medium">
+          {deploy.message}
+        </TextSection>
+        <TextSection txtAs="div" txtSize="xs" txtColor="muted">
+          {deploy.service} · {deploy.author}
+        </TextSection>
       </Table.HeaderCell>
       <Table.Cell>
         <Badge bdgSize="sm" srfVariant="soft" srfTheme={tone}>
@@ -48,10 +46,9 @@ const DeployRow = ({ deploy }: { deploy: Deploy }) => {
       </Table.Cell>
       <Table.Cell>{deploy.environment}</Table.Cell>
       <Table.Cell>
-        <HStack layGapSize="xs">
-          <GitBranch aria-hidden size={14} />
+        <TextSection txtAs="div" txtWrap="nowrap">
           <Code>{deploy.branch}</Code>
-        </HStack>
+        </TextSection>
       </Table.Cell>
       <Table.Cell tblAlign="end">{deploy.duration}</Table.Cell>
       <Table.Cell tblAlign="end">{deploy.createdAt}</Table.Cell>
@@ -61,8 +58,6 @@ const DeployRow = ({ deploy }: { deploy: Deploy }) => {
             <Button
               btnIsIcon
               btnSize="sm"
-              srfVariant="ghost"
-              srfTheme="base"
               aria-label={`Actions for ${deploy.id}`}
             >
               <Ellipsis aria-hidden />
@@ -94,7 +89,7 @@ const DeploysPage = () => {
         <HStack layJustify="space-between" flxWrap="wrap">
           <Stack layGapSize="xs">
             <Heading hAs="h1">Deploys</Heading>
-            <TextSection txtAs="p" txtColor="muted">
+            <TextSection txtAs="p" txtSize="sm" txtColor="muted">
               Every release of this project, newest first.
             </TextSection>
           </Stack>
