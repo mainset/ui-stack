@@ -95,6 +95,7 @@ export {
   INPUT__CLASS_NAME_CONFIG,
   SELECT__CLASS_NAME_CONFIG,
 } from './input/index.mjs';
+export { INPUT_GROUP__CLASS_NAME_CONFIG } from './input-group/index.mjs';
 export { KEYBOARD_KEY__CLASS_NAME_CONFIG } from './keyboard-key/index.mjs';
 export { LAYOUT__CLASS_NAME_CONFIG } from './layout/index.mjs';
 export type { LayoutStyleProps } from './layout/index.mjs';

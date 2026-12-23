@@ -475,6 +475,41 @@ inputRecipe({ ctlSize: 'lg' }); // → "ms-control ms-control--size-lg ms-input"
 - The select wrapper draws the chevron, so keep it.
 - Customize: `--ms-input-*` and `--ms-control-*` [tokens](./component-tokens.md#input).
 
+### Input group
+
+One field frame around an input and what belongs to it: an icon, a prefix, a unit, a keyboard key,
+a small button. As tall as an input of the same size, and it looks like one in every state.
+
+```html
+<div class="ms-control ms-control--size-base ms-input-group">
+  <span class="ms-input-group__start" id="domain-prefix">https://</span>
+  <input
+    class="ms-control ms-control--size-base ms-input"
+    name="domain"
+    placeholder="example.com"
+    aria-label="Domain"
+    aria-describedby="domain-prefix"
+  />
+  <span class="ms-input-group__frame" aria-hidden="true"></span>
+  <span class="ms-input-group__end">
+    <button type="button" class="ms-input-group__clear …" aria-label="Clear">
+      <!-- buttonRecipe({ btnIsIcon: true, ctlSize: 'xs' }), CLOSE_ICON__SVG -->
+    </button>
+  </span>
+</div>
+```
+
+- The `__frame` after the input draws the border, the fill and the focus ring from the input's own
+  state (`:focus`, `:disabled`, `[readonly]`, `aria-invalid`, `:user-invalid`), so keep that order.
+  `ms-input-group--disabled` (`ingIsDisabled`) beside `disabled` on the input fades the rest too; a
+  disabled `<fieldset>` does it by itself.
+- `__start` and `__end` take an icon (`svg`), text or small buttons (`ms-button`), which get a
+  size that fits the frame.
+- `__clear` shows while the input has a value: it hides with `:placeholder-shown`, so the input
+  needs a `placeholder` (a space will do). Emptying the input is your script's.
+- Customize: `--ms-input-*` for the frame,
+  `--ms-input-group-*` [tokens](./component-tokens.md#input-group) for the add-ons.
+
 ### Checkbox, radio, switch
 
 ```html

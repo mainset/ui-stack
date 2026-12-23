@@ -32,6 +32,8 @@ export { Fieldset } from './stateless/Fieldset/index.mjs';
 export type { FieldsetProps } from './stateless/Fieldset/index.mjs';
 export { Meter } from './stateless/Meter/index.mjs';
 export type { MeterFormatted, MeterProps } from './stateless/Meter/index.mjs';
+export { InputGroup } from './stateless/InputGroup/index.mjs';
+export type { InputGroupProps } from './stateless/InputGroup/index.mjs';
 export { NavList } from './stateless/NavList/index.mjs';
 export type {
   NavListGroupProps,

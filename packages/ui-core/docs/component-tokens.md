@@ -353,6 +353,15 @@ Tokens of inputs, textareas and selects.
 | `--ms-input-border-color-readonly` | `var(--ms-color-border-default)` | per scheme |                                                                                           |
 | `--ms-input-placeholder-color`     | `var(--ms-color-text-subtle)`    | per scheme |                                                                                           |
 
+## Input group
+
+Tokens of input groups. Border, fill and focus: the `--ms-input-*` ones.
+
+| Token                          | Default                      | Scope      | Note |
+| ------------------------------ | ---------------------------- | ---------- | ---- |
+| `--ms-input-group-icon-size`   | `1rem`                       | global     |      |
+| `--ms-input-group-addon-color` | `var(--ms-color-text-muted)` | per scheme |      |
+
 ## Keyboard key
 
 Tokens of keyboard keys.

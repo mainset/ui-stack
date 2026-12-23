@@ -1160,6 +1160,19 @@ $class-name-config-map: (
       ),
     ),
   ),
+  'ms-input-group': (
+    'composed': false,
+    'props': (
+      'ingIsDisabled': (
+        'modifier': 'disabled',
+        'options': (
+          true,
+          false,
+        ),
+        'responsive': false,
+      ),
+    ),
+  ),
   'ms-input': (
     'composed': false,
     'props': (),

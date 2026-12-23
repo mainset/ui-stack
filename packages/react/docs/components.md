@@ -6,7 +6,7 @@ behaviour. For customizing the looks (tokens, tones, dark mode), see [Theming in
 ## Conventions
 
 - **Prefixed props.** Each component family has a prefix (`btn*`, `srf*`, `spc*`, `flx*`,
-  `lay*`, `grd*`, `ctn*`, `txt*`, `lnk*`, `ctl*`, `fld*`, `anm*`, `hvr*`…), so props are easy to grep and never
+  `lay*`, `grd*`, `ctn*`, `txt*`, `lnk*`, `ctl*`, `fld*`, `ing*`, `anm*`, `hvr*`…), so props are easy to grep and never
   collide with HTML attributes.
 - **`*As` picks the tag**: `btnAs`, `srfAs`, `boxAs`, `stkAs`, `flxAs`, `grdAs`, `secAs`,
   `ctnAs`, `spcAs`, `txtAs`, `lnkAs`, `vhAs`, `hAs`, `alrtAs`, `mnuAs`, `anmAs`. Each allows only the tags that make sense
@@ -187,6 +187,7 @@ name it with an `aria-label`. The example is a split button: the action, and a m
 | `Label`                         | `elements`   | `lblIsRequired`                                                                                                                                                                       |
 | `Field`                         | `components` | `fldLabel`, `fldHint`, `fldError`, `fldIsRequired`, `fldControlId`; one control as child                                                                                              |
 | `Fieldset`                      | `components` | `fdsLegend`, `fdsHint`, `fdsError`, `fdsIsRequired`; checkboxes, radios or fields as children                                                                                         |
+| `InputGroup`                    | `components` | `ingStart`, `ingEnd`, `ingOnClear`, `ingClearLabel`, `ctlSize`; one `Input` as child                                                                                                  |
 | `SegmentedControl`              | `components` | `sgcOptions` (`value`, `label`, `ariaLabel` for an icon-only option, `isDisabled`), `sgcValue` (`null`: none yet), `sgcOnChange` (controlled), `sgcName`, `sgcSize`, `sgcIsFullWidth` |
 | `Slider`                        | `elements`   | `value` (controlled), `min` (0), `max` (100), `onChange`, native range attributes                                                                                                     |
 
@@ -257,6 +258,65 @@ Controls that belong together, under one name: a native `fieldset` and `legend` 
 group; both describe it (`aria-describedby`). `fdsIsRequired` marks the legend; put `required` on the
 radios or fields themselves, a `fieldset` has none. The native `disabled` disables everything inside.
 For fields rather than choices, put them in a `Stack` or a `Grid` inside it.
+
+### Input group
+
+One field frame around an `Input` with things inside it: an icon, a prefix, a unit, a keyboard
+key, a small button. A click on an icon or a text focuses the input; a text also describes it to
+screen readers. It works in a `Field`, and looks like the `Input` alone in every state.
+
+```tsx
+import { Button, Field, InputGroup } from '@mainset/react/components';
+import { Input } from '@mainset/react/elements';
+
+<Field fldLabel="Domain">
+  <InputGroup ingStart="https://" ingOnClear={() => setResult(null)}>
+    <Input name="domain" placeholder="example.com" />
+  </InputGroup>
+</Field>
+<Field fldLabel="Spending limit">
+  <InputGroup ingEnd="EUR">
+    <Input name="limit" inputMode="decimal" />
+  </InputGroup>
+</Field>
+```
+
+Props: `ingStart`, `ingEnd`, `ctlSize` (it sizes the input too), `ingOnClear` and `ingClearLabel`
+("Clear"). With `ingOnClear` a × shows while there is a value: it empties the input (its `onChange`
+runs), focuses it, then calls you. `name`, `defaultValue`, `disabled` and the rest stay on the
+`Input`.
+
+A password with a "show" button is an input group too:
+
+```tsx
+function PasswordField() {
+  const [isShown, setIsShown] = React.useState(false);
+
+  return (
+    <Field fldLabel="Password">
+      <InputGroup
+        ingEnd={
+          <Button
+            btnIsIcon
+            btnSize="xs"
+            aria-label="Show the password"
+            aria-pressed={isShown}
+            onClick={() => setIsShown(!isShown)}
+          >
+            {isShown ? <EyeOffIcon /> : <EyeIcon />}
+          </Button>
+        }
+      >
+        <Input
+          type={isShown ? 'text' : 'password'}
+          name="password"
+          autoComplete="current-password"
+        />
+      </InputGroup>
+    </Field>
+  );
+}
+```
 
 ### Segmented control and slider
 
