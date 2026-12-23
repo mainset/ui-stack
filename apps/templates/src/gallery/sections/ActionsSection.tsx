@@ -37,6 +37,9 @@ const ActionsSection = () => {
             Disabled
           </Button>
           <Button btnIsPending>Saving</Button>
+          <Button srfVariant="solid" btnIsPending>
+            Save changes
+          </Button>
         </Cluster>
       </Example>
       <Example title="Icon only">

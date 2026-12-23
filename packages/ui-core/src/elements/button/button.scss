@@ -85,3 +85,14 @@ $plain-hover: ':is(#{$surface}--hover-bg, #{$surface}--hover-all)';
 #{options.where('#{$button}:disabled, #{$button}[aria-disabled="true"], #{$button}--disabled')} {
   opacity: var(--ms-opacity-disabled);
 }
+
+// Waiting isn't disabled: full strength, with the spinner (a ring, like `ms-spinner`)
+#{options.where('#{$button}[aria-busy="true"]')} {
+  opacity: 1;
+}
+
+#{options.where('#{$button}[aria-busy="true"]')}::after {
+  border: calc(var(--ms-button-icon-size) / 8) solid currentcolor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+}

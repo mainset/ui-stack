@@ -51,6 +51,35 @@ $button: buttonVars.$class-selector;
   pointer-events: none;
 }
 
+// Waiting (`aria-busy="true"`): a spinner over the label, which keeps its place, so the button's
+// width doesn't jump
 #{options.where('#{$button}[aria-busy="true"]')} {
+  position: relative;
   cursor: progress;
+
+  // NOTE: not `color`: the spinner is drawn in it
+  -webkit-text-fill-color: transparent;
+}
+
+// NOTE: not `visibility`, which would take the label's words from its accessible name
+#{options.where('#{$button}[aria-busy="true"] > *')} {
+  opacity: 0;
+}
+
+#{options.where('#{$button}[aria-busy="true"]')}::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  inline-size: var(--ms-button-icon-size);
+  block-size: var(--ms-button-icon-size);
+  margin: auto;
+  animation: ms-spin var(--ms-spinner-duration) linear infinite;
+}
+
+// NOTE: slower, not stopped: it's the only sign that something is still happening
+@media (prefers-reduced-motion: reduce) {
+  #{options.where('#{$button}[aria-busy="true"]')}::after {
+    animation-duration: calc(var(--ms-spinner-duration) * 3);
+  }
 }
