@@ -66,7 +66,10 @@ describe('SettingsSection', () => {
       document.getElementById(section.getAttribute('aria-labelledby')!)!
         .textContent,
     ).toBe('Project');
-    expect(section.querySelector('h3')).not.toBeNull();
+    // Under the page's `h1`, at the size of a panel's title
+    expect(section.querySelector('h2')!.className).toContain(
+      'ms-text--size-base',
+    );
     expect(section.querySelector('.ms-card__footer')).toBeNull();
   });
 

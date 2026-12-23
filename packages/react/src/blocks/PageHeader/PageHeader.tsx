@@ -1,6 +1,7 @@
 import { BLOCK_PAGE_HEADER__CLASS_NAME_CONFIG, cnx } from '@mainset/ui-core';
 import React from 'react';
 
+import type { HeadingProps } from '../../elements/Typography/index.mjs';
 import { Heading, TextSection } from '../../elements/Typography/index.mjs';
 
 const { baseClass: PAGE_HEADER } = BLOCK_PAGE_HEADER__CLASS_NAME_CONFIG;
@@ -9,6 +10,8 @@ type PageHeaderProps = Omit<React.ComponentPropsWithRef<'header'>, 'title'> & {
   blPghTitle: React.ReactNode;
   /** The level, and its size: `h2` heads a section, `h3` a panel @default 'h1' */
   blPghTitleAs?: 'h1' | 'h2' | 'h3' | undefined;
+  /** Another size than its level's */
+  blPghTitleSize?: HeadingProps['txtSize'];
   /** For an `aria-labelledby` */
   blPghTitleId?: string | undefined;
   /** Beside the title: a status, a plan */
@@ -31,6 +34,7 @@ type PageHeaderProps = Omit<React.ComponentPropsWithRef<'header'>, 'title'> & {
 function PageHeader({
   blPghTitle,
   blPghTitleAs = 'h1',
+  blPghTitleSize,
   blPghTitleId,
   blPghBadge,
   blPghBreadcrumb,
@@ -47,7 +51,11 @@ function PageHeader({
       )}
       <div className={`${PAGE_HEADER}__text`}>
         <div className={`${PAGE_HEADER}__title`}>
-          <Heading hAs={blPghTitleAs} id={blPghTitleId}>
+          <Heading
+            hAs={blPghTitleAs}
+            txtSize={blPghTitleSize}
+            id={blPghTitleId}
+          >
             {blPghTitle}
           </Heading>
           {blPghBadge}

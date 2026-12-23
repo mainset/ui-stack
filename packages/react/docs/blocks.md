@@ -193,7 +193,8 @@ The classes, the tokens and the markup without React: [ui-core blocks](../../ui-
 </PageHeader>
 ```
 
-`blPghTitleAs` (`h1`) sets the level and the size with it: `h2` heads a section of a page, `h3` a panel.
+`blPghTitleAs` (`h1`) sets the level and the size with it: `h2` heads a section of a page, `h3` a panel;
+`blPghTitleSize` sets another size.
 `blPghBreadcrumb` goes above the title. The actions are at the inline end, the main one last; on a
 narrow screen they go under the text.
 
@@ -218,8 +219,9 @@ narrow screen they go under the text.
 </SettingsSection>
 ```
 
-A card named by its title. `blStsAs`: `section` (default) or `form`. `blStsHeaderActions` sit beside the
-title ("Add a member"); `blStsActions` and `blStsNote` make the footer, and without both there is none.
+A card named by its title, an `h2` under the page's `h1` (`blStsTitleAs`: `h3` inside a section).
+`blStsAs`: `section` (default) or `form`. `blStsHeaderActions` sit beside the title ("Add a member");
+`blStsActions` and `blStsNote` make the footer, and without both there is none.
 A dangerous action is a section with its button in the footer and nothing in between:
 
 ```tsx

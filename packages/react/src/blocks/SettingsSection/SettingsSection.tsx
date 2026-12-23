@@ -11,7 +11,7 @@ type SettingsSectionElementType = 'section' | 'form';
 
 type SettingsSectionOwnProps = {
   blStsTitle: React.ReactNode;
-  /** @default 'h3' (its size: 16px) */
+  /** Its level, never its size: 16px @default 'h2' */
   blStsTitleAs?: 'h2' | 'h3' | undefined;
   /** A sentence under the title */
   blStsLead?: React.ReactNode;
@@ -44,7 +44,7 @@ type SettingsSectionProps<C extends SettingsSectionElementType = 'section'> =
 function SettingsSection<C extends SettingsSectionElementType = 'section'>({
   blStsAs,
   blStsTitle,
-  blStsTitleAs = 'h3',
+  blStsTitleAs = 'h2',
   blStsLead,
   blStsHeaderActions,
   blStsActions,
@@ -67,6 +67,7 @@ function SettingsSection<C extends SettingsSectionElementType = 'section'>({
           <PageHeader
             blPghTitle={blStsTitle}
             blPghTitleAs={blStsTitleAs}
+            blPghTitleSize="base"
             blPghTitleId={titleId}
             blPghActions={blStsHeaderActions}
           >
