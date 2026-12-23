@@ -81,6 +81,15 @@ const SHOTS = [
     prepare: openWith('More ways to deploy'),
     isViewportOnly: true,
   },
+  {
+    name: 'data-selection-bar',
+    route: 'gallery/data',
+    async prepare(page) {
+      await page.getByLabel('Select INV-0409').click();
+      await page.getByLabel('Select INV-0402').click({ modifiers: ['Shift'] });
+    },
+    isViewportOnly: true,
+  },
   ...['Dialog', 'Confirm', 'Menu', 'Popover', 'Toast'].map((name) => ({
     name: `overlay-${name.toLowerCase()}`,
     route: 'gallery/overlays',

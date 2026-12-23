@@ -26,3 +26,5 @@ export type {
 } from './useColorScheme.mjs';
 export { useIsClient } from './useIsClient.mjs';
 export { usePresence } from './usePresence.mjs';
+export { useRowSelection } from './useRowSelection.mjs';
+export type { UseRowSelectionOptions } from './useRowSelection.mjs';

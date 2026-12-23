@@ -5,6 +5,7 @@ import {
   Button,
   Meter,
   SecretValue,
+  SelectionBar,
   Stat,
   Timeline,
 } from '@mainset/react/components';
@@ -22,6 +23,7 @@ import {
   Table,
   TextSection,
 } from '@mainset/react/elements';
+import { useRowSelection } from '@mainset/react/hooks';
 import { FileText } from 'lucide-react';
 import React from 'react';
 
@@ -32,6 +34,82 @@ const INVOICES = [
   ['INV-0411', 'Hafen & Söhne', '9 Jan 2027', '€ 960.00'],
   ['INV-0410', 'Pekarnia Rano', '2 Jan 2027', '€ 12,415.50'],
 ] as const;
+
+const OVERDUE_INVOICES = [
+  ['INV-0409', 'Hafen & Söhne', '18 Dec 2026', '€ 2,340.00'],
+  ['INV-0405', 'Lumen Fotografie', '11 Dec 2026', '€ 780.00'],
+  ['INV-0402', 'Studio Vlna', '4 Dec 2026', '€ 3,115.00'],
+  ['INV-0398', 'Brouwerij De Linde', '27 Nov 2026', '€ 1,460.00'],
+  ['INV-0391', 'Pekarnia Rano', '20 Nov 2026', '€ 6,205.75'],
+] as const;
+
+/** Rows to pick, and the bar with what to do with them */
+const RowSelectionExample = () => {
+  const [invoices, setInvoices] =
+    React.useState<readonly (typeof OVERDUE_INVOICES)[number][]>(
+      OVERDUE_INVOICES,
+    );
+  const selection = useRowSelection({ ids: invoices.map(([id]) => id) });
+
+  return (
+    <Example title="Row selection">
+      <Table
+        tblIsFramed
+        tblIsHoverable
+        tblStackedBelow="sm"
+        aria-label="Overdue invoices"
+      >
+        <Table.Head>
+          <Table.Row>
+            <Table.SelectionHeaderCell
+              tblIsChecked={selection.isAllSelected}
+              tblIsIndeterminate={selection.isSomeSelected}
+              tblOnCheckedChange={selection.toggleAll}
+            />
+            <Table.HeaderCell>Invoice</Table.HeaderCell>
+            <Table.HeaderCell>Client</Table.HeaderCell>
+            <Table.HeaderCell>Due</Table.HeaderCell>
+            <Table.HeaderCell tblAlign="end">Amount</Table.HeaderCell>
+          </Table.Row>
+        </Table.Head>
+        <Table.Body>
+          {invoices.map(([id, client, due, amount]) => (
+            <Table.Row key={id} tblIsSelected={selection.isSelected(id)}>
+              <Table.SelectionCell
+                tblLabel={`Select ${id}`}
+                tblIsChecked={selection.isSelected(id)}
+                tblOnCheckedChange={(_isChecked, isShiftKey) =>
+                  selection.toggle(id, isShiftKey)
+                }
+              />
+              <Table.HeaderCell scope="row">{id}</Table.HeaderCell>
+              <Table.Cell tblLabel="Client">{client}</Table.Cell>
+              <Table.Cell tblLabel="Due">{due}</Table.Cell>
+              <Table.Cell tblAlign="end" tblLabel="Amount">
+                {amount}
+              </Table.Cell>
+            </Table.Row>
+          ))}
+        </Table.Body>
+      </Table>
+      <SelectionBar
+        slbCount={selection.selectedIds.length}
+        slbOnClear={selection.clear}
+      >
+        <Button btnSize="sm">Send a reminder</Button>
+        <Button
+          btnSize="sm"
+          srfTheme="error"
+          onClick={() =>
+            setInvoices(invoices.filter(([id]) => !selection.isSelected(id)))
+          }
+        >
+          Delete
+        </Button>
+      </SelectionBar>
+    </Example>
+  );
+};
 
 const DOMAINS = [
   {
@@ -111,6 +189,7 @@ const DataSection = () => (
         </Table.Body>
       </Table>
     </Example>
+    <RowSelectionExample />
     <Example title="Table: labelled lines on a phone">
       <Table tblIsFramed tblStackedBelow="md" aria-label="Domains" lang="de">
         <Table.Head>

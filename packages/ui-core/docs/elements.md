@@ -1285,6 +1285,59 @@ Sorting: the header label is a `__sort` button; only the sorted column has `aria
 turns its `__sort-icon` into a chevron up (`ascending`) or down (`descending`). Sorting the rows
 is yours.
 
+A row to select starts with a `__selection` cell: its checkbox in a label with room around it.
+
+```html
+<tr role="row" aria-selected="true">
+  <td class="ms-table__selection ms-table__cell" role="cell">
+    <label class="ms-table__selection-target" data-label="Select INV-001">
+      <span class="ms-checkbox">
+        <input
+          class="ms-checkbox__input"
+          type="checkbox"
+          aria-label="Select INV-001"
+          checked
+        />
+        <svg class="ms-checkbox__icon">…</svg>
+      </span>
+    </label>
+  </td>
+  <th class="ms-table__cell" role="rowheader" scope="row">INV-001</th>
+</tr>
+```
+
+The same cell as a `th` in the header selects all rows (`indeterminate` while some are). A stacked
+table keeps it on the page, with its `data-label` beside it.
+
+### Selection bar
+
+```html
+<div
+  class="ms-selection-bar"
+  data-state="open"
+  role="group"
+  aria-labelledby="selected"
+  tabindex="-1"
+>
+  <div class="ms-selection-bar__summary">
+    <span class="ms-selection-bar__count" id="selected" role="status">
+      3 selected
+    </span>
+    <button class="… ms-button" aria-label="Clear the selection">…</button>
+  </div>
+  <div class="ms-selection-bar__actions">
+    <button class="… ms-button">Send a reminder</button>
+  </div>
+</div>
+```
+
+What to do with the selected rows, on a panel at the bottom of the viewport. It goes after the list,
+in the same parent: `position: sticky`, so it stays in view as long as the list does, and never
+covers its last row. While nothing is selected keep it in the page, empty, with
+`data-state="closed"` and no `role`: only a status that was there before is announced. When the
+button that emptied the selection had the focus, move it to the bar.
+Tokens: `--ms-selection-bar-*` (`-offset`: how far from the bottom).
+
 ### Empty state
 
 ```html

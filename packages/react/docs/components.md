@@ -1022,8 +1022,8 @@ time, or a height animation, use `Accordion`.
 
 ## Data display
 
-`Table`, `DescriptionList`, `Skeleton` and `Progress` are in `elements`; `EmptyState`, `Tag`, `Avatar`,
-`AvatarGroup`, `Meter`, `Stat` and `Timeline` in `components`.
+`Table`, `DescriptionList`, `Skeleton` and `Progress` are in `elements`; `EmptyState`, `SelectionBar`, `Tag`,
+`Avatar`, `AvatarGroup`, `Meter`, `Stat` and `Timeline` in `components`.
 
 ### Table
 
@@ -1093,6 +1093,65 @@ before the value. Leave `tblLabel` out of the cell with the row's actions, the l
 the end of the title. A cell without a value takes no line. The header row is still there for
 assistive tech, but nobody sees it: a table that is sorted on a phone too needs its own control for
 it, e.g. a `Select` above the table.
+
+### Row selection (`Table`, `useRowSelection`, `SelectionBar`)
+
+```tsx
+const selection = useRowSelection({ ids: invoices.map(({ id }) => id) });
+
+<div>
+  <Table aria-label="Invoices">
+    <Table.Head>
+      <Table.Row>
+        <Table.SelectionHeaderCell
+          tblIsChecked={selection.isAllSelected}
+          tblIsIndeterminate={selection.isSomeSelected}
+          tblOnCheckedChange={selection.toggleAll}
+        />
+        <Table.HeaderCell>Invoice</Table.HeaderCell>
+      </Table.Row>
+    </Table.Head>
+    <Table.Body>
+      {invoices.map(({ id }) => (
+        <Table.Row key={id} tblIsSelected={selection.isSelected(id)}>
+          <Table.SelectionCell
+            tblLabel={`Select ${id}`}
+            tblIsChecked={selection.isSelected(id)}
+            tblOnCheckedChange={(_isChecked, isShiftKey) =>
+              selection.toggle(id, isShiftKey)
+            }
+          />
+          <Table.HeaderCell scope="row">{id}</Table.HeaderCell>
+        </Table.Row>
+      ))}
+    </Table.Body>
+  </Table>
+  <SelectionBar
+    slbCount={selection.selectedIds.length}
+    slbOnClear={selection.clear}
+  >
+    <Button btnSize="sm" onClick={() => sendReminders(selection.selectedIds)}>
+      Send a reminder
+    </Button>
+  </SelectionBar>
+</div>;
+```
+
+`Table.SelectionHeaderCell` and `Table.SelectionCell`: `tblIsChecked`, `tblIsIndeterminate` (header),
+`tblOnCheckedChange(isChecked, isShiftKey)` and `tblLabel`, the checkbox's name: "Select all" in the
+header, required in a row (put the row's name in it). On a phone, a stacked table keeps "Select all"
+at its top.
+
+`useRowSelection({ ids })` (`hooks`) takes the ids of the rows on the page, in their order, and gives
+`selectedIds`, `isSelected(id)`, `isAllSelected`, `isSomeSelected` (some, not all), `toggle(id)`,
+`toggleAll()` and `clear()`. `toggle(id, true)` takes every row from the last toggled one to this:
+pass `isShiftKey` for a click with Shift. An id that leaves the list leaves the selection, so no
+action reaches a row nobody sees.
+
+`SelectionBar`: `slbCount`, `slbGetLabel` (`` (count) => `${count} selected` ``), `slbOnClear` (no
+clear button without it), `slbClearLabel` ("Clear the selection"), and the actions as `children`.
+Render it always, after the list and in the same parent: it shows when something is selected,
+announces how many, and stays at the bottom of the viewport as long as the list is in view.
 
 ### Empty state
 

@@ -143,7 +143,7 @@ $line: var(--ms-table-border-width) solid var(--ms-table-border-color);
     border-block-start: $line;
   }
 
-  #{options.where('#{$row} > th, #{$row} > :first-child')} {
+  #{options.where('#{$row} > th, #{$row} > :first-child, #{$row} > .ms-table__selection + *')} {
     font-weight: var(--ms-font-weight-medium);
   }
 

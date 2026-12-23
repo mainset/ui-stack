@@ -83,6 +83,50 @@ describe('Table', () => {
     );
   });
 
+  it('a selection cell is a named checkbox that says whether Shift was held', () => {
+    const onCheckedChange = vi.fn();
+    ({ unmount } = render(
+      <Table>
+        <Table.Head>
+          <Table.Row>
+            <Table.SelectionHeaderCell tblIsIndeterminate />
+          </Table.Row>
+        </Table.Head>
+        <Table.Body>
+          <Table.Row>
+            <Table.SelectionCell
+              tblLabel="Select INV-1"
+              tblIsChecked
+              tblOnCheckedChange={onCheckedChange}
+            />
+          </Table.Row>
+        </Table.Body>
+      </Table>,
+    ));
+
+    const checkboxes = document.querySelectorAll('input');
+    const all = at(checkboxes, 0);
+    const row = at(checkboxes, 1);
+    expect(all.closest('th')!.className).toBe(
+      'ms-table__selection ms-table__cell',
+    );
+    expect(all.getAttribute('aria-label')).toBe('Select all');
+    expect(all.checked).toBe(false);
+    expect(all.indeterminate).toBe(true);
+    expect(row.closest('td')!.className).toBe(
+      'ms-table__selection ms-table__cell',
+    );
+    expect(row.getAttribute('aria-label')).toBe('Select INV-1');
+    expect(row.checked).toBe(true);
+
+    React.act(() => {
+      row.dispatchEvent(
+        new MouseEvent('click', { bubbles: true, shiftKey: true }),
+      );
+    });
+    expect(onCheckedChange).toHaveBeenCalledWith(false, true);
+  });
+
   it('a sortable header is a button; only the sorted column has aria-sort', () => {
     const onSort = vi.fn();
     ({ unmount } = render(

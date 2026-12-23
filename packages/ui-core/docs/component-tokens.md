@@ -644,6 +644,19 @@ Tokens of segmented controls.
 | `--ms-segmented-control-item-selected-color`        | `var(--ms-color-text-base)`                                                                                                                             | per scheme |                                                                                      |
 | `--ms-segmented-control-item-selected-shadow`       | `var(--ms-shadow-xs)`                                                                                                                                   | per scheme |                                                                                      |
 
+## Selection bar
+
+Tokens of selection bars.
+
+| Token                             | Default                                | Scope      | Note                            |
+| --------------------------------- | -------------------------------------- | ---------- | ------------------------------- |
+| `--ms-selection-bar-offset`       | `var(--ms-spacing-scale-component-sm)` | global     | From the bottom of the viewport |
+| `--ms-selection-bar-padding`      | `var(--ms-spacing-scale-element-lg)`   | global     |                                 |
+| `--ms-selection-bar-radius`       | `var(--ms-border-radius-base)`         | global     |                                 |
+| `--ms-selection-bar-background`   | `var(--ms-color-bg-raised)`            | per scheme |                                 |
+| `--ms-selection-bar-border-color` | `var(--ms-color-border-default)`       | per scheme |                                 |
+| `--ms-selection-bar-shadow`       | `var(--ms-shadow-lg)`                  | per scheme |                                 |
+
 ## Sign in
 
 Tokens of the sign-in block.

@@ -132,6 +132,7 @@ export type { SecretValueState } from './secret-value/index.mjs';
 export { SECTION__CLASS_NAME_CONFIG } from './section/index.mjs';
 export { SEGMENTED_CONTROL__CLASS_NAME_CONFIG } from './segmented-control/index.mjs';
 export type { SegmentedControlStyleProps } from './segmented-control/index.mjs';
+export { SELECTION_BAR__CLASS_NAME_CONFIG } from './selection-bar/index.mjs';
 export { SLIDER__CLASS_NAME_CONFIG, sliderProgress } from './slider/index.mjs';
 export type { SectionStyleProps } from './section/index.mjs';
 export { SKELETON__CLASS_NAME_CONFIG } from './skeleton/index.mjs';

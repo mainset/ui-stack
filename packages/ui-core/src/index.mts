@@ -94,6 +94,7 @@ export {
   FIELDSET__CLASS_NAME_CONFIG,
   CODE_BLOCK__CLASS_NAME_CONFIG,
   BUTTON_GROUP__CLASS_NAME_CONFIG,
+  SELECTION_BAR__CLASS_NAME_CONFIG,
 } from './elements/index.mjs';
 export type {
   BackdropStyleProps,

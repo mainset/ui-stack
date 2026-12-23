@@ -1,0 +1,28 @@
+@use '../../styles/options';
+
+// Theme layer (mainset look) on top of `selection-bar-normalize.scss`: a raised panel over the list
+$bar: '.ms-selection-bar';
+
+#{options.where('#{$bar}[data-state="open"]')} {
+  background-color: var(--ms-selection-bar-background);
+  border: var(--ms-border-width-base) solid var(--ms-selection-bar-border-color);
+  border-radius: var(--ms-selection-bar-radius);
+  box-shadow: var(--ms-selection-bar-shadow);
+  animation: ms-selection-bar-enter var(--ms-duration-base)
+    var(--ms-easing-enter);
+}
+
+#{options.where('#{$bar}__count')} {
+  font-size: var(--ms-font-size-text-sm);
+  font-weight: var(--ms-font-weight-medium);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--ms-letter-spacing-text-sm);
+  line-height: var(--ms-line-height-text-sm);
+}
+
+@keyframes ms-selection-bar-enter {
+  from {
+    opacity: 0;
+    transform: translateY(var(--ms-spacing-scale-element-lg));
+  }
+}

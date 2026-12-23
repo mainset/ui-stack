@@ -14,6 +14,7 @@ import {
 } from '@mainset/ui-core';
 import React from 'react';
 
+import { Checkbox } from '../Choice/index.mjs';
 import { splitStyleProps } from '../utils/index.mjs';
 
 const { baseClass: TABLE } = TABLE__CLASS_NAME_CONFIG;
@@ -193,6 +194,105 @@ function TableSortableHeaderCell({
   );
 }
 
+type TableSelectionProps = {
+  tblIsChecked?: boolean | undefined;
+  /** `isShiftKey`: it was toggled with Shift held, which selects a range */
+  tblOnCheckedChange?:
+    ((isChecked: boolean, isShiftKey: boolean) => void) | undefined;
+};
+
+function TableSelectionCheckbox({
+  tblIsChecked = false,
+  tblIsIndeterminate,
+  tblOnCheckedChange,
+  tblLabel,
+}: TableSelectionProps & {
+  tblIsIndeterminate?: boolean | undefined;
+  tblLabel: string;
+}) {
+  return (
+    // NOTE: a label: the room around the checkbox toggles it too. `data-label` is shown beside
+    // the header's one while the table is stacked
+    <label className={`${TABLE}__selection-target`} data-label={tblLabel}>
+      <Checkbox
+        aria-label={tblLabel}
+        checked={tblIsChecked}
+        chkIsIndeterminate={tblIsIndeterminate}
+        onChange={({ target, nativeEvent }) =>
+          tblOnCheckedChange?.(
+            target.checked,
+            // NOTE: a checkbox changes on its `click`, which knows the keys held
+            (nativeEvent as MouseEvent).shiftKey,
+          )
+        }
+      />
+    </label>
+  );
+}
+
+type TableSelectionHeaderCellProps = Omit<
+  TableHeaderCellProps,
+  'children' | 'tblAlign'
+> &
+  TableSelectionProps & {
+    /** Some rows are selected, not all */
+    tblIsIndeterminate?: boolean | undefined;
+    /** The checkbox's name, and its text while the table is stacked @default 'Select all' */
+    tblLabel?: string | undefined;
+  };
+
+/** The first header cell of a table with selectable rows: a checkbox for all of them */
+function TableSelectionHeaderCell({
+  tblIsChecked,
+  tblIsIndeterminate,
+  tblOnCheckedChange,
+  tblLabel = 'Select all',
+  className,
+  ...props
+}: TableSelectionHeaderCellProps) {
+  return (
+    <TableHeaderCell
+      className={cnx(className, `${TABLE}__selection`)}
+      {...props}
+    >
+      <TableSelectionCheckbox
+        tblIsChecked={tblIsChecked}
+        tblIsIndeterminate={tblIsIndeterminate}
+        tblOnCheckedChange={tblOnCheckedChange}
+        tblLabel={tblLabel}
+      />
+    </TableHeaderCell>
+  );
+}
+
+type TableSelectionCellProps = Omit<
+  TableCellProps,
+  'children' | 'tblAlign' | 'tblLabel'
+> &
+  TableSelectionProps & {
+    /** The checkbox's name, with the row's in it: "Select INV-0412" */
+    tblLabel: string;
+  };
+
+/** The first cell of a selectable row: its checkbox. The row itself takes `tblIsSelected` */
+function TableSelectionCell({
+  tblIsChecked,
+  tblOnCheckedChange,
+  tblLabel,
+  className,
+  ...props
+}: TableSelectionCellProps) {
+  return (
+    <TableCell className={cnx(className, `${TABLE}__selection`)} {...props}>
+      <TableSelectionCheckbox
+        tblIsChecked={tblIsChecked}
+        tblOnCheckedChange={tblOnCheckedChange}
+        tblLabel={tblLabel}
+      />
+    </TableCell>
+  );
+}
+
 Table.Caption = TableCaption;
 Table.Head = TableHead;
 Table.Body = TableBody;
@@ -201,6 +301,8 @@ Table.Row = TableRow;
 Table.HeaderCell = TableHeaderCell;
 Table.Cell = TableCell;
 Table.SortableHeaderCell = TableSortableHeaderCell;
+Table.SelectionHeaderCell = TableSelectionHeaderCell;
+Table.SelectionCell = TableSelectionCell;
 
 export { Table };
 export type {
@@ -210,5 +312,7 @@ export type {
   TableProps,
   TableRowProps,
   TableSectionProps,
+  TableSelectionCellProps,
+  TableSelectionHeaderCellProps,
   TableSortableHeaderCellProps,
 };

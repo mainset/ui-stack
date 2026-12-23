@@ -5,6 +5,7 @@ import { expect, it } from 'vitest';
 
 import { CodeBlock } from '../components/stateful/CodeBlock/index.mjs';
 import { Menu } from '../components/stateful/Menu/index.mjs';
+import { SelectionBar } from '../components/stateful/SelectionBar/index.mjs';
 import { Button } from '../components/stateless/Button/index.mjs';
 import { ButtonGroup } from '../components/stateless/ButtonGroup/index.mjs';
 import { EmptyState } from '../components/stateless/EmptyState/index.mjs';
@@ -13,6 +14,7 @@ import { Badge } from '../elements/Badge/index.mjs';
 import { Checkbox } from '../elements/Choice/index.mjs';
 import { DescriptionList } from '../elements/DescriptionList/index.mjs';
 import { Table } from '../elements/Table/index.mjs';
+import { useRowSelection } from '../hooks/index.mjs';
 
 const Icon = () => <svg />;
 const noop = () => undefined;
@@ -207,4 +209,61 @@ it('the stacked table example compiles and renders', () => {
   expect(markup).toContain(
     'data-label="Branch"><div class="ms-table__value">main</div></td>',
   );
+});
+
+// The row selection example's names
+const invoices = [{ id: 'INV-0412' }, { id: 'INV-0411' }];
+const sendReminders = (ids: string[]) => ids.length;
+
+const RowSelectionExample = () => {
+  const selection = useRowSelection({ ids: invoices.map(({ id }) => id) });
+
+  return (
+    <div>
+      <Table aria-label="Invoices">
+        <Table.Head>
+          <Table.Row>
+            <Table.SelectionHeaderCell
+              tblIsChecked={selection.isAllSelected}
+              tblIsIndeterminate={selection.isSomeSelected}
+              tblOnCheckedChange={selection.toggleAll}
+            />
+            <Table.HeaderCell>Invoice</Table.HeaderCell>
+          </Table.Row>
+        </Table.Head>
+        <Table.Body>
+          {invoices.map(({ id }) => (
+            <Table.Row key={id} tblIsSelected={selection.isSelected(id)}>
+              <Table.SelectionCell
+                tblLabel={`Select ${id}`}
+                tblIsChecked={selection.isSelected(id)}
+                tblOnCheckedChange={(_isChecked, isShiftKey) =>
+                  selection.toggle(id, isShiftKey)
+                }
+              />
+              <Table.HeaderCell scope="row">{id}</Table.HeaderCell>
+            </Table.Row>
+          ))}
+        </Table.Body>
+      </Table>
+      <SelectionBar
+        slbCount={selection.selectedIds.length}
+        slbOnClear={selection.clear}
+      >
+        <Button
+          btnSize="sm"
+          onClick={() => sendReminders(selection.selectedIds)}
+        >
+          Send a reminder
+        </Button>
+      </SelectionBar>
+    </div>
+  );
+};
+
+it('the row selection example compiles and renders', () => {
+  const markup = renderToStaticMarkup(<RowSelectionExample />);
+
+  expect(markup).toContain('aria-label="Select INV-0412"');
+  expect(markup).toContain('data-state="closed"');
 });
