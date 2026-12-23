@@ -9,6 +9,8 @@ import React from 'react';
 import type { SurfaceElementType, SurfaceProps } from '../Surface/index.mjs';
 import { Surface } from '../Surface/index.mjs';
 
+const { baseClass: CARD } = CARD__CLASS_NAME_CONFIG;
+
 // `srfAs="li"` for a card in a list, `srfAs="nav"`, `srfAs="article"`…
 type CardBasicProps<C extends SurfaceElementType = 'div'> = SurfaceProps<C> &
   CardStyleProps & {
@@ -24,6 +26,9 @@ type CardBasicProps<C extends SurfaceElementType = 'div'> = SurfaceProps<C> &
  * box. `crdIsFlush` drops the padding for a table, an accordion or rows that reach the edges.
  * A tone and a variant (`srfTheme`, `srfVariant`) paint a toned card instead; `srfHover="border"`
  * turns the hairline to the tone on hover.
+ *
+ * A flush card can have parts: `CardBasic.Body` has the padding, `CardBasic.Footer` is a strip along
+ * the bottom edge, for the buttons of a form or a note.
  */
 function CardBasic<C extends SurfaceElementType = 'div'>({
   crdIsInteractive,
@@ -53,5 +58,24 @@ function CardBasic<C extends SurfaceElementType = 'div'>({
   );
 }
 
+type CardPartProps = React.ComponentPropsWithRef<'div'>;
+
+function CardBody({ className, ...props }: CardPartProps) {
+  return React.createElement('div', {
+    className: cnx(className, `${CARD}__body`),
+    ...props,
+  });
+}
+
+function CardFooter({ className, ...props }: CardPartProps) {
+  return React.createElement('div', {
+    className: cnx(className, `${CARD}__footer`),
+    ...props,
+  });
+}
+
+CardBasic.Body = CardBody;
+CardBasic.Footer = CardFooter;
+
 export { CardBasic };
-export type { CardBasicProps };
+export type { CardBasicProps, CardPartProps };

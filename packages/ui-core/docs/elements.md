@@ -158,6 +158,12 @@ use tones, hover and the background / border utilities on it.
   </table>
 </div>
 
+<!-- its parts: a padded body over a strip with the buttons of a form -->
+<div class="ms-card ms-card--flush ms-surface">
+  <div class="ms-card__body">…</div>
+  <div class="ms-card__footer">…</div>
+</div>
+
 <!-- toned: a surface variant paints the card instead of the neutral look -->
 <div class="ms-card ms-surface ms-surface--variant-soft ms-tone-success">…</div>
 
@@ -170,7 +176,7 @@ use tones, hover and the background / border utilities on it.
 | `crdIsFlush` | no padding, content clipped to the rounded corners; an accordion inside keeps its text at the card's padding, its last row's line dropped |
 
 Customize: `--ms-card-padding`, `--ms-card-radius`, `--ms-card-border-width`,
-`--ms-card-background`, `--ms-card-border-color` (see [tokens](./component-tokens.md#card)).
+`--ms-card-background`, `--ms-card-border-color`, `--ms-card-footer-*` (see [tokens](./component-tokens.md#card)).
 
 ### List item with an icon
 

@@ -3,10 +3,12 @@
   --ms-card-padding: var(--ms-spacing-scale-component-lg);
   --ms-card-radius: var(--ms-border-radius-base);
   --ms-card-border-width: var(--ms-border-width-base);
+  --ms-card-footer-padding-block: var(--ms-spacing-scale-component-xs);
 }
 
 // NOTE: on every theme root: they point at scheme colors
 :where(:root, [data-theme]) {
   --ms-card-background: var(--ms-color-bg-raised);
   --ms-card-border-color: var(--ms-color-border-subtle);
+  --ms-card-footer-background: var(--ms-color-bg-default);
 }

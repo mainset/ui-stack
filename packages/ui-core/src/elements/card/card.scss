@@ -18,6 +18,12 @@ $card: '.ms-card';
   background-color: var(--ms-card-background);
 }
 
+#{options.where('#{$card}__footer')} {
+  border-block-start: var(--ms-card-border-width) solid
+    var(--ms-card-border-color);
+  background-color: var(--ms-card-footer-background);
+}
+
 // `srfHover="border"` / `"all"` on a neutral card: the hairline turns to the tone on hover, as on
 // an outlined surface (repeated here, the card's own border color above loads later)
 @media (any-hover: hover) {
