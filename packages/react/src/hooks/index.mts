@@ -8,7 +8,6 @@
 
 export { useActiveSectionId } from './useActiveSectionId.mjs';
 export type { UseActiveSectionIdOptions } from './useActiveSectionId.mjs';
-export { useCallbackDebounce } from './useCallbackDebounce.mjs';
 export { useCopyToClipboard } from './useCopyToClipboard.mjs';
 export type {
   CopyStatus,
@@ -24,6 +23,5 @@ export type {
   ResolvedColorScheme,
   UseColorSchemeOptions,
 } from './useColorScheme.mjs';
-export { useFormHandler } from './useFormHandler.mjs';
 export { useIsClient } from './useIsClient.mjs';
 export { usePresence } from './usePresence.mjs';

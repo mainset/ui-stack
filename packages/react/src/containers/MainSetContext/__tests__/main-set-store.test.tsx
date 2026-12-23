@@ -3,10 +3,6 @@ import React from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { at, render } from '../../../../test/dom.js';
-import type {
-  SessionState,
-  SessionStore,
-} from '../../Session/session.types.mjs';
 import {
   shallowEqual,
   useCustomState,
@@ -24,43 +20,11 @@ const LAYOUT: LayoutState = {
   aside: { isCollapsed: false, isOpen: false, mode: null },
 };
 
-function createSession(initial: SessionState<unknown>) {
-  let state = initial;
-  const listeners = new Set<() => void>();
-  const set = (next: SessionState<unknown>) => {
-    state = next;
-    listeners.forEach((listener) => listener());
-  };
-
-  const session: SessionStore<unknown> & {
-    set: typeof set;
-    listenerCount: () => number;
-  } = {
-    set,
-    listenerCount: () => listeners.size,
-    getState: () => state,
-    subscribe(listener) {
-      listeners.add(listener);
-      return () => {
-        listeners.delete(listener);
-      };
-    },
-    reload: async () => undefined,
-    signedIn: (user) => set({ status: 'authenticated', user }),
-    signedOut: (reason = 'session-ended') =>
-      set({ status: 'anonymous', reason }),
-    signOut: async () => set({ status: 'anonymous', reason: 'signed-out' }),
-  };
-
-  return session;
-}
-
 describe('createMainSetStore', () => {
-  it('starts with every part of the state, anonymous without a session', () => {
+  it('starts with every part of the state', () => {
     const store = createMainSetStore();
 
     expect(store.getState()).toEqual({
-      auth: { status: 'anonymous' },
       ui: {
         theme: undefined,
         overlay: { byId: {}, stackIds: [] },
@@ -70,7 +34,6 @@ describe('createMainSetStore', () => {
       },
       custom: {},
     });
-    expect(store.session).toBeNull();
   });
 
   it('starts the app state from initialState', () => {
@@ -111,7 +74,6 @@ describe('createMainSetStore', () => {
     expect(after.ui.toast).toBe(before.ui.toast);
     expect(after.ui.layout).toBe(before.ui.layout);
     expect(after.custom).toBe(before.custom);
-    expect(after.auth).toBe(before.auth);
   });
 
   describe('overlay', () => {
@@ -282,28 +244,6 @@ describe('createMainSetStore', () => {
 
       expect(store.getState().custom).toEqual({ count: 2 });
       expect(store.getState().ui.custom).toEqual({ isPaletteOpen: true });
-    });
-  });
-
-  describe('session', () => {
-    it('mirrors the session into auth once connected, until stopped', () => {
-      const session = createSession({ status: 'loading' });
-      const store = createMainSetStore({ session });
-      expect(store.getState().auth).toEqual({ status: 'loading' });
-
-      const stop = store.connect();
-      expect(session.listenerCount()).toBe(1);
-
-      session.signedIn({ id: 'u1' });
-      expect(store.getState().auth).toEqual({
-        status: 'authenticated',
-        user: { id: 'u1' },
-      });
-
-      stop();
-      expect(session.listenerCount()).toBe(0);
-      session.signedOut();
-      expect(store.getState().auth.status).toBe('authenticated');
     });
   });
 });

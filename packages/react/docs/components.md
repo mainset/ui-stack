@@ -22,19 +22,18 @@ behaviour. For customizing the looks (tokens, tones, dark mode), see [Theming in
 - **Responsive props** take a per-breakpoint object: `layGapSize={{ base: 'sm', md: 'lg' }}`.
   Only layout props and `txtSize` are responsive, never colors or control sizes.
 - **`ref`** is a regular prop (React 19) and reaches the rendered element.
-- **Forms are uncontrolled**: native inputs with `name` / `defaultValue`. Read them on submit
-  (`FormData`) or with `useFormHandler`.
+- **Forms are uncontrolled**: native inputs with `name` / `defaultValue`, read on submit
+  (`FormData`).
 
 Where things live:
 
-| Import                        | Holds                                                                                                                                                                          |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `@mainset/react/elements`     | one ui-core element each                                                                                                                                                       |
-| `@mainset/react/components`   | UI you place on a page, built from elements; may keep its own UI state (open, selected, loaded, copied)                                                                        |
-| `@mainset/react/blocks`       | whole compositions with their structure defined, their state in the provider: `Layout` ([Blocks](./blocks.md))                                                                 |
-| `@mainset/react/containers`   | the provider, mounted once at the root: `MainSetProvider`, its store and hooks (`useMainSetState`, `useOverlay`, `useTheme`, `useToast`, `useSession` …) ([State](./state.md)) |
-| `@mainset/react/hooks`        | hooks with no markup                                                                                                                                                           |
-| `@mainset/react/react-router` | what needs React Router (an optional peer): `SecureRoute`, `useReturnTo()` — see [Sessions](./session.md)                                                                      |
+| Import                      | Holds                                                                                                                                                            |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@mainset/react/elements`   | one ui-core element each                                                                                                                                         |
+| `@mainset/react/components` | UI you place on a page, built from elements; may keep its own UI state (open, selected, loaded, copied)                                                          |
+| `@mainset/react/blocks`     | whole compositions with their structure defined, their state in the provider: `Layout` ([Blocks](./blocks.md))                                                   |
+| `@mainset/react/containers` | the provider, mounted once at the root: `MainSetProvider`, its store and hooks (`useMainSetState`, `useOverlay`, `useTheme`, `useToast` …) ([State](./state.md)) |
+| `@mainset/react/hooks`      | hooks with no markup                                                                                                                                             |
 
 In the source, `components/` has two folders: `stateless/` (elements combined; may use `useId`,
 refs and `cloneElement`, but no state, effects or provider context) and `stateful/` (its own state,
@@ -165,54 +164,28 @@ at; give it an `aria-label`.
 `required`; the control stays uncontrolled:
 
 ```tsx
-import { Field } from '@mainset/react/components';
-import {
-  Button,
-  Checkbox,
-  Input,
-  Select,
-  Stack,
-} from '@mainset/react/elements';
-import { useFormHandler } from '@mainset/react/hooks';
+import { Button, Field } from '@mainset/react/components';
+import { Checkbox, Input, Select, Stack } from '@mainset/react/elements';
 
-type SignupValues = { email: string; plan: string; news: boolean };
-
-function SignupForm({
-  onSignup,
-}: {
-  onSignup: (values: SignupValues) => void;
-}) {
-  const [values, { handleInputChange }] = useFormHandler<SignupValues>({
-    email: '',
-    plan: 'free',
-    news: false,
-  });
-
+function SignupForm({ onSignup }: { onSignup: (form: FormData) => void }) {
   return (
     <Stack
       stkAs="form"
       onSubmit={(event) => {
         event.preventDefault();
-        onSignup(values);
+        onSignup(new FormData(event.currentTarget));
       }}
     >
       <Field fldLabel="Email" fldHint="We never share it" fldIsRequired>
-        <Input
-          name="email"
-          type="email"
-          autoComplete="email"
-          onChange={handleInputChange}
-        />
+        <Input name="email" type="email" autoComplete="email" />
       </Field>
       <Field fldLabel="Plan">
-        <Select name="plan" defaultValue="free" onChange={handleInputChange}>
+        <Select name="plan" defaultValue="free">
           <option value="free">Free</option>
           <option value="pro">Pro</option>
         </Select>
       </Field>
-      <Checkbox name="news" onChange={handleInputChange}>
-        Send me product news
-      </Checkbox>
+      <Checkbox name="news">Send me product news</Checkbox>
       <Button type="submit" srfVariant="solid">
         Sign up
       </Button>
@@ -221,8 +194,10 @@ function SignupForm({
 }
 ```
 
-`useFormHandler` stores `checked` for checkboxes and switches, `value` for everything else, and
-supports nested names (`address.city`, `items[0].name`).
+A checkbox or a switch that's off isn't in the `FormData` at all: read it with
+`form.has('news')`, everything else with `form.get('email')`. React's own `action` and
+`useActionState` work the same way (`<Stack stkAs="form" action={signUp}>`), and so does any form
+library that registers native inputs.
 
 Every control follows the `dir` of its section: `<Box boxAs="section" dir="rtl">` mirrors the
 fields, switches and labels inside, on an LTR page too.
@@ -490,8 +465,7 @@ the focus; a press outside or Tab-ing away closes it too.
 ```
 
 Props: `popPlacement` (`top` · `bottom` · `start` · `end`), `popAlign` (`start` · `center` ·
-`end`), `popIsOpen` + `popOnOpenChange`, `popDefaultIsOpen`. `Popper` (`elements`) is the
-CSS-only variant: it shows on hover / focus-within, no script.
+`end`), `popIsOpen` + `popOnOpenChange`, `popDefaultIsOpen`.
 
 ### Tooltip
 
@@ -576,26 +550,6 @@ Props: `scvLabel`, `scvOnReveal`, `scvHideAfterSeconds`, `scvRevealLabel` ("Reve
 `scvHideLabel` ("Hide"), `scvHiddenLabel` ("Hidden"), `scvTimerLabel(seconds)` ("Hides in N s"),
 `scvOnRevealError(error)` (without it the error is thrown), `scvOnHide`, and the copy button's
 `cpyLabel` ("Copy"), `cpyCopiedLabel`, `cpyFailedLabel`, `cpyOnCopy`.
-
-### Recovery codes
-
-Codes to keep somewhere safe, shown once (recovery codes, backup codes): a numbered mono grid
-(`ms-code-list`) with "Copy all" and "Download".
-
-```tsx
-<RecoveryCodes
-  rccCodes={codes}
-  rccFileName="mainset-recovery-codes.txt"
-  rccFileIntro={`mainset recovery codes for ${email}. Each works once.`}
-/>
-```
-
-"Copy all" copies one code per line; "Download" saves a `.txt` made in the page (a `Blob`, its
-URL released right after), so the codes never go to a server or a URL anyone else can open.
-Props: `rccCodes`, `rccLabel` (the list's name, "Recovery codes"), `rccFileName`
-("recovery-codes.txt"), `rccFileIntro` (lines above the codes in the file), `rccDownloadLabel`
-("Download"), `rccOnDownload`, the copy button's `cpyLabel` ("Copy all"), `cpyCopiedLabel`,
-`cpyFailedLabel` and `cpyOnCopy`.
 
 ### Menu
 
@@ -730,8 +684,8 @@ time, or a height animation, use `Accordion`.
 
 ## Data display
 
-`Table`, `Skeleton` and `Progress` are in `elements`; `Avatar`, `AvatarGroup`, `UsageMeter`, `Stat`,
-`Timeline`, `DnsRecords` and `HtmlPreview` in `components`.
+`Table`, `Skeleton` and `Progress` are in `elements`; `Avatar`, `AvatarGroup`, `UsageMeter`, `Stat`
+and `Timeline` in `components`.
 
 ### Table
 
@@ -898,68 +852,6 @@ Events one under the other, in order (a message's delivery, an audit log). `Time
 `tmlTone` (the marker's color: `success`, `warning`, `error`, `info`…; neutral without one), and
 `children` (the detail under the title). Format the time once, on the server or in the browser,
 not in both. For where someone is in a flow, use [Steps](#steps).
-
-### DNS records
-
-```tsx
-<DnsRecords
-  dnsRecords={domain.records}
-  dnsGetStatusLabel={(status) => t(`dns.status.${status}`)}
-/>
-```
-
-```ts
-const records: DnsRecord[] = [
-  {
-    type: 'MX',
-    name: 'send',
-    value: 'feedback.mail.example.com',
-    priority: 10,
-    status: 'verified',
-  },
-  {
-    type: 'TXT',
-    name: 'send',
-    value: 'v=spf1 include:_spf.example.com ~all',
-    status: 'pending',
-  },
-  { type: 'TXT', name: '_dmarc', value: 'v=DMARC1; p=none;', isOptional: true },
-];
-```
-
-The records a person has to publish at their DNS host (a domain's mail records, a custom domain):
-type, name, value, and the priority and status columns when any record has one. Names and values
-are mono, never cut (a long key wraps), and each has an icon `CopyButton` that says "Copied" for a
-moment, named after its record ("Copy the value of the TXT record send"); without a Clipboard API
-it says "Copy failed" and never throws. A status is a badge with a word (`pending` · `verified` ·
-`failed`), an optional record says "Optional". On narrow screens each record is a block of
-labelled rows. It's a framed `Table`, so its props work too. Props: `dnsRecords`, `dnsLabel` (the
-table's name, "DNS records"), the column names `dnsTypeLabel`, `dnsNameLabel`, `dnsValueLabel`,
-`dnsPriorityLabel`, `dnsStatusLabel`, `dnsOptionalLabel`, `dnsEmptyLabel` ("No records", shown
-when the list is empty), `dnsGetStatusLabel(status)`, `dnsGetCopyLabel(field, record)`, and the
-copy buttons' `cpyCopiedLabel`, `cpyFailedLabel`, `cpyOnCopy`.
-
-### HTML preview
-
-```tsx
-<HtmlPreview
-  hpvHtml={message.html}
-  hpvTitle={`Preview: ${message.subject}`}
-  hpvViewport={viewport}
-  hpvHeight={640}
-/>
-```
-
-HTML nobody vetted (an email body), shown safely: never put in the page, but in a sandboxed
-`iframe` (`sandbox=""`: no scripts, forms, popups or navigating the page, and an origin of its own)
-whose document starts with a Content-Security-Policy that forbids every resource but inline
-styles and `data:` images, so opening the preview tells no tracking pixel the message was read.
-The HTML goes into the body after the policy, so nothing in it can come first; its links don't
-open. Props: `hpvHtml`, `hpvTitle` (the frame's name, "Preview"), `hpvViewport` (`desktop`, the
-whole width · `mobile`, a phone's), `hpvHeight` (a number is px; default 600px), and
-`hpvAllowRemoteImages` (lets `https:` images in: off by default). The height is fixed and the HTML
-scrolls inside it: a sandboxed frame of another origin can't be measured from the page. Other
-props go to the box around the frame; the frame itself takes none, so nothing can loosen it.
 
 ## Navigation (`components`)
 

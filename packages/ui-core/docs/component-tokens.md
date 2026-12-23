@@ -146,23 +146,6 @@ Tokens of inline code. In `em`, so it fits the text around it.
 | `--ms-code-bg`             | `var(--ms-color-bg-fill)`       | per scheme |      |
 | `--ms-code-border-color`   | `var(--ms-color-border-subtle)` | per scheme |      |
 
-## Code list
-
-Tokens of a list of short codes.
-
-| Token                            | Default                              | Scope      | Note |
-| -------------------------------- | ------------------------------------ | ---------- | ---- |
-| `--ms-code-list-column-min-size` | `16ch`                               | global     |      |
-| `--ms-code-list-gap-block`       | `var(--ms-spacing-scale-element-sm)` | global     |      |
-| `--ms-code-list-gap-inline`      | `var(--ms-spacing-scale-element-xl)` | global     |      |
-| `--ms-code-list-padding`         | `var(--ms-spacing-scale-element-lg)` | global     |      |
-| `--ms-code-list-marker-gap`      | `var(--ms-spacing-scale-element-sm)` | global     |      |
-| `--ms-code-list-border-width`    | `var(--ms-border-width-base)`        | global     |      |
-| `--ms-code-list-border-radius`   | `var(--ms-border-radius-sm)`         | global     |      |
-| `--ms-code-list-bg`              | `var(--ms-color-bg-sunken)`          | per scheme |      |
-| `--ms-code-list-border-color`    | `var(--ms-color-border-subtle)`      | per scheme |      |
-| `--ms-code-list-marker-color`    | `var(--ms-color-text-muted)`         | per scheme |      |
-
 ## Control
 
 Tokens shared by every interactive control: buttons, inputs, selects and textareas, so all controls of a size line up. No fixed heights: a control is as tall as its text (font size × line height) plus its block padding. The padding counts the border in (`.ms-control` subtracts the border width), so a bordered and a borderless control of one size are equally tall: xs 16 + 2×4 = 24 · sm 20 + 2×4 = 28 · base 20 + 2×8 = 36 · lg 24 + 2×10 = 44 · xl 28 + 2×12 = 52 On a touch screen the two everyday sizes grow for fingers: sm 32, base 40. Resize a control through these, e.g. `--ms-control-padding-block-base: var(--ms-space-1_5)` (32px).
@@ -237,19 +220,6 @@ Tokens of disclosures (accordion items).
 | `--ms-disclosure-border-color`   | `var(--ms-color-border-subtle)`        | per scheme |      |
 | `--ms-disclosure-icon-color`     | `var(--ms-color-text-muted)`           | per scheme |      |
 
-## Dns records
-
-Tokens of a list of DNS records to publish.
-
-| Token                                   | Default                                | Scope      | Note                                                                                                                                           |
-| --------------------------------------- | -------------------------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--ms-dns-records-gap`                  | `var(--ms-spacing-scale-element-lg)`   | global     | between a name / value and its copy button, a type and its marker                                                                              |
-| `--ms-dns-records-label-size`           | `6rem`                                 | global     | Narrow screens, where each record is a block of labelled rows: the labels' column, the room above and below each field, and around each record |
-| `--ms-dns-records-field-padding-block`  | `var(--ms-spacing-scale-element-xs)`   | global     |                                                                                                                                                |
-| `--ms-dns-records-record-padding-block` | `var(--ms-spacing-scale-element-base)` | global     |                                                                                                                                                |
-| `--ms-dns-records-label-color`          | `var(--ms-color-text-muted)`           | per scheme |                                                                                                                                                |
-| `--ms-dns-records-marker-color`         | `var(--ms-color-text-muted)`           | per scheme |                                                                                                                                                |
-
 ## Grid
 
 | Token                      | Default                                 | Scope  | Note |
@@ -268,21 +238,6 @@ Tokens of hover effects (`ms-hover`).
 | `--ms-hover-zoom-scale`     | `1.05`                      | global |      |
 | `--ms-hover-zoom-duration`  | `var(--ms-duration-slower)` | global |      |
 | `--ms-hover-nudge-distance` | `0.125rem`                  | global |      |
-
-## Html preview
-
-Tokens of a frame that shows an HTML document (an email body).
-
-| Token                             | Default                         | Scope      | Note                                                                                                                                                                           |
-| --------------------------------- | ------------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `--ms-html-preview-height`        | `37.5rem`                       | global     | The frame's height: a sandboxed frame can't be measured from the page, so it's set, not grown                                                                                  |
-| `--ms-html-preview-width-desktop` | `100%`                          | global     | The frame's width per `hpvViewport`: the whole box, or a phone's screen centered in it                                                                                         |
-| `--ms-html-preview-width-mobile`  | `23.4375rem`                    | global     |                                                                                                                                                                                |
-| `--ms-html-preview-border-width`  | `var(--ms-border-width-base)`   | global     |                                                                                                                                                                                |
-| `--ms-html-preview-radius`        | `var(--ms-border-radius-base)`  | global     |                                                                                                                                                                                |
-| `--ms-html-preview-canvas`        | `var(--ms-palette-white)`       | global     | NOTE: an email is written for a white page, as mail clients show it: white in both schemes (the palette doesn't change per scheme, so `:root` is enough), never a scheme color |
-| `--ms-html-preview-background`    | `var(--ms-color-bg-sunken)`     | per scheme |                                                                                                                                                                                |
-| `--ms-html-preview-border-color`  | `var(--ms-color-border-subtle)` | per scheme |                                                                                                                                                                                |
 
 ## Icon tile
 

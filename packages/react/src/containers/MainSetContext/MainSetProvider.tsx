@@ -5,7 +5,6 @@ import React from 'react';
 
 // NOTE: avoid loop dependency as MainSetProvider uses OverlayContainer
 import { OverlayContainer } from '../Overlay/OverlayContainer.js';
-import type { SessionStore } from '../Session/session.types.mjs';
 import { ToastRegion } from '../Toast/ToastRegion.js';
 import { MainSetStoreContext, useMainSetState } from './MainSetContext.mjs';
 import type { MainSetStore } from './main-set-store.mjs';
@@ -13,7 +12,6 @@ import { createMainSetStore } from './main-set-store.mjs';
 import type {
   MainSetInitialStateOption,
   MainSetTheme,
-  MainSetUser,
 } from './main-set.types.mjs';
 
 interface MainSetProviderOwnProps {
@@ -33,22 +31,13 @@ interface MainSetProviderOwnProps {
 
 type MainSetProviderProps = MainSetProviderOwnProps &
   (
-    | ({
-        /**
-         * Who is signed in — `createSession()` of `@mainset/web/session`, or any store of its
-         * shape — mirrored into `state.auth` for `useSession()` and `SecureRoute`. It starts
-         * loading once the provider mounts; a server render shows its current state (`loading`)
-         */
-        session?: SessionStore<MainSetUser> | undefined;
-        store?: undefined;
-      } & MainSetInitialStateOption)
+    | ({ store?: undefined } & MainSetInitialStateOption)
     | {
         /**
          * A store made with `createMainSetStore()`, to reach it outside React too; give it the
-         * session and the starting state there
+         * starting state there
          */
         store: MainSetStore;
-        session?: undefined;
         initialState?: undefined;
       }
   );
@@ -75,12 +64,12 @@ function ThemeStyle({ nonce }: { nonce?: string | undefined }) {
 }
 
 /**
- * The root of every mainset React app, mounted once: keeps the MainSet state — who is signed in
- * (`auth`), the UI the library manages (`ui`: theme, overlays, toasts, layouts) and the app's own
- * (`custom`, `ui.custom`) — and renders the theme, the overlays' backdrop and the toasts.
+ * The root of every mainset React app, mounted once: keeps the MainSet state — the UI the library
+ * manages (`ui`: theme, overlays, toasts, layouts) and the app's own (`custom`, `ui.custom`) —
+ * and renders the theme, the overlays' backdrop and the toasts.
  *
  * @example
- * <MainSetProvider session={session} toastRegionLabel={t('notifications')}>
+ * <MainSetProvider toastRegionLabel={t('notifications')}>
  *   <RouterProvider router={router} />
  * </MainSetProvider>
  */
@@ -96,12 +85,9 @@ function MainSetProvider({
       storeProps.store ??
       createMainSetStore({
         ...(storeProps as MainSetInitialStateOption),
-        ...(storeProps.session && { session: storeProps.session }),
         theme,
       }),
   );
-
-  React.useEffect(() => store.connect(), [store]);
 
   // A new `theme` prop (by its CSS, so an inline `theme={{ … }}` object doesn't reset
   // `setTheme` changes on every render) replaces the theme

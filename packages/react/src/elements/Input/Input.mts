@@ -24,8 +24,8 @@ type InputProps = Omit<React.ComponentPropsWithRef<'input'>, 'type'> &
 
 /**
  * A native text-like `<input>`, sized like every control (`ctlSize`) and uncontrolled by default:
- * use `name` + `defaultValue` (and read the form), or `useFormHandler`. Invalid via
- * `aria-invalid` (set by `Field`) or the browser's own validation (`:user-invalid`).
+ * use `name` + `defaultValue` (and read the form). Invalid via `aria-invalid` (set by `Field`)
+ * or the browser's own validation (`:user-invalid`).
  */
 function Input({ ctlSize, type = 'text', className, ...props }: InputProps) {
   return React.createElement('input', {

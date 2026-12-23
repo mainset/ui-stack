@@ -1,4 +1,3 @@
-import type { SessionStore } from '../Session/session.types.mjs';
 import type { ToastEntry, ToastOptions } from '../Toast/toast.types.mjs';
 import type {
   LayoutPanelName,
@@ -11,7 +10,6 @@ import type {
   MainSetState,
   MainSetTheme,
   MainSetUiState,
-  MainSetUser,
 } from './main-set.types.mjs';
 
 /** A new value, or a function of the current one (as React's `setState` takes) */
@@ -78,13 +76,6 @@ interface MainSetStore {
   setState(update: (state: MainSetState) => MainSetState): void;
   /** Called after every change; returns the unsubscribe */
   subscribe(listener: () => void): () => void;
-  /** The session mirrored into `state.auth`, `null` without one */
-  readonly session: SessionStore<MainSetUser> | null;
-  /**
-   * Starts mirroring the session into `state.auth` — the session starts loading — and returns
-   * the stop. `MainSetProvider` calls it once mounted
-   */
-  connect(): () => void;
   readonly overlay: MainSetOverlayActions;
   readonly toast: MainSetToastActions;
   readonly layout: MainSetLayoutActions;
@@ -96,15 +87,11 @@ interface MainSetStore {
 }
 
 type CreateMainSetStoreOptions = MainSetInitialStateOption & {
-  /** Who is signed in: `createSession()` of `@mainset/web/session`, or any store of its shape */
-  session?: SessionStore<MainSetUser>;
   /** The runtime theme to start with (`createTheme()` options) */
   theme?: MainSetTheme;
 };
 
 const TOAST__MAX_VISIBLE = 5;
-
-const ANONYMOUS = { status: 'anonymous' } as const;
 
 // NOTE: functions, not generic arrows — the build reads `<T>(` as JSX
 function resolve<T>(next: SetStateAction<T>, current: T): T {
@@ -140,7 +127,7 @@ function withUi<TKey extends keyof MainSetUiState>(
  * NOTE: on a server, one store per request — never one per module.
  *
  * @example
- * const store = createMainSetStore({ session, initialState: { custom: { cart: [] } } });
+ * const store = createMainSetStore({ initialState: { custom: { cart: [] } } });
  * api.onError((error) => store.toast.show({ tstTitle: error.message, srfTheme: 'error' }));
  */
 function createMainSetStore(
@@ -151,7 +138,7 @@ function createMainSetStore(
     ? [options?: CreateMainSetStoreOptions]
     : [options: CreateMainSetStoreOptions]
 ): MainSetStore {
-  const { session = null, theme } = options;
+  const { theme } = options;
   // NOTE: the registered types decide whether it's required; read it loosely here
   const initialState = (options as { initialState?: MainSetInitialState })
     .initialState as
@@ -159,7 +146,6 @@ function createMainSetStore(
     | undefined;
 
   let state: MainSetState = {
-    auth: session ? session.getState() : ANONYMOUS,
     ui: {
       theme,
       overlay: { byId: {}, stackIds: [] },
@@ -404,22 +390,6 @@ function createMainSetStore(
     getState,
     setState,
     subscribe,
-    session,
-    connect() {
-      if (!session) return () => undefined;
-
-      const sync = () =>
-        setState((current) => {
-          const auth = session.getState();
-          return current.auth === auth ? current : { ...current, auth };
-        });
-
-      // NOTE: the first subscriber starts the session's load
-      const unsubscribe = session.subscribe(sync);
-      sync();
-
-      return unsubscribe;
-    },
     overlay,
     toast,
     layout,

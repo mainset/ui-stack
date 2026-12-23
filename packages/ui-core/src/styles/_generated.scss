@@ -789,10 +789,6 @@ $class-name-config-map: (
     'composed': false,
     'props': (),
   ),
-  'ms-code-list': (
-    'composed': false,
-    'props': (),
-  ),
   'ms-code': (
     'composed': false,
     'props': (),
@@ -867,10 +863,6 @@ $class-name-config-map: (
     'composed': false,
     'props': (),
   ),
-  'ms-dns-records': (
-    'composed': false,
-    'props': (),
-  ),
   'ms-field': (
     'composed': false,
     'props': (),
@@ -916,47 +908,6 @@ $class-name-config-map: (
         'options': (
           'initial',
           1,
-        ),
-        'responsive': false,
-      ),
-    ),
-  ),
-  'ms-floating-box': (
-    'composed': false,
-    'props': (
-      'flbDirection': (
-        'modifier': 'direction',
-        'options': (
-          'top',
-          'bottom',
-          'before',
-          'after',
-        ),
-        'responsive': false,
-      ),
-      'flbAlignment': (
-        'modifier': 'align',
-        'options': (
-          'start',
-          'center',
-          'end',
-        ),
-        'responsive': false,
-      ),
-      'flbPlacement': (
-        'modifier': 'placement',
-        'options': (
-          'outside',
-          'inside',
-        ),
-        'responsive': false,
-      ),
-      'flbPosition': (
-        'modifier': 'position',
-        'options': (
-          'absolute',
-          'static',
-          'fixed',
         ),
         'responsive': false,
       ),
@@ -1100,19 +1051,6 @@ $class-name-config-map: (
         'options': (
           true,
           false,
-        ),
-        'responsive': false,
-      ),
-    ),
-  ),
-  'ms-html-preview': (
-    'composed': false,
-    'props': (
-      'hpvViewport': (
-        'modifier': 'viewport',
-        'options': (
-          'desktop',
-          'mobile',
         ),
         'responsive': false,
       ),
@@ -1315,19 +1253,6 @@ $class-name-config-map: (
   'ms-popover': (
     'composed': false,
     'props': (),
-  ),
-  'ms-popper': (
-    'composed': false,
-    'props': (
-      'popIsOpen': (
-        'modifier': 'open',
-        'options': (
-          true,
-          false,
-        ),
-        'responsive': false,
-      ),
-    ),
   ),
   'ms-progress': (
     'composed': false,

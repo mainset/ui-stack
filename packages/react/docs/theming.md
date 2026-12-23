@@ -132,7 +132,7 @@ itself.
 | `srfHover`   | same                                                     | which roles change on hover: `bg` · `border` (outlined: neutral at rest) · `all`                |
 | `bgColor`    | `Surface` (and the components above), `Section`          | background = `--ms-color-{tone}-solid`; `sunken` · `default` · `raised` · `muted`: the scheme's |
 | `brdColor`   | `Surface` (and the components above)                     | border color = `--ms-color-{tone}-accent`; `subtle` · `default` · `strong`                      |
-| `txtColor`   | `Heading`, `Paragraph`, `TextSection`, `SVGIcon`         | text color = `--ms-color-{tone}-text`                                                           |
+| `txtColor`   | `Heading`, `Paragraph`, `TextSection`                    | text color = `--ms-color-{tone}-text`                                                           |
 
 ```tsx
 import { Button } from '@mainset/react/components';

@@ -24,8 +24,6 @@ export type { CloseButtonProps } from './stateless/CloseButton/index.mjs';
 export { Disclosure } from './stateless/Disclosure/index.mjs';
 export type { DisclosureProps } from './stateless/Disclosure/index.mjs';
 export { Field } from './stateless/Field/index.mjs';
-export { HtmlPreview } from './stateless/HtmlPreview/index.mjs';
-export type { HtmlPreviewProps } from './stateless/HtmlPreview/index.mjs';
 export { NavList } from './stateless/NavList/index.mjs';
 export type {
   NavListGroupProps,
@@ -83,13 +81,6 @@ export type {
   DialogTitleProps,
   DrawerProps,
 } from './stateful/Dialog/index.mjs';
-export { DnsRecords } from './stateful/DnsRecords/index.mjs';
-export type {
-  DnsRecord,
-  DnsRecordStatus,
-  DnsRecordsCopyField,
-  DnsRecordsProps,
-} from './stateful/DnsRecords/index.mjs';
 export { Menu } from './stateful/Menu/index.mjs';
 export type {
   MenuGroupProps,
@@ -106,12 +97,8 @@ export type {
   PopoverContentProps,
   PopoverProps,
 } from './stateful/Popover/index.mjs';
-export { Presence } from './stateful/Presence/index.mjs';
-export { RecoveryCodes } from './stateful/RecoveryCodes/index.mjs';
-export type { RecoveryCodesProps } from './stateful/RecoveryCodes/index.mjs';
 export { SecretValue } from './stateful/SecretValue/index.mjs';
 export type { SecretValueProps } from './stateful/SecretValue/index.mjs';
-export { SVGIcon } from './stateful/SVGIcon/index.mjs';
 export { Tabs } from './stateful/Tabs/index.mjs';
 export { Tooltip } from './stateful/Tooltip/index.mjs';
 export type { TooltipProps } from './stateful/Tooltip/index.mjs';
