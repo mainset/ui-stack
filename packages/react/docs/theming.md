@@ -237,24 +237,57 @@ function BrandColorPicker() {
 - `useTheme()` only handles tone colors and tokens. The color **scheme** is the `data-theme`
   attribute, see [A scheme switcher](#a-scheme-switcher-usecolorscheme).
 
-### Persisting the choice
+### Keeping a visitor's choice
 
-Store the user's choice (profile, cookie, `localStorage`) and pass it back as the `theme` prop.
-With a server-side source (profile or cookie), the first paint is already right:
+`themeStorageKey` keeps what the visitor picks in their browser. It's there on every page and every
+visit, and in their other tabs at once:
 
 ```tsx
-function ThemePersistence() {
-  const { theme } = useTheme();
+import { MainSetProvider } from '@mainset/react/containers';
+import { THEME__STORAGE_KEY } from '@mainset/ui-core/theme';
 
-  React.useEffect(() => {
-    try {
-      localStorage.setItem('brand-theme', JSON.stringify(theme ?? null));
-    } catch {}
-  }, [theme]);
+<MainSetProvider themeStorageKey={THEME__STORAGE_KEY}>
+  <Routes />
+</MainSetProvider>;
+```
 
-  return null;
+```tsx
+import { RadioCard } from '@mainset/react/components';
+import { THEME__PRESETS } from '@mainset/ui-core/theme';
+
+function ThemePicker() {
+  const { setTheme } = useTheme();
+
+  return (
+    <div role="radiogroup" aria-label="Color">
+      <RadioCard
+        name="theme"
+        defaultChecked
+        onChange={() => setTheme(undefined)}
+      >
+        Violet
+      </RadioCard>
+      <RadioCard name="theme" onChange={() => setTheme(THEME__PRESETS.teal)}>
+        Teal
+      </RadioCard>
+    </div>
+  );
 }
 ```
+
+- The visitor's pick wins over the `theme` prop (your brand, a tenant's). `setTheme(undefined)`
+  forgets it, and their next visit starts from the prop again.
+- On a server-rendered page, add `savedThemeScript()` to the `<head>`, after the stylesheets, so
+  the built-in colors don't flash first:
+
+  ```tsx
+  import { savedThemeScript } from '@mainset/ui-core/theme';
+
+  <script dangerouslySetInnerHTML={{ __html: savedThemeScript() }} />;
+  ```
+
+- Kept per account instead, so it follows the person to another device: save the `theme` object
+  in your database and pass it back as the `theme` prop. The first paint is right without a script.
 
 ## Your own components
 

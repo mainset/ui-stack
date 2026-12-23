@@ -13,13 +13,14 @@ import { MainSetProvider } from '@mainset/react/containers';
 </MainSetProvider>;
 ```
 
-| Prop               | What                                                                    |
-| ------------------ | ----------------------------------------------------------------------- |
-| `initialState`     | the app's own state to start from: `{ custom, ui: { custom } }`         |
-| `store`            | a store you made (`createMainSetStore()`), instead of `initialState`    |
-| `theme`            | runtime tone colors and tokens ([Theming](./theming.md#4-live-theming)) |
-| `themeNonce`       | the CSP nonce for the theme's `<style>`                                 |
-| `toastRegionLabel` | the toast list's name, in your language (default `Notifications`)       |
+| Prop               | What                                                                                           |
+| ------------------ | ---------------------------------------------------------------------------------------------- |
+| `initialState`     | the app's own state to start from: `{ custom, ui: { custom } }`                                |
+| `store`            | a store you made (`createMainSetStore()`), instead of `initialState`                           |
+| `theme`            | runtime tone colors and tokens ([Theming](./theming.md#4-live-theming))                        |
+| `themeStorageKey`  | keeps a visitor's own theme in the browser ([Theming](./theming.md#keeping-a-visitors-choice)) |
+| `themeNonce`       | the CSP nonce for the theme's `<style>`                                                        |
+| `toastRegionLabel` | the toast list's name, in your language (default `Notifications`)                              |
 
 Mount it once, at the root. Micro-frontends that share `@mainset/react` as a Module Federation
 singleton render under the host's provider and use its state.

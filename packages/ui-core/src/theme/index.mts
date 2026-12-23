@@ -23,6 +23,14 @@ export type {
   ToneColorDefinition,
   ToneColorInput,
 } from './create-theme.mjs';
+export { THEME__PRESETS } from './presets.mjs';
+export type { ThemePreset } from './presets.mjs';
+export {
+  readSavedTheme,
+  savedThemeScript,
+  saveTheme,
+  THEME__STORAGE_KEY,
+} from './saved-theme.mjs';
 export { deriveToneRoles, pickOnSolid } from './derive.mjs';
 export type { DeriveToneRolesInput } from './derive.mjs';
 export { contrastRatio, formatHex, mixOklab, parseColor } from './color.mjs';

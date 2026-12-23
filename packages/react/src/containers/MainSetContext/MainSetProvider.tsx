@@ -1,6 +1,6 @@
 'use client';
 
-import { createTheme } from '@mainset/ui-core/theme';
+import { createTheme, readSavedTheme, saveTheme } from '@mainset/ui-core/theme';
 import React from 'react';
 
 // NOTE: avoid loop dependency as MainSetProvider uses OverlayContainer
@@ -13,6 +13,7 @@ import type {
   MainSetInitialStateOption,
   MainSetTheme,
 } from './main-set.types.mjs';
+import { useThemeStorage } from './use-theme-storage.mjs';
 
 interface MainSetProviderOwnProps {
   children?: React.ReactNode;
@@ -23,6 +24,13 @@ interface MainSetProviderOwnProps {
    * Invalid colors throw (see `createTheme` in `@mainset/ui-core/theme`).
    */
   theme?: MainSetTheme | undefined;
+  /**
+   * Keeps the theme a visitor picks (`useTheme().setTheme`) in `localStorage` under this key, e.g.
+   * `THEME__STORAGE_KEY`: it wins over `theme` on their next visits, until `setTheme(undefined)`
+   * forgets it. Add `savedThemeScript()` of `@mainset/ui-core/theme` to the `<head>`, so it's
+   * there in the first paint
+   */
+  themeStorageKey?: string | undefined;
   /** CSP nonce for the theme `<style>` element */
   themeNonce?: string | undefined;
   /** The name of the toast list for assistive tech, in the page's language @default 'Notifications' */
@@ -76,6 +84,7 @@ function ThemeStyle({ nonce }: { nonce?: string | undefined }) {
 function MainSetProvider({
   children,
   theme,
+  themeStorageKey,
   themeNonce,
   toastRegionLabel,
   ...storeProps
@@ -89,6 +98,8 @@ function MainSetProvider({
       }),
   );
 
+  useThemeStorage(store, themeStorageKey);
+
   // A new `theme` prop (by its CSS, so an inline `theme={{ … }}` object doesn't reset
   // `setTheme` changes on every render) replaces the theme
   const themePropCss = React.useMemo(
@@ -100,8 +111,17 @@ function MainSetProvider({
     if (themePropCssRef.current === themePropCss) return;
 
     themePropCssRef.current = themePropCss;
+    if (themeStorageKey) {
+      // NOTE: the visitor's own pick stays
+      if (readSavedTheme(themeStorageKey)) return;
+      store.theme.set(theme);
+      // The app's theme isn't a pick: nothing to keep
+      saveTheme(null, themeStorageKey);
+      return;
+    }
+
     store.theme.set(theme);
-  }, [store, theme, themePropCss]);
+  }, [store, theme, themePropCss, themeStorageKey]);
 
   return (
     <MainSetStoreContext.Provider value={store}>

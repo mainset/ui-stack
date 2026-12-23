@@ -59,23 +59,24 @@ const SCALE_RAMP__TOKENS = {
  * eye sees less of it, so every step reads as the same gray with a trace of the brand's hue.
  *   light: raised white · page 50 · sunken 100 · fill 150 · borders 200 / 300 / 450 · text 900 / 600 / 500
  *   dark:  sunken 975 · page 950 · raised 900 · fill 800 · borders 750 / 700 / 500 · text 100 / 400 / 450
- * NOTE: 450 is on the edge from both sides: the light scheme's control border (3:1 on its fill) and
+ * NOTE: checked at every hue, since a runtime theme's grays take its brand's (`createTheme()`). 450 is
+ * on the edge from both sides: the light scheme's control border (3:1 on its fill) and
  * the dark scheme's subtle text (4.5:1 on its fill), so moving it breaks one of them
  */
 const NEUTRAL_RAMP__TOKENS = {
   lightness: {
     50: 0.985,
     100: 0.968,
-    150: 0.955,
+    150: 0.957,
     200: 0.925,
     300: 0.87,
     400: 0.74,
-    450: 0.635,
+    450: 0.634,
     500: 0.535,
     600: 0.455,
     700: 0.35,
     750: 0.295,
-    800: 0.258,
+    800: 0.255,
     900: 0.205,
     950: 0.165,
     975: 0.125,
