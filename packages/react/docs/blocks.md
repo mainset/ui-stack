@@ -59,7 +59,7 @@ function AppLayout() {
 | `Layout.Content` | `main` (`div` when nested), `blLayAs` | the page; the skip link moves the focus here                                                  |
 | `Layout.Footer`  | `footer` (`blLayAs`)                  | the content's last child: at its end; the layout's child: a full-width row below everything   |
 | `Layout.Aside`   | `aside` (`blLayAs`)                   | inline end: details, filters, help                                                            |
-| `Layout.Toggle`  | a ghost icon `Button`                 | shows / hides a panel (`blLayPanel`: `navBar` default · `aside`); `children` replace the icon |
+| `Layout.Toggle`  | an icon `Button`                      | shows / hides a panel (`blLayPanel`: `navBar` default · `aside`); `children` replace the icon |
 | `Layout.Label`   | `span`                                | text a `rail` hides (still announced): an item's label beside its icon                        |
 
 ### Panels: push or overlay
@@ -90,8 +90,7 @@ A rail shows icons only: wrap each item's text in `Layout.Label`.
   <Layout.NavBar aria-label="Main">
     <NavList>
       <NavList.Item>
-        <NavList.Link navAs={NavLink} to="/apps">
-          <AppsIcon />
+        <NavList.Link navAs={NavLink} to="/apps" navIconStart={<AppsIcon />}>
           <Layout.Label>Apps</Layout.Label>
         </NavList.Link>
       </NavList.Item>

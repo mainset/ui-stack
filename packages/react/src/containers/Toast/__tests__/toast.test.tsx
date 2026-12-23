@@ -134,12 +134,25 @@ describe('Alert', () => {
   const html = (element: React.ReactElement) => renderToStaticMarkup(element);
 
   it('role follows the urgency of the tone', () => {
-    expect(html(<Alert>Info</Alert>)).toBe(
+    expect(html(<Alert alrtIcon={null}>Info</Alert>)).toBe(
       '<div role="status" class="ms-alert ms-background ms-border ms-surface ms-surface--variant-soft ms-tone-info">' +
         '<div class="ms-alert__content"><div class="ms-alert__description">Info</div></div></div>',
     );
     expect(html(<Alert srfTheme="error">Failed</Alert>)).toContain(
       'role="alert"',
+    );
+  });
+
+  it('has a hidden icon of its tone by default', () => {
+    const icons = (['info', 'success', 'warning', 'error'] as const).map(
+      (tone) =>
+        /<svg.*<\/svg>/.exec(html(<Alert srfTheme={tone}>Text</Alert>))?.[0],
+    );
+
+    expect(icons.every(Boolean)).toBe(true);
+    expect(new Set(icons).size).toBe(4);
+    expect(html(<Alert>Text</Alert>)).toContain(
+      '<span class="ms-alert__icon" aria-hidden="true"><svg',
     );
   });
 

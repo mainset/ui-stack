@@ -22,4 +22,5 @@ The underlying model and the CSS-level options live in ui-core's docs:
 | [Theming overview](../../ui-core/docs/theming.md)                  | tokens, tones, color schemes, why overrides win      |
 | [Theming with CSS](../../ui-core/docs/css-overrides.md)            | stylesheet overrides (re-brand, dark mode, sections) |
 | [Live theming (`createTheme`)](../../ui-core/docs/live-theming.md) | the options behind the provider's `theme` prop       |
-| [Token reference](../../ui-core/docs/tokens.md)                    | every `--ms-*` custom property                       |
+| [Token reference](../../ui-core/docs/tokens.md)                    | the global `--ms-*` custom properties                |
+| [Component tokens](../../ui-core/docs/component-tokens.md)         | every `--ms-{component}-*` custom property           |

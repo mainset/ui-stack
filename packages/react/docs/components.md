@@ -120,9 +120,14 @@ about 70 characters per line, tables and code keep the full width. See
 | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | `Button`      | `btnAs`, `btnSize`, `btnIsPending` (`aria-busy`), `btnIsDisabled`, `btnIconStart`, `btnIconEnd`, `srfTheme`, `srfVariant`, `srfHover`, `hvr*` |
 | `ButtonBasic` | the same, unsized (no control height / padding)                                                                                               |
-| `CloseButton` | an icon button (×), ghost, `aria-label` "Close" by default; `children` replace the icon                                                       |
+| `CloseButton` | an icon button (×), `aria-label` "Close" by default; `children` replace the icon                                                              |
 
-`btnIsIcon` makes any `Button` a square for an icon alone; give it an `aria-label`.
+A `Button` without a `srfVariant` is plain: a light fill, a hairline, dark text. It's the one to
+reach for; `srfVariant="solid"` marks the main action, one per view. `srfTheme="error"` on a plain
+button colors its text, for a delete that isn't the main action.
+
+`btnIsIcon` makes any `Button` a square for an icon alone, with no fill or edge until it's pointed
+at; give it an `aria-label`.
 `btnIconStart` / `btnIconEnd` put an icon before / after the label, sized to the text.
 
 ```tsx
@@ -273,13 +278,13 @@ function KitControls() {
 
 `Alert` is in `components`; everything else here in `elements`.
 
-| Component                       | Props                                                                                                                                             | Notes                                                      |
-| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| `Alert`                         | `srfTheme` (default `info`), `srfVariant` (default `soft`), `alrtTitle`, `alrtIcon`, `alrtActions`, `alrtOnDismiss`, `alrtDismissLabel`, `alrtAs` | `role="alert"` for `error` / `warning`, `status` otherwise |
-| `Spinner`                       | `spnSize`, `spnLabel` (default "Loading")                                                                                                         | `role="status"`; in the current text color                 |
-| `VisuallyHidden`                | `vhAs`, `vhIsFocusable`                                                                                                                           | `vhIsFocusable` for skip links                             |
-| `Badge`, `CardBasic`, `Surface` | `srf*`, `bgColor`, `brd*`, `hvr*`; `Badge` `bdgSize` (`sm` · `base`); `CardBasic` `crdIsFlush`, `crdIsInteractive`                                | tone × variant containers                                  |
-| `IconTile`                      | `ictVariant` (`outlined` default · `soft` · `solid`), `ictShape` (`square` · `circle`), `ictSize` (`sm` · `base` · `lg`), `ictTheme`              | an icon on a small tile, decorative (`aria-hidden`)        |
+| Component                       | Props                                                                                                                                             | Notes                                                                     |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| `Alert`                         | `srfTheme` (default `info`), `srfVariant` (default `soft`), `alrtTitle`, `alrtIcon`, `alrtActions`, `alrtOnDismiss`, `alrtDismissLabel`, `alrtAs` | `role="alert"` for `error` / `warning`, `status` otherwise                |
+| `Spinner`                       | `spnSize`, `spnLabel` (default "Loading")                                                                                                         | `role="status"`; in the current text color                                |
+| `VisuallyHidden`                | `vhAs`, `vhIsFocusable`                                                                                                                           | `vhIsFocusable` for skip links                                            |
+| `Badge`, `CardBasic`, `Surface` | `srf*`, `bgColor`, `brd*`, `hvr*`; `Badge` `bdgSize` (`sm` · `base`); `CardBasic` `crdIsFlush`, `crdIsInteractive`                                | tone × variant containers, neutral without a variant; `Badge` is a `span` |
+| `IconTile`                      | `ictVariant` (`outlined` default · `soft` · `solid`), `ictShape` (`square` · `circle`), `ictSize` (`sm` · `base` · `lg`), `ictTheme`              | an icon on a small tile, decorative (`aria-hidden`)                       |
 
 ```tsx
 <VisuallyHidden vhAs="a" href="#main" vhIsFocusable>
@@ -296,6 +301,8 @@ function KitControls() {
   Your card was declined.
 </Alert>
 ```
+
+An `Alert` has the icon of its tone; `alrtIcon` replaces it, `alrtIcon={null}` leaves it out.
 
 ### Cards
 
@@ -856,6 +863,7 @@ warning), `usmGetValueText({ value, limit })` (the amount's words, for a languag
       sttValue={stats.bounceRate}
       sttFormatOptions={{ style: 'percent', maximumFractionDigits: 1 }}
       sttHint="Last 30 days"
+      sttLocale={i18n.language}
     />
   </CardBasic>
 </Grid>
@@ -972,8 +980,8 @@ Props: `pgnPage` (from 1), `pgnPageCount`, `pgnOnPageChange` (page buttons) or `
 (page links; `pgnLinkAs` is the link component, given `href`), `pgnSiblingCount` (1),
 `pgnBoundaryCount` (1), `pgnSize`, and the labels `pgnLabel` ("Pagination"),
 `pgnPreviousLabel` ("Previous page"), `pgnNextLabel` ("Next page"), `pgnGetPageLabel`
-(`` (page) => `Page ${page}` ``). The current page is a solid button in the inherited tone
-(`aria-current="page"`), the others are neutral. Previous / next are disabled at the ends.
+(`` (page) => `Page ${page}` ``). The current page (`aria-current="page"`) is a plain button, the
+others only their number. Previous / next are disabled at the ends.
 For a router whose link takes `to`, wrap it: `({ href, ...props }) => <Link to={href} {...props} />`.
 
 ### Breadcrumb
@@ -1033,8 +1041,9 @@ truncate, so keep them to a few words.
 
 A vertical list of links (a sidebar, the contents of a page). The current link is the one with
 `aria-current` (`page`, `location`, …). Props: `navVariant` (`soft` default: the current row
-tinted · `line`: marked on a guide line, for "On this page"). `NavList.Link`: `navAs` (a router
-link). `NavList.Group`: `navLabel`; a native `<details>` (`open` / `onToggle`), so it opens
+filled, in neutral · `line`: marked on a guide line, for "On this page"). `NavList.Link`: `navAs`
+(a router link), `navIconStart` (an icon before the label, decorative), `navIconEnd` (a count or a
+badge at the end of the row). `NavList.Group`: `navLabel`; a native `<details>` (`open` / `onToggle`), so it opens
 without script; put the group's own `NavList` inside. Nested lists are indented on a guide line.
 
 ### Table of contents (`useActiveSectionId`, `hooks`)

@@ -376,6 +376,7 @@ function UsageOverview() {
             sttValue={stats.bounceRate}
             sttFormatOptions={{ style: 'percent', maximumFractionDigits: 1 }}
             sttHint="Last 30 days"
+            sttLocale={i18n.language}
           />
         </CardBasic>
       </Grid>
@@ -448,7 +449,7 @@ it('the DNS records example compiles and renders', () => {
     <DomainRecords domain={{ records }} t={(key) => key} />,
   );
 
-  expect(markup).toContain('>dns.status.verified</div>');
+  expect(markup).toContain('>dns.status.verified</span>');
   expect(markup).toContain(
     '<span class="ms-dns-records__marker">Optional</span>',
   );
@@ -719,7 +720,9 @@ it('the code, prose, disclosure and nav list examples compile and render', () =>
   );
   expect(markup).toContain('<details class="ms-disclosure">');
   expect(markup).toContain('<details class="ms-nav-list__group" open="">');
-  expect(markup).toContain('aria-current="page">Introduction</a>');
+  expect(markup).toContain(
+    'aria-current="page"><span class="ms-nav-list__label">Introduction</span></a>',
+  );
 });
 
 it('the blocks examples (docs/blocks.md) compile and render', () => {

@@ -6,14 +6,14 @@ import { Button } from '../Button/index.mjs';
 type CloseButtonProps = Omit<ButtonProps<'button'>, 'btnAs'>;
 
 /**
- * An icon button (×) for closing / dismissing: ghost, in the current tone, `aria-label`
+ * An icon button (×) for closing / dismissing, in the color of the text around it, `aria-label`
  * "Close" by default. `children` replace the icon.
  *
  * @example <CloseButton aria-label="Dismiss" onClick={onDismiss} />
  */
 function CloseButton({ children, ...props }: CloseButtonProps) {
   return (
-    <Button aria-label="Close" btnIsIcon srfVariant="ghost" {...props}>
+    <Button aria-label="Close" btnIsIcon {...props}>
       {children ?? (
         // NOTE: the same icon as `CLOSE_ICON__SVG` (ui-core, for markup by hand); symmetric
         <svg

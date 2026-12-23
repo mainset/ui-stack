@@ -128,7 +128,7 @@ itself.
 | Prop         | On                                                       | Does                                                                                            |
 | ------------ | -------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
 | `srfTheme`   | `Surface`, `Button`, `ButtonBasic`, `Badge`, `CardBasic` | sets the tone (`.ms-tone-*`) for the element and its subtree                                    |
-| `srfVariant` | same                                                     | `solid` · `soft` · `outlined` · `ghost`                                                         |
+| `srfVariant` | same                                                     | `solid` · `soft` · `outlined` · `ghost`; none: neutral                                          |
 | `srfHover`   | same                                                     | which roles change on hover: `bg` · `border` (outlined: neutral at rest) · `all`                |
 | `bgColor`    | `Surface` (and the components above), `Section`          | background = `--ms-color-{tone}-solid`; `sunken` · `default` · `raised` · `muted`: the scheme's |
 | `brdColor`   | `Surface` (and the components above)                     | border color = `--ms-color-{tone}-accent`; `subtle` · `default` · `strong`                      |
@@ -138,8 +138,9 @@ itself.
 import { Button } from '@mainset/react/components';
 import { Badge, Surface } from '@mainset/react/elements';
 
+<Button>Cancel</Button>                                       {/* plain: neutral */}
 <Button srfVariant="solid">Save</Button>                      {/* primary by default */}
-<Button srfTheme="error" srfVariant="outlined">Delete</Button>
+<Button srfTheme="error">Delete</Button>                      {/* plain, its text in the tone */}
 <Badge srfTheme="success" srfVariant="soft">Paid</Badge>
 ```
 

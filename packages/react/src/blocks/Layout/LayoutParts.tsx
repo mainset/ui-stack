@@ -226,7 +226,6 @@ function LayoutToggle({
   return (
     <Button
       btnIsIcon
-      srfVariant="ghost"
       aria-label={TOGGLE__DEFAULT_LABEL[blLayPanel]}
       // NOTE: unknown until the panel has measured its mode (after hydration)
       aria-expanded={panel.mode ? panel.isExpanded : undefined}
@@ -267,7 +266,7 @@ type LayoutLabelProps = React.ComponentPropsWithRef<'span'>;
 /**
  * Text in a panel that a `rail` hides (still announced): the label beside an item's icon.
  *
- * @example <NavList.Link href="/apps"><AppsIcon /><Layout.Label>Apps</Layout.Label></NavList.Link>
+ * @example <NavList.Link href="/apps" navIconStart={<AppsIcon />}><Layout.Label>Apps</Layout.Label></NavList.Link>
  */
 function LayoutLabel({ className, ...props }: LayoutLabelProps) {
   return <span className={cnx(className, `${LAYOUT}__label`)} {...props} />;

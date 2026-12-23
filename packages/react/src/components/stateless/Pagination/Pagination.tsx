@@ -43,9 +43,8 @@ type PaginationProps = Omit<React.ComponentPropsWithRef<'nav'>, 'children'> &
 /**
  * Pages of a list: previous / next, the first and last pages, and the ones around the current
  * page (`paginationRange` from `@mainset/ui-core`), the rest behind ellipses. Buttons by default
- * ({pgnOnPageChange}); links with {pgnGetHref}. The current page is in the inherited tone
- * (`ms-tone-*` on an ancestor), the others neutral.
- * NOTE: the `‹` `›` arrows are mirrored by the browser in RTL text.
+ * ({pgnOnPageChange}); links with {pgnGetHref}. The current page is a plain button, the others
+ * only their number; the arrows turn with the direction of their section.
  *
  * @example
  * <Pagination pgnPage={page} pgnPageCount={20} pgnOnPageChange={setPage} />
@@ -112,13 +111,12 @@ function Pagination({
             {...pageProps(current - 1)}
             btnIsIcon
             btnSize={btnSize}
-            srfTheme="base"
-            srfVariant="ghost"
             aria-label={pgnPreviousLabel}
           >
-            <span className={`${PAGINATION}__arrow`} aria-hidden="true">
-              ‹
-            </span>
+            <span
+              className={`${PAGINATION}__arrow ${PAGINATION}__arrow--start`}
+              aria-hidden="true"
+            />
           </Button>
         </li>
         {items.map((item, index) => (
@@ -132,9 +130,9 @@ function Pagination({
                 {...pageProps(item)}
                 className={`${PAGINATION}__page`}
                 btnSize={btnSize}
-                // NOTE: the current page in the inherited tone, the others neutral
+                // NOTE: the current page is the one that looks like a button
                 srfTheme={item === current ? undefined : 'base'}
-                srfVariant={item === current ? 'solid' : 'ghost'}
+                srfVariant={item === current ? undefined : 'ghost'}
                 aria-label={pgnGetPageLabel(item)}
                 aria-current={item === current ? 'page' : undefined}
               >
@@ -148,13 +146,12 @@ function Pagination({
             {...pageProps(current + 1)}
             btnIsIcon
             btnSize={btnSize}
-            srfTheme="base"
-            srfVariant="ghost"
             aria-label={pgnNextLabel}
           >
-            <span className={`${PAGINATION}__arrow`} aria-hidden="true">
-              ›
-            </span>
+            <span
+              className={`${PAGINATION}__arrow ${PAGINATION}__arrow--end`}
+              aria-hidden="true"
+            />
           </Button>
         </li>
       </ul>
