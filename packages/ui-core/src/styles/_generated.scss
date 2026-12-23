@@ -872,6 +872,19 @@ $class-name-config-map: (
     'composed': false,
     'props': (),
   ),
+  'ms-empty-state': (
+    'composed': false,
+    'props': (
+      'empSize': (
+        'modifier': 'size',
+        'options': (
+          'sm',
+          'base',
+        ),
+        'responsive': false,
+      ),
+    ),
+  ),
   'ms-field': (
     'composed': false,
     'props': (),

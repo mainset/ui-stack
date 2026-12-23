@@ -688,8 +688,8 @@ time, or a height animation, use `Accordion`.
 
 ## Data display
 
-`Table`, `Skeleton` and `Progress` are in `elements`; `Avatar`, `AvatarGroup`, `Meter`, `Stat`
-and `Timeline` in `components`.
+`Table`, `Skeleton` and `Progress` are in `elements`; `EmptyState`, `Avatar`, `AvatarGroup`,
+`Meter`, `Stat` and `Timeline` in `components`.
 
 ### Table
 
@@ -725,6 +725,69 @@ everything else goes to the `table`. A caption that only names the table for scr
 (`tblIsSelected`), `HeaderCell` (`scope="col"` by default) and `Cell` (`tblAlign`).
 `SortableHeaderCell` takes `tblSortDirection` (`ascending` · `descending` · `null`) and
 `tblOnSort`. The sort state and the sorting are yours: only the sorted column gets `aria-sort`.
+
+### Empty state
+
+What a list, a table or a card shows when it has nothing: what's missing, one or two sentences,
+and the action that changes it. Nothing yet: say what goes here and offer to create the first one.
+
+```tsx
+<EmptyState
+  empIcon={<Globe />}
+  empTitle="No domains yet"
+  empActions={
+    <Button srfVariant="solid" onClick={addDomain}>
+      Add a domain
+    </Button>
+  }
+>
+  Add the address your customers will type. We set up its certificate.
+</EmptyState>
+```
+
+Nothing found: a way back to the whole list, in a cell across the table.
+
+```tsx
+<Table.Row>
+  <Table.Cell colSpan={4}>
+    <EmptyState
+      empSize="sm"
+      role="status"
+      empTitle={`No invoices match “${query}”`}
+      empActions={
+        <Button btnSize="sm" onClick={clearFilters}>
+          Clear the filters
+        </Button>
+      }
+    />
+  </Table.Cell>
+</Table.Row>
+```
+
+Failed to load: always a way to try again.
+
+```tsx
+<EmptyState
+  empSize="sm"
+  srfTheme="error"
+  empIcon={<CircleAlert />}
+  empTitle="Couldn’t load the activity"
+  empActions={
+    <Button btnSize="sm" onClick={retry}>
+      Try again
+    </Button>
+  }
+>
+  The server took too long to answer.
+</EmptyState>
+```
+
+Props: `empTitle`, `children` (the sentences), `empIcon` (a plain icon, decorative), `empActions`,
+`empSize` (`base` for a whole page area · `sm` inside a card or a table cell), `srfTheme` (the
+icon's tone; `error` also makes it `role="alert"`, so a failed load is announced), `empTitleAs`
+(`p` · `h2` · `h3`: a heading where it stands for a page's content). It has no border or background
+of its own: the card or the table around it has them. A search that finds nothing isn't an error;
+`role="status"` announces it without interrupting.
 
 ### Avatar and AvatarGroup
 

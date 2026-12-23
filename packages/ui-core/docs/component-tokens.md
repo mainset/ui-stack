@@ -228,6 +228,25 @@ Tokens of disclosures (accordion items).
 | `--ms-disclosure-border-color`   | `var(--ms-color-border-subtle)`        | per scheme |      |
 | `--ms-disclosure-icon-color`     | `var(--ms-color-text-muted)`           | per scheme |      |
 
+## Empty state
+
+Tokens of empty states.
+
+| Token                                  | Default                                | Scope      | Note                                                              |
+| -------------------------------------- | -------------------------------------- | ---------- | ----------------------------------------------------------------- |
+| `--ms-empty-state-text-width`          | `20em`                                 | global     | In `em`, like `--ms-text-readable-width`: about 42 characters     |
+| `--ms-empty-state-icon-size`           | `1.25rem`                              | global     |                                                                   |
+| `--ms-empty-state-icon-gap`            | `var(--ms-spacing-scale-component-xs)` | global     | under the icon, between the title and the text, above the actions |
+| `--ms-empty-state-text-gap`            | `var(--ms-spacing-scale-element-sm)`   | global     |                                                                   |
+| `--ms-empty-state-actions-gap`         | `var(--ms-spacing-scale-component-sm)` | global     |                                                                   |
+| `--ms-empty-state-padding-block-sm`    | `var(--ms-spacing-scale-component-lg)` | global     |                                                                   |
+| `--ms-empty-state-padding-inline-sm`   | `var(--ms-spacing-scale-component-xs)` | global     |                                                                   |
+| `--ms-empty-state-padding-block-base`  | `var(--ms-spacing-scale-block-base)`   | global     |                                                                   |
+| `--ms-empty-state-padding-inline-base` | `var(--ms-spacing-scale-component-lg)` | global     |                                                                   |
+| `--ms-empty-state-icon-color`          | `var(--ms-color-text-muted)`           | per scheme |                                                                   |
+| `--ms-empty-state-title-color`         | `var(--ms-color-text-base)`            | per scheme |                                                                   |
+| `--ms-empty-state-text-color`          | `var(--ms-color-text-muted)`           | per scheme |                                                                   |
+
 ## Grid
 
 | Token                      | Default                                 | Scope  | Note |
