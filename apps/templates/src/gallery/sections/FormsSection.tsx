@@ -1,4 +1,4 @@
-import { CopyField, Field } from '@mainset/react/components';
+import { CopyField, Field, Fieldset } from '@mainset/react/components';
 import {
   Checkbox,
   Grid,
@@ -71,6 +71,47 @@ const FormsSection = () => {
             <Switch>Late fees</Switch>
             <Switch disabled>Auto-send (disabled)</Switch>
           </Stack>
+        </Grid>
+      </Example>
+      <Example title="Fieldset">
+        <Grid grdColumns={{ base: 1, sm: 3 }} layGapSize="base">
+          <Fieldset
+            fdsLegend="Notify me about"
+            fdsHint="Sent to the owner of the project."
+          >
+            <Checkbox name="topics" value="deploys" defaultChecked>
+              Failed deploys
+            </Checkbox>
+            <Checkbox name="topics" value="usage">
+              Usage above 80% of the plan
+            </Checkbox>
+            <Checkbox name="topics" value="billing">
+              Invoices
+            </Checkbox>
+          </Fieldset>
+          <Fieldset
+            fdsLegend="Region"
+            fdsError="Choose where the database runs."
+            fdsIsRequired
+          >
+            <Radio name="region" value="fra" required>
+              Frankfurt
+            </Radio>
+            <Radio name="region" value="waw">
+              Warsaw
+            </Radio>
+          </Fieldset>
+          <Fieldset
+            fdsLegend="Datensicherung und Aufbewahrungsfristen"
+            disabled
+          >
+            <Radio name="backup" defaultChecked>
+              Täglich, 30 Tage aufbewahrt
+            </Radio>
+            <Radio name="backup">
+              Stündlich, mit Wiederherstellung zu jedem Zeitpunkt
+            </Radio>
+          </Fieldset>
         </Grid>
       </Example>
       <Example title="Slider">

@@ -158,6 +158,7 @@ at; give it an `aria-label`.
 | `RadioCard`                     | `components` | a radio as a card, for an option that needs a word more: `children` (its name), `rdcHint`, native radio attributes                                                                    |
 | `Label`                         | `elements`   | `lblIsRequired`                                                                                                                                                                       |
 | `Field`                         | `components` | `fldLabel`, `fldHint`, `fldError`, `fldIsRequired`, `fldControlId`; one control as child                                                                                              |
+| `Fieldset`                      | `components` | `fdsLegend`, `fdsHint`, `fdsError`, `fdsIsRequired`; checkboxes, radios or fields as children                                                                                         |
 | `SegmentedControl`              | `components` | `sgcOptions` (`value`, `label`, `ariaLabel` for an icon-only option, `isDisabled`), `sgcValue` (`null`: none yet), `sgcOnChange` (controlled), `sgcName`, `sgcSize`, `sgcIsFullWidth` |
 | `Slider`                        | `elements`   | `value` (controlled), `min` (0), `max` (100), `onChange`, native range attributes                                                                                                     |
 
@@ -205,6 +206,29 @@ fields, switches and labels inside, on an LTR page too.
 
 Checked colors follow the tone: `<Box className={toneRecipe('success')}>` around a group, or
 `ms-tone-*` on any ancestor.
+
+### Fieldset
+
+```tsx
+<Fieldset
+  fdsLegend="Notify me about"
+  fdsHint="Sent to the owner of the project."
+  fdsError={errors.topics}
+>
+  <Checkbox name="topics" value="deploys">
+    Failed deploys
+  </Checkbox>
+  <Checkbox name="topics" value="billing">
+    Invoices
+  </Checkbox>
+</Fieldset>
+```
+
+Controls that belong together, under one name: a native `fieldset` and `legend` with the look of a
+`Field`. The hint sits under the legend, where it's read before the choices, the error under the
+group; both describe it (`aria-describedby`). `fdsIsRequired` marks the legend; put `required` on the
+radios or fields themselves, a `fieldset` has none. The native `disabled` disables everything inside.
+For fields rather than choices, put them in a `Stack` or a `Grid` inside it.
 
 ### Segmented control and slider
 

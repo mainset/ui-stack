@@ -58,6 +58,7 @@ export {
   LABEL__CLASS_NAME_CONFIG,
 } from './field/index.mjs';
 export type { LabelStyleProps } from './field/index.mjs';
+export { FIELDSET__CLASS_NAME_CONFIG } from './fieldset/index.mjs';
 export {
   FLEX_CONTAINER__CLASS_NAME_CONFIG,
   FLEX_ITEM__CLASS_NAME_CONFIG,

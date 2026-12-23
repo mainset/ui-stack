@@ -5,7 +5,9 @@ import { expect, it } from 'vitest';
 
 import { Button } from '../components/stateless/Button/index.mjs';
 import { EmptyState } from '../components/stateless/EmptyState/index.mjs';
+import { Fieldset } from '../components/stateless/Fieldset/index.mjs';
 import { Badge } from '../elements/Badge/index.mjs';
+import { Checkbox } from '../elements/Choice/index.mjs';
 import { DescriptionList } from '../elements/DescriptionList/index.mjs';
 import { Table } from '../elements/Table/index.mjs';
 
@@ -92,4 +94,26 @@ it('the description list example compiles and renders', () => {
   expect(markup).toContain(
     '<dd class="ms-description-list__value">14 March 2025</dd>',
   );
+});
+
+// The fieldset example's names
+const errors: { topics?: string } = { topics: 'Choose at least one' };
+
+it('the fieldset example compiles and renders', () => {
+  const markup = renderToStaticMarkup(
+    <Fieldset
+      fdsLegend="Notify me about"
+      fdsHint="Sent to the owner of the project."
+      fdsError={errors.topics}
+    >
+      <Checkbox name="topics" value="deploys">
+        Failed deploys
+      </Checkbox>
+      <Checkbox name="topics" value="billing">
+        Invoices
+      </Checkbox>
+    </Fieldset>,
+  );
+
+  expect(markup).toContain('>Choose at least one</p></fieldset>');
 });

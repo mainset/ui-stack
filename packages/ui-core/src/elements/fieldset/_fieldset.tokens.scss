@@ -1,0 +1,9 @@
+// Component tokens (Tier 3) of fieldsets. Their type is the field's
+:where(:root) {
+  // between the choices or fields of the group
+  --ms-fieldset-gap: var(--ms-spacing-scale-component-xs);
+
+  // from the legend to its hint, and from either to the group
+  --ms-fieldset-legend-gap: var(--ms-spacing-scale-element-xs);
+  --ms-fieldset-content-gap: var(--ms-spacing-scale-element-xl);
+}

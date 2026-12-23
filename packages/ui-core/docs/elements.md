@@ -568,6 +568,25 @@ the wrapper as the value changes (`sliderProgress(value, min, max)` computes it)
 Wire `for` / `id`, `aria-describedby` and `aria-invalid` yourself in plain HTML; the React
 `Field` does it for you.
 
+### Fieldset
+
+```html
+<fieldset class="ms-fieldset" aria-describedby="topics-hint topics-error">
+  <legend class="ms-fieldset__legend ms-label">Notify me about</legend>
+  <p class="ms-field__hint" id="topics-hint">Sent to the project’s owner.</p>
+  <div class="ms-fieldset__content">
+    <label class="ms-choice">…</label>
+    <label class="ms-choice">…</label>
+  </div>
+  <p class="ms-field__error" id="topics-error">Choose at least one</p>
+</fieldset>
+```
+
+Controls that belong together (checkboxes, radios, the fields of an address): the browser's frame is
+gone, the legend is an [`ms-label`](#label-and-field), the hint and the error are the field's.
+Tokens: `--ms-fieldset-gap` (between the choices), `--ms-fieldset-legend-gap`,
+`--ms-fieldset-content-gap`.
+
 ## Feedback and accessibility
 
 ### Spinner

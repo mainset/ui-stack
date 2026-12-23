@@ -2,21 +2,21 @@ import {
   Button,
   CopyField,
   Field,
+  Fieldset,
   RadioCard,
   Tabs,
 } from '@mainset/react/components';
 import {
   Checkbox,
   Container,
-  Grid,
   DescriptionList,
+  Grid,
   HStack,
   Heading,
   Input,
   Select,
   Stack,
   Switch,
-  TextSection,
   Textarea,
 } from '@mainset/react/elements';
 import React from 'react';
@@ -88,24 +88,21 @@ const SettingsPage = () => (
           </Checkbox>
           <Checkbox>Skip builds when only docs change</Checkbox>
         </Stack>
-        <Grid
-          grdColumns={{ base: 1, sm: 2 }}
-          layGapSize="sm"
-          role="radiogroup"
-          aria-label="Machine"
-        >
-          <RadioCard
-            name="machine"
-            value="standard"
-            rdcHint="2 CPU, 4 GB"
-            defaultChecked
-          >
-            Standard
-          </RadioCard>
-          <RadioCard name="machine" value="large" rdcHint="8 CPU, 16 GB">
-            Large
-          </RadioCard>
-        </Grid>
+        <Fieldset fdsLegend="Machine" fdsHint="Applies from the next build.">
+          <Grid grdColumns={{ base: 1, sm: 2 }} layGapSize="sm">
+            <RadioCard
+              name="machine"
+              value="standard"
+              rdcHint="2 CPU, 4 GB"
+              defaultChecked
+            >
+              Standard
+            </RadioCard>
+            <RadioCard name="machine" value="large" rdcHint="8 CPU, 16 GB">
+              Large
+            </RadioCard>
+          </Grid>
+        </Fieldset>
       </SettingsSection>
 
       <AppearanceSection />

@@ -1,0 +1,38 @@
+// Component tokens: data read by both layers, overridable like every token
+@forward './fieldset.tokens';
+@use '../../styles/options';
+
+// Normalize layer: a native `fieldset` and `legend` without the browser's frame, padding and minimum
+// width; the group under them in one column. No theme layer: the legend is an `ms-label`, the hint and
+// the error are the field's
+$fieldset: '.ms-fieldset';
+
+// NOTE: a `fieldset` is at least as wide as its content by default, which a long option would push
+// out of the page
+#{options.where($fieldset)} {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+// NOTE: a `legend` is laid out on the frame of its `fieldset`, never as a flex or grid item, so the
+// rows are spaced by margins and the legend's own padding, not by a `gap`
+#{options.where('#{$fieldset}__legend')} {
+  display: block;
+  padding: 0;
+}
+
+#{options.where('#{$fieldset} > .ms-field__hint')} {
+  margin-block-start: var(--ms-fieldset-legend-gap);
+}
+
+#{options.where('#{$fieldset}__content')} {
+  display: grid;
+  gap: var(--ms-fieldset-gap);
+  padding-block-start: var(--ms-fieldset-content-gap);
+}
+
+#{options.where('#{$fieldset} > .ms-field__error')} {
+  margin-block-start: var(--ms-fieldset-content-gap);
+}

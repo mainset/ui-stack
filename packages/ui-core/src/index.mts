@@ -85,6 +85,7 @@ export {
   STAT__CLASS_NAME_CONFIG,
   EMPTY_STATE__CLASS_NAME_CONFIG,
   DESCRIPTION_LIST__CLASS_NAME_CONFIG,
+  FIELDSET__CLASS_NAME_CONFIG,
 } from './elements/index.mjs';
 export type {
   BackdropStyleProps,

@@ -263,6 +263,16 @@ Tokens of empty states.
 | `--ms-empty-state-title-color`         | `var(--ms-color-text-base)`            | per scheme |                                                                   |
 | `--ms-empty-state-text-color`          | `var(--ms-color-text-muted)`           | per scheme |                                                                   |
 
+## Fieldset
+
+Tokens of fieldsets. Their type is the field's.
+
+| Token                       | Default                                | Scope  | Note                                                      |
+| --------------------------- | -------------------------------------- | ------ | --------------------------------------------------------- |
+| `--ms-fieldset-gap`         | `var(--ms-spacing-scale-component-xs)` | global | between the choices or fields of the group                |
+| `--ms-fieldset-legend-gap`  | `var(--ms-spacing-scale-element-xs)`   | global | from the legend to its hint, and from either to the group |
+| `--ms-fieldset-content-gap` | `var(--ms-spacing-scale-element-xl)`   | global |                                                           |
+
 ## Grid
 
 | Token                      | Default                                 | Scope  | Note |

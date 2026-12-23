@@ -26,6 +26,8 @@ export type { DisclosureProps } from './stateless/Disclosure/index.mjs';
 export { EmptyState } from './stateless/EmptyState/index.mjs';
 export type { EmptyStateProps } from './stateless/EmptyState/index.mjs';
 export { Field } from './stateless/Field/index.mjs';
+export { Fieldset } from './stateless/Fieldset/index.mjs';
+export type { FieldsetProps } from './stateless/Fieldset/index.mjs';
 export { Meter } from './stateless/Meter/index.mjs';
 export type { MeterFormatted, MeterProps } from './stateless/Meter/index.mjs';
 export { NavList } from './stateless/NavList/index.mjs';
