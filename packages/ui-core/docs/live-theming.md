@@ -25,7 +25,7 @@ In React it's one prop: [`<MainSetProvider theme={…}>`](../../react/docs/themi
    built-in 0-specificity tokens, so it wins in any load order.
 
 `@mainset/ui-core/theme` imports no CSS and has no dependencies: it runs in Node (SSR, build
-scripts) and in every supported browser. It adds about 2.8 KB gzipped to a bundle, color math
+scripts) and in every supported browser. It adds about 5 KB gzipped to a bundle, color math
 included, and nothing if you don't import it.
 
 ## `createTheme(options)`

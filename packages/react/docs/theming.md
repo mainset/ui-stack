@@ -125,14 +125,14 @@ itself.
 
 ## 2. Tones and variants via props
 
-| Prop         | On                                                       | Does                                                                                            |
-| ------------ | -------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| `srfTheme`   | `Surface`, `Button`, `ButtonBasic`, `Badge`, `CardBasic` | sets the tone (`.ms-tone-*`) for the element and its subtree                                    |
-| `srfVariant` | same                                                     | `solid` · `soft` · `outlined` · `ghost`; none: neutral                                          |
-| `srfHover`   | same                                                     | which roles change on hover: `bg` · `border` (outlined: neutral at rest) · `all`                |
-| `bgColor`    | `Surface` (and the components above), `Section`          | background = `--ms-color-{tone}-solid`; `sunken` · `default` · `raised` · `muted`: the scheme's |
-| `brdColor`   | `Surface` (and the components above)                     | border color = `--ms-color-{tone}-accent`; `subtle` · `default` · `strong`                      |
-| `txtColor`   | `Heading`, `Paragraph`, `TextSection`                    | text color = `--ms-color-{tone}-text`                                                           |
+| Prop         | On                                                       | Does                                                                                           |
+| ------------ | -------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `srfTheme`   | `Surface`, `Button`, `ButtonBasic`, `Badge`, `CardBasic` | sets the tone (`.ms-tone-*`) for the element and its subtree                                   |
+| `srfVariant` | same                                                     | `solid` · `soft` · `outlined` · `ghost`; none: neutral                                         |
+| `srfHover`   | same                                                     | which roles change on hover: `bg` · `border` (outlined: neutral at rest) · `all`               |
+| `bgColor`    | `Surface` (and the components above), `Section`          | background = `--ms-color-{tone}-solid`; `sunken` · `default` · `raised` · `fill`: the scheme's |
+| `brdColor`   | `Surface` (and the components above)                     | border color = `--ms-color-{tone}-accent`; `subtle` · `default` · `strong`                     |
+| `txtColor`   | `Heading`, `Paragraph`, `TextSection`                    | text color = `--ms-color-{tone}-text`                                                          |
 
 ```tsx
 import { Button } from '@mainset/react/components';

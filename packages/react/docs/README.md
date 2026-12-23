@@ -14,6 +14,8 @@ with ui-core's tokens, plus a few React APIs:
 | [Blocks: Layout](./blocks.md)    | frame a page or a whole app: header, navbar, content, footer, aside; panels that push the content or slide over it (`Layout`, `useLayout()`)                                    |
 | [State](./state.md)              | read and change what the `MainSetProvider` keeps (`useMainSetState()`, the store), keep the app's own shared state there (`useCustomState()`), type it once (`MainSetRegister`) |
 
+Why it's built this way: [architecture](https://github.com/mainset/ui-stack/tree/main/docs/architecture).
+
 The underlying model and the CSS-level options live in ui-core's docs:
 
 | Guide                                                              | For                                                  |

@@ -1,0 +1,34 @@
+# 0015. Violet on near-neutral grays, white cards on a tinted page
+
+|            |                                                                                       |
+| ---------- | ------------------------------------------------------------------------------------- |
+| **Date**   | 2026-12                                                                               |
+| **Status** | accepted (0.5); replaces the violet-tinted grays and darker light cards of 2026-11-30 |
+
+## Context
+
+The interface was violet all over: the grays, the cards, the active row, every second button. Cards were darker than the
+page. Green buttons had white text at 3.2:1, field edges 1.6:1. It looked generated, and parts of it were hard to
+read.
+
+## Decision
+
+- Violet stays the brand and becomes rare: the main action, links, selection, focus.
+- It's a step deeper on a light page (`#7d08e6`), where a large fill of `#8b14fd` glows.
+- The grays keep the hue at half the strength, and read as neutral.
+- A light page is faintly tinted, and what stands on it is white. Higher is lighter in both schemes.
+- Status colors come from the same ramp as the brand.
+- Contrast has no exceptions: 4.5:1 for text, 3:1 for edges, icons and focus.
+
+## Consequences
+
+- The eye goes to the main action.
+- Any other brand works too, since nothing else depends on violet.
+- Every screenshot of every app is out of date.
+- Names of some palette steps changed ([migration](../../migration/0.5.md#palette)).
+
+## Also considered
+
+- **Indigo or blue instead**: safer, and everyone has it.
+- **Pure grays**: next to a violet they look greenish.
+- **White page, gray cards**: what we had; a card then looks like a hole.

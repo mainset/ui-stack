@@ -21,5 +21,7 @@ theme here is themed in React too**.
 Using React? Start with [Theming in React](../../react/docs/theming.md), which covers the props,
 `<MainSetProvider theme>` and `useTheme()`.
 
+Why it's built this way: [architecture](https://github.com/mainset/ui-stack/tree/main/docs/architecture).
+
 Package-level details (entries, codegen, responsive props, browser support) are in the
 [package README](../README.md).
