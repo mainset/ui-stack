@@ -1,0 +1,100 @@
+// Component tokens: data read by both layers, overridable like every token
+@forward './file-upload.tokens';
+@use '../../styles/options';
+@use './file-upload.variables' as fileUploadVars;
+
+// Normalize layer: the native input lies over the whole zone, unseen, so a click, a key and a drop
+// are its own. The edge is drawn by an element after it, below everything (`z-index: -1` in the
+// zone's own stacking context), so it follows the input's native states.
+$upload: fileUploadVars.$class-selector;
+$input: '#{$upload}__input';
+
+#{options.where($upload)} {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ms-file-upload-gap);
+  box-sizing: border-box;
+  min-inline-size: 0;
+  padding: var(--ms-file-upload-padding);
+}
+
+#{options.where($input)} {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+// NOTE: the button inside the input has a cursor of its own; one rule per name of it
+#{options.where($input)}::-webkit-file-upload-button {
+  cursor: inherit;
+}
+
+#{options.where($input)}::file-selector-button {
+  cursor: inherit;
+}
+
+#{options.where('#{$input}:disabled')} {
+  cursor: not-allowed;
+}
+
+#{options.where('#{$upload}__frame')} {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+#{options.where('#{$upload}__icon')} {
+  flex-shrink: 0;
+  inline-size: var(--ms-file-upload-icon-size);
+  block-size: var(--ms-file-upload-icon-size);
+}
+
+#{options.where('#{$upload}__text')} {
+  display: grid;
+  gap: var(--ms-spacing-scale-element-xs);
+  min-inline-size: 0;
+  overflow-wrap: break-word;
+}
+
+// ----- The files the page holds -----
+#{options.where('#{$upload}__list')} {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#{options.where('#{$upload}__item')} {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0 var(--ms-file-upload-gap);
+  padding-block: var(--ms-file-upload-item-padding-block);
+}
+
+#{options.where('#{$upload}__name')} {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#{options.where('#{$upload}__meta')} {
+  white-space: nowrap;
+}
+
+#{options.where('#{$upload}__item > .ms-progress, #{$upload}__error')} {
+  grid-column: 1 / -1;
+}
+
+// NOTE: away from the text above and from the line between the files below
+#{options.where('#{$upload}__item > .ms-progress')} {
+  margin-block: var(--ms-spacing-scale-element-base);
+}

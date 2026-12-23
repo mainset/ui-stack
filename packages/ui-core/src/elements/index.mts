@@ -55,6 +55,7 @@ export type {
 export { CLOSE_ICON__SVG, DIALOG__CLASS_NAME_CONFIG } from './dialog/index.mjs';
 export type { DialogStyleProps } from './dialog/index.mjs';
 export { DISCLOSURE__CLASS_NAME_CONFIG } from './disclosure/index.mjs';
+export { FILE_UPLOAD__CLASS_NAME_CONFIG } from './file-upload/index.mjs';
 export { EMPTY_STATE__CLASS_NAME_CONFIG } from './empty-state/index.mjs';
 export type { EmptyStateStyleProps } from './empty-state/index.mjs';
 export {

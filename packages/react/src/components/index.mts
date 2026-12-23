@@ -92,6 +92,14 @@ export type {
   DialogTitleProps,
   DrawerProps,
 } from './stateful/Dialog/index.mjs';
+export { FileUpload } from './stateful/FileUpload/index.mjs';
+export type {
+  FileUploadItemProps,
+  FileUploadListProps,
+  FileUploadProps,
+  FileUploadRejection,
+  FileUploadRejectionReason,
+} from './stateful/FileUpload/index.mjs';
 export { Menu } from './stateful/Menu/index.mjs';
 export type {
   MenuGroupProps,

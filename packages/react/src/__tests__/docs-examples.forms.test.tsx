@@ -3,6 +3,7 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, it } from 'vitest';
 
+import { FileUpload } from '../components/stateful/FileUpload/index.mjs';
 import { NumberInput } from '../components/stateful/NumberInput/index.mjs';
 import { OneTimeCodeInput } from '../components/stateful/OneTimeCodeInput/index.mjs';
 import { Button } from '../components/stateless/Button/index.mjs';
@@ -118,4 +119,75 @@ it('one-time code', () => {
       </Field>,
     ),
   ).toContain('name="code"');
+});
+
+function ContractUpload() {
+  const [error, setError] = React.useState<string>();
+
+  return (
+    <Field fldLabel="Signed contract" fldError={error}>
+      <FileUpload
+        name="contract"
+        accept=".pdf"
+        fluHint="PDF, up to 5 MB"
+        fluMaxSize={5_000_000}
+        fluOnFilesReject={([rejection]) =>
+          setError(`${rejection?.file.name} doesn't fit`)
+        }
+      />
+    </Field>
+  );
+}
+
+interface ImportedFile {
+  id: string;
+  name: string;
+  size: number;
+  progress?: number;
+  error?: string;
+}
+
+function ImportFiles({
+  files,
+  upload,
+  remove,
+}: {
+  files: ImportedFile[];
+  upload: (files: File[]) => void;
+  remove: (id: string) => void;
+}) {
+  return (
+    <>
+      <FileUpload multiple fluHint="SQL or CSV" fluOnFilesAdd={upload} />
+      <FileUpload.List aria-label="Files to import">
+        {files.map((file) => (
+          <FileUpload.Item
+            key={file.id}
+            fluName={file.name}
+            fluSize={file.size}
+            fluProgress={file.progress}
+            fluError={file.error}
+            fluOnRemove={() => remove(file.id)}
+          />
+        ))}
+      </FileUpload.List>
+    </>
+  );
+}
+
+it('file upload', () => {
+  const html = renderToStaticMarkup(
+    <>
+      <ContractUpload />
+      <ImportFiles
+        files={[{ id: '1', name: 'users.csv', size: 1200, progress: 40 }]}
+        upload={() => undefined}
+        remove={() => undefined}
+      />
+    </>,
+  );
+
+  expect(html).toContain('Choose a file or drop it here');
+  expect(html).toContain('Choose files or drop them here');
+  expect(html).toContain('users.csv');
 });

@@ -1,0 +1,75 @@
+@use '../../styles/options';
+@use './file-upload.variables' as fileUploadVars;
+
+// Theme layer (mainset look) on top of `file-upload-normalize.scss`: a field with a dashed edge
+$upload: fileUploadVars.$class-selector;
+$input: '#{$upload}__input';
+$frame: '#{$upload}__frame';
+
+#{options.where('#{$upload}, #{$upload}__list')} {
+  color: var(--ms-color-text-base);
+  font-size: var(--ms-font-size-text-sm);
+  letter-spacing: var(--ms-letter-spacing-text-sm);
+  line-height: var(--ms-line-height-text-sm);
+}
+
+#{options.where($frame)} {
+  border: var(--ms-border-width-base) dashed var(--ms-input-border-color);
+  border-radius: var(--ms-file-upload-radius);
+  background-color: var(--ms-input-background);
+  transition:
+    border-color var(--ms-duration-fast) var(--ms-easing-standard),
+    background-color var(--ms-duration-fast) var(--ms-easing-standard);
+}
+
+@media (any-hover: hover) {
+  #{options.where('#{$input}:hover:not(:disabled) ~ #{$frame}')} {
+    border-color: var(--ms-input-border-color-hover);
+  }
+}
+
+// NOTE: its own rule: a browser without `:focus-visible` drops a selector list using it
+#{options.where('#{$input}:focus-visible ~ #{$frame}')} {
+  outline: var(--ms-focus-ring-width) solid var(--ms-color-focus-ring);
+  outline-offset: var(--ms-focus-ring-offset);
+}
+
+// NOTE: separate rules, a browser without `:user-invalid` (< 2023) drops a selector list using it
+@each $state in ('[aria-invalid="true"]', ':user-invalid') {
+  #{options.where('#{$input}#{$state} ~ #{$frame}')} {
+    border-color: var(--ms-color-error-accent);
+  }
+}
+
+#{options.where('#{$upload}[data-dragging] > #{$frame}')} {
+  border-color: var(--ms-file-upload-border-color-dragging);
+  background-color: var(--ms-file-upload-background-dragging);
+}
+
+#{options.where('#{$input}:disabled ~ *')} {
+  opacity: var(--ms-opacity-disabled);
+}
+
+#{options.where('#{$upload}__icon, #{$upload}__item > .ms-button')} {
+  color: var(--ms-file-upload-icon-color);
+}
+
+#{options.where('#{$upload}__title')} {
+  font-weight: var(--ms-font-weight-medium);
+}
+
+#{options.where('#{$upload}__hint, #{$upload}__meta, #{$upload}__error')} {
+  color: var(--ms-file-upload-hint-color);
+  font-size: var(--ms-font-size-text-xs);
+  letter-spacing: var(--ms-letter-spacing-text-xs);
+  line-height: var(--ms-line-height-text-xs);
+}
+
+#{options.where('#{$upload}__error')} {
+  color: var(--ms-color-error-text);
+}
+
+#{options.where('#{$upload}__item + #{$upload}__item')} {
+  border-block-start: var(--ms-border-width-base) solid
+    var(--ms-file-upload-separator-color);
+}

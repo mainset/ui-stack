@@ -574,6 +574,48 @@ password managers and screen readers work as with any input.
   `--ms-one-time-code-*` [tokens](./component-tokens.md#one-time-code), and `--ms-input-*` for the
   look.
 
+### File upload
+
+A place to choose files or drop them. The native input lies over the whole zone, unseen, so it
+works with the keyboard, takes drops and submits with its form without a script.
+
+```html
+<label class="ms-file-upload">
+  <input
+    type="file"
+    class="ms-file-upload__input"
+    name="contract"
+    accept=".pdf"
+    title=""
+  />
+  <span class="ms-file-upload__frame"></span>
+  <svg class="ms-file-upload__icon" aria-hidden="true">…</svg>
+  <span class="ms-file-upload__text">
+    <span class="ms-file-upload__title">Choose a file or drop it here</span>
+    <span class="ms-file-upload__hint">PDF, up to 5 MB</span>
+    <span class="ms-file-upload__files" aria-hidden="true">contract.pdf</span>
+  </span>
+</label>
+
+<ul class="ms-file-upload__list" role="list" aria-label="Files">
+  <li class="ms-file-upload__item">
+    <span class="ms-file-upload__name" id="file-1">backup.sql.gz</span>
+    <span class="ms-file-upload__meta">48 MB · 64%</span>
+    <!-- buttonRecipe({ btnIsIcon: true, ctlSize: 'xs' }), CLOSE_ICON__SVG -->
+    <button type="button" aria-label="Remove backup.sql.gz" …>…</button>
+    <div class="ms-progress ms-progress--size-sm" role="progressbar" …>…</div>
+    <!-- or <span class="ms-file-upload__error" role="alert">…</span> -->
+  </li>
+</ul>
+```
+
+- The `__frame` after the input draws the dashed edge and the focus ring in the input's own state
+  (`:focus-visible`, `:disabled`, `aria-invalid`), so keep that order.
+- Your script sets `data-dragging` on the label while files are over it, and writes the names of
+  the chosen files into `__files`: the input's own text is unseen.
+- `title=""` keeps the browser's "No file chosen" tooltip away.
+- Customize: `--ms-file-upload-*` [tokens](./component-tokens.md#file-upload).
+
 ### Checkbox, radio, switch
 
 ```html

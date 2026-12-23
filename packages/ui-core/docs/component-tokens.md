@@ -305,6 +305,23 @@ Tokens of fieldsets. Their type is the field's.
 | `--ms-fieldset-legend-gap`  | `var(--ms-spacing-scale-element-xs)`   | global | from the legend to its hint, and from either to the group |
 | `--ms-fieldset-content-gap` | `var(--ms-spacing-scale-element-xl)`   | global |                                                           |
 
+## File upload
+
+Tokens of file uploads. The edge and the fill: the `--ms-input-*` ones.
+
+| Token                                    | Default                                | Scope      | Note                                                |
+| ---------------------------------------- | -------------------------------------- | ---------- | --------------------------------------------------- |
+| `--ms-file-upload-padding`               | `var(--ms-spacing-scale-component-sm)` | global     |                                                     |
+| `--ms-file-upload-gap`                   | `var(--ms-spacing-scale-element-xl)`   | global     |                                                     |
+| `--ms-file-upload-icon-size`             | `1.25rem`                              | global     | as tall as the title's line, so it's centered on it |
+| `--ms-file-upload-radius`                | `var(--ms-control-radius)`             | global     |                                                     |
+| `--ms-file-upload-item-padding-block`    | `var(--ms-spacing-scale-element-lg)`   | global     |                                                     |
+| `--ms-file-upload-icon-color`            | `var(--ms-color-text-muted)`           | per scheme |                                                     |
+| `--ms-file-upload-hint-color`            | `var(--ms-color-text-muted)`           | per scheme |                                                     |
+| `--ms-file-upload-border-color-dragging` | `var(--ms-tone-accent)`                | per scheme |                                                     |
+| `--ms-file-upload-background-dragging`   | `var(--ms-tone-subtle)`                | per scheme |                                                     |
+| `--ms-file-upload-separator-color`       | `var(--ms-color-border-subtle)`        | per scheme |                                                     |
+
 ## Grid
 
 | Token                      | Default                                 | Scope  | Note |

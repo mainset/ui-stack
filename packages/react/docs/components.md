@@ -6,7 +6,7 @@ behaviour. For customizing the looks (tokens, tones, dark mode), see [Theming in
 ## Conventions
 
 - **Prefixed props.** Each component family has a prefix (`btn*`, `srf*`, `spc*`, `flx*`,
-  `lay*`, `grd*`, `ctn*`, `txt*`, `lnk*`, `ctl*`, `fld*`, `ing*`, `nmb*`, `otc*`, `anm*`, `hvr*`…), so props are easy to grep and never
+  `lay*`, `grd*`, `ctn*`, `txt*`, `lnk*`, `ctl*`, `fld*`, `ing*`, `nmb*`, `otc*`, `flu*`, `anm*`, `hvr*`…), so props are easy to grep and never
   collide with HTML attributes.
 - **`*As` picks the tag**: `btnAs`, `srfAs`, `boxAs`, `stkAs`, `flxAs`, `grdAs`, `secAs`,
   `ctnAs`, `spcAs`, `txtAs`, `lnkAs`, `vhAs`, `hAs`, `alrtAs`, `mnuAs`, `anmAs`. Each allows only the tags that make sense
@@ -190,6 +190,7 @@ name it with an `aria-label`. The example is a split button: the action, and a m
 | `InputGroup`                    | `components` | `ingStart`, `ingEnd`, `ingOnClear`, `ingClearLabel`, `ctlSize`; one `Input` as child                                                                                                  |
 | `NumberInput`                   | `components` | `nmbDefaultValue` / `nmbValue` + `nmbOnValueChange`, `nmbMin`, `nmbMax`, `nmbStep`, `nmbLocale`, `nmbFormatOptions`, labels, `ctlSize`, native attributes                             |
 | `OneTimeCodeInput`              | `components` | `otcLength`, `otcCharacters`, `otcIsSplit`, `otcDefaultValue` / `otcValue` + `otcOnValueChange`, `otcOnComplete`, `ctlSize`, native attributes                                        |
+| `FileUpload`                    | `components` | `accept`, `multiple`, `name`, `fluTitle`, `fluHint`, `fluMaxSize`, `fluOnFilesAdd`, `fluOnFilesReject`; `FileUpload.List`, `FileUpload.Item`                                          |
 | `SegmentedControl`              | `components` | `sgcOptions` (`value`, `label`, `ariaLabel` for an icon-only option, `isDisabled`), `sgcValue` (`null`: none yet), `sgcOnChange` (controlled), `sgcName`, `sgcSize`, `sgcIsFullWidth` |
 | `Slider`                        | `elements`   | `value` (controlled), `min` (0), `max` (100), `onChange`, native range attributes                                                                                                     |
 
@@ -375,6 +376,54 @@ so pasting `123-456`, filling it in from an SMS, password managers and screen re
 - `otcIsSplit` leaves a wider gap in the middle, for a code that is read in two halves.
 - `ctlSize` is `lg` by default (44px cells). The other attributes are the input's.
 - The arrow keys and a click go from cell to cell; typing over a character replaces it.
+
+### File upload
+
+Choose files, or drop them on it. It's a native `<input type="file">` (`accept`, `multiple`,
+`required`, `disabled`) in a label. Who holds the files depends on `name`:
+
+- **With a `name`** the input keeps them, shows their names, and submits them with its form:
+
+  ```tsx
+  <Field fldLabel="Signed contract" fldError={error}>
+    <FileUpload
+      name="contract"
+      accept=".pdf"
+      fluHint="PDF, up to 5 MB"
+      fluMaxSize={5_000_000}
+      fluOnFilesReject={([rejection]) =>
+        setError(`${rejection?.file.name} doesn't fit`)
+      }
+    />
+  </Field>
+  ```
+
+- **Without one** the app does: `fluOnFilesAdd(files)` hands them over, the app uploads them and
+  lists them:
+
+  ```tsx
+  <FileUpload multiple fluHint="SQL or CSV" fluOnFilesAdd={upload} />
+  <FileUpload.List aria-label="Files to import">
+    {files.map((file) => (
+      <FileUpload.Item
+        key={file.id}
+        fluName={file.name}
+        fluSize={file.size}
+        fluProgress={file.progress}
+        fluError={file.error}
+        fluOnRemove={() => remove(file.id)}
+      />
+    ))}
+  </FileUpload.List>
+  ```
+
+`fluOnFilesReject(rejections)` tells the files that don't fit, `{ file, reason }[]`: `type` (not
+in `accept`), `size` (over `fluMaxSize` bytes) or `count` (more than one without `multiple`). Say
+it in the `fldError` of the `Field`. `fluTitle` is "Choose a file or drop it here" by default.
+
+An item shows `fluName`, `fluSize` (bytes, written in `fluLocale`), a progress bar for
+`fluProgress` (0–100; leave it out once done) or `fluError` in its place, and a × with
+`fluOnRemove` (`fluRemoveLabel`, "Remove").
 
 ### Segmented control and slider
 
