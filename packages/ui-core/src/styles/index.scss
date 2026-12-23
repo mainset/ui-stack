@@ -115,3 +115,9 @@
 // Blocks: compositions of elements, after them
 @use '../blocks/layout/layout-normalize' as block-layout-normalize;
 @use '../blocks/layout/layout' as block-layout;
+@use '../blocks/page-header/page-header-normalize' as
+  block-page-header-normalize;
+@use '../blocks/pricing/pricing-normalize' as block-pricing-normalize;
+@use '../blocks/pricing/pricing' as block-pricing;
+@use '../blocks/sign-in/sign-in-normalize' as block-sign-in-normalize;
+@use '../blocks/sign-in/sign-in' as block-sign-in;

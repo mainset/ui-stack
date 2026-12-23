@@ -1,0 +1,7 @@
+// Component tokens (Tier 3) of the pricing block
+:where(:root) {
+  // plans that would get narrower than this go to the next row
+  --ms-block-pricing-plan-min-width: 15rem;
+  --ms-block-pricing-gap: var(--ms-spacing-scale-component-base);
+  --ms-block-pricing-highlight-border-width: 0.125rem;
+}

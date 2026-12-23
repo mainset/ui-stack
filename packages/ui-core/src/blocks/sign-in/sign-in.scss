@@ -1,0 +1,16 @@
+@use '../../styles/options';
+
+// Theme layer (mainset look) on top of `sign-in-normalize.scss`: a small muted "or" on a hairline
+$sign-in: '.ms-block-sign-in';
+
+#{options.where('#{$sign-in}__divider')} {
+  font-size: var(--ms-font-size-text-xs);
+  letter-spacing: var(--ms-letter-spacing-text-xs);
+  line-height: var(--ms-line-height-text-xs);
+  color: var(--ms-block-sign-in-divider-color);
+}
+
+#{options.where('#{$sign-in}__divider')}::before,
+#{options.where('#{$sign-in}__divider')}::after {
+  background-color: var(--ms-block-sign-in-divider-border-color);
+}

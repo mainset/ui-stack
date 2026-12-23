@@ -1,0 +1,9 @@
+@use '../../styles/options';
+
+// Theme layer (mainset look) on top of `pricing-normalize.scss`: the highlighted plan has the frame of
+// a picked radio card
+#{options.where('.ms-block-pricing__plan--highlighted')}::before {
+  border: var(--ms-block-pricing-highlight-border-width) solid
+    var(--ms-tone-solid);
+  border-radius: var(--ms-card-radius);
+}

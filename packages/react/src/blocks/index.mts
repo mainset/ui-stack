@@ -22,3 +22,11 @@ export type {
   LayoutToggleProps,
   UseLayoutValue,
 } from './Layout/index.mjs';
+export { PageHeader } from './PageHeader/index.mjs';
+export type { PageHeaderProps } from './PageHeader/index.mjs';
+export { Pricing } from './Pricing/index.mjs';
+export type { PricingPlanProps, PricingProps } from './Pricing/index.mjs';
+export { SettingsSection } from './SettingsSection/index.mjs';
+export type { SettingsSectionProps } from './SettingsSection/index.mjs';
+export { SignIn } from './SignIn/index.mjs';
+export type { SignInProps } from './SignIn/index.mjs';

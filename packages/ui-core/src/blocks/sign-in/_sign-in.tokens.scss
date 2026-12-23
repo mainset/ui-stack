@@ -1,0 +1,12 @@
+// Component tokens (Tier 3) of the sign-in block
+:where(:root) {
+  --ms-block-sign-in-width: 25rem; // 400px
+  --ms-block-sign-in-gap: var(--ms-spacing-scale-component-lg);
+  --ms-block-sign-in-providers-gap: var(--ms-spacing-scale-element-lg);
+}
+
+// NOTE: on every theme root: they point at scheme colors
+:where(:root, [data-theme]) {
+  --ms-block-sign-in-divider-color: var(--ms-color-text-muted);
+  --ms-block-sign-in-divider-border-color: var(--ms-color-border-subtle);
+}

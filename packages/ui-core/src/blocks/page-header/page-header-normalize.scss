@@ -1,0 +1,43 @@
+// Component tokens: data read by both layers, overridable like every token
+@forward './page-header.tokens';
+@use '../../styles/options';
+
+// The only layer: the title, its sentence and the actions are elements with their own look
+$header: '.ms-block-page-header';
+
+#{options.where($header)} {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--ms-block-page-header-gap);
+}
+
+#{options.where('#{$header}__breadcrumb')} {
+  flex: 0 0 100%;
+  min-inline-size: 0;
+}
+
+#{options.where('#{$header}__text')} {
+  display: grid;
+  flex: 1 1 var(--ms-block-page-header-text-min-width);
+  gap: var(--ms-block-page-header-text-gap);
+  min-inline-size: 0;
+}
+
+#{options.where('#{$header}__title')} {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ms-block-page-header-title-gap);
+}
+
+#{options.where('#{$header}__title > *')} {
+  min-inline-size: 0;
+}
+
+#{options.where('#{$header}__actions')} {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ms-spacing-scale-element-lg);
+}

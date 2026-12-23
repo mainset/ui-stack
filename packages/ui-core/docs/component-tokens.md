@@ -106,13 +106,15 @@ Tokens of buttons. Size and radius: the `--ms-control-*` ones.
 
 Tokens of cards.
 
-| Token                    | Default                                | Scope      | Note |
-| ------------------------ | -------------------------------------- | ---------- | ---- |
-| `--ms-card-padding`      | `var(--ms-spacing-scale-component-lg)` | global     |      |
-| `--ms-card-radius`       | `var(--ms-border-radius-base)`         | global     |      |
-| `--ms-card-border-width` | `var(--ms-border-width-base)`          | global     |      |
-| `--ms-card-background`   | `var(--ms-color-bg-raised)`            | per scheme |      |
-| `--ms-card-border-color` | `var(--ms-color-border-subtle)`        | per scheme |      |
+| Token                            | Default                                | Scope      | Note |
+| -------------------------------- | -------------------------------------- | ---------- | ---- |
+| `--ms-card-padding`              | `var(--ms-spacing-scale-component-lg)` | global     |      |
+| `--ms-card-radius`               | `var(--ms-border-radius-base)`         | global     |      |
+| `--ms-card-border-width`         | `var(--ms-border-width-base)`          | global     |      |
+| `--ms-card-footer-padding-block` | `var(--ms-spacing-scale-component-xs)` | global     |      |
+| `--ms-card-background`           | `var(--ms-color-bg-raised)`            | per scheme |      |
+| `--ms-card-border-color`         | `var(--ms-color-border-subtle)`        | per scheme |      |
+| `--ms-card-footer-background`    | `var(--ms-color-bg-default)`           | per scheme |      |
 
 ## Choice
 
@@ -461,6 +463,17 @@ Tokens of overlays (dialogs, drawers).
 | --------------------- | ---------------------------------------- | ------ | ---------------------------------------------------------------------------- |
 | `--ms-overlay-gutter` | `var(--ms-spacing-scale-component-base)` | global | Space kept around a centered overlay, so it never touches the viewport edges |
 
+## Page header
+
+Tokens of page headers.
+
+| Token                                   | Default                                | Scope  | Note                                                                         |
+| --------------------------------------- | -------------------------------------- | ------ | ---------------------------------------------------------------------------- |
+| `--ms-block-page-header-text-min-width` | `18rem`                                | global | the actions go under the text where this much of it wouldn't fit beside them |
+| `--ms-block-page-header-gap`            | `var(--ms-spacing-scale-component-sm)` | global |                                                                              |
+| `--ms-block-page-header-text-gap`       | `var(--ms-spacing-scale-element-sm)`   | global | from the title to the sentence under it, and to the badge beside it          |
+| `--ms-block-page-header-title-gap`      | `var(--ms-spacing-scale-element-lg)`   | global |                                                                              |
+
 ## Pagination
 
 Tokens of pagination.
@@ -486,6 +499,16 @@ Tokens of popovers (and menus, which are popovers).
 | `--ms-popover-border-color` | `var(--ms-color-border-default)`       | per scheme |                                                 |
 | `--ms-popover-shadow`       | `var(--ms-shadow-lg)`                  | per scheme |                                                 |
 | `--ms-popover-color`        | `var(--ms-color-text-base)`            | per scheme |                                                 |
+
+## Pricing
+
+Tokens of the pricing block.
+
+| Token                                       | Default                                  | Scope  | Note                                                       |
+| ------------------------------------------- | ---------------------------------------- | ------ | ---------------------------------------------------------- |
+| `--ms-block-pricing-plan-min-width`         | `15rem`                                  | global | plans that would get narrower than this go to the next row |
+| `--ms-block-pricing-gap`                    | `var(--ms-spacing-scale-component-base)` | global |                                                            |
+| `--ms-block-pricing-highlight-border-width` | `0.125rem`                               | global |                                                            |
 
 ## Progress
 
@@ -553,6 +576,18 @@ Tokens of segmented controls.
 | `--ms-segmented-control-item-selected-border-color` | `var(--ms-color-border-subtle)`                                                                                                                         | per scheme |                                                                                      |
 | `--ms-segmented-control-item-selected-color`        | `var(--ms-color-text-base)`                                                                                                                             | per scheme |                                                                                      |
 | `--ms-segmented-control-item-selected-shadow`       | `var(--ms-shadow-xs)`                                                                                                                                   | per scheme |                                                                                      |
+
+## Sign in
+
+Tokens of the sign-in block.
+
+| Token                                     | Default                                | Scope      | Note  |
+| ----------------------------------------- | -------------------------------------- | ---------- | ----- |
+| `--ms-block-sign-in-width`                | `25rem`                                | global     | 400px |
+| `--ms-block-sign-in-gap`                  | `var(--ms-spacing-scale-component-lg)` | global     |       |
+| `--ms-block-sign-in-providers-gap`        | `var(--ms-spacing-scale-element-lg)`   | global     |       |
+| `--ms-block-sign-in-divider-color`        | `var(--ms-color-text-muted)`           | per scheme |       |
+| `--ms-block-sign-in-divider-border-color` | `var(--ms-color-border-subtle)`        | per scheme |       |
 
 ## Skeleton
 

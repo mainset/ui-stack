@@ -2,12 +2,22 @@
 
 Blocks are whole compositions whose structure is defined: you fill their parts, they lay them out
 and behave. Their classes start with `ms-block-`, their props with `bl` + the block (`blLay*`).
-They keep their state in the `MainSetProvider` ([State](./state.md)), so anything on the page
-can reach it.
 
-| Import                  | Block                   |
-| ----------------------- | ----------------------- |
-| `@mainset/react/blocks` | `Layout`, `useLayout()` |
+| Import                  | Block                                  |                                                                  |
+| ----------------------- | -------------------------------------- | ---------------------------------------------------------------- |
+| `@mainset/react/blocks` | [`Layout`](#layout), `useLayout()`     | the skeleton of an app or a site: header, navbar, content, aside |
+|                         | [`PageHeader`](#page-header)           | the top of a page or a section: title, sentence, actions         |
+|                         | [`SettingsSection`](#settings-section) | a group of settings: fields in a card, the buttons in its footer |
+|                         | [`SignIn`](#sign-in)                   | signing in or up: a logo, other ways in, your form               |
+|                         | [`Pricing`](#pricing)                  | plans side by side                                               |
+
+`Layout` keeps its state in the `MainSetProvider` ([State](./state.md)), so anything on the page can
+reach it. The others have none, and render on the server as they are.
+
+**When one almost fits**, copy it: their source is in the package
+(`node_modules/@mainset/react/src/blocks/SignIn/SignIn.tsx`), a page of JSX each made of elements you
+have. Change its relative imports to `@mainset/react/elements` and it's yours. Whole pages to start
+from are in [`apps/templates`](../../../apps/templates): a console, a landing page, a sign-in page.
 
 ## Layout
 
@@ -160,15 +170,116 @@ panels stick below the outer layout's header while that header is on screen.
 
 ### Customizing
 
-The sizes are tokens, on `:root` or any ancestor:
-
-| Token                                                                                                         | Default                                              |
-| ------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| `--ms-block-layout-header-height`                                                                             | `4rem`                                               |
-| `--ms-block-layout-navbar-width`                                                                              | `16rem`                                              |
-| `--ms-block-layout-aside-width`                                                                               | `20rem`                                              |
-| `--ms-block-layout-rail-width`                                                                                | `4rem`                                               |
-| `--ms-block-layout-overlay-gutter`                                                                            | `3.5rem`, the room an overlay panel leaves beside it |
-| `--ms-block-layout-header-background`, `--ms-block-layout-panel-background`, `--ms-block-layout-border-color` | the page's surface and lines                         |
+The sizes and colors are tokens, on `:root` or any ancestor: `--ms-block-layout-navbar-width`,
+`--ms-block-layout-header-height`, `--ms-block-layout-panel-background` and
+[the rest](../../ui-core/docs/component-tokens.md#layout).
 
 The classes, the tokens and the markup without React: [ui-core blocks](../../ui-core/docs/blocks.md).
+
+## Page header
+
+```tsx
+<PageHeader
+  blPghTitle="Deploys"
+  blPghBadge={<Badge bdgSize="sm">Paused</Badge>}
+  blPghActions={
+    <>
+      <Button>Deploy settings</Button>
+      <Button srfVariant="solid">Deploy</Button>
+    </>
+  }
+>
+  Every release of this project, newest first.
+</PageHeader>
+```
+
+`blPghTitleAs` (`h1`) sets the level and the size with it: `h2` heads a section of a page, `h3` a panel.
+`blPghBreadcrumb` goes above the title. The actions are at the inline end, the main one last; on a
+narrow screen they go under the text.
+
+## Settings section
+
+```tsx
+<SettingsSection
+  blStsAs="form"
+  onSubmit={save}
+  blStsTitle="Project"
+  blStsLead="Shown to everyone in the workspace."
+  blStsNote="Last saved on 3 December."
+  blStsActions={
+    <Button type="submit" srfVariant="solid">
+      Save changes
+    </Button>
+  }
+>
+  <Field fldLabel="Name">
+    <Input name="name" />
+  </Field>
+</SettingsSection>
+```
+
+A card named by its title. `blStsAs`: `section` (default) or `form`. `blStsHeaderActions` sit beside the
+title ("Add a member"); `blStsActions` and `blStsNote` make the footer, and without both there is none.
+A dangerous action is a section with its button in the footer and nothing in between:
+
+```tsx
+<SettingsSection
+  blStsTitle="Delete project"
+  blStsLead="Its deploys and databases go with it. This can’t be undone."
+  blStsActions={<Button srfTheme="error">Delete project</Button>}
+/>
+```
+
+## Sign in
+
+```tsx
+<SignIn
+  blSgnLogo={<Logo />}
+  blSgnTitle="Sign in"
+  blSgnProviders={<Button btnIsFullWidth>Continue with GitHub</Button>}
+  blSgnFooter={
+    <>
+      New here? <Link href="/join">Create an account</Link>
+    </>
+  }
+>
+  <form onSubmit={signIn}>…</form>
+</SignIn>
+```
+
+For signing in, signing up, a one-time code or a new password: the form is yours. Every part is
+optional but the title. The divider (`blSgnDividerLabel`, `or`) shows between providers and a form.
+Give the page around it the height (`min-block-size: 100vh`) if it should sit in the middle.
+
+## Pricing
+
+```tsx
+<Pricing>
+  <Pricing.Plan
+    blPrcTitle="Hobby"
+    blPrcPrice="€0"
+    blPrcAction={<Button btnIsFullWidth>Start free</Button>}
+    blPrcFeatures={['One project', 'Logs for a day']}
+  >
+    For the thing you’ve been meaning to put online.
+  </Pricing.Plan>
+  <Pricing.Plan
+    blPrcTitle="Team"
+    blPrcPrice="€24"
+    blPrcPeriod="a month"
+    blPrcIsHighlighted
+    blPrcAction={
+      <Button btnIsFullWidth srfVariant="solid">
+        Try it for 14 days
+      </Button>
+    }
+    blPrcFeatures={['Ten projects', 'Logs for 30 days']}
+  >
+    For a product that people rely on.
+  </Pricing.Plan>
+</Pricing>
+```
+
+`blPrcPrice` is text you format. `blPrcBadge` goes beside the name. A monthly / yearly switch is a
+[`SegmentedControl`](./components.md#segmented-control-and-slider) above it and your state. One plan at
+most is highlighted, and only its button is solid.

@@ -16,6 +16,8 @@
   "files": [
     "dist",
     "docs",
+    "src/blocks",
+    "!src/blocks/**/__tests__",
     "src/elements/styles/_mixins.scss"
   ],
   "exports": {

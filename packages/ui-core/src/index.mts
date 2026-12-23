@@ -148,6 +148,10 @@ export {
   BLOCK_LAYOUT__PANEL_COLLAPSIBLE__OPTIONS,
   BLOCK_LAYOUT__PANEL_MODE__OPTIONS,
   BLOCK_LAYOUT_HEADER__CLASS_NAME_CONFIG,
+  BLOCK_PAGE_HEADER__CLASS_NAME_CONFIG,
+  BLOCK_PRICING__CLASS_NAME_CONFIG,
+  BLOCK_PRICING_PLAN__CLASS_NAME_CONFIG,
+  BLOCK_SIGN_IN__CLASS_NAME_CONFIG,
 } from './blocks/index.mjs';
 export type {
   BlockLayoutHeaderStyleProps,
@@ -155,6 +159,7 @@ export type {
   BlockLayoutPanelCollapsible,
   BlockLayoutPanelMode,
   BlockLayoutStyleProps,
+  BlockPricingPlanStyleProps,
 } from './blocks/index.mjs';
 export {
   BADGE__RECIPE_CONFIGS,

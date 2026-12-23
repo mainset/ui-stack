@@ -31,7 +31,7 @@ Where things live:
 | --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `@mainset/react/elements`   | one ui-core element each                                                                                                                                         |
 | `@mainset/react/components` | UI you place on a page, built from elements; may keep its own UI state (open, selected, loaded, copied)                                                          |
-| `@mainset/react/blocks`     | whole compositions with their structure defined, their state in the provider: `Layout` ([Blocks](./blocks.md))                                                   |
+| `@mainset/react/blocks`     | whole compositions with their structure defined: `Layout`, `PageHeader`, `SettingsSection`, `SignIn`, `Pricing` ([Blocks](./blocks.md))                          |
 | `@mainset/react/containers` | the provider, mounted once at the root: `MainSetProvider`, its store and hooks (`useMainSetState`, `useOverlay`, `useTheme`, `useToast` …) ([State](./state.md)) |
 | `@mainset/react/hooks`      | hooks with no markup                                                                                                                                             |
 
@@ -319,7 +319,17 @@ card's border closes its last row. `srfTheme` + `srfVariant` paint a toned card 
 <CardBasic crdIsFlush>
   <Accordion>…</Accordion>
 </CardBasic>
+
+<CardBasic crdIsFlush>
+  <CardBasic.Body>…</CardBasic.Body>
+  <CardBasic.Footer>
+    <Button btnSize="sm">Invite someone</Button>
+  </CardBasic.Footer>
+</CardBasic>
 ```
+
+A flush card can have parts: `CardBasic.Body` has the padding back, `CardBasic.Footer` is a strip along
+the bottom edge.
 
 ### Interactive cards
 

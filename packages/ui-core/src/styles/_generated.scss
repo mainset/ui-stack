@@ -1856,4 +1856,29 @@ $class-name-config-map: (
       ),
     ),
   ),
+  'ms-block-page-header': (
+    'composed': false,
+    'props': (),
+  ),
+  'ms-block-pricing__plan': (
+    'composed': false,
+    'props': (
+      'blPrcIsHighlighted': (
+        'modifier': 'highlighted',
+        'options': (
+          true,
+          false,
+        ),
+        'responsive': false,
+      ),
+    ),
+  ),
+  'ms-block-pricing': (
+    'composed': false,
+    'props': (),
+  ),
+  'ms-block-sign-in': (
+    'composed': false,
+    'props': (),
+  ),
 );
