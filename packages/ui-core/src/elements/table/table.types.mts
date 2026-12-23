@@ -23,6 +23,11 @@ interface TableStyleProps {
   tblIsStickyHeader?: TableOption<'tblIsStickyHeader'>;
   // value-mapped
   tblSize?: TableOption<'tblSize'>;
+  /**
+   * Below this breakpoint (`sm` 576px · `md` 768px · `lg` 992px) every row is a block: its first
+   * cell as a title, then a "label: value" line per cell
+   */
+  tblStackedBelow?: TableOption<'tblStackedBelow'>;
 }
 
 interface TableCellStyleProps {

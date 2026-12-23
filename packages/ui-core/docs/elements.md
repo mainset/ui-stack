@@ -1126,6 +1126,43 @@ the wrapper's overflow clips the header's corners).
 figures, on one line.
 A selected row is `tr[aria-selected="true"]`, in the current tone.
 
+```html
+<div class="ms-table-wrapper ms-table-wrapper--framed">
+  <table class="ms-table ms-table--stacked-below-md" role="table">
+    <thead role="rowgroup">
+      <tr role="row">
+        <th class="ms-table__cell" role="columnheader" scope="col">Release</th>
+        <th class="ms-table__cell" role="columnheader" scope="col">Started</th>
+        <th class="ms-table__cell" role="columnheader" scope="col">
+          <span class="ms-visually-hidden">Actions</span>
+        </th>
+      </tr>
+    </thead>
+    <tbody role="rowgroup">
+      <tr role="row">
+        <th class="ms-table__cell" role="rowheader" scope="row">
+          Retry failed card payments
+        </th>
+        <td class="ms-table__cell" role="cell" data-label="Started">
+          <div class="ms-table__value">1 hour ago</div>
+        </td>
+        <td class="ms-table__cell" role="cell">
+          <button class="… ms-button">Redeploy</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+```
+
+`--stacked-below-{sm|md|lg}` is for a table that doesn't fit a phone: below that breakpoint every row
+is a block. Its row header (or its first cell) is the title; the last cell, without a `data-label`,
+sits at the end of the title (the actions); every other cell is a line, its `data-label` in a column
+`--ms-table-stacked-label-width` wide and its `__value` beside it. An empty cell takes no line, a cell
+across the table (`colspan`) takes the whole width. The header row is visually hidden; a column's name shows only
+while the keyboard is on its sort button.
+Write the roles: a changed `display` takes a table's own semantics away.
+
 Sorting: the header label is a `__sort` button; only the sorted column has `aria-sort`, which
 turns its `__sort-icon` into a chevron up (`ascending`) or down (`descending`). Sorting the rows
 is yours.

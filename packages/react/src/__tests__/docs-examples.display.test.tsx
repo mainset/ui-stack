@@ -172,3 +172,39 @@ it('the button group example compiles and renders', () => {
     '<div role="group" class="ms-button-group" aria-label="Deploy">',
   );
 });
+
+// The stacked table example's names
+const deploys = [
+  { id: 'dpl_7Kp1', message: 'Retry failed payments', branch: 'main' },
+];
+
+it('the stacked table example compiles and renders', () => {
+  const markup = renderToStaticMarkup(
+    <Table tblIsFramed tblStackedBelow="md" aria-label="Deploys">
+      <Table.Head>
+        <Table.Row>
+          <Table.HeaderCell>Release</Table.HeaderCell>
+          <Table.HeaderCell>Branch</Table.HeaderCell>
+          <Table.HeaderCell>
+            <span className="ms-visually-hidden">Actions</span>
+          </Table.HeaderCell>
+        </Table.Row>
+      </Table.Head>
+      <Table.Body>
+        {deploys.map((item) => (
+          <Table.Row key={item.id}>
+            <Table.HeaderCell scope="row">{item.message}</Table.HeaderCell>
+            <Table.Cell tblLabel="Branch">{item.branch}</Table.Cell>
+            <Table.Cell tblAlign="end">
+              <Button btnSize="sm">Redeploy</Button>
+            </Table.Cell>
+          </Table.Row>
+        ))}
+      </Table.Body>
+    </Table>,
+  );
+
+  expect(markup).toContain(
+    'data-label="Branch"><div class="ms-table__value">main</div></td>',
+  );
+});

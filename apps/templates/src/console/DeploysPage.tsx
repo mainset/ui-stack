@@ -41,23 +41,32 @@ const DeployRow = ({ deploy }: { deploy: Deploy }) => {
         <TextSection txtAs="div" txtSize="sm" txtWeight="medium">
           {deploy.message}
         </TextSection>
-        <TextSection txtAs="div" txtSize="xs" txtColor="muted">
+        <TextSection
+          txtAs="div"
+          txtSize="xs"
+          txtColor="muted"
+          txtWeight="normal"
+        >
           {deploy.service} · {deploy.author}
         </TextSection>
       </Table.HeaderCell>
-      <Table.Cell>
+      <Table.Cell tblLabel="Status">
         <Badge bdgSize="sm" srfVariant="soft" srfTheme={tone}>
           {label}
         </Badge>
       </Table.Cell>
-      <Table.Cell>{deploy.environment}</Table.Cell>
-      <Table.Cell>
+      <Table.Cell tblLabel="Environment">{deploy.environment}</Table.Cell>
+      <Table.Cell tblLabel="Branch">
         <TextSection txtAs="div" txtWrap="nowrap">
           <Code>{deploy.branch}</Code>
         </TextSection>
       </Table.Cell>
-      <Table.Cell tblAlign="end">{deploy.duration}</Table.Cell>
-      <Table.Cell tblAlign="end">{deploy.createdAt}</Table.Cell>
+      <Table.Cell tblAlign="end" tblLabel="Duration">
+        {deploy.duration}
+      </Table.Cell>
+      <Table.Cell tblAlign="end" tblLabel="Started">
+        {deploy.createdAt}
+      </Table.Cell>
       <Table.Cell tblAlign="end">
         <Menu mnuAlign="end">
           <Menu.Trigger>
@@ -126,7 +135,12 @@ const DeploysPage = () => {
           </div>
         </Cluster>
 
-        <Table tblIsFramed tblIsHoverable aria-label="Deploys">
+        <Table
+          tblIsFramed
+          tblIsHoverable
+          tblStackedBelow="md"
+          aria-label="Deploys"
+        >
           <Table.Head>
             <Table.Row>
               <Table.HeaderCell>Release</Table.HeaderCell>

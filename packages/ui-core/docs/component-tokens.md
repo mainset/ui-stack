@@ -711,23 +711,26 @@ Tokens of surfaces. `--ms-surface-radius` has no default: set it on a surface to
 
 Tokens of tables.
 
-| Token                                 | Default                                | Scope      | Note                                                                                   |
-| ------------------------------------- | -------------------------------------- | ---------- | -------------------------------------------------------------------------------------- |
-| `--ms-table-cell-padding-block-sm`    | `var(--ms-spacing-scale-element-base)` | global     |                                                                                        |
-| `--ms-table-cell-padding-inline-sm`   | `var(--ms-spacing-scale-element-lg)`   | global     |                                                                                        |
-| `--ms-table-cell-padding-block-base`  | `var(--ms-spacing-scale-element-xl)`   | global     |                                                                                        |
-| `--ms-table-cell-padding-inline-base` | `var(--ms-spacing-scale-component-xs)` | global     |                                                                                        |
-| `--ms-table-cell-padding-block-lg`    | `var(--ms-spacing-scale-component-xs)` | global     |                                                                                        |
-| `--ms-table-cell-padding-inline-lg`   | `var(--ms-spacing-scale-component-sm)` | global     |                                                                                        |
-| `--ms-table-border-width`             | `var(--ms-border-width-base)`          | global     |                                                                                        |
-| `--ms-table-radius`                   | `var(--ms-border-radius-base)`         | global     |                                                                                        |
-| `--ms-table-sort-icon-size`           | `0.5em`                                | global     |                                                                                        |
-| `--ms-table-border-color`             | `var(--ms-color-border-subtle)`        | per scheme |                                                                                        |
-| `--ms-table-header-background`        | `var(--ms-color-bg-default)`           | per scheme | the page's color: a quiet strip on a framed table or a card, unseen on the page itself |
-| `--ms-table-frame-background`         | `var(--ms-color-bg-raised)`            | per scheme |                                                                                        |
-| `--ms-table-header-color`             | `var(--ms-color-text-muted)`           | per scheme |                                                                                        |
-| `--ms-table-stripe-background`        | `var(--ms-color-bg-fill)`              | per scheme |                                                                                        |
-| `--ms-table-row-background-hover`     | `var(--ms-color-bg-fill)`              | per scheme |                                                                                        |
+| Token                                   | Default                                | Scope      | Note                                                                                   |
+| --------------------------------------- | -------------------------------------- | ---------- | -------------------------------------------------------------------------------------- |
+| `--ms-table-cell-padding-block-sm`      | `var(--ms-spacing-scale-element-base)` | global     |                                                                                        |
+| `--ms-table-cell-padding-inline-sm`     | `var(--ms-spacing-scale-element-lg)`   | global     |                                                                                        |
+| `--ms-table-cell-padding-block-base`    | `var(--ms-spacing-scale-element-xl)`   | global     |                                                                                        |
+| `--ms-table-cell-padding-inline-base`   | `var(--ms-spacing-scale-component-xs)` | global     |                                                                                        |
+| `--ms-table-cell-padding-block-lg`      | `var(--ms-spacing-scale-component-xs)` | global     |                                                                                        |
+| `--ms-table-cell-padding-inline-lg`     | `var(--ms-spacing-scale-component-sm)` | global     |                                                                                        |
+| `--ms-table-border-width`               | `var(--ms-border-width-base)`          | global     |                                                                                        |
+| `--ms-table-radius`                     | `var(--ms-border-radius-base)`         | global     |                                                                                        |
+| `--ms-table-sort-icon-size`             | `0.5em`                                | global     |                                                                                        |
+| `--ms-table-stacked-label-width`        | `7.5rem`                               | global     | Stacked: the column of labels, and the room around a row and between its lines         |
+| `--ms-table-stacked-row-padding-block`  | `var(--ms-spacing-scale-component-xs)` | global     |                                                                                        |
+| `--ms-table-stacked-line-padding-block` | `var(--ms-spacing-scale-element-xs)`   | global     |                                                                                        |
+| `--ms-table-border-color`               | `var(--ms-color-border-subtle)`        | per scheme |                                                                                        |
+| `--ms-table-header-background`          | `var(--ms-color-bg-default)`           | per scheme | the page's color: a quiet strip on a framed table or a card, unseen on the page itself |
+| `--ms-table-frame-background`           | `var(--ms-color-bg-raised)`            | per scheme |                                                                                        |
+| `--ms-table-header-color`               | `var(--ms-color-text-muted)`           | per scheme |                                                                                        |
+| `--ms-table-stripe-background`          | `var(--ms-color-bg-fill)`              | per scheme |                                                                                        |
+| `--ms-table-row-background-hover`       | `var(--ms-color-bg-fill)`              | per scheme |                                                                                        |
 
 ## Tabs
 

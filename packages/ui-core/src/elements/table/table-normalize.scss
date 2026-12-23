@@ -75,3 +75,86 @@ $cell: '#{$table} > * > tr > th, #{$table} > * > tr > td';
   inline-size: var(--ms-table-sort-icon-size);
   block-size: var(--ms-table-sort-icon-size);
 }
+
+// ----- Stacked: a row is a block: its title (the row header, or the first cell) with the actions
+// (a last cell without a label) at its end, then a line per cell, its column's name first -----
+@include tableVars.stacked using ($stacked) {
+  $row: '#{$stacked} > :not(thead) > tr';
+  $title: '#{$row} > th, #{$row} > :first-child';
+
+  #{options.where('#{$stacked}, #{$stacked} > *, #{$stacked} > thead > tr, #{$stacked} > thead > tr > *')} {
+    display: block;
+    text-align: start;
+  }
+
+  // The column names stay for assistive tech
+  // NOTE: one shows while its sort button has the keyboard focus, which must never be out of sight
+  #{options.where('#{$stacked} > thead > tr > :not(:focus-within)')} {
+    position: absolute;
+    overflow: hidden;
+    inline-size: 1px;
+    block-size: 1px;
+    clip-path: inset(50%);
+  }
+
+  #{options.where($row)} {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) fit-content(50%);
+    align-items: center;
+    padding-block: var(--ms-table-stacked-row-padding-block);
+  }
+
+  #{options.where('#{$row} > *')} {
+    display: block;
+    grid-column: 1 / -1;
+    padding-block: var(--ms-table-stacked-line-padding-block);
+    text-align: start;
+    overflow-wrap: break-word;
+  }
+
+  #{options.where('#{$row} > [data-label]')} {
+    display: grid;
+    grid-template-columns: var(--ms-table-stacked-label-width) minmax(0, 1fr);
+    column-gap: var(--ms-table-cell-padding-inline);
+    align-items: baseline;
+  }
+
+  // NOTE: the second `content` (with empty alt text) keeps screen readers from saying the column's
+  // name twice, where supported
+  #{options.where('#{$row} > [data-label]')}::before {
+    content: attr(data-label);
+    content: attr(data-label) / '';
+    min-inline-size: 0;
+    hyphens: auto;
+  }
+
+  #{options.where($title)} {
+    display: block;
+    grid-column: 1;
+    padding-block: 0 var(--ms-spacing-scale-element-base);
+  }
+
+  #{options.where('#{$row} > td:last-child:not([data-label])')} {
+    grid-row: 1;
+    grid-column: 2;
+    padding-block: 0 var(--ms-spacing-scale-element-base);
+    text-align: end;
+  }
+
+  // A cell across the table, e.g. an empty state
+  #{options.where('#{$row} > :only-child')} {
+    grid-column: 1 / -1;
+    padding-block: 0;
+    text-align: start;
+  }
+
+  // NOTE: a cell with nothing in it takes no line, but stays a cell: without it, assistive tech
+  // would count the ones after it into the wrong columns
+  #{options.where('#{$row} > :empty')} {
+    padding-block: 0;
+  }
+
+  #{options.where('#{$row} > th, #{$row} > :first-child, #{$row} > :empty')}::before {
+    content: none;
+  }
+}

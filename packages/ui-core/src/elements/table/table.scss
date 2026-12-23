@@ -129,3 +129,28 @@ $line: var(--ms-table-border-width) solid var(--ms-table-border-color);
   margin-block-start: calc(0.5 * var(--ms-table-sort-icon-size));
   transform: rotate(-135deg);
 }
+
+// Stacked: lines between rows only, a title of medium weight, small muted labels
+@include tableVars.stacked using ($stacked) {
+  $row: '#{$stacked} > :not(thead) > tr';
+
+  #{options.where('#{$row} > *')} {
+    white-space: normal;
+    border: 0;
+  }
+
+  #{options.where('#{$row} + tr, #{$stacked} > * + tfoot > tr')} {
+    border-block-start: $line;
+  }
+
+  #{options.where('#{$row} > th, #{$row} > :first-child')} {
+    font-weight: var(--ms-font-weight-medium);
+  }
+
+  #{options.where('#{$row} > [data-label]')}::before {
+    font-size: var(--ms-font-size-text-xs);
+    letter-spacing: var(--ms-letter-spacing-text-xs);
+    line-height: var(--ms-line-height-text-xs);
+    color: var(--ms-color-text-muted);
+  }
+}

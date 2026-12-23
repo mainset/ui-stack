@@ -1619,6 +1619,15 @@ $class-name-config-map: (
         ),
         'responsive': false,
       ),
+      'tblStackedBelow': (
+        'modifier': 'stacked-below',
+        'options': (
+          'sm',
+          'md',
+          'lg',
+        ),
+        'responsive': false,
+      ),
     ),
   ),
   'ms-tabs': (

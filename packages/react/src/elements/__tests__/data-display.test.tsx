@@ -35,10 +35,10 @@ describe('Table', () => {
 
     expect(markup).toBe(
       '<div tabindex="0" style="max-block-size:320px" class="ms-table-wrapper">' +
-        '<table class="ms-table ms-table--striped ms-table--sticky-header ms-table--size-sm" aria-label="Invoices">' +
-        '<tbody><tr aria-selected="true">' +
-        '<th scope="row" class="ms-table__cell">INV-1</th>' +
-        '<td class="ms-table__cell ms-table__cell--align-end">42</td>' +
+        '<table role="table" class="ms-table ms-table--striped ms-table--sticky-header ms-table--size-sm" aria-label="Invoices">' +
+        '<tbody role="rowgroup"><tr role="row" aria-selected="true">' +
+        '<th role="rowheader" scope="row" class="ms-table__cell">INV-1</th>' +
+        '<td role="cell" class="ms-table__cell ms-table__cell--align-end">42</td>' +
         '</tr></tbody></table></div>',
     );
   });
@@ -46,13 +46,40 @@ describe('Table', () => {
   it('the frame goes on the wrapper, never onto the table', () => {
     expect(html(<Table tblIsFramed />)).toBe(
       '<div class="ms-table-wrapper ms-table-wrapper--framed">' +
-        '<table class="ms-table ms-table--size-base"></table></div>',
+        '<table role="table" class="ms-table ms-table--size-base"></table></div>',
     );
   });
 
   it('header cells are column headers by default', () => {
     expect(html(<Table.HeaderCell>Name</Table.HeaderCell>)).toBe(
-      '<th scope="col" class="ms-table__cell">Name</th>',
+      '<th role="columnheader" scope="col" class="ms-table__cell">Name</th>',
+    );
+  });
+
+  it('stacks below a breakpoint; a labelled cell says its column before its value', () => {
+    expect(
+      html(
+        <Table tblStackedBelow="md">
+          <Table.Body>
+            <Table.Row>
+              <Table.HeaderCell scope="row">INV-1</Table.HeaderCell>
+              <Table.Cell tblLabel="Amount">0</Table.Cell>
+              <Table.Cell tblLabel="Paid">{undefined}</Table.Cell>
+              <Table.Cell>
+                <button type="button">Remind</button>
+              </Table.Cell>
+            </Table.Row>
+          </Table.Body>
+        </Table>,
+      ),
+    ).toContain(
+      '<table role="table" class="ms-table ms-table--size-base ms-table--stacked-below-md">' +
+        '<tbody role="rowgroup"><tr role="row">' +
+        '<th role="rowheader" scope="row" class="ms-table__cell">INV-1</th>' +
+        '<td role="cell" class="ms-table__cell" data-label="Amount"><div class="ms-table__value">0</div></td>' +
+        // NOTE: truly empty, so the CSS shows no label for nothing
+        '<td role="cell" class="ms-table__cell" data-label="Paid"></td>' +
+        '<td role="cell" class="ms-table__cell"><button type="button">Remind</button></td>',
     );
   });
 

@@ -33,7 +33,8 @@ type TableProps = React.ComponentPropsWithRef<'table'> &
  * A data table in a wrapper that scrolls it when it's wider than its container. Compose it from
  * native parts: `Table.Caption`, `Table.Head` / `Body` / `Foot`, `Table.Row`,
  * `Table.HeaderCell` / `Table.Cell`, and `Table.SortableHeaderCell` for a sortable column (the
- * sort state is yours).
+ * sort state is yours). With `tblStackedBelow` it's a list of labelled values on a phone: give
+ * each `Table.Cell` its column's name as `tblLabel`.
  *
  * @example
  * <Table tblIsFramed tblIsHoverable>
@@ -48,6 +49,8 @@ type TableProps = React.ComponentPropsWithRef<'table'> &
  *   <Table.Body>…</Table.Body>
  * </Table>
  */
+// NOTE: every part says its native role again: a stacked table changes `display`, and with it
+// browsers take the table's semantics away
 function Table({
   tblIsFramed,
   tblWrapperProps,
@@ -69,6 +72,7 @@ function Table({
       )}
     >
       <table
+        role="table"
         className={cnx(className, classNames)}
         style={style}
         {...tableProps}
@@ -83,9 +87,15 @@ type TableCaptionProps = React.ComponentPropsWithRef<'caption'>;
 type TableSectionProps = React.ComponentPropsWithRef<'tbody'>;
 
 const TableCaption = (props: TableCaptionProps) => <caption {...props} />;
-const TableHead = (props: TableSectionProps) => <thead {...props} />;
-const TableBody = (props: TableSectionProps) => <tbody {...props} />;
-const TableFoot = (props: TableSectionProps) => <tfoot {...props} />;
+const TableHead = (props: TableSectionProps) => (
+  <thead role="rowgroup" {...props} />
+);
+const TableBody = (props: TableSectionProps) => (
+  <tbody role="rowgroup" {...props} />
+);
+const TableFoot = (props: TableSectionProps) => (
+  <tfoot role="rowgroup" {...props} />
+);
 
 type TableRowProps = React.ComponentPropsWithRef<'tr'> & {
   /** Highlights it in the current tone (`aria-selected`) */
@@ -93,7 +103,9 @@ type TableRowProps = React.ComponentPropsWithRef<'tr'> & {
 };
 
 function TableRow({ tblIsSelected, ...props }: TableRowProps) {
-  return <tr aria-selected={tblIsSelected || undefined} {...props} />;
+  return (
+    <tr role="row" aria-selected={tblIsSelected || undefined} {...props} />
+  );
 }
 
 function cellClassNames(
@@ -115,15 +127,43 @@ type TableHeaderCellProps = React.ComponentPropsWithRef<'th'> &
 function TableHeaderCell({ scope = 'col', ...props }: TableHeaderCellProps) {
   const [className, cellProps] = cellClassNames(props);
 
-  return <th scope={scope} className={className} {...cellProps} />;
+  return (
+    <th
+      role={scope.startsWith('row') ? 'rowheader' : 'columnheader'}
+      scope={scope}
+      className={className}
+      {...cellProps}
+    />
+  );
 }
 
-type TableCellProps = React.ComponentPropsWithRef<'td'> & TableCellStyleProps;
+type TableCellProps = React.ComponentPropsWithRef<'td'> &
+  TableCellStyleProps & {
+    /**
+     * Its column's name, shown before the value while the table is stacked (`tblStackedBelow`).
+     * None for the cell with the row's actions: it goes to the end of the row's title
+     */
+    tblLabel?: string | undefined;
+  };
 
-function TableCell(props: TableCellProps) {
+function TableCell({ tblLabel, children, ...props }: TableCellProps) {
   const [className, cellProps] = cellClassNames(props);
+  // NOTE: without a value the cell stays `:empty`, so no label stands alone
+  const hasValue =
+    children !== undefined &&
+    children !== null &&
+    children !== false &&
+    children !== '';
 
-  return <td className={className} {...cellProps} />;
+  return (
+    <td role="cell" className={className} data-label={tblLabel} {...cellProps}>
+      {tblLabel !== undefined && hasValue ? (
+        <div className={`${TABLE}__value`}>{children}</div>
+      ) : (
+        children
+      )}
+    </td>
+  );
 }
 
 type TableSortableHeaderCellProps = Omit<TableHeaderCellProps, 'aria-sort'> & {

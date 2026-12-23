@@ -2,6 +2,7 @@ import {
   Accordion,
   Avatar,
   AvatarGroup,
+  Button,
   Meter,
   SecretValue,
   Stat,
@@ -30,6 +31,21 @@ const INVOICES = [
   ['INV-0412', 'Studio Vlna', '14 Jan 2027', '€ 4,280.00'],
   ['INV-0411', 'Hafen & Söhne', '9 Jan 2027', '€ 960.00'],
   ['INV-0410', 'Pekarnia Rano', '2 Jan 2027', '€ 12,415.50'],
+] as const;
+
+const DOMAINS = [
+  {
+    name: 'shop.hafen-soehne.de',
+    certificate: '14. März 2027',
+    target: 'storefront-production.fra1.kontora.app',
+    checked: 'vor 4 Minuten',
+  },
+  {
+    name: 'rechnungsportal-geschaeftskunden.hafen-soehne.de',
+    certificate: undefined,
+    target: 'billing-production.fra1.kontora.app',
+    checked: 'vor 2 Stunden',
+  },
 ] as const;
 
 const DataSection = () => (
@@ -90,6 +106,42 @@ const DataSection = () => (
               <Table.Cell>{client}</Table.Cell>
               <Table.Cell>{due}</Table.Cell>
               <Table.Cell tblAlign="end">{amount}</Table.Cell>
+            </Table.Row>
+          ))}
+        </Table.Body>
+      </Table>
+    </Example>
+    <Example title="Table: labelled lines on a phone">
+      <Table tblIsFramed tblStackedBelow="md" aria-label="Domains" lang="de">
+        <Table.Head>
+          <Table.Row>
+            <Table.HeaderCell>Domain</Table.HeaderCell>
+            <Table.HeaderCell>Zertifikat gültig bis</Table.HeaderCell>
+            <Table.HeaderCell>Bereitstellungsumgebung</Table.HeaderCell>
+            <Table.HeaderCell tblAlign="end">Geprüft</Table.HeaderCell>
+            <Table.HeaderCell>
+              <span className="ms-visually-hidden">Aktionen</span>
+            </Table.HeaderCell>
+          </Table.Row>
+        </Table.Head>
+        <Table.Body>
+          {DOMAINS.map(({ name, certificate, target, checked }) => (
+            <Table.Row key={name}>
+              <Table.HeaderCell scope="row">{name}</Table.HeaderCell>
+              <Table.Cell tblLabel="Zertifikat gültig bis">
+                {certificate}
+              </Table.Cell>
+              <Table.Cell tblLabel="Bereitstellungsumgebung">
+                {target}
+              </Table.Cell>
+              <Table.Cell tblAlign="end" tblLabel="Geprüft">
+                {checked}
+              </Table.Cell>
+              <Table.Cell tblAlign="end">
+                <Button btnSize="sm" aria-label={`${name} entfernen`}>
+                  Entfernen
+                </Button>
+              </Table.Cell>
             </Table.Row>
           ))}
         </Table.Body>

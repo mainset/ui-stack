@@ -924,6 +924,40 @@ everything else goes to the `table`. A caption that only names the table for scr
 `SortableHeaderCell` takes `tblSortDirection` (`ascending` · `descending` · `null`) and
 `tblOnSort`. The sort state and the sorting are yours: only the sorted column gets `aria-sort`.
 
+A table too wide for a phone becomes a list of labelled values there.
+
+```tsx
+<Table tblIsFramed tblStackedBelow="md" aria-label="Deploys">
+  <Table.Head>
+    <Table.Row>
+      <Table.HeaderCell>Release</Table.HeaderCell>
+      <Table.HeaderCell>Branch</Table.HeaderCell>
+      <Table.HeaderCell>
+        <span className="ms-visually-hidden">Actions</span>
+      </Table.HeaderCell>
+    </Table.Row>
+  </Table.Head>
+  <Table.Body>
+    {deploys.map((item) => (
+      <Table.Row key={item.id}>
+        <Table.HeaderCell scope="row">{item.message}</Table.HeaderCell>
+        <Table.Cell tblLabel="Branch">{item.branch}</Table.Cell>
+        <Table.Cell tblAlign="end">
+          <Button btnSize="sm">Redeploy</Button>
+        </Table.Cell>
+      </Table.Row>
+    ))}
+  </Table.Body>
+</Table>
+```
+
+`tblStackedBelow` (`sm` 576px · `md` 768px · `lg` 992px): below it every row is a block. The row header (or
+the first cell) is its title, every other `Table.Cell` a line with `tblLabel`, its column's name,
+before the value. Leave `tblLabel` out of the cell with the row's actions, the last one: it goes to
+the end of the title. A cell without a value takes no line. The header row is still there for
+assistive tech, but nobody sees it: a table that is sorted on a phone too needs its own control for
+it, e.g. a `Select` above the table.
+
 ### Empty state
 
 What a list, a table or a card shows when it has nothing: what's missing, one or two sentences,
