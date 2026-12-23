@@ -18,21 +18,25 @@ tones, see [Custom builds](./custom-builds.md); no fork needed.
 | fonts, motion, focus ring, opacity                | `packages/ui-core/src/styles/foundation.scss`                | no (Sass)         |
 | typeface files (`@font-face`) and fallbacks       | `packages/ui-core/src/styles/fonts.scss`, `styles/fonts/`    | no (Sass)         |
 | control sizes and radius                          | `packages/ui-core/src/elements/control/_control.tokens.scss` | no (Sass)         |
+| every other component token                       | `packages/ui-core/src/elements/*/_*.tokens.scss`             | no (Sass)         |
 
 TS tokens are the single source of truth: `pnpm codegen` (run by `build` and `dev`) writes
 `src/styles/_generated.scss`, and Sass turns it into custom properties and classes. Never edit
 `_generated.scss` by hand.
 
+The same command writes the [component token reference](./component-tokens.md) from the
+`_*.tokens.scss` files: a comment above a token, or after it, becomes its note.
+
 ## Workflow
 
 ```sh
 cd packages/ui-core
-pnpm codegen            # regenerate _generated.scss after a TS token change
+pnpm codegen            # regenerate _generated.scss and docs/component-tokens.md after a token change
 pnpm build              # build + minify + browser-support guard
-pnpm codegen:check      # fails if the committed generated file is stale (CI)
+pnpm codegen:check      # fails if a committed generated file is stale (CI)
 ```
 
-Commit the regenerated `_generated.scss` together with the token change.
+Commit the regenerated files together with the token change.
 
 ## Recipes
 

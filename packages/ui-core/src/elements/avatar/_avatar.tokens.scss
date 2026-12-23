@@ -1,21 +1,26 @@
 // Component tokens (Tier 3) of avatars
 :where(:root) {
   --ms-avatar-size-xs: 1.5rem;
-  --ms-avatar-size-sm: 2rem;
-  --ms-avatar-size-base: 2.5rem;
-  --ms-avatar-size-lg: 3rem;
+
+  // as tall as the controls of the same size
+  --ms-avatar-size-sm: 1.75rem;
+  --ms-avatar-size-base: 2.25rem;
+  --ms-avatar-size-lg: 2.75rem;
   --ms-avatar-size-xl: 4rem;
-  --ms-avatar-radius-square: var(--ms-border-radius-base);
+  --ms-avatar-radius-square: var(--ms-border-radius-sm);
 
   // initials, relative to the avatar size
-  --ms-avatar-font-scale: 0.4;
+  --ms-avatar-font-scale: 0.36;
 
   // the share of an avatar hidden under the previous one in a group
-  --ms-avatar-group-overlap: 0.25;
+  --ms-avatar-group-overlap: 0.15;
   --ms-avatar-group-ring-width: var(--ms-border-width-lg);
 }
 
 // NOTE: on every theme root: they point at scheme colors
 :where(:root, [data-theme]) {
+  // initials without a tone of their own
+  --ms-avatar-background: var(--ms-color-bg-fill);
+  --ms-avatar-color: var(--ms-color-text-muted);
   --ms-avatar-group-ring-color: var(--ms-color-bg-default);
 }

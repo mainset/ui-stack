@@ -7,10 +7,9 @@
   --ms-dialog-size-lg: 48rem; // 768px
   --ms-dialog-size-xl: 64rem; // 1024px
   --ms-dialog-size-full: 100%;
-  --ms-dialog-padding: var(--ms-spacing-scale-component-base);
-  --ms-dialog-gap: var(--ms-spacing-scale-component-xs);
+  --ms-dialog-padding: var(--ms-spacing-scale-component-lg);
+  --ms-dialog-gap: var(--ms-spacing-scale-element-lg);
   --ms-dialog-radius: var(--ms-border-radius-lg);
-  --ms-dialog-shadow: var(--ms-shadow-xl);
 
   // How far a drawer slides in from its edge
   --ms-dialog-enter-distance: var(--ms-space-12);
@@ -20,4 +19,6 @@
 :where(:root, [data-theme]) {
   --ms-dialog-background: var(--ms-color-bg-raised);
   --ms-dialog-color: var(--ms-color-text-base);
+  --ms-dialog-border-color: var(--ms-color-border-subtle);
+  --ms-dialog-shadow: var(--ms-shadow-xl);
 }

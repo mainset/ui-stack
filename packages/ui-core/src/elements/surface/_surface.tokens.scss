@@ -1,0 +1,14 @@
+// Component tokens (Tier 3) of surfaces. `--ms-surface-radius` has no default: set it on a surface
+// to change its radius (`--ms-border-radius-sm` otherwise)
+:where(:root) {
+  // with `transform`, for the hover effects (`ms-hover--lift`): they move a surface without
+  // replacing its color transitions
+  --ms-surface-transition-property:
+    background-color, border-color, color, box-shadow, opacity, transform;
+}
+
+// NOTE: on every theme root: it points at a scheme color
+:where(:root, [data-theme]) {
+  // an outlined surface that colors its border on hover: a neutral line until then
+  --ms-surface-rest-border-color: var(--ms-color-border-default);
+}

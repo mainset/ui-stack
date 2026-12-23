@@ -47,4 +47,11 @@ $control: controlVars.$class-selector;
   --ms-control-font-size: var(--ms-control-font-size-#{$size});
   --ms-control-line-height: var(--ms-control-line-height-#{$size});
   --ms-control-letter-spacing: var(--ms-control-letter-spacing-#{$size});
+
+  // NOTE: a share of the control's radius, so overriding that one still moves every size
+  @if $size == xs or $size == sm {
+    --ms-surface-radius: calc(var(--ms-control-radius) * 0.75);
+
+    border-radius: calc(var(--ms-control-radius) * 0.75);
+  }
 }

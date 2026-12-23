@@ -1,3 +1,4 @@
+@use '../../styles/chevron';
 @use '../../styles/options';
 
 // Theme layer (mainset look) on top of `pagination-normalize.scss`; the pages are buttons
@@ -6,9 +7,19 @@
   letter-spacing: 0.1em;
 }
 
-// The `‹` `›` glyphs of previous / next (mirrored by the browser in RTL text): larger than the
-// label, in the button's own line box, so they never make the button taller than a page number
+// The arrows of previous / next turn with the direction of their section
 #{options.where('.ms-pagination__arrow')} {
-  font-size: 1.5em;
-  line-height: var(--ms-control-line-box);
+  @include chevron.box(var(--ms-pagination-arrow-size));
+}
+
+#{options.where('.ms-pagination__arrow')}::before {
+  @include chevron.stroke(var(--ms-pagination-arrow-size));
+}
+
+#{options.where('.ms-pagination__arrow--start')}::before {
+  @include chevron.point-start(var(--ms-pagination-arrow-size));
+}
+
+#{options.where('.ms-pagination__arrow--end')}::before {
+  @include chevron.point-end(var(--ms-pagination-arrow-size));
 }

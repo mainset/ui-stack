@@ -82,25 +82,8 @@ a script to read with `getComputedStyle()`. An open `overlay` panel is a modal d
 
 ### Tokens
 
-| Token                                     | Default                                     |
-| ----------------------------------------- | ------------------------------------------- |
-| `--ms-block-layout-header-height`         | `4rem`                                      |
-| `--ms-block-layout-header-padding-inline` | `--ms-spacing-scale-component-sm`           |
-| `--ms-block-layout-header-gap`            | `--ms-spacing-scale-component-xs`           |
-| `--ms-block-layout-navbar-width`          | `16rem`                                     |
-| `--ms-block-layout-aside-width`           | `20rem`                                     |
-| `--ms-block-layout-rail-width`            | `4rem`                                      |
-| `--ms-block-layout-panel-padding`         | `--ms-spacing-scale-component-xs`           |
-| `--ms-block-layout-overlay-gutter`        | `3.5rem`: room left beside an overlay panel |
-| `--ms-block-layout-footer-padding`        | `--ms-spacing-scale-component-sm`           |
-| `--ms-block-layout-frosted-opacity`       | `0.8`                                       |
-| `--ms-block-layout-frosted-blur`          | `1.5rem`                                    |
-| `--ms-block-layout-duration`              | `--ms-duration-slow`                        |
-| `--ms-block-layout-header-background`     | `--ms-color-bg-default`                     |
-| `--ms-block-layout-header-shadow`         | `--ms-shadow-base` (`elevated`)             |
-| `--ms-block-layout-panel-background`      | `--ms-color-bg-default`                     |
-| `--ms-block-layout-overlay-shadow`        | `--ms-shadow-xl`                            |
-| `--ms-block-layout-border-color`          | `--ms-color-border-subtle`                  |
+`--ms-block-layout-*`: the sizes of the header and the panels, their colors, how long they slide.
+Every one with its default: [Layout tokens](./component-tokens.md#layout).
 
 The color tokens are set on every theme root (`[data-theme]`), so a dark section gets its own.
 A taller header on large screens is one override:

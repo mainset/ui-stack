@@ -23,8 +23,8 @@ $disclosure: disclosureVars.$class-selector;
   margin-block-start: calc(-0.25 * var(--ms-disclosure-icon-size));
 
   // rtl-safe: a symmetric chevron
-  border-right: 0.125em solid var(--ms-disclosure-icon-color);
-  border-bottom: 0.125em solid var(--ms-disclosure-icon-color);
+  border-right: 0.0938rem solid var(--ms-disclosure-icon-color);
+  border-bottom: 0.0938rem solid var(--ms-disclosure-icon-color);
   transform: rotate(45deg);
   transition: transform var(--ms-duration-base) var(--ms-easing-standard);
 }

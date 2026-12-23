@@ -10,8 +10,6 @@
 // (the mainset look); `normalize.scss` bundles the normalize layers alone.
 @use './fonts';
 @use './foundation';
-@use '../elements/alert/alert-normalize';
-@use '../elements/alert/alert';
 @use '../elements/animate/animate';
 @use '../elements/aspect-ratio/aspect-ratio-normalize';
 @use '../elements/avatar/avatar-normalize';
@@ -95,6 +93,10 @@
 @use '../elements/surface/surface';
 
 // NOTE: the card after the surface, so its radius wins on an element that is both
+@use '../elements/alert/alert-normalize';
+@use '../elements/alert/alert';
+@use '../elements/badge/badge-normalize';
+@use '../elements/badge/badge';
 @use '../elements/card/card-normalize';
 @use '../elements/card/card';
 @use '../elements/table/table-normalize';

@@ -5,11 +5,11 @@
   --ms-skeleton-text-last-width: 60%;
   --ms-skeleton-rect-min-height: 1rem;
   --ms-skeleton-circle-size: 2.5rem;
-  --ms-skeleton-radius: var(--ms-border-radius-sm);
+  --ms-skeleton-radius: var(--ms-border-radius-xs);
   --ms-skeleton-duration: 1.5s;
 }
 
 // NOTE: on every theme root: they point at scheme colors
 :where(:root, [data-theme]) {
-  --ms-skeleton-background: var(--ms-color-border-subtle);
+  --ms-skeleton-background: var(--ms-color-bg-fill);
 }

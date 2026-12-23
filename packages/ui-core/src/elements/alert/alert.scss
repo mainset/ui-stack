@@ -14,5 +14,20 @@ $alert: alertVars.$class-selector;
 }
 
 #{options.where('#{$alert}__title')} {
-  font-weight: var(--ms-font-weight-semibold);
+  font-weight: var(--ms-font-weight-medium);
+}
+
+// The tint and the icon carry the tone, the message is read in the text color
+// NOTE: 0 specificity like `.ms-surface` on the same element, which `index.scss` loads before
+#{options.where('#{$alert}.ms-surface--variant-soft')} {
+  border-color: var(--ms-tone-subtle-hover);
+  color: var(--ms-color-text-base);
+}
+
+#{options.where('#{$alert}.ms-surface--variant-outlined')} {
+  color: var(--ms-color-text-base);
+}
+
+#{options.where('#{$alert}:not(.ms-surface--variant-solid) > #{$alert}__icon')} {
+  color: var(--ms-tone-text);
 }

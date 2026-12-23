@@ -35,14 +35,32 @@ $nested: '#{$nav}__item > #{$nav}, #{$nav}__group > #{$nav}';
   min-inline-size: 0;
 }
 
+// An icon at either side of the label (`__icon`), which wraps beside it, never under it
 #{options.where('#{$nav}__link, #{$nav}__group-label')} {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: var(--ms-nav-list-link-gap);
   padding: var(--ms-nav-list-link-padding-block)
     var(--ms-nav-list-link-padding-inline);
   color: inherit;
   text-align: start;
   text-decoration: none;
   overflow-wrap: break-word;
+}
+
+#{options.where('#{$nav}__label')} {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+#{options.where('#{$nav}__icon')} {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+#{options.where('#{$nav}__icon > svg')} {
+  inline-size: var(--ms-nav-list-link-icon-size);
+  block-size: var(--ms-nav-list-link-icon-size);
 }
 
 #{options.where('#{$line} > #{$nav}__item > #{$nav}__link')} {
@@ -59,10 +77,7 @@ $nested: '#{$nav}__item > #{$nav}, #{$nav}__group > #{$nav}';
 // A `<details class="ms-nav-list__group">`: its `<summary>` label opens the nested list, with a
 // `ms-disclosure__icon` turning when open (no script needed)
 #{options.where('#{$nav}__group-label')} {
-  display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: var(--ms-nav-list-link-padding-inline);
   list-style: none;
   cursor: pointer;
   user-select: none;

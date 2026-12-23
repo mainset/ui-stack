@@ -6,7 +6,7 @@ framework) or get them from a recipe. React components render the same classes, 
 
 All element rules have 0 specificity (`:where()`), or `(0,0,1)` where a tag is part of the
 selector (`h2:where(.ms-heading)`). So utility classes and your own CSS always win, in any load
-order. Customize through the [tokens](./tokens.md), not by copying rules.
+order. Customize through the [tokens](./component-tokens.md), not by copying rules.
 
 Whole page skeletons (`ms-block-layout`) are [blocks](./blocks.md), a level above elements.
 
@@ -170,7 +170,7 @@ use tones, hover and the background / border utilities on it.
 | `crdIsFlush` | no padding, content clipped to the rounded corners; an accordion inside keeps its text at the card's padding, its last row's line dropped |
 
 Customize: `--ms-card-padding`, `--ms-card-radius`, `--ms-card-border-width`,
-`--ms-card-background`, `--ms-card-border-color` (see [tokens](./tokens.md#card)).
+`--ms-card-background`, `--ms-card-border-color` (see [tokens](./component-tokens.md#card)).
 
 ### List item with an icon
 
@@ -232,7 +232,8 @@ image loads. It uses the padding technique (`aspect-ratio` needs Safari 15 / Fir
 <h2 class="ms-heading ms-text ms-text--size-lg">A smaller h2</h2>
 ```
 
-The tag sets the level and its default size; `txtSize` changes the looks only.
+The tag sets the level and its default size (h1 24px, h2 20, h3 16, h4 and h5 14, h6 12);
+`txtSize` changes the looks only. A landing page's title takes a `display` size.
 
 ### Text
 
@@ -332,14 +333,39 @@ tables, code and images keep the full width.
 
 ## Actions
 
+### Button
+
+```html
+<!-- plain: the everyday button -->
+<button
+  class="ms-background ms-border ms-surface ms-surface--hover-all ms-control ms-control--size-base ms-button"
+>
+  Cancel
+</button>
+
+<!-- the main action of the view -->
+<button
+  class="ms-background ms-border ms-surface ms-surface--hover-all ms-surface--variant-solid ms-control ms-control--size-base ms-button"
+>
+  Save changes
+</button>
+```
+
+`buttonRecipe({ srfVariant, srfTheme, ctlSize })` returns these classes. Without a variant a button
+is plain: a light fill, a hairline, dark text (`--ms-button-background`, `-border-color`,
+`-shadow`); a tone of its own (`ms-tone-error`) colors its text. Give `solid` to one button per view,
+the one most people came for, and leave the rest plain: that's what keeps the brand color meaning
+something. A pressed button shrinks a little (`--ms-button-press-scale`).
+
 ### Icon button
 
 `ms-button--icon` (`btnIsIcon`) makes a button a square of the control height, for an icon
-alone. Give it an `aria-label`.
+alone: no fill and no edge until it's pointed at, in the color of the text around it. Give it an
+`aria-label`.
 
 ```html
 <button
-  class="ms-background ms-border ms-surface ms-surface--variant-ghost ms-control ms-control--size-base ms-button ms-button--icon"
+  class="ms-background ms-border ms-surface ms-surface--hover-all ms-control ms-control--size-base ms-button ms-button--icon"
   aria-label="Close"
 >
   <!-- CLOSE_ICON__SVG from @mainset/ui-core -->
@@ -349,7 +375,7 @@ alone. Give it an `aria-label`.
 ### Button icons
 
 An icon before or after the label goes in an `ms-button__icon` span, sized to the text
-(`1.15em`); the button's gap spaces it.
+(`--ms-button-icon-size`: 16px in an everyday button); the button's gap spaces it.
 
 ```html
 <a class="… ms-button ms-hover--group" href="/download">
@@ -388,7 +414,7 @@ inputRecipe({ ctlSize: 'lg' }); // → "ms-control ms-control--size-lg ms-input"
 - Invalid: `aria-invalid="true"`, or the browser's own validation once the user has interacted
   (`:user-invalid`, where supported).
 - The select wrapper draws the chevron, so keep it.
-- Customize: `--ms-input-*` and `--ms-control-*` [tokens](./tokens.md#input-inputs-textareas-selects-per-scheme).
+- Customize: `--ms-input-*` and `--ms-control-*` [tokens](./component-tokens.md#input).
 
 ### Checkbox, radio, switch
 
@@ -735,10 +761,12 @@ hidden; the chevron turns while `open`. It opens at once (no height animation).
 </div>
 ```
 
-Colors come from the surface + tone (`surfaceRecipe({ srfTheme, srfVariant })`). Use
-`role="alert"` for urgent messages, `role="status"` for the rest.
+Colors come from the surface + tone (`surfaceRecipe({ srfTheme, srfVariant })`): the fill and the
+icon take the tone, the text stays dark. Give every alert an icon (or say the kind in words), so
+the tone isn't told by color alone. Use `role="alert"` for urgent messages, `role="status"` for the
+rest.
 
-Toasts are alerts with `ms-toast` (a shadow, enter / exit animations) in an
+Toasts are alerts with `ms-toast` (a raised panel with a shadow, enter / exit animations) in an
 `<ol class="ms-toast-region">`, fixed in the block-end / inline-end corner. Announce them through
 a live region that is already in the page: one added together with its content may not be read.
 
@@ -803,6 +831,21 @@ any element or an icon's `className`.
 
 ## Data display
 
+### Badge
+
+```html
+<span
+  class="ms-badge ms-badge--size-sm ms-background ms-border ms-surface ms-surface--variant-soft ms-tone-success"
+>
+  Live
+</span>
+```
+
+A short label in one line: a status, a count, "New". `badgeRecipe({ srfTheme, srfVariant, bdgSize })`
+returns the classes. Without a variant it's neutral (`--ms-badge-background`, `--ms-badge-color`).
+`bdgSize`: `base` 24px · `sm` 20px, for a table row or beside a heading. Use `soft` for statuses;
+`solid` shouts, so keep it for a count that asks for attention.
+
 ### Icon tile
 
 An icon on a small tile, beside a feature's title or a list row; painted from the current tone.
@@ -855,7 +898,8 @@ The wrapper scrolls a table wider than its container (and, with a `max-block-siz
 (density), `--striped`, `--hoverable`, `--bordered` (a frame and lines between columns).
 `ms-table-wrapper--framed` puts a rounded frame on the wrapper instead (lines between rows only;
 the wrapper's overflow clips the header's corners).
-`ms-table__cell--align-{start|center|end}` aligns a column; numbers use tabular figures.
+`ms-table__cell--align-{start|center|end}` aligns a column; `end` is the one for numbers: tabular
+figures, on one line.
 A selected row is `tr[aria-selected="true"]`, in the current tone.
 
 Sorting: the header label is a `__sort` button; only the sorted column has `aria-sort`, which
@@ -882,7 +926,8 @@ is yours.
 
 A box of `--size-{xs…xl}`, `--shape-circle` (default) or `--shape-square`. The `img` lies over
 the fallback (initials, an `svg`), so the fallback shows until the picture loads; remove the
-`img` if it fails. Fallback colors are the current tone's `subtle` / `text`. In a group, each
+`img` if it fails. The fallback is neutral; a tone class (`ms-tone-info`) paints it in that tone.
+The sizes are the heights of the controls beside it (28 · 36 · 44px). In a group, each
 avatar slides under the previous one (`--ms-avatar-group-overlap`) with a ring in the page color.
 
 ### Skeleton
@@ -1204,7 +1249,10 @@ wizard), use [Steps](#steps). Tokens: `--ms-timeline-*`.
   <ul class="ms-pagination__list">
     <li>
       <button class="ms-button ms-button--icon …" aria-label="Previous page">
-        <span class="ms-pagination__arrow" aria-hidden="true">‹</span>
+        <span
+          class="ms-pagination__arrow ms-pagination__arrow--start"
+          aria-hidden="true"
+        ></span>
       </button>
     </li>
     <li>
@@ -1228,7 +1276,9 @@ wizard), use [Steps](#steps). Tokens: `--ms-timeline-*`.
 ```
 
 Pages are buttons (`buttonRecipe()`, or links with `btnAs="a"`) at least as wide as they are
-tall; give them the `ctlSize` of `ms-pagination--size-*`, which sizes the ellipses.
+tall; give them the `ctlSize` of `ms-pagination--size-*`, which sizes the ellipses. The current
+page is a plain button, the others are `ghost` ones in the `base` tone, so only one looks pressed
+in. The arrows (`__arrow--start`, `__arrow--end`) are drawn in CSS and turn with the direction.
 `paginationRange({ page, pageCount, siblingCount, boundaryCount })` returns which pages to show,
 with `'ellipsis'` for the gaps, for any template. Its length doesn't change between pages, so the
 buttons don't move under the pointer.
@@ -1279,9 +1329,10 @@ lines take the tone (`ms-tone-*`); the labels truncate, so keep them short.
 <nav aria-label="Docs">
   <ul class="ms-nav-list ms-nav-list--variant-soft">
     <li class="ms-nav-list__item">
-      <a class="ms-nav-list__link" href="/docs" aria-current="page"
-        >Introduction</a
-      >
+      <a class="ms-nav-list__link" href="/docs" aria-current="page">
+        <span class="ms-nav-list__icon" aria-hidden="true"><svg>…</svg></span>
+        <span class="ms-nav-list__label">Introduction</span>
+      </a>
     </li>
     <li class="ms-nav-list__item">
       <details class="ms-nav-list__group" open>
@@ -1301,12 +1352,13 @@ lines take the tone (`ms-tone-*`); the labels truncate, so keep them short.
 ```
 
 A vertical list of links (a sidebar, the contents of a page): whole rows, start-aligned, long
-labels wrap. The current link is the one with `aria-current` (`page`, `location`, …), in the
-current tone. `navVariant`: `soft` (default) tints the current row; `line` marks it on a guide
+labels wrap. An `__icon` before the `__label` is optional; what follows the label (a count) sits at
+the end of the row. The current link is the one with `aria-current` (`page`, `location`, …).
+`navVariant`: `soft` (default) fills the current row, in neutral; `line` marks it on a guide
 line along the list, for "On this page". A nested list (in an `__item`, or a `details.__group`
 that opens without script) is indented on a guide line; a `line` list nested in a `line` list
 stays on its parent's line, its links indented. Tokens: `--ms-nav-list-*`.
 
-NOTE on direction: `‹` `›` (U+2039 / U+203A) are mirrored by the browser in RTL text, so the
-pagination arrows and a `›` breadcrumb separator point the right way in an RTL section without
-any CSS. An icon separator would need mirroring.
+NOTE on direction: `›` (U+203A) is mirrored by the browser in RTL text, so a `›` breadcrumb
+separator points the right way in an RTL section without any CSS. An icon separator would need
+mirroring.

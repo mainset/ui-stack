@@ -4,6 +4,7 @@ import { spacingRecipe, spacingStyleProps } from '../../elements/index.mjs';
 import { LAYOUT__CLASS_NAME_CONFIG } from '../../elements/index.mjs';
 import { composeStyleProps } from '../../utils/index.mjs';
 import {
+  badgeRecipe,
   boxStyleProps,
   buttonRecipe,
   controlRecipe,
@@ -33,6 +34,24 @@ describe('recipes', () => {
           'ms-control ms-control--size-sm ms-button ms-tone-error',
       ),
     );
+  });
+
+  it('a plain buttonRecipe has no variant and no tone: ui-core paints it neutral', () => {
+    expect(buttonRecipe({})).not.toMatch(/ms-surface--variant-|ms-tone-/);
+  });
+
+  it('badgeRecipe composes surface, badge and tone', () => {
+    expect(
+      classes(
+        badgeRecipe({ srfVariant: 'soft', srfTheme: 'success', bdgSize: 'sm' }),
+      ),
+    ).toEqual(
+      classes(
+        'ms-background ms-border ms-surface ms-surface--variant-soft ' +
+          'ms-badge ms-badge--size-sm ms-tone-success',
+      ),
+    );
+    expect(badgeRecipe()).toContain('ms-badge ms-badge--size-base');
   });
 
   it('controlRecipe maps the size', () => {

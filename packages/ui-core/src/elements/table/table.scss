@@ -10,7 +10,6 @@ $line: var(--ms-table-border-width) solid var(--ms-table-border-color);
 
 #{options.where($table)} {
   font-size: var(--ms-font-size-text-sm);
-  font-variant-numeric: tabular-nums;
   letter-spacing: var(--ms-letter-spacing-text-sm);
   line-height: var(--ms-line-height-text-sm);
 }
@@ -28,9 +27,24 @@ $line: var(--ms-table-border-width) solid var(--ms-table-border-color);
 }
 
 #{options.where('#{$table} > thead > tr > th')} {
+  font-size: var(--ms-font-size-text-xs);
   font-weight: var(--ms-font-weight-medium);
+  letter-spacing: var(--ms-letter-spacing-text-xs);
+  line-height: var(--ms-line-height-text-xs);
+  white-space: nowrap;
   color: var(--ms-table-header-color);
   background-color: var(--ms-table-header-background);
+}
+
+// Numbers, dates and amounts: digits of one width line up at the end, never broken over lines
+#{options.where('#{$table}__cell--align-end')} {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+// A row's header is its name: marked up as one, weighted by what's in it
+#{options.where('#{$table} > tbody > tr > th')} {
+  font-weight: inherit;
 }
 
 #{options.where('#{$table} > tfoot > tr > th, #{$table} > tfoot > tr > td')} {
@@ -52,8 +66,9 @@ $line: var(--ms-table-border-width) solid var(--ms-table-border-color);
   background-color: var(--ms-tone-subtle);
 }
 
-// Framed: a rounded frame on the wrapper (which clips the cells' corners), rows lines only
+// Framed: a panel, rounded by the wrapper (which clips the cells' corners), rows lines only
 #{options.where('.ms-table-wrapper--framed')} {
+  background-color: var(--ms-table-frame-background);
   border: $line;
   border-radius: var(--ms-table-radius);
 }

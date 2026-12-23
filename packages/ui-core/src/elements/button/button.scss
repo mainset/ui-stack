@@ -9,35 +9,58 @@ $surface: surfaceVars.$class-selector;
 // NOTE: one selector per `:not()`: a selector list in it is Firefox 84+ (the baseline is 78)
 $pressed: '#{$button}:active:not(:disabled):not([aria-disabled="true"]):not(#{$button}--disabled)';
 
-// Component tokens (Tier 3): the tactile press
-// A button sits a hair raised (solid ones show a soft lower edge) and recesses when pressed: it
-// moves down, shrinks a touch and its edge turns into an inner shadow. Set the offset to 0 and the
-// scale to 1 for a flat press.
-:where(:root) {
-  --ms-button-font-weight: var(--ms-font-weight-medium);
-  --ms-button-press-offset: 0.0625rem; // 1px
-  --ms-button-press-scale: 0.98;
-  --ms-button-edge-shadow: inset 0 -0.0625rem 0 0 rgb(0 0 0 / 14%);
-  --ms-button-pressed-shadow: inset 0 0.0625rem 0.125rem 0 rgb(0 0 0 / 22%);
-}
+// A button (`Button`, `buttonRecipe()`) no variant paints: the everyday, neutral one
+$plain: '#{$surface}:not(#{$surface}--variant-solid):not(#{$surface}--variant-soft):not(#{$surface}--variant-outlined):not(#{$surface}--variant-ghost)';
+$plain-hover: ':is(#{$surface}--hover-bg, #{$surface}--hover-all)';
 
 #{options.where($button)} {
   font-weight: var(--ms-button-font-weight);
+}
+
+// ----- Plain: a light fill, a hairline, dark text. The brand color stays for the main action -----
+#{options.where('#{$button}#{$plain}')} {
+  border: var(--ms-border-width-base) solid var(--ms-button-border-color);
+  background-color: var(--ms-button-background);
+  box-shadow: var(--ms-button-shadow);
+  color: var(--ms-color-text-base);
+}
+
+// Icon only: nothing but the icon, in the color of the text around it, until it's pointed at, so a
+// row of them stays quiet
+#{options.where('#{$button}#{$plain}#{$button}--icon')} {
+  border-color: transparent;
+  background-color: transparent;
+  box-shadow: none;
+  color: inherit;
+}
+
+// A tone of its own (`srfTheme="error"`) colors its text
+#{options.where('#{$button}#{$plain}[class*="ms-tone-"]')} {
+  color: var(--ms-tone-text);
 }
 
 #{options.where('#{$button}#{$surface}--variant-solid')} {
   box-shadow: var(--ms-button-edge-shadow);
 }
 
-// NOTE: fast both ways, so a press feels immediate and the release springs back
+@media (any-hover: hover) {
+  #{options.where('#{$button}#{$plain}#{$plain-hover}:hover')} {
+    background-color: var(--ms-button-background-hover);
+  }
+
+  // NOTE: a hint of the text color, not a fill of its own: it sits on cards, alerts, table rows
+  #{options.where('#{$button}#{$plain}#{$plain-hover}#{$button}--icon:hover')} {
+    background-color: var(--ms-color-transparent-solid-hover);
+  }
+}
+
+// ----- Pressed -----
 #{options.where($pressed)} {
-  transform: translateY(var(--ms-button-press-offset))
-    scale(var(--ms-button-press-scale));
-  transition-duration: var(--ms-duration-fast);
+  transform: scale(var(--ms-button-press-scale));
 }
 
 // The hover colors while pressed, on every device: touch screens never hover, so this is their
-// only color feedback (mirrors `surface.scss`'s hover rules, without `any-hover`)
+// only color feedback (mirrors the hover rules, without `any-hover`)
 #{options.where('#{$pressed}#{$surface}--variant-solid')} {
   box-shadow: var(--ms-button-pressed-shadow);
   background-color: var(--ms-tone-solid-hover);
@@ -49,6 +72,14 @@ $pressed: '#{$button}:active:not(:disabled):not([aria-disabled="true"]):not(#{$b
 
 #{options.where('#{$pressed}:is(#{$surface}--variant-outlined, #{$surface}--variant-ghost)')} {
   background-color: var(--ms-tone-subtle);
+}
+
+#{options.where('#{$pressed}#{$plain}')} {
+  background-color: var(--ms-button-background-hover);
+}
+
+#{options.where('#{$pressed}#{$plain}#{$button}--icon')} {
+  background-color: var(--ms-color-transparent-solid-hover);
 }
 
 #{options.where('#{$button}:disabled, #{$button}[aria-disabled="true"], #{$button}--disabled')} {

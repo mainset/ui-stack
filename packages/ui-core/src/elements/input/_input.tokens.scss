@@ -7,9 +7,13 @@
 // NOTE: on every theme root, not only `:root`: they point at scheme colors, and a `var()` in a
 // custom property resolves where it's declared (see `scheme-shared-tokens` in `_theme.scss`)
 :where(:root, [data-theme]) {
-  --ms-input-border-color: var(--ms-color-border-default);
-  --ms-input-border-color-hover: var(--ms-color-border-strong);
+  // the edge is all that shows where a field is, so it has 3:1 (WCAG 1.4.11)
+  --ms-input-border-color: var(--ms-color-border-strong);
+  --ms-input-border-color-hover: var(--ms-color-text-subtle);
   --ms-input-background: var(--ms-color-bg-raised);
-  --ms-input-background-readonly: var(--ms-color-bg-fill);
-  --ms-input-placeholder-color: var(--ms-color-text-muted);
+
+  // read-only: still text to read and copy, no longer a field to fill in
+  --ms-input-background-readonly: var(--ms-color-bg-default);
+  --ms-input-border-color-readonly: var(--ms-color-border-default);
+  --ms-input-placeholder-color: var(--ms-color-text-subtle);
 }

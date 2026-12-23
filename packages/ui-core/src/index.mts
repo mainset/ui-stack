@@ -66,6 +66,7 @@ export {
   TABLE_WRAPPER__CLASS_NAME_CONFIG,
   AVATAR__CLASS_NAME_CONFIG,
   AVATAR_GROUP__CLASS_NAME_CONFIG,
+  BADGE__CLASS_NAME_CONFIG,
   PAGINATION__CLASS_NAME_CONFIG,
   paginationRange,
   BREADCRUMB__CLASS_NAME_CONFIG,
@@ -127,6 +128,7 @@ export type {
   TableCellStyleProps,
   TableSortDirection,
   AvatarStyleProps,
+  BadgeStyleProps,
   PaginationStyleProps,
   PaginationRangeItem,
   PaginationRangeOptions,
@@ -156,6 +158,8 @@ export type {
   BlockLayoutStyleProps,
 } from './blocks/index.mjs';
 export {
+  BADGE__RECIPE_CONFIGS,
+  badgeRecipe,
   BOX__RECIPE_CONFIGS,
   boxStyleProps,
   BUTTON__RECIPE_CONFIGS,
@@ -174,6 +178,7 @@ export {
   toneRecipe,
 } from './recipes/index.mjs';
 export type {
+  BadgeRecipeProps,
   BoxRecipeProps,
   ButtonRecipeProps,
   StackPreset,

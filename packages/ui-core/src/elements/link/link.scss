@@ -1,3 +1,5 @@
+// Component tokens: data read by the layers, overridable like every token
+@forward './link.tokens';
 @use '../../styles/options';
 
 // Theme layer (mainset look) on top of `link-normalize.scss`:
@@ -5,8 +7,9 @@
 $link: '.ms-link';
 
 #{options.where($link)} {
-  border-radius: var(--ms-border-radius-xs);
+  border-radius: var(--ms-border-radius-xxs);
   color: var(--ms-tone-text);
+  text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
   transition: color var(--ms-duration-fast) var(--ms-easing-standard);
 }
@@ -19,11 +22,6 @@ $link: '.ms-link';
 
 #{options.where('#{$link}[aria-disabled="true"]')} {
   opacity: var(--ms-opacity-disabled);
-}
-
-// Component tokens (Tier 3): round the ring like the area it surrounds
-:where(:root) {
-  --ms-link-stretched-radius: var(--ms-border-radius-lg);
 }
 
 #{options.where('#{$link}--stretched:focus-visible')}::after {

@@ -1,8 +1,10 @@
 // Component tokens (Tier 3) of tabs
 :where(:root) {
-  --ms-tabs-gap: var(--ms-spacing-scale-component-xs);
+  --ms-tabs-gap: var(--ms-spacing-scale-component-base);
+  --ms-tabs-list-gap: var(--ms-spacing-scale-component-base);
   --ms-tabs-tab-padding-block: var(--ms-spacing-scale-element-lg);
-  --ms-tabs-tab-padding-inline: var(--ms-spacing-scale-element-xl);
+  --ms-tabs-tab-padding-inline: var(--ms-spacing-scale-element-xs);
+  --ms-tabs-vertical-tab-padding-inline: var(--ms-spacing-scale-component-xs);
   --ms-tabs-indicator-width: var(--ms-border-width-lg);
   --ms-tabs-list-border-width: var(--ms-border-width-base);
 }
@@ -12,4 +14,5 @@
   --ms-tabs-list-border-color: var(--ms-color-border-subtle);
   --ms-tabs-tab-color: var(--ms-color-text-muted);
   --ms-tabs-tab-color-hover: var(--ms-color-text-base);
+  --ms-tabs-tab-color-selected: var(--ms-color-text-base);
 }

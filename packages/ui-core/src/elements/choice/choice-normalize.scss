@@ -83,6 +83,6 @@ input:where(.ms-switch__input) {
 :where(.ms-choice) {
   display: inline-flex;
   align-items: center;
-  gap: var(--ms-spacing-scale-element-xl);
+  gap: var(--ms-spacing-scale-element-lg);
   cursor: pointer;
 }

@@ -4,6 +4,8 @@
   --ms-nav-list-indent: var(--ms-spacing-scale-component-xs);
   --ms-nav-list-link-padding-block: var(--ms-spacing-scale-element-base);
   --ms-nav-list-link-padding-inline: var(--ms-spacing-scale-element-lg);
+  --ms-nav-list-link-gap: var(--ms-spacing-scale-element-xl);
+  --ms-nav-list-link-icon-size: 1rem;
   --ms-nav-list-link-border-radius: var(--ms-border-radius-sm);
 
   // `line`: the indicator replaces the pill, so its rows need less room
@@ -18,6 +20,10 @@
   --ms-nav-list-link-color: var(--ms-color-text-muted);
   --ms-nav-list-link-color-hover: var(--ms-color-text-base);
   --ms-nav-list-link-bg-hover: var(--ms-color-bg-fill);
+
+  // the current link: neutral, so the brand color stays for actions
+  --ms-nav-list-link-color-current: var(--ms-color-text-base);
+  --ms-nav-list-link-bg-current: var(--ms-color-bg-fill);
   --ms-nav-list-group-label-color: var(--ms-color-text-base);
   --ms-nav-list-guide-color: var(--ms-color-border-subtle);
 }

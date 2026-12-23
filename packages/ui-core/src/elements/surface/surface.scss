@@ -1,3 +1,5 @@
+// Component tokens: data read by the layers, overridable like every token
+@forward './surface.tokens';
 @use '../../styles/options';
 @use './surface.variables' as surfaceVars;
 
@@ -19,24 +21,11 @@
 
 $surface: surfaceVars.$class-selector;
 
-// Component tokens (Tier 3) of surfaces
-// NOTE: `transform` is in the list for the hover effects (`ms-hover--lift`): they move a surface
-// without replacing its color transitions
-:where(:root) {
-  --ms-surface-transition-property:
-    background-color, border-color, color, box-shadow, opacity, transform;
-}
-
-// NOTE: on every theme root: it points at a scheme color
-:where(:root, [data-theme]) {
-  --ms-surface-rest-border-color: var(--ms-color-border-default);
-}
-
 // NOTE: `--ms-surface-radius` is handed over by composites on the same element (e.g. `.ms-control`),
 // so the result doesn't depend on which stylesheet a bundler loads first
 #{options.where($surface)} {
   border-radius: var(--ms-surface-radius, var(--ms-border-radius-sm));
-  transition-duration: var(--ms-duration-base);
+  transition-duration: var(--ms-duration-fast);
   transition-property: var(--ms-surface-transition-property);
   transition-timing-function: var(--ms-easing-standard);
 }
@@ -91,7 +80,9 @@ $hover-bg: '#{$surface}--hover-bg, #{$surface}--hover-all';
     background-color: var(--ms-tone-subtle);
   }
 
-  #{options.where('#{$surface}--hover-border:hover, #{$surface}--hover-all:hover')} {
+  // NOTE: only a surface that has a variant: a neutral one (a plain button, a card) stays neutral,
+  // or says so itself (`card.scss`)
+  #{options.where(':is(#{$surface}--hover-border, #{$surface}--hover-all):is(#{$surface}--variant-solid, #{$surface}--variant-soft, #{$surface}--variant-outlined, #{$surface}--variant-ghost):hover')} {
     border-color: var(--ms-tone-accent);
   }
 }

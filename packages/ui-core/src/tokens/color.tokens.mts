@@ -58,7 +58,7 @@ const SCALE_RAMP__TOKENS = {
  * those roles need them, not on the hue ramp above. Its chroma grows toward the dark end, where the
  * eye sees less of it, so every step reads as the same gray with a trace of the brand's hue.
  *   light: raised white · page 50 · sunken 100 · fill 150 · borders 200 / 300 / 450 · text 900 / 600 / 500
- *   dark:  sunken 975 · page 950 · raised 900 · fill 800 · borders 750 / 700 / 450 · text 100 / 400 / 450
+ *   dark:  sunken 975 · page 950 · raised 900 · fill 800 · borders 750 / 700 / 500 · text 100 / 400 / 450
  * NOTE: 450 is on the edge from both sides: the light scheme's control border (3:1 on its fill) and
  * the dark scheme's subtle text (4.5:1 on its fill), so moving it breaks one of them
  */
@@ -301,7 +301,7 @@ const SCHEME__TOKENS = {
     'text-inverse': 'gray-900',
     'border-subtle': 'gray-750',
     'border-default': 'gray-700',
-    'border-strong': 'gray-450',
+    'border-strong': 'gray-500',
     // lighter than the brand, for 3:1 on every dark surface
     'focus-ring': 'violet-450',
   },

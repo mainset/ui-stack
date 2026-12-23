@@ -52,3 +52,12 @@ $alert: alertVars.$class-selector;
 #{options.where('#{$alert} > .ms-button--icon')} {
   flex-shrink: 0;
 }
+
+// Small buttons (28px) are centered on the first line of text (20px), without making it taller
+#{options.where('#{$alert}__actions, #{$alert} > .ms-button--icon')} {
+  margin-block: calc(-1 * var(--ms-spacing-scale-element-sm));
+}
+
+#{options.where('#{$alert} > .ms-button--icon')} {
+  margin-inline-end: calc(-1 * var(--ms-spacing-scale-element-sm));
+}

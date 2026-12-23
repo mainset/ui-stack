@@ -213,7 +213,7 @@ $scheme-map: (
     'text-inverse': 'gray-900',
     'border-subtle': 'gray-750',
     'border-default': 'gray-700',
-    'border-strong': 'gray-450',
+    'border-strong': 'gray-500',
     'focus-ring': 'violet-450',
   ),
 );
@@ -318,7 +318,7 @@ $scheme-token-map: (
     'color-text-inverse': var(--ms-palette-gray-900),
     'color-border-subtle': var(--ms-palette-gray-750),
     'color-border-default': var(--ms-palette-gray-700),
-    'color-border-strong': var(--ms-palette-gray-450),
+    'color-border-strong': var(--ms-palette-gray-500),
     'color-focus-ring': var(--ms-palette-violet-450),
     'color-primary-solid': var(--ms-palette-violet-500),
     'color-primary-solid-hover': #9952ff,
@@ -477,8 +477,8 @@ $container-map: (
 $border-radius-map: (
   'pill': 624.9375rem,
   'circle': 50%,
-  'xxs': 0.125rem,
-  'xs': 0.25rem,
+  'xxs': 0.25rem,
+  'xs': 0.375rem,
   'sm': 0.5rem,
   'base': 0.75rem,
   'lg': 1rem,
@@ -507,10 +507,10 @@ $z-index-map: (
 );
 
 $heading-level-size-map: (
-  'h1': 'xxl',
-  'h2': 'xl',
-  'h3': 'lg',
-  'h4': 'base',
+  'h1': 'xl',
+  'h2': 'lg',
+  'h3': 'base',
+  'h4': 'sm',
   'h5': 'sm',
   'h6': 'xs',
 );
@@ -656,6 +656,19 @@ $class-name-config-map: (
           'default',
           'raised',
           'fill',
+        ),
+        'responsive': false,
+      ),
+    ),
+  ),
+  'ms-badge': (
+    'composed': false,
+    'props': (
+      'bdgSize': (
+        'modifier': 'size',
+        'options': (
+          'sm',
+          'base',
         ),
         'responsive': false,
       ),

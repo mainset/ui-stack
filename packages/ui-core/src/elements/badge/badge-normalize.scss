@@ -1,0 +1,37 @@
+// Component tokens: data read by both layers, overridable like every token
+@forward './badge.tokens';
+@use '../../styles/options';
+
+// Normalize layer: a label as wide as its text, on one line, an icon beside it. In a flex column
+// or a grid cell it keeps that width too
+$badge: '.ms-badge';
+$border: var(--ms-border-width-base);
+
+@include options.assert-options('ms-badge', 'bdgSize', (sm, base));
+
+#{options.where($badge)} {
+  --ms-badge-padding-inline: var(--ms-badge-padding-inline-base);
+
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  place-self: center start;
+  justify-content: center;
+  gap: var(--ms-badge-gap);
+  box-sizing: border-box;
+  padding: calc(var(--ms-badge-padding-block) - #{$border})
+    calc(var(--ms-badge-padding-inline) - #{$border});
+  border: $border solid transparent;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+#{options.where('#{$badge}--size-sm')} {
+  --ms-badge-padding-inline: var(--ms-badge-padding-inline-sm);
+}
+
+#{options.where('#{$badge} > svg')} {
+  flex-shrink: 0;
+  inline-size: 1em;
+  block-size: 1em;
+}

@@ -24,7 +24,10 @@ $vertical: '#{$tabs}--orientation-vertical';
 }
 
 #{options.where('#{$tabs}__tab')} {
+  font-size: var(--ms-font-size-text-sm);
   font-weight: var(--ms-font-weight-medium);
+  letter-spacing: var(--ms-letter-spacing-text-sm);
+  line-height: var(--ms-line-height-text-sm);
   color: var(--ms-tabs-tab-color);
   border-block-end: var(--ms-tabs-indicator-width) solid transparent;
   transition:
@@ -52,7 +55,7 @@ $vertical: '#{$tabs}--orientation-vertical';
 }
 
 #{options.where('#{$tabs}__tab[aria-selected="true"]')} {
-  color: var(--ms-tone-text);
+  color: var(--ms-tabs-tab-color-selected);
   border-color: var(--ms-tone-solid);
 }
 

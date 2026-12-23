@@ -60,10 +60,19 @@ $overlay: overlayVars.$class-selector;
   margin: 0;
 }
 
+// The close button: its × on the edge of the content, without making the header taller
+#{options.where('#{$dialog}__header > .ms-button--icon')} {
+  margin-block: calc(-1 * var(--ms-spacing-scale-element-lg));
+  margin-inline-end: calc(-1 * var(--ms-spacing-scale-element-xl));
+}
+
 #{options.where('#{$dialog}__body')} {
   flex: 1 1 auto;
   min-block-size: 0;
-  padding: var(--ms-dialog-padding);
+
+  // NOTE: some room above, so the focus ring of a first field isn't clipped by the scrolling body
+  padding: var(--ms-spacing-scale-component-sm) var(--ms-dialog-padding)
+    var(--ms-dialog-padding);
   overflow: auto;
 }
 

@@ -54,17 +54,24 @@ $tone-contract: (
   @include tone-vars(primary);
 
   // ----- Elevation -----
+  // Every step starts with the same contact shadow, a hair below the edge; the higher a surface
+  // floats, the more and the wider ambient layers it adds. Each is faint (`--ms-shadow-color`) and
+  // pulled in by a negative spread, so it shows below the surface and never as a halo around it.
   --ms-shadow-xs: 0 1px 2px 0 var(--ms-shadow-color);
   --ms-shadow-sm:
-    0 1px 3px 0 var(--ms-shadow-color), 0 1px 2px -1px var(--ms-shadow-color);
+    0 1px 2px 0 var(--ms-shadow-color), 0 2px 4px -2px var(--ms-shadow-color);
   --ms-shadow-base:
-    0 4px 6px -1px var(--ms-shadow-color), 0 2px 4px -2px var(--ms-shadow-color);
+    0 1px 2px 0 var(--ms-shadow-color), 0 6px 12px -4px var(--ms-shadow-color);
+
+  // menus, popovers, toasts
   --ms-shadow-lg:
-    0 10px 15px -3px var(--ms-shadow-color),
-    0 4px 6px -4px var(--ms-shadow-color);
+    0 1px 2px 0 var(--ms-shadow-color), 0 4px 8px -4px var(--ms-shadow-color),
+    0 16px 24px -8px var(--ms-shadow-color);
+
+  // dialogs
   --ms-shadow-xl:
-    0 20px 25px -5px var(--ms-shadow-color),
-    0 8px 10px -6px var(--ms-shadow-color);
+    0 1px 2px 0 var(--ms-shadow-color), 0 8px 16px -8px var(--ms-shadow-color),
+    0 24px 48px -12px var(--ms-shadow-color);
 }
 
 // `(tone: var(--ms-color-{tone}-{token}))` for every tone — used to generate utility classes

@@ -37,6 +37,12 @@ $menu: menuVars.$class-selector;
   appearance: none;
 }
 
+#{options.where('#{$menu}__item > svg')} {
+  flex-shrink: 0;
+  inline-size: var(--ms-menu-item-icon-size);
+  block-size: var(--ms-menu-item-icon-size);
+}
+
 // NOTE: disabled items stay focusable (WAI-ARIA menu), so `aria-disabled`, not `disabled`
 #{options.where('#{$menu}__item[aria-disabled="true"]')} {
   cursor: not-allowed;
@@ -57,7 +63,9 @@ $menu: menuVars.$class-selector;
 
 #{options.where('#{$menu}__separator')} {
   flex-shrink: 0;
-  margin: var(--ms-spacing-scale-element-sm) 0;
+
+  // edge to edge, across the panel's padding
+  margin: var(--ms-menu-padding) calc(-1 * var(--ms-menu-padding));
 }
 
 #{options.where('#{$menu}__group-label')} {

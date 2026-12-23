@@ -9,6 +9,9 @@ $table: tableVars.$class-selector;
 $cell: '#{$table} > * > tr > th, #{$table} > * > tr > td';
 
 #{options.where('.ms-table-wrapper')} {
+  // NOTE: the box of what's positioned in it: a visually hidden label in a scrolled-out cell would
+  // widen the page instead
+  position: relative;
   overflow: auto;
   max-inline-size: 100%;
 }

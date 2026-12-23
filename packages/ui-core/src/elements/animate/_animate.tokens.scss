@@ -1,0 +1,9 @@
+// Component tokens (Tier 3) of entrances and exits (`ms-animate`)
+:where(:root) {
+  --ms-animate-duration: var(--ms-duration-slower);
+  --ms-animate-easing-enter: var(--ms-easing-emphasized);
+  --ms-animate-easing-exit: var(--ms-easing-exit);
+  --ms-animate-slide-distance: 1.5rem;
+  --ms-animate-zoom-in-scale: 0.95;
+  --ms-animate-zoom-out-scale: 1.05;
+}

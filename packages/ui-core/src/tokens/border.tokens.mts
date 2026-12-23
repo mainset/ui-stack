@@ -1,11 +1,12 @@
 const BORDER_RADIUS__TOKENS = {
   pill: '624.9375rem', // 9999px (Capsule shaped buttons, badges)
   circle: '50%', // Perfect circles for avatars
-  xxs: '0.125rem', // 2px (Subtle rounding for small elements)
-  xs: '0.25rem', // 4px
-  sm: '0.5rem', // 8px (Moderate rounding for small elements)
-  base: '0.75rem', // 12px (Standard rounding for medium elements)
-  lg: '1rem', // 16px
+  // by role, so corners nest: a part's radius is its container's minus the room between them
+  xxs: '0.25rem', // 4px (checkboxes, inline code, keys)
+  xs: '0.375rem', // 6px (badges, small controls, tooltips)
+  sm: '0.5rem', // 8px (controls, menu items)
+  base: '0.75rem', // 12px (cards, menus, popovers)
+  lg: '1rem', // 16px (dialogs)
   xl: '1.25rem', // 20px
   xxl: '1.5rem', // 24px
 } as const;

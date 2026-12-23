@@ -1,0 +1,30 @@
+@use '../../styles/options';
+
+// Theme layer (mainset look) on top of `badge-normalize.scss`; `.ms-surface` + a tone paint it
+$badge: '.ms-badge';
+
+#{options.where($badge)} {
+  border-radius: var(--ms-badge-radius);
+  font-size: var(--ms-font-size-text-sm);
+  font-weight: var(--ms-font-weight-medium);
+  letter-spacing: var(--ms-letter-spacing-text-sm);
+  line-height: var(--ms-line-height-text-sm);
+}
+
+#{options.where('#{$badge}--size-sm')} {
+  font-size: var(--ms-font-size-text-xs);
+  letter-spacing: var(--ms-letter-spacing-text-xs);
+  line-height: var(--ms-line-height-text-xs);
+}
+
+// Neutral, unless a surface variant paints it in a tone instead
+// NOTE: chained `:not()`s, a selector list inside `:not()` needs Firefox 84
+#{options.where('#{$badge}:not(.ms-surface--variant-solid):not(.ms-surface--variant-soft):not(.ms-surface--variant-outlined):not(.ms-surface--variant-ghost)')} {
+  background-color: var(--ms-badge-background);
+  color: var(--ms-badge-color);
+}
+
+// A badge isn't a control: a tinted hairline is enough, the text says what it is
+#{options.where('#{$badge}.ms-surface--variant-outlined')} {
+  border-color: var(--ms-tone-subtle-hover);
+}

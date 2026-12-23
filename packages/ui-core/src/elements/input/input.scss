@@ -27,6 +27,11 @@ $fields: ':is(input, textarea, select)#{options.where($input)}';
   }
 }
 
+#{$fields}:where([readonly]) {
+  border-color: var(--ms-input-border-color-readonly);
+  background-color: var(--ms-input-background-readonly);
+}
+
 // Focused, by keyboard or pointer: the border turns to the focus color and thickens. The ring lies
 // over the border, inward (a negative offset as wide as the ring), so there's no second stroke and
 // the field keeps its size. It stays an outline, which forced-colors (high contrast) modes draw.
@@ -41,21 +46,17 @@ $fields: ':is(input, textarea, select)#{options.where($input)}';
   opacity: var(--ms-opacity-disabled);
 }
 
-#{$fields}:where([readonly]) {
-  background-color: var(--ms-input-background-readonly);
-}
-
 // The chevron: a rotated corner in the muted text color
 #{options.where($select)} {
   color: var(--ms-color-text-muted);
 
   &::after {
-    inline-size: 0.4em;
-    block-size: 0.4em;
+    inline-size: 0.375rem;
+    block-size: 0.375rem;
 
     // rtl-safe: a symmetric glyph (a down chevron), so its physical sides never need to flip
-    border-right: var(--ms-border-width-lg) solid currentcolor;
-    border-bottom: var(--ms-border-width-lg) solid currentcolor;
+    border-right: 0.0938rem solid currentcolor;
+    border-bottom: 0.0938rem solid currentcolor;
 
     // NOTE: the visible V sits below the box center (by ~0.35 of its side), so -85% centers it
     transform: translateY(-85%) rotate(45deg);

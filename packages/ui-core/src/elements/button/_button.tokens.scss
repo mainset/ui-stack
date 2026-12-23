@@ -1,0 +1,23 @@
+// Component tokens (Tier 3) of buttons. Size and radius: the `--ms-control-*` ones
+:where(:root) {
+  --ms-button-font-weight: var(--ms-font-weight-medium);
+
+  // 16px beside the 14px label of an everyday button, the size most icons are drawn for
+  --ms-button-icon-size: 1.143em;
+
+  // the press: the button gives a little. 1 for a flat press
+  --ms-button-press-scale: 0.98;
+
+  // a solid button's own light: a soft line along its upper edge
+  --ms-button-edge-shadow: inset 0 0.0625rem 0 0 rgb(255 255 255 / 16%);
+  --ms-button-pressed-shadow: inset 0 0.0625rem 0.125rem 0 rgb(0 0 0 / 16%);
+}
+
+// NOTE: on every theme root: they point at scheme colors
+:where(:root, [data-theme]) {
+  // the plain button: one without a `srfVariant`
+  --ms-button-background: var(--ms-color-bg-raised);
+  --ms-button-background-hover: var(--ms-color-bg-fill);
+  --ms-button-border-color: var(--ms-color-border-default);
+  --ms-button-shadow: var(--ms-shadow-xs);
+}

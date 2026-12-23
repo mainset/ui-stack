@@ -5,7 +5,15 @@
 $toast: toastVars.$class-selector;
 
 #{options.where($toast)} {
+  --ms-alert-radius: var(--ms-toast-radius);
+
   box-shadow: var(--ms-toast-shadow);
+}
+
+// A panel over the page, its tone in the icon; `srfVariant="solid"` paints all of it
+#{options.where('#{$toast}.ms-surface--variant-soft')} {
+  border-color: var(--ms-toast-border-color);
+  background-color: var(--ms-toast-background);
 }
 
 // NOTE: a logical offset: slides in from the inline end in LTR and RTL sections alike
