@@ -212,98 +212,96 @@ $footer: '#{$layout}__footer';
   padding: var(--ms-block-layout-panel-padding);
 }
 
-@each $name, $side in layoutMixin.$panels {
-  $self: '#{$layout}__#{$name}';
-  $other-side: end;
+// Where an `overlay` panel waits, just outside its own edge, and where it opens
+#{options.where('#{$layout}__navbar')} {
+  --ms-block-layout-panel-inset-closed: calc(
+      -1 * var(--ms-block-layout-panel-size)
+    )
+    auto;
+  --ms-block-layout-panel-inset-open: 0 auto;
+}
 
-  @if $side == end {
-    $other-side: start;
-  }
+#{options.where('#{$layout}__aside')} {
+  --ms-block-layout-panel-inset-closed: auto
+    calc(-1 * var(--ms-block-layout-panel-size));
+  --ms-block-layout-panel-inset-open: auto 0;
+}
 
-  @include layoutMixin.each-panel-mode($name) using ($mode, $root) {
-    $panel-in-mode: '#{$root} > #{$self}';
-    $collapsible: '#{$root}#{$layout}--#{$name}-collapsible';
+@include layoutMixin.each-panel-mode using ($mode, $suffix) {
+  @if $mode == push {
+    // In the flow: its own column, stuck below the header, as tall as the viewport under it
+    #{layoutMixin.panels-in-mode($mode, $suffix)} {
+      --ms-block-layout-panel-mode: push;
+      --ms-block-layout-panel-content-width: var(--ms-block-layout-panel-width);
 
-    @if $mode == push {
-      // In the flow: its own column, stuck below the header, as tall as the viewport under it
-      #{options.where($panel-in-mode)} {
-        --ms-block-layout-panel-mode: push;
-        --ms-block-layout-panel-content-width: var(
-          --ms-block-layout-panel-width
-        );
+      position: sticky;
+      inset-block: var(--ms-block-layout-panel-top) auto;
+      inset-inline: auto;
+      z-index: auto;
+      align-self: start;
+      visibility: visible;
+      block-size: calc(
+        var(--ms-block-layout-viewport-height) - var(
+            --ms-block-layout-panel-top
+          )
+      );
+      inline-size: var(--ms-block-layout-panel-width);
+      margin-block-start: var(--ms-block-layout-panel-offset);
+    }
 
-        position: sticky;
-        inset-block: var(--ms-block-layout-panel-top) auto;
-        inset-inline: auto;
-        z-index: auto;
-        align-self: start;
-        visibility: visible;
-        box-sizing: border-box;
-        block-size: calc(
-          var(--ms-block-layout-viewport-height) - var(
-              --ms-block-layout-panel-top
-            )
-        );
-        inline-size: var(--ms-block-layout-panel-width);
-        margin-block-start: var(--ms-block-layout-panel-offset);
-      }
+    // Collapsed: no width, and out of the tab order…
+    #{layoutMixin.panels-in-mode($mode, $suffix, hide, '[data-collapsed]')} {
+      visibility: hidden;
+      inline-size: 0;
+    }
 
-      // Collapsed: no width, and out of the tab order…
-      #{options.where('#{$collapsible}-hide > #{$self}[data-collapsed]')} {
-        visibility: hidden;
-        inline-size: 0;
-      }
+    // …or a rail, its labels (`__label`) hidden but still announced
+    #{layoutMixin.panels-in-mode($mode, $suffix, rail, '[data-collapsed]')} {
+      --ms-block-layout-panel-content-width: var(--ms-block-layout-rail-width);
 
-      // …or a rail, its labels (`__label`) hidden but still announced
-      #{options.where('#{$collapsible}-rail > #{$self}[data-collapsed]')} {
-        --ms-block-layout-panel-content-width: var(
-          --ms-block-layout-rail-width
-        );
+      inline-size: var(--ms-block-layout-rail-width);
+    }
 
-        inline-size: var(--ms-block-layout-rail-width);
-      }
+    #{layoutMixin.panels-in-mode($mode, $suffix, rail, '[data-collapsed] #{$layout}__label')} {
+      position: absolute;
+      overflow: hidden;
+      clip-path: inset(50%);
+      inline-size: 1px;
+      block-size: 1px;
+      white-space: nowrap;
+    }
 
-      #{options.where('#{$collapsible}-rail > #{$self}[data-collapsed] #{$layout}__label')} {
-        position: absolute;
-        overflow: hidden;
-        clip-path: inset(50%);
-        inline-size: 1px;
-        block-size: 1px;
-        white-space: nowrap;
-      }
-
-      // A toggle has nothing to do where its panel stays open
-      // NOTE: mobile-first: a panel that's `overlay` above a `push` breakpoint keeps it hidden
-      #{options.where('#{$collapsible}-none #{$layout}__toggle--#{$name}')} {
+    // A toggle has nothing to do where its panel stays open
+    // NOTE: mobile-first: a panel that's `overlay` above a `push` breakpoint keeps it hidden
+    @each $name, $side in layoutMixin.$panels {
+      #{options.where('#{$layout}--#{$name}-mode-#{$mode}#{$suffix}#{$layout}--#{$name}-collapsible-none #{$layout}__toggle--#{$name}')} {
         display: none;
       }
-    } @else {
-      // Out of the flow: fixed at its edge, just outside the screen until `data-open`
-      #{options.where($panel-in-mode)} {
-        --ms-block-layout-panel-mode: overlay;
-        --ms-block-layout-panel-size: min(
-          var(--ms-block-layout-panel-width),
-          calc(100vw - var(--ms-block-layout-overlay-gutter))
-        );
-        --ms-block-layout-panel-content-width: 100%;
+    }
+  } @else {
+    // Out of the flow: fixed at its edge, just outside the screen until `data-open`
+    #{layoutMixin.panels-in-mode($mode, $suffix)} {
+      --ms-block-layout-panel-mode: overlay;
+      --ms-block-layout-panel-size: min(
+        var(--ms-block-layout-panel-width),
+        calc(100vw - var(--ms-block-layout-overlay-gutter))
+      );
+      --ms-block-layout-panel-content-width: 100%;
 
-        position: fixed;
-        inset-block: 0;
-        inset-inline-#{$side}: calc(-1 * var(--ms-block-layout-panel-size));
-        inset-inline-#{$other-side}: auto;
-        z-index: var(--ms-z-index-modal);
-        align-self: auto;
-        visibility: hidden;
-        box-sizing: border-box;
-        block-size: auto;
-        inline-size: var(--ms-block-layout-panel-size);
-        margin-block-start: 0;
-      }
+      position: fixed;
+      inset-block: 0;
+      inset-inline: var(--ms-block-layout-panel-inset-closed);
+      z-index: var(--ms-z-index-modal);
+      align-self: auto;
+      visibility: hidden;
+      block-size: auto;
+      inline-size: var(--ms-block-layout-panel-size);
+      margin-block-start: 0;
+    }
 
-      #{options.where('#{$panel-in-mode}[data-open]')} {
-        inset-inline-#{$side}: 0;
-        visibility: visible;
-      }
+    #{layoutMixin.panels-in-mode($mode, $suffix, null, '[data-open]')} {
+      inset-inline: var(--ms-block-layout-panel-inset-open);
+      visibility: visible;
     }
   }
 }
