@@ -1,0 +1,32 @@
+@use '../../styles/mixins' as msMixin;
+@use '../../styles/options';
+@use './date-picker.variables' as datePickerVars;
+
+// Theme layer (mainset look) on top of `date-picker-normalize.scss`
+$picker: datePickerVars.$class-selector;
+
+#{options.where('#{$picker}__presets')} {
+  border-block-end: var(--ms-border-width-base) solid
+    var(--ms-date-picker-divider-color);
+
+  @include msMixin.media-up(sm) {
+    border-block-end: 0;
+    border-inline-end: var(--ms-border-width-base) solid
+      var(--ms-date-picker-divider-color);
+  }
+}
+
+#{options.where('#{$picker}__preset')} {
+  border-radius: var(--ms-date-picker-preset-radius);
+}
+
+@media (any-hover: hover) {
+  #{options.where('#{$picker}__preset:hover')} {
+    background-color: var(--ms-date-picker-preset-background-hover);
+  }
+}
+
+#{options.where('#{$picker}__preset[aria-pressed="true"]')} {
+  background-color: var(--ms-date-picker-preset-background-hover);
+  font-weight: var(--ms-font-weight-medium);
+}

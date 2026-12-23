@@ -21,6 +21,7 @@ export { BUTTON__CLASS_NAME_CONFIG } from './button/index.mjs';
 export type { ButtonStyleProps } from './button/index.mjs';
 export { BUTTON_GROUP__CLASS_NAME_CONFIG } from './button-group/index.mjs';
 export type { ButtonGroupStyleProps } from './button-group/index.mjs';
+export { CALENDAR__CLASS_NAME_CONFIG } from './calendar/index.mjs';
 export { CARD__CLASS_NAME_CONFIG } from './card/index.mjs';
 export type { CardStyleProps } from './card/index.mjs';
 export {
@@ -55,6 +56,7 @@ export type {
   ElementPlainSize,
   ResponsiveValue,
 } from './elements.types.mjs';
+export { DATE_PICKER__CLASS_NAME_CONFIG } from './date-picker/index.mjs';
 export { CLOSE_ICON__SVG, DIALOG__CLASS_NAME_CONFIG } from './dialog/index.mjs';
 export type { DialogStyleProps } from './dialog/index.mjs';
 export { DISCLOSURE__CLASS_NAME_CONFIG } from './disclosure/index.mjs';

@@ -1,4 +1,5 @@
 // Numbers as people write them in a locale: written with Intl, read back from free text
+import { toAsciiDigits } from '../utils/to-ascii-digits.mjs';
 
 /** How many decimals a number is written with: 2 for 0.25, 0 for 5 */
 function countDecimals(value: number) {
@@ -65,11 +66,6 @@ function createNumberFormat(
 
   // The locale's digits and decimal mark as `0-9` and `.` / `,`; what isn't the number, left out
   const normalize = (text: string) => {
-    const digits = [
-      ...new Intl.NumberFormat(locale, { useGrouping: false }).format(
-        9876543210,
-      ),
-    ].reverse();
     const surroundings = new Set(
       PLURAL_SAMPLES.flatMap((sample) =>
         numberFormat
@@ -88,14 +84,9 @@ function createNumberFormat(
         normalized = normalized.split(surrounding).join('');
       });
 
-    return [...normalized.replace(IGNORED_RE, '')]
-      .map((character) => {
-        const digit = digits.indexOf(character);
-        if (digit !== -1) return String(digit);
-        if (character === '٫') return '.';
-        return character === '٬' ? ',' : character;
-      })
-      .join('');
+    return toAsciiDigits(normalized.replace(IGNORED_RE, ''), locale)
+      .replace(/٫/g, '.')
+      .replace(/٬/g, ',');
   };
 
   const parse = (text: string) => {

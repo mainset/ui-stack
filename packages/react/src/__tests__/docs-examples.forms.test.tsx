@@ -3,9 +3,12 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, it } from 'vitest';
 
+import { Calendar } from '../components/stateful/Calendar/index.mjs';
+import { DatePicker } from '../components/stateful/DatePicker/index.mjs';
 import { FileUpload } from '../components/stateful/FileUpload/index.mjs';
 import { NumberInput } from '../components/stateful/NumberInput/index.mjs';
 import { OneTimeCodeInput } from '../components/stateful/OneTimeCodeInput/index.mjs';
+import type { DateRange } from '../components/stateful/utils/calendar-date.mjs';
 import { Button } from '../components/stateless/Button/index.mjs';
 import { Field } from '../components/stateless/Field/index.mjs';
 import { InputGroup } from '../components/stateless/InputGroup/index.mjs';
@@ -190,4 +193,55 @@ it('file upload', () => {
   expect(html).toContain('Choose a file or drop it here');
   expect(html).toContain('Choose files or drop them here');
   expect(html).toContain('users.csv');
+});
+
+const isWeekend = (date: string) => date.endsWith('-26');
+
+function Days() {
+  const [, setDay] = React.useState<string | null>(null);
+  const [range, setRange] = React.useState<DateRange | null>(null);
+
+  return (
+    <>
+      <Field fldLabel="Due date">
+        <DatePicker name="due" dtpLocale="de" dtpMin="2026-12-23" />
+      </Field>
+      <Field fldLabel="Billing period">
+        <DatePicker
+          dtpMode="range"
+          name="from"
+          dtpEndName="to"
+          dtpDefaultValue={{ start: '2026-11-24', end: '2026-12-23' }}
+          dtpPresets={[
+            {
+              label: 'Last 30 days',
+              value: { start: '2026-11-24', end: '2026-12-23' },
+            },
+          ]}
+        />
+      </Field>
+      <Calendar
+        aria-label="Maintenance day"
+        calLocale="en"
+        calMin="2026-12-23"
+        calIsDateDisabled={isWeekend}
+        calOnValueChange={setDay}
+      />
+      <Calendar
+        aria-label="Period"
+        calMode="range"
+        calValue={range}
+        calOnValueChange={setRange}
+      />
+    </>
+  );
+}
+
+it('date picker and calendar', () => {
+  const html = renderToStaticMarkup(<Days />);
+
+  expect(html).toContain('placeholder="DD.MM.YYYY"');
+  expect(html).toContain('name="from" value="2026-11-24"');
+  expect(html).toContain('name="to" value="2026-12-23"');
+  expect(html).toContain('aria-label="Maintenance day"');
 });

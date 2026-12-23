@@ -1,0 +1,53 @@
+// Component tokens: data read by both layers, overridable like every token
+@forward './date-picker.tokens';
+@use '../../styles/mixins' as msMixin;
+@use '../../styles/options';
+@use './date-picker.variables' as datePickerVars;
+
+// Normalize layer: the presets over the calendar, or beside it where there's room, with a line
+// between them from edge to edge of the panel
+$picker: datePickerVars.$class-selector;
+
+// NOTE: as wide as the calendar on a phone: the presets wrap
+#{options.where($picker)} {
+  --ms-popover-max-width: 40rem;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--ms-date-picker-gap);
+  inline-size: min-content;
+
+  @include msMixin.media-up(sm) {
+    flex-direction: row;
+    inline-size: max-content;
+  }
+}
+
+#{options.where('#{$picker}__presets')} {
+  display: flex;
+  flex-wrap: wrap;
+  margin: calc(-1 * var(--ms-popover-padding));
+  margin-block-end: 0;
+  padding: var(--ms-popover-padding);
+
+  @include msMixin.media-up(sm) {
+    flex-flow: column nowrap;
+    margin-block-end: calc(-1 * var(--ms-popover-padding));
+    margin-inline-end: 0;
+  }
+}
+
+#{options.where('#{$picker}__preset')} {
+  box-sizing: border-box;
+  margin: 0;
+  padding: var(--ms-date-picker-preset-padding-block)
+    var(--ms-date-picker-preset-padding-inline);
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  white-space: nowrap;
+  background: none;
+  border: 0;
+  appearance: none;
+  cursor: pointer;
+}

@@ -22,6 +22,8 @@
 @use '../elements/breadcrumb/breadcrumb';
 @use '../elements/button/button-normalize';
 @use '../elements/button/button';
+@use '../elements/calendar/calendar-normalize';
+@use '../elements/calendar/calendar';
 @use '../elements/choice/choice-normalize';
 @use '../elements/choice/choice';
 @use '../elements/code/code-normalize';
@@ -33,6 +35,8 @@
 @use '../elements/control/control';
 @use '../elements/description-list/description-list-normalize';
 @use '../elements/description-list/description-list';
+@use '../elements/date-picker/date-picker-normalize';
+@use '../elements/date-picker/date-picker';
 @use '../elements/dialog/dialog-normalize';
 @use '../elements/dialog/dialog';
 @use '../elements/disclosure/disclosure-normalize';

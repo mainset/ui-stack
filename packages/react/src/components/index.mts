@@ -90,12 +90,28 @@ export type {
   CommandPaletteItem,
   CommandPaletteProps,
 } from './stateful/CommandPalette/index.mjs';
+export { Calendar } from './stateful/Calendar/index.mjs';
+export type {
+  CalendarLabels,
+  CalendarProps,
+  CalendarRangeProps,
+  CalendarSingleProps,
+} from './stateful/Calendar/index.mjs';
 export { ConfirmDialog } from './stateful/ConfirmDialog/index.mjs';
 export type { ConfirmDialogProps } from './stateful/ConfirmDialog/index.mjs';
 export { CopyButton } from './stateful/CopyButton/index.mjs';
 export type { CopyButtonProps } from './stateful/CopyButton/index.mjs';
 export { CopyField } from './stateful/CopyField/index.mjs';
 export type { CopyFieldProps } from './stateful/CopyField/index.mjs';
+export { DatePicker } from './stateful/DatePicker/index.mjs';
+export type { DateRange, Weekday } from './stateful/utils/calendar-date.mjs';
+export type {
+  DatePickerLabels,
+  DatePickerProps,
+  DatePickerRangeProps,
+  DatePickerSingleProps,
+  DateRangePreset,
+} from './stateful/DatePicker/index.mjs';
 export { Dialog, Drawer, useDialog } from './stateful/Dialog/index.mjs';
 export type {
   DialogFormProps,

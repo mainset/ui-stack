@@ -44,6 +44,14 @@ const openPalette = (text) => async (page) => {
   if (text) await page.getByRole('dialog').getByRole('combobox').fill(text);
 };
 
+// The calendar button in the field with this label
+const openDatePicker = (label) => async (page) => {
+  const field = page.locator('.ms-field', {
+    has: page.getByText(label, { exact: true }),
+  });
+  await field.getByRole('button', { name: /^Choose/ }).click();
+};
+
 const SHOTS = [
   { name: 'console-deploys', route: 'console/deploys' },
   { name: 'console-settings', route: 'console/settings' },
@@ -58,6 +66,15 @@ const SHOTS = [
   { name: 'gallery-actions', route: 'gallery/actions' },
   { name: 'gallery-forms', route: 'gallery/forms' },
   { name: 'gallery-pickers', route: 'gallery/pickers' },
+  ...[
+    { name: 'date-picker', label: 'Due date' },
+    { name: 'date-picker-range', label: 'Billing period' },
+  ].map(({ name, label }) => ({
+    name,
+    route: 'gallery/forms',
+    prepare: openDatePicker(label),
+    isViewportOnly: true,
+  })),
   { name: 'gallery-feedback', route: 'gallery/feedback' },
   { name: 'gallery-data', route: 'gallery/data' },
   { name: 'gallery-navigation', route: 'gallery/navigation' },

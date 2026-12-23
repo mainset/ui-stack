@@ -114,6 +114,28 @@ Tokens of button groups.
 | `--ms-button-group-solid-line-opacity` | `0.32`                        | global     | the lines between solid buttons, in the color of their label                                                                                                         |
 | `--ms-button-group-line-color`         | `var(--ms-color-text-base)`   | per scheme |                                                                                                                                                                      |
 
+## Calendar
+
+Tokens of calendars.
+
+| Token                                         | Default                              | Scope                 | Note                                                                          |
+| --------------------------------------------- | ------------------------------------ | --------------------- | ----------------------------------------------------------------------------- |
+| `--ms-calendar-day-size`                      | `2.25rem`                            | global                |                                                                               |
+| `--ms-calendar-day-radius`                    | `var(--ms-border-radius-sm)`         | global                |                                                                               |
+| `--ms-calendar-week-gap`                      | `var(--ms-spacing-scale-element-xs)` | global                | between two weeks; the days of one stand side by side, so a range is one band |
+| `--ms-calendar-arrow-size`                    | `0.75em`                             | global                |                                                                               |
+| `--ms-calendar-today-size`                    | `0.25rem`                            | global                |                                                                               |
+| `--ms-calendar-day-size`                      | `2.5rem`                             | global, touch screens |                                                                               |
+| `--ms-calendar-weekday-color`                 | `var(--ms-color-text-subtle)`        | per scheme            |                                                                               |
+| `--ms-calendar-day-color`                     | `var(--ms-color-text-base)`          | per scheme            |                                                                               |
+| `--ms-calendar-day-color-outside`             | `var(--ms-color-text-subtle)`        | per scheme            |                                                                               |
+| `--ms-calendar-day-background-hover`          | `var(--ms-color-bg-fill)`            | per scheme            |                                                                               |
+| `--ms-calendar-day-color-selected`            | `var(--ms-tone-on-solid)`            | per scheme            |                                                                               |
+| `--ms-calendar-day-background-selected`       | `var(--ms-tone-solid)`               | per scheme            |                                                                               |
+| `--ms-calendar-day-background-selected-hover` | `var(--ms-tone-solid-hover)`         | per scheme            |                                                                               |
+| `--ms-calendar-range-background`              | `var(--ms-tone-subtle)`              | per scheme            |                                                                               |
+| `--ms-calendar-range-background-hover`        | `var(--ms-tone-subtle-hover)`        | per scheme            |                                                                               |
+
 ## Card
 
 Tokens of cards.
@@ -248,6 +270,19 @@ Tokens shared by every interactive control: buttons, inputs, selects and textare
 | `--ms-control-padding-block-sm`    | `var(--ms-spacing-scale-element-base)`                          | global, touch screens |            |
 | `--ms-control-padding-block-base`  | `var(--ms-spacing-scale-element-xl)`                            | global, touch screens |            |
 | `--ms-control-height-{size}`       | `calc({line-box} + 2 * var(--ms-control-padding-block-{size}))` | global                |            |
+
+## Date picker
+
+Tokens of date pickers. The day grid: the `--ms-calendar-*` ones.
+
+| Token                                      | Default                                | Scope      | Note |
+| ------------------------------------------ | -------------------------------------- | ---------- | ---- |
+| `--ms-date-picker-gap`                     | `var(--ms-popover-padding)`            | global     |      |
+| `--ms-date-picker-preset-padding-block`    | `var(--ms-spacing-scale-element-base)` | global     |      |
+| `--ms-date-picker-preset-padding-inline`   | `var(--ms-spacing-scale-element-lg)`   | global     |      |
+| `--ms-date-picker-preset-radius`           | `var(--ms-border-radius-sm)`           | global     |      |
+| `--ms-date-picker-divider-color`           | `var(--ms-color-border-subtle)`        | per scheme |      |
+| `--ms-date-picker-preset-background-hover` | `var(--ms-color-bg-fill)`              | per scheme |      |
 
 ## Description list
 

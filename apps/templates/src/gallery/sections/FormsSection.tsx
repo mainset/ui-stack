@@ -13,6 +13,7 @@ import {
 import React from 'react';
 
 import { Example } from '../Example';
+import { DatePickerExamples } from './DatePickerExamples';
 import { FileUploadExamples } from './FileUploadExamples';
 import { InputGroupExamples } from './InputGroupExamples';
 import { NumberInputExamples } from './NumberInputExamples';
@@ -56,6 +57,7 @@ const FormsSection = () => {
       <InputGroupExamples />
       <NumberInputExamples />
       <OneTimeCodeExamples />
+      <DatePickerExamples />
       <FileUploadExamples />
       <Example title="Choices">
         <Grid grdColumns={{ base: 1, sm: 3 }} layGapSize="base">

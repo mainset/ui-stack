@@ -6,7 +6,7 @@ behaviour. For customizing the looks (tokens, tones, dark mode), see [Theming in
 ## Conventions
 
 - **Prefixed props.** Each component family has a prefix (`btn*`, `srf*`, `spc*`, `flx*`,
-  `lay*`, `grd*`, `ctn*`, `txt*`, `lnk*`, `ctl*`, `fld*`, `ing*`, `nmb*`, `otc*`, `flu*`, `anm*`, `hvr*`…), so props are easy to grep and never
+  `lay*`, `grd*`, `ctn*`, `txt*`, `lnk*`, `ctl*`, `fld*`, `ing*`, `nmb*`, `otc*`, `cal*`, `dtp*`, `flu*`, `anm*`, `hvr*`…), so props are easy to grep and never
   collide with HTML attributes.
 - **`*As` picks the tag**: `btnAs`, `srfAs`, `boxAs`, `stkAs`, `flxAs`, `grdAs`, `secAs`,
   `ctnAs`, `spcAs`, `txtAs`, `lnkAs`, `vhAs`, `hAs`, `alrtAs`, `mnuAs`, `anmAs`. Each allows only the tags that make sense
@@ -190,6 +190,7 @@ name it with an `aria-label`. The example is a split button: the action, and a m
 | `InputGroup`                    | `components` | `ingStart`, `ingEnd`, `ingOnClear`, `ingClearLabel`, `ctlSize`; one `Input` as child                                                                                                  |
 | `NumberInput`                   | `components` | `nmbDefaultValue` / `nmbValue` + `nmbOnValueChange`, `nmbMin`, `nmbMax`, `nmbStep`, `nmbLocale`, `nmbFormatOptions`, labels, `ctlSize`, native attributes                             |
 | `OneTimeCodeInput`              | `components` | `otcLength`, `otcCharacters`, `otcIsSplit`, `otcDefaultValue` / `otcValue` + `otcOnValueChange`, `otcOnComplete`, `ctlSize`, native attributes                                        |
+| `DatePicker`, `Calendar`        | `components` | `name`, `dtpEndName`, `dtpMode`, `dtpValue`, `dtpDefaultValue`, `dtpOnValueChange`, `dtpMin`, `dtpMax`, `dtpIsDateDisabled`, `dtpPresets`, `dtpLocale`, `dtpLabels`                   |
 | `FileUpload`                    | `components` | `accept`, `multiple`, `name`, `fluTitle`, `fluHint`, `fluMaxSize`, `fluOnFilesAdd`, `fluOnFilesReject`; `FileUpload.List`, `FileUpload.Item`                                          |
 | `Combobox`                      | `components` | a field that picks from a list: [below](#combobox)                                                                                                                                    |
 | `SegmentedControl`              | `components` | `sgcOptions` (`value`, `label`, `ariaLabel` for an icon-only option, `isDisabled`), `sgcValue` (`null`: none yet), `sgcOnChange` (controlled), `sgcName`, `sgcSize`, `sgcIsFullWidth` |
@@ -377,6 +378,83 @@ so pasting `123-456`, filling it in from an SMS, password managers and screen re
 - `otcIsSplit` leaves a wider gap in the middle, for a code that is read in two halves.
 - `ctlSize` is `lg` by default (44px cells). The other attributes are the input's.
 - The arrow keys and a click go from cell to cell; typing over a character replaces it.
+
+### Date picker
+
+A date field: type the day, or choose it from the calendar its button opens.
+
+```tsx
+<Field fldLabel="Due date">
+  <DatePicker name="due" dtpLocale="de" dtpMin="2026-12-23" />
+</Field>
+```
+
+**Values are text, `YYYY-MM-DD`**, in props, callbacks and the submitted form: a day of the
+calendar, without a time or a time zone. Don't make them with `date.toISOString()`, which may be
+the day before or after.
+
+The day is typed in numbers in the order of `dtpLocale` ("23.12.2026", "23.12.26", "23122026") or
+as `2026-12-23`, and written in full when the field is left. A text that isn't a date, or a day
+that can't be chosen, stays there to be corrected: the field turns invalid, its value is `null`,
+and the browser doesn't send the form and says why (`dtpLabels.invalid`, `.unavailable`).
+
+`dtpMode="range"` is two days, `{ start, end }`, with ranges to choose in one press:
+
+```tsx
+<Field fldLabel="Billing period">
+  <DatePicker
+    dtpMode="range"
+    name="from"
+    dtpEndName="to"
+    dtpDefaultValue={{ start: '2026-11-24', end: '2026-12-23' }}
+    dtpPresets={[
+      {
+        label: 'Last 30 days',
+        value: { start: '2026-11-24', end: '2026-12-23' },
+      },
+    ]}
+  />
+</Field>
+```
+
+| Prop                                              | What it does                                                                                                                                        |
+| ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `dtpValue`, `dtpDefaultValue`, `dtpOnValueChange` | the day or the range, `null` for an empty field                                                                                                     |
+| `name`, `dtpEndName`                              | submit the day, or the first and the last one                                                                                                       |
+| `dtpMin`, `dtpMax`, `dtpIsDateDisabled(date)`     | the days to choose from; a range may go over a disabled day                                                                                         |
+| `dtpLocale`                                       | the order of the numbers, the names of months and weekdays: the page's language                                                                     |
+| `dtpFirstDayOfWeek`                               | 1 is Monday, 7 is Sunday; from the locale by default                                                                                                |
+| `dtpLabels`                                       | every text: `choose`, `previousMonth`, `nextMonth`, `presets`, `invalid`, `unavailable`, and the letters of the placeholder, `day`, `month`, `year` |
+
+Native attributes and `ref` go to the input, `className` and `style` to the frame around it.
+
+### Calendar
+
+The calendar of the date picker alone, on a page or in a `Popover` of yours (`calHasAutoFocus`
+gives the chosen day the focus when it opens). It isn't a form control: in a form, use
+`DatePicker`.
+
+```tsx
+<Calendar
+  aria-label="Maintenance day"
+  calLocale="en"
+  calMin="2026-12-23"
+  calIsDateDisabled={isWeekend}
+  calOnValueChange={setDay}
+/>
+<Calendar
+  aria-label="Period"
+  calMode="range"
+  calValue={range}
+  calOnValueChange={setRange}
+/>
+```
+
+`calMode`, `calValue`, `calDefaultValue`, `calOnValueChange`, `calMin`, `calMax`,
+`calIsDateDisabled`, `calFirstDayOfWeek`, `calLocale` and `calLabels` (`previousMonth`,
+`nextMonth`) work as those of `DatePicker`. A range is reported once both days are chosen. Keys:
+arrows go by days and weeks (mirrored in an RTL section), Page Up / Page Down by months, with Shift
+by years, Home / End to the ends of the week; Escape gives up a range begun.
 
 ### File upload
 

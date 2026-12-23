@@ -1,0 +1,13 @@
+// Component tokens (Tier 3) of date pickers. The day grid: the `--ms-calendar-*` ones
+:where(:root) {
+  --ms-date-picker-gap: var(--ms-popover-padding);
+  --ms-date-picker-preset-padding-block: var(--ms-spacing-scale-element-base);
+  --ms-date-picker-preset-padding-inline: var(--ms-spacing-scale-element-lg);
+  --ms-date-picker-preset-radius: var(--ms-border-radius-sm);
+}
+
+// NOTE: on every theme root: they point at scheme colors
+:where(:root, [data-theme]) {
+  --ms-date-picker-divider-color: var(--ms-color-border-subtle);
+  --ms-date-picker-preset-background-hover: var(--ms-color-bg-fill);
+}

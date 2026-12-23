@@ -781,6 +781,10 @@ $class-name-config-map: (
       ),
     ),
   ),
+  'ms-calendar': (
+    'composed': false,
+    'props': (),
+  ),
   'ms-card': (
     'composed': false,
     'props': (
@@ -893,6 +897,10 @@ $class-name-config-map: (
         'responsive': false,
       ),
     ),
+  ),
+  'ms-date-picker': (
+    'composed': false,
+    'props': (),
   ),
   'ms-description-list': (
     'composed': false,
