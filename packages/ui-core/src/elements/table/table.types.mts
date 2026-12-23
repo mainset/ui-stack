@@ -17,7 +17,7 @@ interface TableStyleProps {
   // boolean
   tblIsStriped?: TableOption<'tblIsStriped'>;
   tblIsHoverable?: TableOption<'tblIsHoverable'>;
-  /** A line around every cell, not only between rows */
+  /** A line between columns too; the outer lines come with the wrapper's frame (`tblIsFramed`) */
   tblIsBordered?: TableOption<'tblIsBordered'>;
   /** The header row stays at the top of the scrolling `ms-table-wrapper` */
   tblIsStickyHeader?: TableOption<'tblIsStickyHeader'>;

@@ -48,6 +48,13 @@ const CSS_RULES = [
     since: 'Chrome 104, Safari 16.4',
   },
   {
+    // NOTE: Lightning CSS turns them into a rule per writing direction, picked by `:lang()`: wrong
+    // corners where `dir` and the language differ, and a higher specificity
+    pattern: /border-(?:start|end)-(?:start|end)-radius|:lang\([^{]*/,
+    feature: 'logical corner radius',
+    since: 'Chrome 89, Safari 15',
+  },
+  {
     pattern: /(?:^|[\s{;])&[\s.:#[>+~-]/m,
     feature: 'native CSS nesting',
     since: 'Chrome 120, Safari 17.2',

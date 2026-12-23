@@ -1256,8 +1256,8 @@ time, or a height animation, use `Accordion`.
 </Table>
 ```
 
-Props: `tblSize` (`sm` · `base` · `lg`), `tblIsStriped`, `tblIsHoverable`, `tblIsBordered`,
-`tblIsFramed` (a rounded frame, lines between rows only), `tblIsStickyHeader`, `tblWrapperProps` (the scrolling wrapper: a `style={{ maxBlockSize }}` for
+Props: `tblSize` (`sm` · `base` · `lg`), `tblIsStriped`, `tblIsHoverable`, `tblIsBordered` (lines between columns too),
+`tblIsFramed` (a rounded frame around it), `tblIsStickyHeader`, `tblWrapperProps` (the scrolling wrapper: a `style={{ maxBlockSize }}` for
 the sticky header, `tabIndex={0}` + `role="region"` + `aria-label` so a keyboard can scroll it);
 everything else goes to the `table`. A caption that only names the table for screen readers is
 `<Table.Caption className="ms-visually-hidden">`, so it takes no room. Parts: `Caption`, `Head`, `Body`, `Foot`, `Row`
