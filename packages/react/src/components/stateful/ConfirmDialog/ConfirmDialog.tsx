@@ -21,7 +21,7 @@ interface ConfirmDialogProps {
   /**
    * Runs the action. Return its promise and the dialog does the rest: the confirm button is
    * pending until it settles, then the dialog closes, or stays open and tells why it failed.
-   * Return nothing and the rest is yours: `cfmIsPending`, `cfmError` and closing it
+   * Return nothing, or pass `cfmIsPending` or `cfmError`, and the rest is yours, closing it too
    */
   cfmOnConfirm: () => unknown;
   /** The question, e.g. "Delete the project?" */
@@ -82,7 +82,7 @@ function ConfirmDialog({
   cfmTypeToConfirm,
   cfmTypeToConfirmLabel,
   cfmGetErrorText = defaultErrorText,
-  cfmIsPending = false,
+  cfmIsPending,
   cfmError,
 }: ConfirmDialogProps) {
   const [typed, setTyped] = React.useState('');
@@ -98,13 +98,16 @@ function ConfirmDialog({
   }, [cfmIsOpen]);
 
   const isPending = cfmIsPending || isRunning;
+  // An app that keeps the error catches it, so its promise is fulfilled even when the action
+  // failed: closing on it would hide why
+  const isKeptByApp = cfmIsPending !== undefined || cfmError !== undefined;
   const isConfirmable =
     cfmTypeToConfirm === undefined || typed.trim() === cfmTypeToConfirm;
   const error = cfmError || failure;
 
   const confirm = async () => {
     const result = cfmOnConfirm();
-    if (!(result instanceof Promise)) return;
+    if (isKeptByApp || !(result instanceof Promise)) return;
 
     setFailure(null);
     setIsRunning(true);

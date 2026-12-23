@@ -124,6 +124,18 @@ describe('ConfirmDialog', () => {
     expect(confirm.hasAttribute('aria-busy')).toBe(false);
   });
 
+  it('leaves closing to an app that keeps pending and the error itself', async () => {
+    const { onConfirm, onOpenChange } = setup({
+      cfmIsPending: false,
+      cfmError: null,
+    });
+    // It caught its own failure, so the promise is fulfilled
+    onConfirm.mockResolvedValue(undefined);
+    await React.act(async () => byText('Delete')!.closest('button')!.click());
+    expect(onConfirm).toHaveBeenCalledTimes(1);
+    expect(onOpenChange).not.toHaveBeenCalled();
+  });
+
   it('stays open and tells why the action failed, in its words or yours', async () => {
     const { onConfirm, onOpenChange, rerender } = setup();
     onConfirm.mockRejectedValue(new Error('409'));

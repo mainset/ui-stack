@@ -843,8 +843,8 @@ failed.
   nor Escape.
 - **Errors:** `cfmGetErrorText(error)` says what went wrong, above the content ("Something went
   wrong. Try again."). Return `null` for what isn't a failure, like a cancelled step.
-- **Your own state** (a mutation library's): return nothing from `cfmOnConfirm`, pass
-  `cfmIsPending` and `cfmError`, and close the dialog yourself.
+- **Your own state** (a mutation library's): pass `cfmIsPending` and `cfmError`, and close the
+  dialog yourself. A promise that `cfmOnConfirm` returns is then left alone.
 
 ### Popover
 
