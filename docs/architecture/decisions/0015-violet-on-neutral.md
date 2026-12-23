@@ -14,8 +14,8 @@ read.
 ## Decision
 
 - Violet stays the brand and becomes rare: the main action, links, selection, focus.
-- It's a step deeper on a light page (`#7d08e6`), where a large fill of `#8b14fd` glows, and a hair lighter in
-  the dark (`#8f29ff`), to stand out on a card.
+- It's deeper on a light page (`#6e00cd`), where a large fill or a headline of `#8b14fd` glows, and a hair
+  lighter in the dark (`#8f29ff`), to stand out on a card. The hue is the same everywhere.
 - The grays keep the hue at half the strength, and read as neutral.
 - A light page is faintly tinted, and what stands on it is white. Higher is lighter in both schemes.
 - A dark page is a dark gray (`#19171f`), as light as the pages of other tools people keep open all day. On a near-black
@@ -33,6 +33,8 @@ read.
 ## Also considered
 
 - **Indigo or blue instead**: safer, and everyone has it.
+- **Green, red or blue as the brand**: they already mean live, failed and in progress here.
+- **A violet nearer to blue, or a muted one**: Clerk and Proton have the first, Bootstrap the second.
 - **Pure grays**: next to a violet they look greenish.
 - **A near-black dark page** (`#0f0d14`): darker than GitHub's, Cloudflare's or VS Code's, and tiring next to them.
 - **White page, gray cards**: what we had; a card then looks like a hole.

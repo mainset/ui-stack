@@ -240,7 +240,7 @@ Overrides are plain custom properties in app CSS:
 ```css
 /* 1. re-brand: change the palette steps `primary` is built on (light, dark) */
 :root {
-  --ms-palette-violet-600: #0f766e;
+  --ms-palette-violet-700: #0f766e;
   --ms-palette-violet-475: #0f766e;
 }
 

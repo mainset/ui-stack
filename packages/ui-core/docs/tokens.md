@@ -13,8 +13,8 @@ overridden on `:root` alone.
 ### Palette (Tier 1): global
 
 Literal colors. Elements never read them directly; semantic tokens point at them. `violet-500`
-(`#8b14fd`) is the mainset brand violet. The default `primary` is a step deeper on a light page
-(`violet-600`, `#7d08e6`) and a hair lighter in the dark (`violet-475`, `#8f29ff`), to stand out on a card.
+(`#8b14fd`) is the mainset brand violet. The default `primary` is two steps deeper on a light page
+(`violet-700`, `#6e00cd`) and a hair lighter in the dark (`violet-475`, `#8f29ff`), to stand out on a card.
 
 The scales are generated in OKLCH from one lightness ramp (so step N contrasts about alike in
 every hue) and emitted as `rgb()`; see [Maintaining tokens](./maintaining-tokens.md#the-palette-generator).
@@ -72,7 +72,7 @@ long page, or a well.
 
 | Tone      | `solid` (light / dark)  | `on-solid` (light / dark) |
 | --------- | ----------------------- | ------------------------- |
-| primary   | violet-600 / violet-475 | white                     |
+| primary   | violet-700 / violet-475 | white                     |
 | secondary | ink-700 / ink-300       | white / gray-900          |
 | tertiary  | magenta-500 / -475      | white                     |
 | error     | red-500 / -475          | white                     |

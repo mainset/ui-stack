@@ -155,7 +155,7 @@ const NEUTRAL_MIXED_ROLES = ['solid-hover', 'subtle', 'subtle-hover'] as const;
  * NOTE: a share, not a fixed amount: a teal is never as vivid as a violet, and the violet's trace in
  * its hue would read as green
  */
-const NEUTRAL_CHROMA_SHARE = 0.062;
+const NEUTRAL_CHROMA_SHARE = 0.0645;
 
 /**
  * The grays of a brand: a trace of its hue in all of them, so a teal product has no violet shadows

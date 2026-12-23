@@ -121,7 +121,7 @@ instead of the built-in violet (`--ms-palette-gray-*`). Run it once in a
 
 **Shortcut:** to change only the base hue and accept stale hover/soft shades for a quick
 prototype, override the two palette steps `primary` is built on:
-`:root { --ms-palette-violet-600: #0f766e; --ms-palette-violet-475: #0f766e; }` (light, dark). That
+`:root { --ms-palette-violet-700: #0f766e; --ms-palette-violet-475: #0f766e; }` (light, dark). That
 changes `solid` in both schemes (and the light focus ring), but not the precomputed roles.
 
 ## Scheme-aware overrides

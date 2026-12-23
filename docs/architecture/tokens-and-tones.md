@@ -6,7 +6,7 @@ there are three levels of them.
 ## Three tiers
 
 ```
-1  palette      --ms-palette-violet-600            a color, no meaning
+1  palette      --ms-palette-violet-700            a color, no meaning
                       │
 2  meaning      --ms-color-bg-raised               a role, one value per color scheme
                 --ms-color-primary-solid           a role of a tone

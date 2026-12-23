@@ -17,6 +17,7 @@ import {
  *   500: the solids. White text on it has 4.5:1 in every hue
  *   475: 500 for a dark card, where violet, magenta and red need a hair more light for 3:1
  *   600: a solid one step deeper, for a light page
+ *   700: two steps deeper, for the brand there: a hue this vivid still glows at 600
  * The neutrals have a ramp of their own (`NEUTRAL_RAMP__TOKENS`).
  */
 const SCALE_RAMP__TOKENS = {
@@ -32,7 +33,7 @@ const SCALE_RAMP__TOKENS = {
     475: 0.564,
     500: 0.546,
     600: 0.505,
-    700: 0.43,
+    700: 0.46,
     800: 0.35,
     900: 0.27,
     950: 0.2,
@@ -49,7 +50,7 @@ const SCALE_RAMP__TOKENS = {
     475: 1,
     500: 1,
     600: 0.94,
-    700: 0.85,
+    700: 0.9,
     800: 0.7,
     900: 0.54,
     950: 0.4,
@@ -190,10 +191,10 @@ type ToneDefinition = {
 
 const TONE__TOKENS = {
   // the brand, the one accent: the main action, links, selection and focus. #8b14fd (500) a hair
-  // lighter in the dark, to stand out on a card; a step deeper on a light page, where a large fill
-  // of it glows
+  // lighter in the dark, to stand out on a card; two steps deeper on a light page, where a large
+  // fill or a headline of it glows
   primary: {
-    light: { solid: 'violet-600', 'on-solid': 'white' },
+    light: { solid: 'violet-700', 'on-solid': 'white' },
     dark: { solid: 'violet-475', 'on-solid': 'white' },
   },
   // calm emphasis in the brand's family: deep ink on light, lavender on dark (it flips like the

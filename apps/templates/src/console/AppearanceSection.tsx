@@ -28,7 +28,7 @@ const PRESET__LABELS: Record<ThemePreset, string> = {
 // The color a preset gives a solid button: the theme's, or the built-in one
 const swatchColor = (preset: ThemePreset) =>
   createThemeTokens(THEME__PRESETS[preset]).light['--ms-color-primary-solid'] ??
-  'var(--ms-palette-violet-600)';
+  'var(--ms-palette-violet-700)';
 
 // A person's own look for the console: the scheme and the brand color. Both are kept in the
 // browser (`useColorScheme`, the provider's `themeStorageKey`) and change the page as it is
