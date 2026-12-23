@@ -41,6 +41,7 @@ const SHOTS = [
   { name: 'gallery-text', route: 'gallery/text' },
   { name: 'gallery-actions', route: 'gallery/actions' },
   { name: 'gallery-forms', route: 'gallery/forms' },
+  { name: 'gallery-pickers', route: 'gallery/pickers' },
   { name: 'gallery-feedback', route: 'gallery/feedback' },
   { name: 'gallery-data', route: 'gallery/data' },
   { name: 'gallery-navigation', route: 'gallery/navigation' },

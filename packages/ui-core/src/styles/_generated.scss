@@ -1613,6 +1613,19 @@ $class-name-config-map: (
       ),
     ),
   ),
+  'ms-tag': (
+    'composed': false,
+    'props': (
+      'tagSize': (
+        'modifier': 'size',
+        'options': (
+          'sm',
+          'base',
+        ),
+        'responsive': false,
+      ),
+    ),
+  ),
   'ms-text': (
     'composed': false,
     'props': (

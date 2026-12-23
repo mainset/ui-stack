@@ -144,6 +144,8 @@ export type {
   TableStyleProps,
   TableWrapperStyleProps,
 } from './table/index.mjs';
+export { TAG__CLASS_NAME_CONFIG } from './tag/index.mjs';
+export type { TagStyleProps } from './tag/index.mjs';
 export { TOOLTIP__CLASS_NAME_CONFIG } from './tooltip/index.mjs';
 export { TOAST__CLASS_NAME_CONFIG } from './toast/index.mjs';
 export { TABS__CLASS_NAME_CONFIG } from './tabs/index.mjs';

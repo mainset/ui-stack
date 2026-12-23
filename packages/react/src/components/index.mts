@@ -53,6 +53,8 @@ export { Stat } from './stateless/Stat/index.mjs';
 export type { StatProps } from './stateless/Stat/index.mjs';
 export { Steps } from './stateless/Steps/index.mjs';
 export type { StepsItemProps, StepsProps } from './stateless/Steps/index.mjs';
+export { Tag } from './stateless/Tag/index.mjs';
+export type { TagProps } from './stateless/Tag/index.mjs';
 export { Timeline } from './stateless/Timeline/index.mjs';
 export type {
   TimelineItemProps,

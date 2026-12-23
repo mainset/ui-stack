@@ -1,0 +1,63 @@
+// Component tokens: data read by both layers, overridable like every token
+@forward './tag.tokens';
+@use '../../styles/options';
+
+// Normalize layer: a value in one line, as wide as its text up to a limit, and the button that
+// removes it at its end
+$tag: '.ms-tag';
+
+@include options.assert-options('ms-tag', 'tagSize', (sm, base));
+
+#{options.where($tag)} {
+  --ms-tag-padding-inline: var(--ms-tag-padding-inline-base);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ms-tag-gap);
+  box-sizing: border-box;
+  max-inline-size: min(100%, var(--ms-tag-max-width));
+  padding: var(--ms-tag-padding-block) var(--ms-tag-padding-inline);
+  vertical-align: middle;
+}
+
+#{options.where('#{$tag}--size-sm')} {
+  --ms-tag-padding-inline: var(--ms-tag-padding-inline-sm);
+}
+
+#{options.where('#{$tag}__label')} {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// NOTE: the × fills half of its box: pulled out by the empty rest, it's as far from the tag's end as
+// the text is from its start
+#{options.where('#{$tag}__remove')} {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  inline-size: var(--ms-tag-remove-size);
+  block-size: var(--ms-tag-remove-size);
+  margin: 0;
+  margin-inline-end: calc(var(--ms-tag-remove-size) / -4);
+  box-sizing: border-box;
+  padding: 0.0625rem;
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  appearance: none;
+}
+
+// The area that takes the click, larger than the button without making the tag taller
+#{options.where('#{$tag}__remove')}::before {
+  position: absolute;
+  inset: calc((var(--ms-tag-remove-size) - var(--ms-tag-remove-hit-size)) / 2);
+  content: '';
+}
+
+#{options.where('#{$tag}__remove > svg')} {
+  inline-size: 100%;
+  block-size: 100%;
+}

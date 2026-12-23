@@ -768,8 +768,8 @@ time, or a height animation, use `Accordion`.
 
 ## Data display
 
-`Table`, `DescriptionList`, `Skeleton` and `Progress` are in `elements`; `EmptyState`, `Avatar`, `AvatarGroup`,
-`Meter`, `Stat` and `Timeline` in `components`.
+`Table`, `DescriptionList`, `Skeleton` and `Progress` are in `elements`; `EmptyState`, `Tag`, `Avatar`,
+`AvatarGroup`, `Meter`, `Stat` and `Timeline` in `components`.
 
 ### Table
 
@@ -889,6 +889,27 @@ a column of their own, the value beside, or under its term where the list is too
 `stacked`: always under), `dlsIsDivided` (hairlines between rows). `DescriptionList.Item`: `dlsTerm`,
 and the value as `children`. A list with longer terms sets the column's width itself:
 `style={{ '--ms-description-list-term-width': '14rem' }}`.
+
+### Tag
+
+```tsx
+<Cluster layGapSize="xs">
+  {filters.map((filter) => (
+    <Tag key={filter.id} tagOnRemove={() => removeFilter(filter.id)}>
+      {filter.label}
+    </Tag>
+  ))}
+</Cluster>
+```
+
+A small value the person chose and can take away: a filter, a recipient, a chosen option. What
+state something is in ("Live", "Failed") is a `Badge`: nobody removes it, and it may take a tone; a
+`Tag` is always neutral.
+
+Props: `tagSize` (`base` 24px · `sm` 20px), `tagOnRemove` (shows the × button, which calls it),
+`tagRemoveLabel` ("Remove"; the button's name is this and the tag's text, "Remove Production"). A long
+text is cut with an ellipsis: give the tag a `title` where that can happen. When a tag goes, the focus
+of its × goes with it: move it to what comes next (the next tag, the field).
 
 ### Avatar and AvatarGroup
 

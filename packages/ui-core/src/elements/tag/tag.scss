@@ -1,0 +1,36 @@
+@use '../../styles/options';
+
+// Theme layer (mainset look) on top of `tag-normalize.scss`: a quiet fill, no edge
+$tag: '.ms-tag';
+
+#{options.where($tag)} {
+  border-radius: var(--ms-tag-radius);
+  background-color: var(--ms-tag-background);
+  color: var(--ms-tag-color);
+  font-size: var(--ms-font-size-text-sm);
+  letter-spacing: var(--ms-letter-spacing-text-sm);
+  line-height: var(--ms-line-height-text-sm);
+}
+
+#{options.where('#{$tag}--size-sm')} {
+  font-size: var(--ms-font-size-text-xs);
+  letter-spacing: var(--ms-letter-spacing-text-xs);
+  line-height: var(--ms-line-height-text-xs);
+}
+
+#{options.where('#{$tag}__remove')} {
+  border-radius: var(--ms-tag-remove-radius);
+  color: var(--ms-tag-remove-color);
+  transition: color var(--ms-duration-fast) var(--ms-easing-standard);
+}
+
+@media (any-hover: hover) {
+  #{options.where('#{$tag}__remove:hover')} {
+    color: var(--ms-tag-remove-color-hover);
+  }
+}
+
+// NOTE: on the tag's own edge, so the rings of tags side by side don't cross
+#{options.where('#{$tag}__remove:focus-visible')} {
+  outline-offset: 0;
+}

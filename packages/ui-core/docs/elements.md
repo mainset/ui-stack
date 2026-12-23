@@ -945,6 +945,32 @@ returns the classes. Without a variant it's neutral (`--ms-badge-background`, `-
 `bdgSize`: `base` 24px · `sm` 20px, for a table row or beside a heading. Use `soft` for statuses;
 `solid` shouts, so keep it for a count that asks for attention.
 
+### Tag
+
+```html
+<span class="ms-tag ms-tag--size-base">
+  <span class="ms-tag__label" id="env-label">Production</span>
+  <button
+    type="button"
+    class="ms-tag__remove"
+    id="env-remove"
+    aria-label="Remove"
+    aria-labelledby="env-remove env-label"
+  >
+    <!-- CLOSE_ICON__SVG from @mainset/ui-core -->
+  </button>
+</span>
+```
+
+A small value the person chose and can take away: a filter, a recipient, a chosen option. A
+**badge** says what state something is in, and nobody removes it; a **tag** is a value somebody
+put there. So a tag is always neutral, however many stand in a row, and a badge may take a tone.
+
+- `tagSize`: `base` 24px · `sm` 20px.
+- The × takes clicks on 24px in both sizes, without making the tag taller: keep 4px between tags.
+- A text longer than `--ms-tag-max-width` (15rem) is cut with an ellipsis; give the tag a `title`
+  where that can happen.
+
 ### Icon tile
 
 An icon on a small tile, beside a feature's title or a list row; painted from the current tone.

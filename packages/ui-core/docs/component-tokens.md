@@ -720,6 +720,26 @@ Tokens of tabs.
 | `--ms-tabs-tab-color-hover`             | `var(--ms-color-text-base)`              | per scheme |      |
 | `--ms-tabs-tab-color-selected`          | `var(--ms-color-text-base)`              | per scheme |      |
 
+## Tag
+
+Tokens of tags.
+
+| Token                          | Default                                | Scope      | Note                                                                       |
+| ------------------------------ | -------------------------------------- | ---------- | -------------------------------------------------------------------------- |
+| `--ms-tag-radius`              | `var(--ms-border-radius-xs)`           | global     |                                                                            |
+| `--ms-tag-gap`                 | `var(--ms-spacing-scale-element-xs)`   | global     |                                                                            |
+| `--ms-tag-padding-block`       | `var(--ms-spacing-scale-element-xs)`   | global     | sm: 16 + 2×2 = 20px · base: 20 + 2×2 = 24px                                |
+| `--ms-tag-padding-inline-sm`   | `var(--ms-spacing-scale-element-base)` | global     |                                                                            |
+| `--ms-tag-padding-inline-base` | `var(--ms-spacing-scale-element-lg)`   | global     |                                                                            |
+| `--ms-tag-max-width`           | `15rem`                                | global     | A longer text is cut with an ellipsis                                      |
+| `--ms-tag-remove-size`         | `1rem`                                 | global     | The × itself; the area that takes the click is 24px around it (WCAG 2.5.8) |
+| `--ms-tag-remove-hit-size`     | `1.5rem`                               | global     |                                                                            |
+| `--ms-tag-remove-radius`       | `var(--ms-border-radius-xxs)`          | global     |                                                                            |
+| `--ms-tag-background`          | `var(--ms-color-bg-fill)`              | per scheme |                                                                            |
+| `--ms-tag-color`               | `var(--ms-color-text-base)`            | per scheme |                                                                            |
+| `--ms-tag-remove-color`        | `var(--ms-color-text-muted)`           | per scheme |                                                                            |
+| `--ms-tag-remove-color-hover`  | `var(--ms-color-text-base)`            | per scheme |                                                                            |
+
 ## Timeline
 
 Tokens of a vertical list of events.

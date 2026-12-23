@@ -8,12 +8,14 @@ import { FeedbackSection } from './sections/FeedbackSection';
 import { FormsSection } from './sections/FormsSection';
 import { NavigationSection } from './sections/NavigationSection';
 import { OverlaysSection } from './sections/OverlaysSection';
+import { PickersSection } from './sections/PickersSection';
 import { TextSectionGallery } from './sections/TextSectionGallery';
 
 const SECTIONS: Record<string, { title: string; Section: React.FC }> = {
   text: { title: 'Text', Section: TextSectionGallery },
   actions: { title: 'Actions', Section: ActionsSection },
   forms: { title: 'Forms', Section: FormsSection },
+  pickers: { title: 'Pickers', Section: PickersSection },
   feedback: { title: 'Feedback', Section: FeedbackSection },
   data: { title: 'Data', Section: DataSection },
   navigation: { title: 'Navigation', Section: NavigationSection },
