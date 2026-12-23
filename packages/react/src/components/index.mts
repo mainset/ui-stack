@@ -84,6 +84,12 @@ export type {
   ComboboxOption,
   ComboboxProps,
 } from './stateful/Combobox/index.mjs';
+export { CommandPalette } from './stateful/CommandPalette/index.mjs';
+export type {
+  CommandPaletteFilter,
+  CommandPaletteItem,
+  CommandPaletteProps,
+} from './stateful/CommandPalette/index.mjs';
 export { ConfirmDialog } from './stateful/ConfirmDialog/index.mjs';
 export type { ConfirmDialogProps } from './stateful/ConfirmDialog/index.mjs';
 export { CopyButton } from './stateful/CopyButton/index.mjs';

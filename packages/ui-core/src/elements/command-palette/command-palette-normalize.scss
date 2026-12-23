@@ -1,0 +1,72 @@
+// Component tokens: data read by both layers, overridable like every token
+@forward './command-palette.tokens';
+@use '../../styles/options';
+
+// Normalize layer: a `.ms-dialog` panel near the top of the screen, a search field over a list
+// that scrolls
+$palette: '.ms-command-palette';
+
+#{options.where($palette)} {
+  --ms-dialog-size: var(--ms-command-palette-width);
+
+  align-self: flex-start;
+  max-block-size: min(100%, var(--ms-command-palette-max-height));
+
+  // On a screen as narrow as the palette there's no room to give away: it stays at the top
+  margin-block-start: clamp(
+    0px,
+    100vw - var(--ms-command-palette-width),
+    var(--ms-command-palette-offset)
+  );
+}
+
+#{options.where('#{$palette}__search')} {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--ms-menu-item-gap);
+  block-size: var(--ms-command-palette-search-height);
+
+  // the icon stands over the icons of the rows
+  padding-inline: calc(
+    var(--ms-command-palette-padding) + var(--ms-menu-item-padding-inline)
+  );
+}
+
+#{options.where('#{$palette}__search > svg')} {
+  flex-shrink: 0;
+  inline-size: var(--ms-menu-item-icon-size);
+  block-size: var(--ms-menu-item-icon-size);
+}
+
+// The close button: its × at the end of the rows
+#{options.where('#{$palette}__search > .ms-button--icon')} {
+  margin-inline-end: calc(-1 * var(--ms-spacing-scale-element-base));
+}
+
+#{options.where('#{$palette}__input')} {
+  flex: 1 1 0;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  block-size: 100%;
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  text-overflow: ellipsis;
+  background: none;
+  border: 0;
+  appearance: none;
+}
+
+// NOTE: positioned, the rows are scrolled to by their offset in it
+#{options.where('#{$palette}__list')} {
+  position: relative;
+  flex: 0 1 auto;
+  min-block-size: 0;
+  padding: var(--ms-command-palette-padding);
+  overflow-y: auto;
+}
+
+#{options.where('#{$palette}__list [role="group"] + [role="group"]')} {
+  margin-block-start: var(--ms-command-palette-padding);
+}

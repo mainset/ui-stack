@@ -37,6 +37,12 @@ const openCombobox =
     if (text) await combobox.fill(text);
   };
 
+// Opens the console's search by its keys and types into it
+const openPalette = (text) => async (page) => {
+  await page.keyboard.press('ControlOrMeta+k');
+  if (text) await page.getByRole('dialog').getByRole('combobox').fill(text);
+};
+
 const SHOTS = [
   { name: 'console-deploys', route: 'console/deploys' },
   { name: 'console-settings', route: 'console/settings' },
@@ -72,6 +78,16 @@ const SHOTS = [
   ].map(([name, prepare]) => ({
     name: `combobox-${name}`,
     route: 'gallery/pickers',
+    prepare,
+    isViewportOnly: true,
+  })),
+  ...[
+    ['all', openPalette('')],
+    ['found', openPalette('store')],
+    ['no-results', openPalette('kubernetes')],
+  ].map(([name, prepare]) => ({
+    name: `palette-${name}`,
+    route: 'console/deploys',
     prepare,
     isViewportOnly: true,
   })),

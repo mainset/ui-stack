@@ -12,7 +12,7 @@ import React from 'react';
 import { VisuallyHidden } from '../../../elements/VisuallyHidden/index.mjs';
 import { mergeRefs } from '../../../elements/utils/index.mjs';
 import { usePresence } from '../../../hooks/usePresence.mjs';
-import { useListbox } from '../Listbox/index.mjs';
+import { getListboxMessages, useListbox } from '../Listbox/index.mjs';
 import { ComboboxChosen } from './ComboboxChosen.js';
 import { ComboboxControl } from './ComboboxControl.js';
 import { ComboboxFieldEnd } from './ComboboxFieldEnd.js';
@@ -22,7 +22,6 @@ import type {
   ComboboxControl as ComboboxControlElement,
   ComboboxFilter,
   ComboboxOption,
-  ComboboxOwnProps,
   ComboboxProps,
 } from './combobox.types.mjs';
 import { useComboboxKeyboard } from './useComboboxKeyboard.mjs';
@@ -32,31 +31,6 @@ import { useComboboxValue } from './useComboboxValue.mjs';
 const { baseClass: COMBOBOX } = COMBOBOX__CLASS_NAME_CONFIG;
 
 const getOptionValue = (option: ComboboxOption) => option.value;
-
-/** What stands in for the rows when there are none, and what a screen reader hears as one types */
-function getMessages({
-  rowCount,
-  resultCount,
-  query,
-  cmbIsLoading,
-  cmbEmptyLabel = 'No results',
-  cmbLoadingLabel = 'Loading…',
-  cmbGetResultsLabel = (count) =>
-    count === 1 ? '1 result' : `${count} results`,
-}: Pick<
-  ComboboxOwnProps,
-  'cmbIsLoading' | 'cmbEmptyLabel' | 'cmbLoadingLabel' | 'cmbGetResultsLabel'
-> & { rowCount: number; resultCount: number; query: string }) {
-  if (rowCount === 0) {
-    const message = cmbIsLoading ? cmbLoadingLabel : cmbEmptyLabel;
-    return { message, announcement: message };
-  }
-
-  return {
-    message: undefined,
-    announcement: query && !cmbIsLoading ? cmbGetResultsLabel(resultCount) : '',
-  };
-}
 
 /**
  * A field that picks from a list (WAI-ARIA editable combobox with a listbox popup): type to
@@ -147,19 +121,19 @@ function Combobox({
     options: shownOptions,
     getKey: getOptionValue,
     defaultKey: query ? undefined : chosenOption?.value,
-    // NOTE: results of the previous text stay listed while the next ones load; Enter mustn't
-    // choose one of them unless the person moved to it
-    isDefaultFirst: !(cmbIsLoading && query),
+    // NOTE: the app's results of the previous text stay listed while the next ones load; Enter
+    // mustn't choose one of them unless the person moved to it
+    isDefaultFirst: !(cmbIsLoading && query && cmbFilter === null),
   });
 
-  const { message, announcement } = getMessages({
+  const { message, announcement } = getListboxMessages({
     rowCount: shownOptions.length,
     resultCount: foundOptions.length,
     query,
-    cmbIsLoading,
-    cmbEmptyLabel,
-    cmbLoadingLabel,
-    cmbGetResultsLabel,
+    isLoading: cmbIsLoading,
+    emptyLabel: cmbEmptyLabel,
+    loadingLabel: cmbLoadingLabel,
+    getResultsLabel: cmbGetResultsLabel,
   });
 
   const open = () => {

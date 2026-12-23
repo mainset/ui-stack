@@ -196,6 +196,21 @@ Tokens of comboboxes. The field's look: the `--ms-input-*` and `--ms-control-*` 
 | `--ms-combobox-tag-height-sm`   | `1.25rem`                            | global | A row of tags inside the field (`ms-tag`): small ones in the fields up to `sm` |
 | `--ms-combobox-tag-height-base` | `1.5rem`                             | global |                                                                                |
 
+## Command palette
+
+Tokens of command palettes. The panel: the `--ms-dialog-*` ones, the rows: `--ms-menu-item-*`.
+
+| Token                                    | Default                              | Scope      | Note                                                                           |
+| ---------------------------------------- | ------------------------------------ | ---------- | ------------------------------------------------------------------------------ |
+| `--ms-command-palette-width`             | `35rem`                              | global     | 560px                                                                          |
+| `--ms-command-palette-max-height`        | `min(28rem, 50vh)`                   | global     | NOTE: half of the screen at most: on a phone the keyboard takes the other half |
+| `--ms-command-palette-offset`            | `12vh`                               | global     | How far from the top it is, where the screen is wider than the palette         |
+| `--ms-command-palette-search-height`     | `3rem`                               | global     |                                                                                |
+| `--ms-command-palette-padding`           | `var(--ms-spacing-scale-element-lg)` | global     | Around the rows. NOTE: with their 8px radius it makes the 16px of the panel    |
+| `--ms-command-palette-icon-color`        | `var(--ms-color-text-muted)`         | per scheme |                                                                                |
+| `--ms-command-palette-placeholder-color` | `var(--ms-color-text-subtle)`        | per scheme |                                                                                |
+| `--ms-command-palette-separator-color`   | `var(--ms-color-border-subtle)`      | per scheme |                                                                                |
+
 ## Control
 
 Tokens shared by every interactive control: buttons, inputs, selects and textareas, so all controls of a size line up. No fixed heights: a control is as tall as its text (font size × line height) plus its block padding. The padding counts the border in (`.ms-control` subtracts the border width), so a bordered and a borderless control of one size are equally tall: xs 16 + 2×4 = 24 · sm 20 + 2×4 = 28 · base 20 + 2×8 = 36 · lg 24 + 2×10 = 44 · xl 28 + 2×12 = 52 On a touch screen the two everyday sizes grow for fingers: sm 32, base 40. Resize a control through these, e.g. `--ms-control-padding-block-base: var(--ms-space-1_5)` (32px).

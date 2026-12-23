@@ -35,6 +35,7 @@ export { CODE_BLOCK__CLASS_NAME_CONFIG } from './code-block/index.mjs';
 export type { CodeBlockStyleProps } from './code-block/index.mjs';
 export { COMBOBOX__CLASS_NAME_CONFIG } from './combobox/index.mjs';
 export type { ComboboxStyleProps } from './combobox/index.mjs';
+export { COMMAND_PALETTE__CLASS_NAME_CONFIG } from './command-palette/index.mjs';
 export { CONTAINER__CLASS_NAME_CONFIG } from './container/index.mjs';
 export type { ContainerStyleProps } from './container/index.mjs';
 export { CONTROL__CLASS_NAME_CONFIG } from './control/index.mjs';

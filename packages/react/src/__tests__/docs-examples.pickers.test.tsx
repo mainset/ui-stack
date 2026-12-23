@@ -5,9 +5,14 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, it } from 'vitest';
 
 import { Combobox } from '../components/stateful/Combobox/index.mjs';
+import { CommandPalette } from '../components/stateful/CommandPalette/index.mjs';
+import { Button } from '../components/stateless/Button/index.mjs';
 import { Field } from '../components/stateless/Field/index.mjs';
 import { Tag } from '../components/stateless/Tag/index.mjs';
+import { MainSetProvider } from '../containers/MainSetContext/MainSetProvider.js';
+import { useOverlay } from '../containers/index.mjs';
 import { Cluster } from '../elements/Stack/index.mjs';
+import { useHotkey } from '../hooks/index.mjs';
 
 // The tag example's names
 const filters = [
@@ -98,4 +103,61 @@ it('the combobox examples with loaded and with several options compile and rende
   const markup = renderToStaticMarkup(<NotifyField />);
   expect(markup).toContain('>Olena Marchuk</span>');
   expect(markup).toContain('>ops@kontora.eu</span>');
+});
+
+// A router's link that takes `to`, as the docs wrap it
+const Link = ({ to, ...props }: React.ComponentProps<'a'> & { to: string }) => (
+  <a href={to} {...props} />
+);
+const AppLink = ({ href = '/', ...props }: React.ComponentProps<'a'>) => (
+  <Link to={href} {...props} />
+);
+
+function ConsoleSearch({ onDeploy }: { onDeploy: () => void }) {
+  const palette = useOverlay('search');
+  useHotkey('mod+k', palette.toggle);
+
+  const items = React.useMemo(
+    () => [
+      { id: 'deploys', label: 'Deploys', group: 'Go to', href: '/deploys' },
+      {
+        id: 'variables',
+        label: 'Variables',
+        group: 'Go to',
+        href: '/variables',
+        keywords: ['secrets', 'environment'],
+      },
+      {
+        id: 'deploy',
+        label: 'New deploy',
+        group: 'Actions',
+        shortcut: ['D'],
+        onSelect: onDeploy,
+      },
+    ],
+    [onDeploy],
+  );
+
+  return (
+    <>
+      <Button onClick={palette.open}>Search</Button>
+      <CommandPalette
+        cmdId="search"
+        cmdItems={items}
+        cmdLinkAs={AppLink}
+        cmdPlaceholder="Find a page or an action…"
+      />
+    </>
+  );
+}
+
+it('the command palette example compiles, and renders closed on a server', () => {
+  const markup = renderToStaticMarkup(
+    <MainSetProvider>
+      <ConsoleSearch onDeploy={() => undefined} />
+    </MainSetProvider>,
+  );
+
+  expect(markup).toContain('Search');
+  expect(markup).not.toContain('role="dialog"');
 });

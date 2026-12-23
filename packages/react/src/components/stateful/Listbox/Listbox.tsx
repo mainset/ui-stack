@@ -3,10 +3,11 @@
 import { MENU__CLASS_NAME_CONFIG } from '@mainset/ui-core';
 import React from 'react';
 
+import { KeyboardKey } from '../../../elements/KeyboardKey/index.mjs';
 import type {
   ListboxEntry,
   ListboxGroup,
-  ListboxOption,
+  ListboxRowOption,
 } from './useListbox.mjs';
 
 const { baseClass: MENU } = MENU__CLASS_NAME_CONFIG;
@@ -29,47 +30,71 @@ function revealRow(container: HTMLElement, row: HTMLElement, isFirst: boolean) {
 
 interface ListboxRowProps {
   id: string;
-  option: ListboxOption;
+  option: ListboxRowOption;
   isActive: boolean;
   isSelected: boolean;
+  hasCheckMark: boolean;
+  linkAs: React.ElementType;
 }
 
 // NOTE: memoized, so moving through a thousand rows renders two of them
 const ListboxRow = React.memo(
-  ({ id, option, isActive, isSelected }: ListboxRowProps) => (
-    <div
-      role="option"
-      id={id}
-      className={`${MENU}__item`}
-      aria-selected={isSelected}
-      aria-disabled={option.isDisabled || undefined}
-      data-active={isActive || undefined}
-    >
-      {option.icon}
-      <span className={`${MENU}__item-text`}>
-        {option.label}
-        {option.description && (
-          <span className={`${MENU}__item-description`}>
-            {option.description}
+  ({
+    id,
+    option,
+    isActive,
+    isSelected,
+    hasCheckMark,
+    linkAs,
+  }: ListboxRowProps) => {
+    const Row = option.href === undefined ? 'div' : linkAs;
+
+    return (
+      <Row
+        role="option"
+        id={id}
+        className={`${MENU}__item`}
+        aria-selected={isSelected}
+        aria-disabled={option.isDisabled || undefined}
+        data-active={isActive || undefined}
+        // NOTE: a link that isn't a Tab stop: the focus stays in the input
+        {...(option.href !== undefined && { href: option.href, tabIndex: -1 })}
+      >
+        {option.icon}
+        <span className={`${MENU}__item-text`}>
+          {option.label}
+          {option.description && (
+            <span className={`${MENU}__item-description`}>
+              {option.description}
+            </span>
+          )}
+        </span>
+        {option.shortcut && (
+          <span className={`${MENU}__item-shortcut`}>
+            {option.shortcut.map((shortcutKey, index) => (
+              <KeyboardKey key={`${index}-${shortcutKey}`}>
+                {shortcutKey}
+              </KeyboardKey>
+            ))}
           </span>
         )}
-      </span>
-      {isSelected && (
-        <svg
-          className={`${MENU}__item-indicator`}
-          viewBox="0 0 16 16"
-          aria-hidden="true"
-          focusable="false"
-        >
-          <path d="M3.75 8.25l2.75 2.75 5.75-6" />
-        </svg>
-      )}
-    </div>
-  ),
+        {hasCheckMark && (
+          <svg
+            className={`${MENU}__item-indicator`}
+            viewBox="0 0 16 16"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d="M3.75 8.25l2.75 2.75 5.75-6" />
+          </svg>
+        )}
+      </Row>
+    );
+  },
 );
 ListboxRow.displayName = 'ListboxRow';
 
-type ListboxProps<T extends ListboxOption> = Omit<
+type ListboxProps<T extends ListboxRowOption> = Omit<
   React.ComponentPropsWithRef<'div'>,
   'onSelect'
 > & {
@@ -77,8 +102,11 @@ type ListboxProps<T extends ListboxOption> = Omit<
   groups: ListboxGroup<T>[];
   active: ListboxEntry<T> | undefined;
   onActiveChange: (key: string) => void;
-  onSelect: (option: T) => void;
-  selectedKeys: ReadonlySet<string>;
+  onSelect: (option: T, event: React.MouseEvent) => void;
+  /** The chosen ones, with a check mark; without it nothing is chosen, only the active row is */
+  selectedKeys?: ReadonlySet<string> | undefined;
+  /** What the rows with an `href` are @default 'a' */
+  linkAs?: React.ElementType | undefined;
   /** The element that scrolls: the panel around it */
   scrollRef: React.RefObject<HTMLElement | null>;
   /** Whether it's laid out where it will stay, so the active row can be scrolled to */
@@ -89,13 +117,14 @@ type ListboxProps<T extends ListboxOption> = Omit<
  * The rows of a `useListbox()`, in their groups. The pointer moves the active row, as the arrow
  * keys do; a click selects.
  */
-function Listbox<T extends ListboxOption>({
+function Listbox<T extends ListboxRowOption>({
   id,
   groups,
   active,
   onActiveChange,
   onSelect,
   selectedKeys,
+  linkAs = 'a',
   scrollRef,
   isPlaced,
   ...props
@@ -142,19 +171,26 @@ function Listbox<T extends ListboxOption>({
       }}
       onClick={(event) => {
         const entry = findEntry(event.target);
-        if (entry) onSelect(entry.option);
+        if (entry) onSelect(entry.option, event);
       }}
     >
       {groups.map((group, index) => {
-        const rows = group.entries.map((entry) => (
-          <ListboxRow
-            key={entry.key}
-            id={entry.id}
-            option={entry.option}
-            isActive={entry.id === activeId}
-            isSelected={selectedKeys.has(entry.key)}
-          />
-        ));
+        const rows = group.entries.map((entry) => {
+          const isActive = entry.id === activeId;
+          const isChosen = selectedKeys?.has(entry.key) ?? false;
+
+          return (
+            <ListboxRow
+              key={entry.key}
+              id={entry.id}
+              option={entry.option}
+              isActive={isActive}
+              isSelected={selectedKeys ? isChosen : isActive}
+              hasCheckMark={isChosen}
+              linkAs={linkAs}
+            />
+          );
+        });
         if (!group.label) return rows;
 
         const labelId = `${id}-group-${index}`;

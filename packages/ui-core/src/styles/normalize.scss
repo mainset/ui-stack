@@ -46,6 +46,9 @@
 @use '../elements/list/list-normalize';
 @use '../elements/menu/menu-normalize';
 @use '../elements/meter/meter-normalize';
+
+// NOTE: after the dialog, whose place and width it changes
+@use '../elements/command-palette/command-palette-normalize';
 @use '../elements/nav-list/nav-list-normalize';
 @use '../elements/number-input/number-input-normalize';
 @use '../elements/one-time-code/one-time-code-normalize';

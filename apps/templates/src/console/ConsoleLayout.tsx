@@ -1,44 +1,12 @@
 import { Layout } from '@mainset/react/blocks';
 import { Avatar, Button, Menu, NavList } from '@mainset/react/components';
-import {
-  HStack,
-  KeyboardKey,
-  Stack,
-  TextSection,
-} from '@mainset/react/elements';
-import {
-  Activity,
-  Boxes,
-  ChevronsUpDown,
-  Database,
-  Globe,
-  KeyRound,
-  Rocket,
-  Search,
-  Settings,
-} from 'lucide-react';
+import { HStack, Stack, TextSection } from '@mainset/react/elements';
+import { ChevronsUpDown } from 'lucide-react';
 import React from 'react';
 import { NavLink, Outlet } from 'react-router';
 
-const NAV__GROUPS = [
-  {
-    label: 'Project',
-    links: [
-      { to: '/console/deploys', label: 'Deploys', Icon: Rocket },
-      { to: '/console/services', label: 'Services', Icon: Boxes },
-      { to: '/console/databases', label: 'Databases', Icon: Database },
-      { to: '/console/domains', label: 'Domains', Icon: Globe },
-    ],
-  },
-  {
-    label: 'Manage',
-    links: [
-      { to: '/console/variables', label: 'Variables', Icon: KeyRound },
-      { to: '/console/activity', label: 'Activity', Icon: Activity },
-      { to: '/console/settings', label: 'Settings', Icon: Settings },
-    ],
-  },
-];
+import { ConsoleSearch } from './ConsoleSearch';
+import { NAV__GROUPS } from './console.navigation';
 
 const ConsoleLayout = () => (
   <Layout>
@@ -63,13 +31,7 @@ const ConsoleLayout = () => (
         </Menu.List>
       </Menu>
       <HStack layGapSize="sm" style={{ marginInlineStart: 'auto' }}>
-        <Button
-          btnSize="sm"
-          btnIconStart={<Search aria-hidden />}
-          btnIconEnd={<KeyboardKey>⌘K</KeyboardKey>}
-        >
-          Search
-        </Button>
+        <ConsoleSearch />
         <Avatar avtName="Olena Marchuk" avtSize="sm" />
       </HStack>
     </Layout.Header>

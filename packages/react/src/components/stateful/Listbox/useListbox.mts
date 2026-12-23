@@ -15,6 +15,14 @@ interface ListboxOption {
   isDisabled?: boolean | undefined;
 }
 
+/** What a row can have on top, in a `CommandPalette` */
+interface ListboxRowOption extends ListboxOption {
+  /** Makes the row a link */
+  href?: string | undefined;
+  /** Keys that do the same without the list, shown at the row's end */
+  shortcut?: readonly string[] | undefined;
+}
+
 interface ListboxEntry<T extends ListboxOption = ListboxOption> {
   key: string;
   /** The row's DOM id, for `aria-activedescendant` */
@@ -28,6 +36,10 @@ interface ListboxGroup<T extends ListboxOption = ListboxOption> {
 }
 
 type ListboxMoveKey = 'ArrowDown' | 'ArrowUp' | 'Home' | 'End';
+
+const MOVE_KEYS: readonly string[] = ['ArrowDown', 'ArrowUp', 'Home', 'End'];
+const isMoveKey = (key: string): key is ListboxMoveKey =>
+  MOVE_KEYS.includes(key);
 
 /** Groups in the order of their first option, each option in the order it came */
 function groupOptions<T extends ListboxOption>(
@@ -111,8 +123,20 @@ function useListbox<T extends ListboxOption>({
     setActiveKey(entries[nextIndex]?.key ?? null);
   };
 
-  return { id, groups, entries, active, setActiveKey, move };
+  /** Moves for a pressed key; `false` when it isn't for the list */
+  const moveByKey = (event: React.KeyboardEvent) => {
+    const { key, altKey, ctrlKey, metaKey, shiftKey } = event;
+    // NOTE: with a modifier they move in the text of the input, or select it
+    if (!isMoveKey(key) || altKey || ctrlKey || metaKey || shiftKey) {
+      return false;
+    }
+
+    move(key);
+    return true;
+  };
+
+  return { id, groups, entries, active, setActiveKey, move, moveByKey };
 }
 
 export { useListbox };
-export type { ListboxEntry, ListboxGroup, ListboxMoveKey, ListboxOption };
+export type { ListboxEntry, ListboxGroup, ListboxOption, ListboxRowOption };

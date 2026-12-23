@@ -939,6 +939,86 @@ menu opens; selecting one checks it and closes the menu.
 </Menu>
 ```
 
+### Command palette
+
+A search over everything one can do or open here, behind ⌘K: a dialog with a field on top and the
+results in groups. It is the quick way for people who know the app, so everything in it also has a
+place of its own in the interface.
+
+```tsx
+import { Button, CommandPalette } from '@mainset/react/components';
+import { useOverlay } from '@mainset/react/containers';
+import { useHotkey } from '@mainset/react/hooks';
+
+function ConsoleSearch({ onDeploy }: { onDeploy: () => void }) {
+  const palette = useOverlay('search');
+  useHotkey('mod+k', palette.toggle);
+
+  const items = React.useMemo(
+    () => [
+      { id: 'deploys', label: 'Deploys', group: 'Go to', href: '/deploys' },
+      {
+        id: 'variables',
+        label: 'Variables',
+        group: 'Go to',
+        href: '/variables',
+        keywords: ['secrets', 'environment'],
+      },
+      {
+        id: 'deploy',
+        label: 'New deploy',
+        group: 'Actions',
+        shortcut: ['D'],
+        onSelect: onDeploy,
+      },
+    ],
+    [onDeploy],
+  );
+
+  return (
+    <>
+      <Button onClick={palette.open}>Search</Button>
+      <CommandPalette
+        cmdId="search"
+        cmdItems={items}
+        cmdLinkAs={AppLink}
+        cmdPlaceholder="Find a page or an action…"
+      />
+    </>
+  );
+}
+```
+
+An item has an `id` and a `label`, and optionally a `group`, an `icon`, a `description` (a second line),
+`keywords` (other words it's found by) and a `shortcut` (keys shown at its end; bind them with
+`useHotkey`). With an `href` it's a link, so ⌘-click and ⌘Enter open a new tab: a plain `<a>`, or
+`cmdLinkAs`, which receives the `href`. For a router whose link takes `to`, wrap it:
+`({ href, ...props }) => <Link to={href} {...props} />`. `onSelect` runs once the palette is closed and
+the focus is back, so it may open a dialog.
+
+- Open it by `cmdId` with `useOverlay`, or control it: `cmdIsOpen` + `cmdOnOpenChange`. Every opening
+  starts with an empty search.
+- Results from a server: `cmdQuery` + `cmdOnQueryChange` give you the typed text, `cmdIsLoading` shows a
+  spinner, and `cmdFilter={null}` shows `cmdItems` as they are. With commands of your own among
+  them, search those yourself. `cmdFilter` also takes a search of your own, `(items, query) => items`; the
+  default one is that of the [Combobox](#combobox), over the label and the keywords.
+- Texts: `cmdLabel` ("Command palette", the dialog's name), `cmdPlaceholder` ("Search…"), `cmdEmptyLabel`,
+  `cmdLoadingLabel`, `cmdCloseLabel`, `cmdGetResultsLabel(count)`.
+- Keyboard: ↓ / ↑, Home / End, Enter; Escape closes it. Typing always starts from the first result.
+
+### Hotkeys (`useHotkey`, `hooks`)
+
+```tsx
+useHotkey('mod+k', palette.toggle);
+useHotkey('?', shortcutsDialog.open);
+```
+
+Calls the handler for a key pressed anywhere on the page, instead of what the browser does with it.
+`mod` is ⌘ on Apple's systems and Ctrl elsewhere; the others are `ctrl`, `meta`, `alt` and `shift`. The
+key is the character it types; on a layout of another script (Ukrainian, Greek) a letter is found by its
+place. One without a modifier does nothing while somebody types in a field. Keys that repeat while held
+down, that a component handled already, or that belong to an IME are left alone.
+
 ### Toasts
 
 `useToast` (`containers`) reaches the toasts the `MainSetProvider` renders:

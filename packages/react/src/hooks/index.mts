@@ -24,6 +24,7 @@ export type {
   ResolvedColorScheme,
   UseColorSchemeOptions,
 } from './useColorScheme.mjs';
+export { useHotkey } from './useHotkey.mjs';
 export { useIsClient } from './useIsClient.mjs';
 export { usePresence } from './usePresence.mjs';
 export { useRowSelection } from './useRowSelection.mjs';

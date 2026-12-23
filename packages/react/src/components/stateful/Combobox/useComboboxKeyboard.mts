@@ -2,8 +2,8 @@
 
 import type React from 'react';
 
-import type { ListboxEntry, ListboxMoveKey } from '../Listbox/index.mjs';
-import { isComposing } from '../utils/is-composing.mjs';
+import { isComposing } from '../../../elements/utils/index.mjs';
+import type { useListbox } from '../Listbox/index.mjs';
 import { isCharacterKey, useTypeahead } from '../utils/use-typeahead.mjs';
 import type { ComboboxControl, ComboboxOption } from './combobox.types.mjs';
 
@@ -33,12 +33,7 @@ function useComboboxKeyboard({
   query: string;
   values: readonly string[];
   setValues: (values: string[]) => void;
-  listbox: {
-    entries: ListboxEntry<ComboboxOption>[];
-    active: ListboxEntry<ComboboxOption> | undefined;
-    setActiveKey: (key: string) => void;
-    move: (key: ListboxMoveKey) => void;
-  };
+  listbox: ReturnType<typeof useListbox<ComboboxOption>>;
   open: () => void;
   close: () => void;
   choose: (option: ComboboxOption) => void;
@@ -58,20 +53,16 @@ function useComboboxKeyboard({
       open();
       // Up from nothing chosen: the last option
       if (isUp && !hasValue) listbox.move('End');
-    } else if (!event.altKey) listbox.move(isUp ? 'ArrowUp' : 'ArrowDown');
-    else if (isUp) close();
-    return true;
-  };
-
-  const handleHomeEnd = (event: ComboboxKeyEvent) => {
-    // NOTE: with a modifier it moves in the text, or selects it
-    if (!isOpen || event.shiftKey || event.ctrlKey || event.metaKey) {
-      return false;
+      return true;
     }
 
-    listbox.move(event.key === 'Home' ? 'Home' : 'End');
+    if (!event.altKey) return listbox.moveByKey(event);
+    if (isUp) close();
     return true;
   };
+
+  const handleHomeEnd = (event: ComboboxKeyEvent) =>
+    isOpen && listbox.moveByKey(event);
 
   // A custom select has nothing to type in: letters jump to an option, Space opens and chooses
   const handleCharacter = (event: ComboboxKeyEvent) => {

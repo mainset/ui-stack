@@ -60,6 +60,21 @@ $menu: menuVars.$class-selector;
   display: block;
 }
 
+// Keys at the item's end that do the same without the list
+#{options.where('#{$menu}__item-shortcut')} {
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: var(--ms-spacing-scale-element-sm);
+  margin-inline-start: auto;
+}
+
+// NOTE: nothing to press them on
+@media (hover: none) {
+  #{options.where('#{$menu}__item-shortcut')} {
+    display: none;
+  }
+}
+
 // NOTE: disabled items stay focusable (WAI-ARIA menu), so `aria-disabled`, not `disabled`
 #{options.where('#{$menu}__item[aria-disabled="true"]')} {
   cursor: not-allowed;
