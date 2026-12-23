@@ -965,6 +965,27 @@ action that changes it, centered, in lines of about 42 characters
 background: it sits in a card or a table cell (`<td colspan="4">`). `--size-base` fills a page area,
 `--size-sm` a card or a cell. Tokens: `--ms-empty-state-*`.
 
+### Description list
+
+```html
+<dl class="ms-description-list ms-description-list--layout-row">
+  <div class="ms-description-list__item">
+    <dt class="ms-description-list__term">Region</dt>
+    <dd class="ms-description-list__value">Frankfurt (eu-central)</dd>
+  </div>
+  <div class="ms-description-list__item">
+    <dt class="ms-description-list__term">Plan</dt>
+    <dd class="ms-description-list__value">Team</dd>
+  </div>
+</dl>
+```
+
+The facts of one thing: muted terms, values in the text color. `--layout-row`: the terms are a
+column `--ms-description-list-term-width` wide; where less than
+`--ms-description-list-value-min-width` is left beside it (a phone, a narrow card), every value goes
+under its term. `--layout-stacked`: always under it. `--divided`: a hairline between rows. A long value
+(a URL, a key) breaks anywhere. Tokens: `--ms-description-list-*`.
+
 ### Avatar
 
 ```html

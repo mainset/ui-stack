@@ -688,7 +688,7 @@ time, or a height animation, use `Accordion`.
 
 ## Data display
 
-`Table`, `Skeleton` and `Progress` are in `elements`; `EmptyState`, `Avatar`, `AvatarGroup`,
+`Table`, `DescriptionList`, `Skeleton` and `Progress` are in `elements`; `EmptyState`, `Avatar`, `AvatarGroup`,
 `Meter`, `Stat` and `Timeline` in `components`.
 
 ### Table
@@ -788,6 +788,27 @@ icon's tone; `error` also makes it `role="alert"`, so a failed load is announced
 (`p` · `h2` · `h3`: a heading where it stands for a page's content). It has no border or background
 of its own: the card or the table around it has them. A search that finds nothing isn't an error;
 `role="status"` announces it without interrupting.
+
+### Description list
+
+```tsx
+<DescriptionList dlsIsDivided>
+  <DescriptionList.Item dlsTerm="Created">
+    {project.createdAt}
+  </DescriptionList.Item>
+  <DescriptionList.Item dlsTerm="Status">
+    <Badge srfTheme="success" srfVariant="soft" bdgSize="sm">
+      Live
+    </Badge>
+  </DescriptionList.Item>
+</DescriptionList>
+```
+
+The facts of one thing, a term and its value a row: a `dl`. Props: `dlsLayout` (`row`: the terms in
+a column of their own, the value beside, or under its term where the list is too narrow for both ·
+`stacked`: always under), `dlsIsDivided` (hairlines between rows). `DescriptionList.Item`: `dlsTerm`,
+and the value as `children`. A list with longer terms sets the column's width itself:
+`style={{ '--ms-description-list-term-width': '14rem' }}`.
 
 ### Avatar and AvatarGroup
 

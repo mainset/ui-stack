@@ -843,6 +843,27 @@ $class-name-config-map: (
       ),
     ),
   ),
+  'ms-description-list': (
+    'composed': false,
+    'props': (
+      'dlsIsDivided': (
+        'modifier': 'divided',
+        'options': (
+          true,
+          false,
+        ),
+        'responsive': false,
+      ),
+      'dlsLayout': (
+        'modifier': 'layout',
+        'options': (
+          'row',
+          'stacked',
+        ),
+        'responsive': false,
+      ),
+    ),
+  ),
   'ms-dialog': (
     'composed': false,
     'props': (

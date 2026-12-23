@@ -5,6 +5,8 @@ import { expect, it } from 'vitest';
 
 import { Button } from '../components/stateless/Button/index.mjs';
 import { EmptyState } from '../components/stateless/EmptyState/index.mjs';
+import { Badge } from '../elements/Badge/index.mjs';
+import { DescriptionList } from '../elements/DescriptionList/index.mjs';
 import { Table } from '../elements/Table/index.mjs';
 
 const Icon = () => <svg />;
@@ -68,4 +70,26 @@ it('the empty state examples compile and render', () => {
 
   expect(markup).toContain('role="status"');
   expect(markup).toContain('role="alert"');
+});
+
+// The description list example's names
+const project = { createdAt: '14 March 2025' };
+
+it('the description list example compiles and renders', () => {
+  const markup = renderToStaticMarkup(
+    <DescriptionList dlsIsDivided>
+      <DescriptionList.Item dlsTerm="Created">
+        {project.createdAt}
+      </DescriptionList.Item>
+      <DescriptionList.Item dlsTerm="Status">
+        <Badge srfTheme="success" srfVariant="soft" bdgSize="sm">
+          Live
+        </Badge>
+      </DescriptionList.Item>
+    </DescriptionList>,
+  );
+
+  expect(markup).toContain(
+    '<dd class="ms-description-list__value">14 March 2025</dd>',
+  );
 });

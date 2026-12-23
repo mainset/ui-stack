@@ -1,0 +1,70 @@
+// Component tokens: data read by both layers, overridable like every token
+@forward './description-list.tokens';
+@use '../../styles/options';
+
+// Normalize layer: a `dl` of rows without the browser's margins and indent. In a `row` layout the
+// terms are a column of one width with the values beside them; a list too narrow for both puts
+// every value under its term
+$list: '.ms-description-list';
+$item: '#{$list}__item';
+$term: '#{$list}__term';
+$value: '#{$list}__value';
+
+@include options.assert-options(
+  'ms-description-list',
+  'dlsLayout',
+  (row, stacked)
+);
+
+#{options.where($list)} {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ms-description-list-gap);
+  margin: 0;
+}
+
+#{options.where($item)} {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--ms-description-list-row-gap) var(--ms-description-list-column-gap);
+  min-inline-size: 0;
+}
+
+// NOTE: a line wraps by the two widths alone (no minimum from the content), so all rows of a list
+// do it together. The value takes the free room, the term only when it has the line to itself
+#{options.where($term)} {
+  flex: 1 1 var(--ms-description-list-term-width);
+  min-inline-size: 0;
+  overflow-wrap: break-word;
+}
+
+// NOTE: `anywhere` (Safari 15.4) also lets a grid or a table around it shrink below a long value
+#{options.where($value)} {
+  flex: 999 1 var(--ms-description-list-value-min-width);
+  min-inline-size: 0;
+  margin: 0;
+  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+
+#{options.where('#{$list}--layout-stacked > #{$item}')} {
+  display: grid;
+}
+
+// Divided: the room between rows is on both sides of the line, none around the list
+#{options.where('#{$list}--divided')} {
+  gap: 0;
+}
+
+#{options.where('#{$list}--divided > #{$item}')} {
+  padding-block: var(--ms-description-list-gap);
+}
+
+#{options.where('#{$list}--divided > #{$item}:first-child')} {
+  padding-block-start: 0;
+}
+
+#{options.where('#{$list}--divided > #{$item}:last-child')} {
+  padding-block-end: 0;
+}

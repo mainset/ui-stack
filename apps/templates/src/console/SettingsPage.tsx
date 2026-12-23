@@ -9,6 +9,7 @@ import {
   Checkbox,
   Container,
   Grid,
+  DescriptionList,
   HStack,
   Heading,
   Input,
@@ -110,16 +111,13 @@ const SettingsPage = () => (
       <AppearanceSection />
 
       <SettingsSection title="Details" lead="Set when the project was created.">
-        <Stack layGapSize="sm">
+        <DescriptionList>
           {DETAILS.map(([term, description]) => (
-            <HStack key={term} layJustify="space-between">
-              <TextSection txtSize="sm" txtColor="muted">
-                {term}
-              </TextSection>
-              <TextSection txtSize="sm">{description}</TextSection>
-            </HStack>
+            <DescriptionList.Item key={term} dlsTerm={term}>
+              {description}
+            </DescriptionList.Item>
           ))}
-        </Stack>
+        </DescriptionList>
       </SettingsSection>
 
       <SettingsSection

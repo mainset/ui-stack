@@ -8,7 +8,10 @@ import {
   Timeline,
 } from '@mainset/react/components';
 import {
+  Badge,
   CardBasic,
+  Code,
+  DescriptionList,
   Grid,
   HStack,
   Heading,
@@ -91,6 +94,48 @@ const DataSection = () => (
           ))}
         </Table.Body>
       </Table>
+    </Example>
+    <Example title="Description list: a row each, divided, stacked">
+      <Grid grdColumns={{ base: 1, sm: 2 }} layGapSize="base">
+        <CardBasic>
+          <DescriptionList>
+            <DescriptionList.Item dlsTerm="Created">
+              14 March 2025 by Olena Marchuk
+            </DescriptionList.Item>
+            <DescriptionList.Item dlsTerm="Status">
+              <Badge srfTheme="success" srfVariant="soft" bdgSize="sm">
+                Live
+              </Badge>
+            </DescriptionList.Item>
+            <DescriptionList.Item dlsTerm="Branch">
+              <Code>feat/payment-retry</Code>
+            </DescriptionList.Item>
+          </DescriptionList>
+        </CardBasic>
+        <CardBasic>
+          <DescriptionList dlsLayout="stacked">
+            <DescriptionList.Item dlsTerm="Plan">
+              Team, renews on 1 January
+            </DescriptionList.Item>
+            <DescriptionList.Item dlsTerm="Region">
+              Frankfurt (eu-central)
+            </DescriptionList.Item>
+          </DescriptionList>
+        </CardBasic>
+      </Grid>
+      <CardBasic>
+        <DescriptionList dlsIsDivided lang="de">
+          <DescriptionList.Item dlsTerm="Umsatzsteuer-Identifikationsnummer">
+            PL 525 271 88 04
+          </DescriptionList.Item>
+          <DescriptionList.Item dlsTerm="Webhook-URL">
+            https://api.kontora.eu/hooks/v2/deployments/prj_4mT8vQ2xL0?signature=9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08
+          </DescriptionList.Item>
+          <DescriptionList.Item dlsTerm="Rechnungsadresse">
+            Hafen &amp; Söhne, Am Sandtorkai 41, 20457 Hamburg
+          </DescriptionList.Item>
+        </DescriptionList>
+      </CardBasic>
     </Example>
     <Example title="Accordion in a card">
       <CardBasic crdIsFlush>

@@ -18,6 +18,11 @@ export { Checkbox, Radio, Switch } from './Choice/index.mjs';
 export { Code } from './Code/index.mjs';
 export type { CodeProps } from './Code/index.mjs';
 export { Container } from './Container/index.mjs';
+export { DescriptionList } from './DescriptionList/index.mjs';
+export type {
+  DescriptionListItemProps,
+  DescriptionListProps,
+} from './DescriptionList/index.mjs';
 export { Flex } from './Flex/index.mjs';
 export { Grid } from './Grid/index.mjs';
 export { Hr } from './Hr/index.mjs';

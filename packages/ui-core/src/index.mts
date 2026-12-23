@@ -84,6 +84,7 @@ export {
   TIMELINE__CLASS_NAME_CONFIG,
   STAT__CLASS_NAME_CONFIG,
   EMPTY_STATE__CLASS_NAME_CONFIG,
+  DESCRIPTION_LIST__CLASS_NAME_CONFIG,
 } from './elements/index.mjs';
 export type {
   BackdropStyleProps,
@@ -136,6 +137,7 @@ export type {
   IconTileStyleProps,
   NavListStyleProps,
   EmptyStateStyleProps,
+  DescriptionListStyleProps,
 } from './elements/index.mjs';
 export {
   BLOCK_LAYOUT__CLASS_NAME_CONFIG,

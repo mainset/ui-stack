@@ -192,6 +192,22 @@ Tokens shared by every interactive control: buttons, inputs, selects and textare
 | `--ms-control-padding-block-base`  | `var(--ms-spacing-scale-element-xl)`                            | global, touch screens |            |
 | `--ms-control-height-{size}`       | `calc({line-box} + 2 * var(--ms-control-padding-block-{size}))` | global                |            |
 
+## Description list
+
+Tokens of description lists.
+
+| Token                                   | Default                                | Scope      | Note                                                                        |
+| --------------------------------------- | -------------------------------------- | ---------- | --------------------------------------------------------------------------- |
+| `--ms-description-list-term-width`      | `10rem`                                | global     |                                                                             |
+| `--ms-description-list-value-min-width` | `12rem`                                | global     | a list with less room than this beside the terms puts the values under them |
+| `--ms-description-list-gap`             | `var(--ms-spacing-scale-component-xs)` | global     |                                                                             |
+| `--ms-description-list-column-gap`      | `var(--ms-spacing-scale-component-sm)` | global     | between a term and its value: side by side, one over the other              |
+| `--ms-description-list-row-gap`         | `var(--ms-spacing-scale-element-xs)`   | global     |                                                                             |
+| `--ms-description-list-border-width`    | `var(--ms-border-width-base)`          | global     |                                                                             |
+| `--ms-description-list-term-color`      | `var(--ms-color-text-muted)`           | per scheme |                                                                             |
+| `--ms-description-list-value-color`     | `var(--ms-color-text-base)`            | per scheme |                                                                             |
+| `--ms-description-list-border-color`    | `var(--ms-color-border-subtle)`        | per scheme |                                                                             |
+
 ## Dialog
 
 Tokens of dialogs and drawers.

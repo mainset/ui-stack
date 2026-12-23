@@ -33,6 +33,8 @@ export { CONTAINER__CLASS_NAME_CONFIG } from './container/index.mjs';
 export type { ContainerStyleProps } from './container/index.mjs';
 export { CONTROL__CLASS_NAME_CONFIG } from './control/index.mjs';
 export type { ControlStyleProps } from './control/index.mjs';
+export { DESCRIPTION_LIST__CLASS_NAME_CONFIG } from './description-list/index.mjs';
+export type { DescriptionListStyleProps } from './description-list/index.mjs';
 export {
   BREAKPOINT__ELEMENT_OPTIONS,
   COLOR__ELEMENT_OPTIONS,

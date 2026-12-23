@@ -1,0 +1,24 @@
+@use '../../styles/options';
+
+// Theme layer (mainset look) on top of `description-list-normalize.scss`: muted terms, values in the
+// text color
+$list: '.ms-description-list';
+
+#{options.where($list)} {
+  font-size: var(--ms-font-size-text-sm);
+  letter-spacing: var(--ms-letter-spacing-text-sm);
+  line-height: var(--ms-line-height-text-sm);
+}
+
+#{options.where('#{$list}__term')} {
+  color: var(--ms-description-list-term-color);
+}
+
+#{options.where('#{$list}__value')} {
+  color: var(--ms-description-list-value-color);
+}
+
+#{options.where('#{$list}--divided > #{$list}__item + #{$list}__item')} {
+  border-block-start: var(--ms-description-list-border-width) solid
+    var(--ms-description-list-border-color);
+}
