@@ -68,7 +68,7 @@ function generateScale<Step extends number>(
   ) as Record<Step, string>;
 }
 
-/** `{ 'gray-25': 'rgb(…)', …, 'violet-950': 'rgb(…)' }` for every source */
+/** `{ 'gray-50': 'rgb(…)', …, 'violet-950': 'rgb(…)' }` for every source */
 function generatePalette<Name extends string, Step extends number>(
   // NOTE: the steps come from the ramp, not from an anchor's `step`
   sources: Record<Name, ScaleSource<NoInfer<Step>>>,
@@ -90,5 +90,28 @@ function generatePalette<Name extends string, Step extends number>(
   return palette as Record<`${Name}-${Step}`, string>;
 }
 
-export { SCALE_STEP__OPTIONS, generatePalette, generateScale };
+/** `{ 'red-500': 'rgb(…)', … }`: one step of every source, for hues that need no whole scale */
+function generatePaletteStep<
+  Name extends string,
+  Step extends number,
+  Picked extends Step,
+>(
+  sources: Record<Name, ScaleSource<NoInfer<Step>>>,
+  ramp: ScaleRamp<Step>,
+  step: Picked,
+): Record<`${Name}-${Picked}`, string> {
+  return Object.fromEntries(
+    Object.entries<ScaleSource<Step>>(sources).map(([name, source]) => [
+      `${name}-${step}`,
+      generateScale(source, ramp)[step],
+    ]),
+  ) as Record<`${Name}-${Picked}`, string>;
+}
+
+export {
+  SCALE_STEP__OPTIONS,
+  generatePalette,
+  generatePaletteStep,
+  generateScale,
+};
 export type { ScaleRamp, ScaleSource, ScaleStep };

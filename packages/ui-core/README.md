@@ -238,9 +238,10 @@ What the browser can't change at runtime (breakpoints, new tones) is set at buil
 Overrides are plain custom properties in app CSS:
 
 ```css
-/* 1. re-brand: change a palette value */
+/* 1. re-brand: change the palette steps `primary` is built on (light, dark) */
 :root {
-  --ms-palette-violet-500: #7c3aed;
+  --ms-palette-violet-600: #0f766e;
+  --ms-palette-violet-500: #0f766e;
 }
 
 /* 2. re-color one tone everywhere */

@@ -13,54 +13,53 @@ overridden on `:root` alone.
 ### Palette (Tier 1): global
 
 Literal colors. Elements never read them directly; semantic tokens point at them. `violet-500`
-(`#8b14fd`) is the mainset brand purple, the default `primary`.
+(`#8b14fd`) is the mainset brand violet: the default `primary` in the dark, one step deeper
+(`violet-600`, `#7d08e6`) on a light page.
 
-The four scales are generated in OKLCH from one lightness ramp (so step N contrasts about alike in
+The scales are generated in OKLCH from one lightness ramp (so step N contrasts about alike in
 every hue) and emitted as `rgb()`; see [Maintaining tokens](./maintaining-tokens.md#the-palette-generator).
 Steps: `25 50 75 100 200 300 400 450 500 600 700 800 900 950`. `gray` has a ramp of its own
-(`NEUTRAL_RAMP__TOKENS`), with two more steps (`150`, `975`, the sunken surfaces): its steps
-are the surfaces, borders and text of both schemes, and its
-chroma grows toward the dark end, so the dark page and cards are a deep violet-ink (`950` `#110e18`,
-`900` `#231e2d`), not a dull gray. Neither end is pure: `50` is the light page (a near-white with a
-hint of violet), `950` the dark one (not `#000`).
+(`NEUTRAL_RAMP__TOKENS`: `50 100 150 200 300 400 450 500 600 700 750 800 900 950 975`): its steps are
+the surfaces, borders and text of both schemes. It carries only a trace of the brand's hue, so it
+reads as gray next to white and next to the violet. Neither end of a page is pure: `50` (`#fafafc`) is
+the light one, `950` (`#0f0d14`) the dark one.
 
-| Token                           | Value                                                                                 |
-| ------------------------------- | ------------------------------------------------------------------------------------- |
-| `--ms-palette-white` / `-black` | `rgb(255 255 255)` / `rgb(0 0 0)`                                                     |
-| `--ms-palette-gray-{step}`      | violet-tinted neutral at the brand hue (297.5°): near white (25) → violet-black (975) |
-| `--ms-palette-ink-{step}`       | a calm violet, more tinted than the grays: the `secondary` tone                       |
-| `--ms-palette-violet-{step}`    | the brand scale, `#8b14fd` exactly at 500                                             |
-| `--ms-palette-magenta-{step}`   | the highlight next to the brand: the `tertiary` tone                                  |
-| `--ms-palette-red-600`          | `rgb(215 34 38)`                                                                      |
-| `--ms-palette-blue-600`         | `rgb(37 99 235)`                                                                      |
-| `--ms-palette-green-600`        | `rgb(22 163 74)`                                                                      |
-| `--ms-palette-yellow-500`       | `rgb(234 179 8)`                                                                      |
+| Token                           | Value                                                                              |
+| ------------------------------- | ---------------------------------------------------------------------------------- |
+| `--ms-palette-white` / `-black` | `rgb(255 255 255)` / `rgb(0 0 0)`                                                  |
+| `--ms-palette-gray-{step}`      | neutral with a trace of the brand hue (297.5°): near white (50) → near black (975) |
+| `--ms-palette-ink-{step}`       | a calm violet, more tinted than the grays: the `secondary` tone                    |
+| `--ms-palette-violet-{step}`    | the brand scale, `#8b14fd` exactly at 500                                          |
+| `--ms-palette-magenta-{step}`   | the highlight next to the brand: the `tertiary` tone                               |
+| `--ms-palette-red-500`          | `#cb2433`, on the shared ramp, so the status solids weigh the same as the brand    |
+| `--ms-palette-green-500`        | `#028747`                                                                          |
+| `--ms-palette-blue-500`         | `#146bdc`                                                                          |
+| `--ms-palette-amber-400`        | `rgb(247 174 27)`: the one light solid, with dark text on it                       |
 
 ### Neutral semantic tokens: per scheme
 
 Backgrounds are four, by elevation (`bgColor="sunken|default|raised"`) and a quiet fill on any of
 them (`bgColor="fill"`); the rest are text,
-borders and focus. Both schemes step the same way: each surface above the page moves toward
-mid-gray (darker in light, lighter in dark), so a card is one step off the page in either.
-`sunken` is darker than the page in both, by about the same visible step: the alternating
-section of a long page, or a well.
+borders and focus. Higher is lighter in both schemes: a white card on a faintly tinted page, a
+lighter card on a dark one. `sunken` is darker than the page in both: the alternating section of a
+long page, or a well.
 
-| Token                       | Light              | Dark               | Used for                                            |
-| --------------------------- | ------------------ | ------------------ | --------------------------------------------------- |
-| `--ms-color-bg-sunken`      | gray-150           | gray-975           | alternating page sections, wells (segmented tracks) |
-| `--ms-color-bg-default`     | gray-50            | gray-950           | the page / theme root: near-white / violet-black    |
-| `--ms-color-bg-raised`      | gray-100           | gray-900           | cards, popovers, dialogs                            |
-| `--ms-color-bg-fill`        | gray-200           | gray-800           | a quiet fill: hover, table stripes, inline code     |
-| `--ms-color-text-base`      | gray-900           | gray-100           | body text                                           |
-| `--ms-color-text-muted`     | gray-600           | gray-400           | secondary text                                      |
-| `--ms-color-text-subtle`    | gray-500           | gray-450           | captions, meta (still AA)                           |
-| `--ms-color-text-disabled`  | gray-400           | gray-600           |                                                     |
-| `--ms-color-text-inverse`   | gray-50            | gray-900           | text on inverted fills                              |
-| `--ms-color-border-subtle`  | gray-200           | gray-800           | dividers                                            |
-| `--ms-color-border-default` | gray-300           | gray-700           | inputs, cards                                       |
-| `--ms-color-border-strong`  | gray-500           | gray-450           |                                                     |
-| `--ms-color-focus-ring`     | violet-500         | violet-450         | `:focus-visible` outline                            |
-| `--ms-shadow-color`         | `rgb(8 7 6 / 10%)` | `rgb(0 0 0 / 50%)` | used by `--ms-shadow-*`                             |
+| Token                       | Light                | Dark               | Used for                                                |
+| --------------------------- | -------------------- | ------------------ | ------------------------------------------------------- |
+| `--ms-color-bg-sunken`      | gray-100             | gray-975           | alternating page sections, wells (segmented tracks)     |
+| `--ms-color-bg-default`     | gray-50              | gray-950           | the page / theme root                                   |
+| `--ms-color-bg-raised`      | white                | gray-900           | cards, inputs, popovers, dialogs                        |
+| `--ms-color-bg-fill`        | gray-150             | gray-800           | a quiet fill: hover, table stripes, inline code         |
+| `--ms-color-text-base`      | gray-900             | gray-100           | body text                                               |
+| `--ms-color-text-muted`     | gray-600             | gray-400           | secondary text                                          |
+| `--ms-color-text-subtle`    | gray-500             | gray-450           | captions, meta (still AA)                               |
+| `--ms-color-text-disabled`  | gray-400             | gray-600           |                                                         |
+| `--ms-color-text-inverse`   | gray-50              | gray-900           | text on inverted fills                                  |
+| `--ms-color-border-subtle`  | gray-200             | gray-750           | hairlines: cards, table rows, separators                |
+| `--ms-color-border-default` | gray-300             | gray-700           | a line that has to be noticed: a plain button's edge    |
+| `--ms-color-border-strong`  | gray-450             | gray-450           | the edge of a field or a checkbox: 3:1 on every surface |
+| `--ms-color-focus-ring`     | violet-500           | violet-450         | `:focus-visible` outline                                |
+| `--ms-shadow-color`         | `rgb(15 13 20 / 6%)` | `rgb(0 0 0 / 50%)` | one layer of `--ms-shadow-*`, which stack two or three  |
 
 ### Tone roles: per scheme
 
@@ -70,18 +69,18 @@ section of a long page, or a well.
 - **Roles:** `solid` `solid-hover` `on-solid` `subtle` `subtle-hover` `text` (4.5:1) `accent` (3:1: borders, icons, display text)
 - `--ms-color-transparent-solid-hover`: hover tint of the `transparent` tone
 
-| Tone      | `solid` (light / dark) | `on-solid` (light / dark) |
-| --------- | ---------------------- | ------------------------- |
-| primary   | violet-500             | gray-50                   |
-| secondary | ink-700 / ink-300      | gray-50 / gray-900        |
-| tertiary  | magenta-500            | gray-50                   |
-| error     | red-600                | gray-50                   |
-| info      | blue-600               | gray-50                   |
-| success   | green-600              | gray-50                   |
-| warning   | yellow-500             | gray-900                  |
-| base      | gray-900 / gray-100    | gray-50 / gray-900        |
-| muted     | gray-600 / gray-400    | gray-50 / gray-950        |
-| inverse   | gray-50 / gray-950     | gray-900 / gray-50        |
+| Tone      | `solid` (light / dark)  | `on-solid` (light / dark) |
+| --------- | ----------------------- | ------------------------- |
+| primary   | violet-600 / violet-500 | white                     |
+| secondary | ink-700 / ink-300       | white / gray-900          |
+| tertiary  | magenta-500             | white                     |
+| error     | red-500                 | white                     |
+| info      | blue-500                | white                     |
+| success   | green-500               | white                     |
+| warning   | amber-400               | gray-900                  |
+| base      | gray-900 / gray-100     | white / gray-900          |
+| muted     | gray-600 / gray-400     | white / gray-950          |
+| inverse   | gray-50 / gray-950      | gray-900 / gray-50        |
 
 `solid` and `on-solid` (and `text` / `accent` for the neutral tones) point at palette variables.
 The neutral tones are named after text, so `base` fills with the text color and `inverse` with the
@@ -90,7 +89,7 @@ The other roles are precomputed hex colors, see [Live theming](./live-theming.md
 
 ### Current tone (`--ms-tone-*`): don't set globally
 
-`--ms-tone-solid`, `-solid-hover`, `-on-solid`, `-subtle`, `-subtle-hover`, `-border`, `-text`.
+`--ms-tone-solid`, `-solid-hover`, `-on-solid`, `-subtle`, `-subtle-hover`, `-accent`, `-text`.
 They point at the active tone (default `primary`). `.ms-tone-{tone}` re-points them. Components
 read them, and so can your CSS. Override them only together with a tone class
 (`.my-thing.ms-tone-warning { --ms-tone-solid: … }`).

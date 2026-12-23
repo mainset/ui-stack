@@ -1,6 +1,6 @@
 /**
  * Every text / UI color of the built-in themes on every surface it sits on, at rest: what
- * `src/theme/contrast.test.mts` gates with WCAG 2 and `contrast-report.mts` prints with APCA too.
+ * `src/theme/__tests__/contrast.test.mts` gates with WCAG 2 and `contrast-report.mts` prints with APCA too.
  */
 import {
   type RgbaColor,
@@ -49,6 +49,10 @@ const MIN_CONTRAST__BY_KIND: Record<ContrastKind, number> = {
 
 // `inverse` is meant for inverted fills, never for text on the page surfaces
 const PAGE_TONES = TONE__OPTIONS.filter((tone) => tone !== 'inverse');
+
+// The solids that stand out from the page and from a card by themselves. Not `warning`: an amber is
+// too bright for that on white (its dark text is what shows the button)
+const STANDALONE_SOLID_TONES = PAGE_TONES.filter((tone) => tone !== 'warning');
 
 function contrastPairs(): ContrastPair[] {
   const pairs: ContrastPair[] = [];
@@ -119,6 +123,13 @@ function contrastPairs(): ContrastPair[] {
         'bg-default',
         'bg-raised',
       ]);
+      if (STANDALONE_SOLID_TONES.includes(tone)) {
+        addOnSurfaces(`${tone} solid`, color('solid'), 'ui', [
+          'bg-default',
+          'bg-raised',
+        ]);
+      }
+
       add({
         label: `${tone} on-solid`,
         color: color('on-solid'),

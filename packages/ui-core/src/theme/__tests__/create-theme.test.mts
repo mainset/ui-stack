@@ -10,24 +10,24 @@ describe('createThemeTokens', () => {
     expect(teal.light).toMatchObject({
       '--ms-color-primary-solid': '#0f766e',
       '--ms-color-primary-solid-hover': '#0a5e57',
-      '--ms-color-primary-on-solid': '#fbfafe',
-      '--ms-color-primary-subtle': '#e1eaec',
-      '--ms-color-primary-subtle-hover': '#d0dfe0',
+      '--ms-color-primary-on-solid': '#ffffff',
+      '--ms-color-primary-subtle': '#eaf0f1',
+      '--ms-color-primary-subtle-hover': '#dee8e8',
       '--ms-color-primary-accent': '#0f766e',
-      '--ms-color-primary-text': '#006e67',
+      '--ms-color-primary-text': '#0f766e',
     });
     expect(teal.dark).toMatchObject({
       '--ms-color-primary-solid-hover': '#428a82',
-      '--ms-color-primary-subtle': '#171f26',
-      '--ms-color-primary-subtle-hover': '#19282e',
-      '--ms-color-primary-accent': '#10776e',
-      '--ms-color-primary-text': '#5bad99',
+      '--ms-color-primary-subtle': '#162226',
+      '--ms-color-primary-subtle-hover': '#182c2f',
+      '--ms-color-primary-accent': '#0f766e',
+      '--ms-color-primary-text': '#3f988c',
     });
   });
 
   it('the focus ring follows primary unless set', () => {
     expect(teal.light['--ms-color-focus-ring']).toBe('#0f766e');
-    expect(teal.dark['--ms-color-focus-ring']).toBe('#5bad99');
+    expect(teal.dark['--ms-color-focus-ring']).toBe('#3f988c');
     expect(
       createThemeTokens({
         tones: { primary: '#0f766e' },
@@ -41,16 +41,16 @@ describe('createThemeTokens', () => {
       createThemeTokens({ tones: { warning: '#eab308' } }).light[
         '--ms-color-warning-on-solid'
       ],
-    ).toBe('#231e2d');
+    ).toBe('#18161e');
   });
 
   it('mixes the inverse soft fill against the base band, like the shipped CSS', () => {
     // the built-in inverse solids: its soft fill must match `_generated.scss`
     const inverse = createThemeTokens({
-      tones: { inverse: { light: '#fbfafe', dark: '#110e18' } },
+      tones: { inverse: { light: '#fafafc', dark: '#0f0d14' } },
     });
-    expect(inverse.light['--ms-color-inverse-subtle']).toBe('#393443');
-    expect(inverse.dark['--ms-color-inverse-subtle']).toBe('#c3c2c8');
+    expect(inverse.light['--ms-color-inverse-subtle']).toBe('#28262e');
+    expect(inverse.dark['--ms-color-inverse-subtle']).toBe('#eae9ec');
   });
 
   it('accepts per-scheme and explicit roles', () => {

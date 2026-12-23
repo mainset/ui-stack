@@ -83,21 +83,21 @@ precomputed, so **override every role you want changed**, in each scheme:
 [data-theme='system'] {
   --ms-color-primary-solid: #0f766e;
   --ms-color-primary-solid-hover: #0a5e57;
-  --ms-color-primary-on-solid: #fbfafe;
-  --ms-color-primary-subtle: #e1eaec;
-  --ms-color-primary-subtle-hover: #d0dfe0;
+  --ms-color-primary-on-solid: #ffffff;
+  --ms-color-primary-subtle: #eaf0f1;
+  --ms-color-primary-subtle-hover: #dee8e8;
   --ms-color-primary-accent: #0f766e;
-  --ms-color-primary-text: #006e67;
+  --ms-color-primary-text: #0f766e;
 }
 
 [data-theme='dark'] {
   --ms-color-primary-solid: #0f766e;
   --ms-color-primary-solid-hover: #428a82;
-  --ms-color-primary-on-solid: #fbfafe;
-  --ms-color-primary-subtle: #171f26;
-  --ms-color-primary-subtle-hover: #19282e;
-  --ms-color-primary-accent: #10776e;
-  --ms-color-primary-text: #5bad99;
+  --ms-color-primary-on-solid: #ffffff;
+  --ms-color-primary-subtle: #162226;
+  --ms-color-primary-subtle-hover: #182c2f;
+  --ms-color-primary-accent: #0f766e;
+  --ms-color-primary-text: #3f988c;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -119,9 +119,9 @@ this whole stylesheet (focus ring included). Run it once in a
 [runtime](./live-theming.md).
 
 **Shortcut:** to change only the base hue and accept stale hover/soft shades for a quick
-prototype, override the palette color: `:root { --ms-palette-violet-500: #0f766e; }`. That changes
-`solid` of every tone built on violet-500 (and the light focus ring), but not the precomputed
-roles.
+prototype, override the two palette steps `primary` is built on:
+`:root { --ms-palette-violet-600: #0f766e; --ms-palette-violet-500: #0f766e; }` (light, dark). That
+changes `solid` in both schemes (and the light focus ring), but not the precomputed roles.
 
 ## Scheme-aware overrides
 

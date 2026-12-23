@@ -15,10 +15,11 @@ In React it's one prop: [`<MainSetProvider theme={…}>`](../../react/docs/themi
 ## How it works
 
 1. Tones are CSS custom properties, so new values apply on the next frame.
-2. You give one color per tone. The other roles (hover, subtle, dark-mode border and text) are
+2. You give one color per tone. The other roles (hover, subtle, dark-mode accent and text) are
    derived by `deriveToneRoles()`, **the same function the build uses** to generate the shipped
-   CSS. A runtime theme can't drift from the built-in one: given the built-in `#8b14fd`,
-   `createTheme()` returns exactly the shipped `--ms-color-primary-*` values.
+   CSS. A runtime theme can't drift from the built-in one: given the built-in
+   `{ light: '#7d08e6', dark: '#8b14fd' }`, `createTheme()` returns exactly the shipped
+   `--ms-color-primary-*` values.
 3. The result is written in the [scheme-aware pattern](./css-overrides.md#scheme-aware-overrides), so
    light, dark, `system` and nested `data-theme` subtrees all update. Its selectors outrank the
    built-in 0-specificity tokens, so it wins in any load order.
@@ -35,7 +36,7 @@ createTheme({
     primary: '#0f766e', // one color for both schemes
     error: { light: '#be123c', dark: '#f43f5e' }, // one per scheme
     warning: { solid: '#f59e0b', onSolid: '#111827' }, // force the text color on solid
-    base: { solid: '#1c1917', text: '#1c1917', border: '#1c1917' }, // explicit roles skip mixing
+    base: { solid: '#1c1917', text: '#1c1917', accent: '#1c1917' }, // explicit roles skip mixing
   },
   light: {
     '--ms-color-bg-default': '#fffdf8',
@@ -47,14 +48,13 @@ createTheme({
 
 | Option          | Type                                                                | Notes                                                                |
 | --------------- | ------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| `tones.{tone}`  | `color` · `{ solid, onSolid?, text?, border? }` · `{ light, dark }` | any built-in tone; `null` / `undefined` keeps the built-in one       |
+| `tones.{tone}`  | `color` · `{ solid, onSolid?, text?, accent? }` · `{ light, dark }` | any built-in tone; `null` / `undefined` keeps the built-in one       |
 | `light`, `dark` | `{ '--ms-…': value }`                                               | any other token for that scheme; applied after the tones, so it wins |
 
 - **Colors** are `#rgb`, `#rrggbb`, `#rrggbbaa` or `rgb()` / `rgba()` (what `<input type="color">`
   and most color pickers return). Named colors, `hsl()` and `var()` aren't parsed for tones.
-- **`onSolid`** defaults to light (`gray-50`) or dark (`gray-900`) text, whichever has more WCAG
-  contrast on `solid`. That can differ from a hand-picked built-in: green-600 gets dark text,
-  because light text on it is only 3.2:1.
+- **`onSolid`** defaults to light (`white`) or dark (`gray-900`) text, whichever has more WCAG
+  contrast on `solid`: a user's bright yellow gets dark text without you doing anything.
 - **Focus ring:** when `primary` is set, `--ms-color-focus-ring` follows it (the solid color in
   light, the lighter text tint in dark), unless you set the focus ring yourself.
 - **Page background:** a `--ms-color-bg-default` color in `light` / `dark` is also used as the background the
