@@ -1080,7 +1080,7 @@ dark label (`hidden` while not shown), referenced by its trigger's `aria-describ
 </div>
 ```
 
-The highlighted item is the focused one. Disabled items keep the focus (`aria-disabled="true"`).
+The highlighted item is the focused one. A context menu is the same markup, positioned at the pointer. Disabled items keep the focus (`aria-disabled="true"`).
 
 A single choice (a language) is a group of `menuitemradio`s; the checked one shows its
 `ms-menu__item-indicator` check mark (`--ms-menu-item-indicator-color`, the tone's text):

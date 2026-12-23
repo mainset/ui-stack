@@ -6,12 +6,15 @@ import { expect, it } from 'vitest';
 
 import { Combobox } from '../components/stateful/Combobox/index.mjs';
 import { CommandPalette } from '../components/stateful/CommandPalette/index.mjs';
+import { ContextMenu } from '../components/stateful/ContextMenu/index.mjs';
+import { Menu } from '../components/stateful/Menu/index.mjs';
 import { Button } from '../components/stateless/Button/index.mjs';
 import { Field } from '../components/stateless/Field/index.mjs';
 import { Tag } from '../components/stateless/Tag/index.mjs';
 import { MainSetProvider } from '../containers/MainSetContext/MainSetProvider.js';
 import { useOverlay } from '../containers/index.mjs';
 import { Cluster } from '../elements/Stack/index.mjs';
+import { Table } from '../elements/Table/index.mjs';
 import { useHotkey } from '../hooks/index.mjs';
 
 // The tag example's names
@@ -160,4 +163,61 @@ it('the command palette example compiles, and renders closed on a server', () =>
 
   expect(markup).toContain('Search');
   expect(markup).not.toContain('role="dialog"');
+});
+
+// The context menu example's names
+interface Deploy {
+  id: string;
+  message: string;
+  previewUrl: string;
+}
+const redeploy = (deploy: Deploy) => deploy.id;
+
+const DeployActions = ({ deploy }: { deploy: Deploy }) => (
+  <Menu.List aria-label={`Actions for ${deploy.id}`}>
+    <Menu.Item mnuOnSelect={() => redeploy(deploy)}>Redeploy</Menu.Item>
+    <Menu.Item mnuAs="a" href={deploy.previewUrl}>
+      Open the preview
+    </Menu.Item>
+  </Menu.List>
+);
+
+const DeployRow = ({ deploy }: { deploy: Deploy }) => (
+  <ContextMenu>
+    <ContextMenu.Trigger>
+      <Table.Row>
+        <Table.Cell>{deploy.message}</Table.Cell>
+        <Table.Cell tblAlign="end">
+          <Menu mnuAlign="end">
+            <Menu.Trigger>
+              <Button btnIsIcon aria-label={`Actions for ${deploy.id}`}>
+                …
+              </Button>
+            </Menu.Trigger>
+            <DeployActions deploy={deploy} />
+          </Menu>
+        </Table.Cell>
+      </Table.Row>
+    </ContextMenu.Trigger>
+    <DeployActions deploy={deploy} />
+  </ContextMenu>
+);
+
+it('the context menu example compiles and renders its row', () => {
+  const markup = renderToStaticMarkup(
+    <Table>
+      <Table.Body>
+        <DeployRow
+          deploy={{
+            id: 'dpl_8Qv2',
+            message: 'Keep the basket when a session expires',
+            previewUrl: 'https://preview.kontora.eu/8qv2',
+          }}
+        />
+      </Table.Body>
+    </Table>,
+  );
+
+  expect(markup).toContain('<tr role="row" data-state="closed">');
+  expect(markup).toContain('aria-label="Actions for dpl_8Qv2"');
 });

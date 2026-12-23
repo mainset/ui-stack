@@ -109,6 +109,15 @@ const SHOTS = [
     prepare,
     isViewportOnly: true,
   })),
+  ...[
+    ['row', 'console/deploys', 'Retry failed card payments after 24 hours'],
+    ['card', 'gallery/overlays', 'KON-2026-118'],
+  ].map(([name, route, text]) => ({
+    name: `context-menu-${name}`,
+    route,
+    prepare: (page) => page.getByText(text).click({ button: 'right' }),
+    isViewportOnly: true,
+  })),
   {
     name: 'actions-split-button',
     route: 'gallery/actions',
@@ -208,7 +217,8 @@ try {
           await page.waitForSelector('h1');
           await page.evaluate(() => document.fonts.ready);
           await prepare?.(page);
-          await page.evaluate(() => window.scrollTo(0, 0));
+          // NOTE: a shot of the viewport is of what was opened, wherever it is on the page
+          if (!isViewportOnly) await page.evaluate(() => window.scrollTo(0, 0));
           const overflow = await page.evaluate(
             () =>
               document.documentElement.scrollWidth -

@@ -99,6 +99,8 @@ export type {
 } from './stateful/Calendar/index.mjs';
 export { ConfirmDialog } from './stateful/ConfirmDialog/index.mjs';
 export type { ConfirmDialogProps } from './stateful/ConfirmDialog/index.mjs';
+export { ContextMenu } from './stateful/ContextMenu/index.mjs';
+export type { ContextMenuProps } from './stateful/ContextMenu/index.mjs';
 export { CopyButton } from './stateful/CopyButton/index.mjs';
 export type { CopyButtonProps } from './stateful/CopyButton/index.mjs';
 export { CopyField } from './stateful/CopyField/index.mjs';

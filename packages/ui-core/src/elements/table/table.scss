@@ -57,7 +57,8 @@ $line: var(--ms-table-border-width) solid var(--ms-table-border-color);
   background-color: var(--ms-table-stripe-background);
 }
 
-#{options.where('#{$table}--hoverable > tbody > tr:hover')} {
+// NOTE: also while its context menu is open, though the pointer is over the menu then
+#{options.where('#{$table}--hoverable > tbody > tr:hover, #{$table}--hoverable > tbody > tr[data-state="open"]')} {
   background-color: var(--ms-table-row-background-hover);
 }
 

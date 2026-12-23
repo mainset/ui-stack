@@ -1017,6 +1017,53 @@ menu opens; selecting one checks it and closes the menu.
 </Menu>
 ```
 
+### Context menu
+
+The menu of a thing itself, a row, a card or a file: the same `Menu.List` and items, opened on the thing.
+
+```tsx
+const DeployActions = ({ deploy }: { deploy: Deploy }) => (
+  <Menu.List aria-label={`Actions for ${deploy.id}`}>
+    <Menu.Item mnuOnSelect={() => redeploy(deploy)}>Redeploy</Menu.Item>
+    <Menu.Item mnuAs="a" href={deploy.previewUrl}>
+      Open the preview
+    </Menu.Item>
+  </Menu.List>
+);
+
+const DeployRow = ({ deploy }: { deploy: Deploy }) => (
+  <ContextMenu>
+    <ContextMenu.Trigger>
+      <Table.Row>
+        <Table.Cell>{deploy.message}</Table.Cell>
+        <Table.Cell tblAlign="end">
+          <Menu mnuAlign="end">
+            <Menu.Trigger>
+              <Button btnIsIcon aria-label={`Actions for ${deploy.id}`}>
+                …
+              </Button>
+            </Menu.Trigger>
+            <DeployActions deploy={deploy} />
+          </Menu>
+        </Table.Cell>
+      </Table.Row>
+    </ContextMenu.Trigger>
+    <DeployActions deploy={deploy} />
+  </ContextMenu>
+);
+```
+
+**Everything in it must be reachable elsewhere too**, as by the "…" button here. Nothing on the page says
+that a context menu is there, and Safari on iPhone and iPad never opens it.
+
+- It opens at the pointer by a right-click, or a long press where the browser sends `contextmenu` for one
+  (Chrome on Android), and at the focused element by the Menu key or Shift+F10. From there it's a `Menu`:
+  the same keyboard, and the focus goes back to where it was.
+- `ContextMenu.Trigger` takes one element, which must pass on `ref` and event handlers. It has
+  `data-state="open"` while its menu is open; a row of a hoverable `Table` stays highlighted by it.
+- Name the list by `aria-label`: there's no button to name it.
+- A field inside keeps the browser's own menu (paste, spelling).
+
 ### Command palette
 
 A search over everything one can do or open here, behind ⌘K: a dialog with a field on top and the

@@ -8,6 +8,7 @@ import {
   toneRecipe,
 } from '@mainset/ui-core';
 import React from 'react';
+import { createPortal } from 'react-dom';
 
 import type {
   AnyComponent,
@@ -19,38 +20,12 @@ import type {
   FloatingAlign,
   FloatingSide,
 } from '../utils/use-floating-position.mjs';
-import { useFloatingPosition } from '../utils/use-floating-position.mjs';
 import { useTriggerElement } from '../utils/use-trigger-props.mjs';
 import { isCharacterKey, useTypeahead } from '../utils/use-typeahead.mjs';
+import { MenuContext, useMenu, useMenuState } from './MenuContext.mjs';
 
 const { baseClass: MENU } = MENU__CLASS_NAME_CONFIG;
 const { baseClass: POPOVER } = POPOVER__CLASS_NAME_CONFIG;
-
-type InitialFocus = 'first' | 'last';
-
-interface MenuContextValue {
-  isOpen: boolean;
-  open: (initialFocus: InitialFocus) => void;
-  /** Closes it; `returnFocus` puts the focus back on the trigger (Escape, a selection) */
-  close: (returnFocus: boolean) => void;
-  initialFocus: InitialFocus;
-  triggerId: string;
-  listId: string;
-  triggerRef: React.RefObject<HTMLElement | null>;
-  floating: ReturnType<typeof useFloatingPosition>;
-}
-
-const MenuContext = React.createContext<MenuContextValue | null>(null);
-
-const useMenu = () => {
-  const context = React.useContext(MenuContext);
-
-  if (!context) {
-    throw new Error('Menu parts must be used within a <Menu>');
-  }
-
-  return context;
-};
 
 interface MenuProps {
   children?: React.ReactNode;
@@ -89,45 +64,13 @@ function MenuRoot({
   mnuPlacement = 'bottom',
   mnuAlign = 'start',
 }: MenuProps) {
-  const [uncontrolledIsOpen, setUncontrolledIsOpen] = React.useState(false);
-  const [initialFocus, setInitialFocus] = React.useState<InitialFocus>('first');
-  const isOpen = mnuIsOpen ?? uncontrolledIsOpen;
-  const baseId = React.useId();
-  const triggerRef = React.useRef<HTMLElement | null>(null);
-  const floating = useFloatingPosition({
-    isOpen,
+  const context = useMenuState({
+    isOpen: mnuIsOpen,
+    onOpenChange: mnuOnOpenChange,
     side: mnuPlacement,
     align: mnuAlign,
     distance: 4,
   });
-
-  const setIsOpen = React.useCallback(
-    (nextIsOpen: boolean) => {
-      if (mnuIsOpen === undefined) setUncontrolledIsOpen(nextIsOpen);
-      mnuOnOpenChange?.(nextIsOpen);
-    },
-    [mnuIsOpen, mnuOnOpenChange],
-  );
-
-  const context = React.useMemo<MenuContextValue>(
-    () => ({
-      isOpen,
-      open(nextInitialFocus) {
-        setInitialFocus(nextInitialFocus);
-        setIsOpen(true);
-      },
-      close(returnFocus) {
-        setIsOpen(false);
-        if (returnFocus) triggerRef.current?.focus();
-      },
-      initialFocus,
-      triggerId: `${baseId}-trigger`,
-      listId: `${baseId}-list`,
-      triggerRef,
-      floating,
-    }),
-    [isOpen, setIsOpen, initialFocus, baseId, floating],
-  );
 
   return (
     <MenuContext.Provider value={context}>{children}</MenuContext.Provider>
@@ -175,23 +118,26 @@ const getItems = (list: HTMLElement) =>
 
 type MenuListProps = React.ComponentPropsWithRef<'div'>;
 
-/** The `menu` panel; named by its trigger unless given `aria-label` */
+/** The `menu` panel; named by its trigger (a context menu has none) unless given `aria-label` */
 function MenuList({
   className,
   style,
   onKeyDown,
   onBlur,
+  onContextMenu,
   ref,
   children,
   ...props
 }: MenuListProps) {
   const {
+    isContextMenu,
     isOpen,
     close,
     initialFocus,
     triggerId,
     listId,
     triggerRef,
+    container,
     floating,
   } = useMenu();
   const listRef = React.useRef<HTMLDivElement | null>(null);
@@ -207,6 +153,12 @@ function MenuList({
   React.useLayoutEffect(() => {
     const list = listRef.current;
     if (!isOpen || !list) return;
+
+    // NOTE: under the pointer no item is highlighted until it moves
+    if (initialFocus === 'list') {
+      list.focus({ preventScroll: true });
+      return;
+    }
 
     const items = getItems(list);
     const checkedItem = items.find(
@@ -253,7 +205,7 @@ function MenuList({
         focusAt((currentIndex + 1) % items.length);
         break;
       case 'ArrowUp':
-        focusAt((currentIndex - 1 + items.length) % items.length);
+        focusAt(currentIndex > 0 ? currentIndex - 1 : items.length - 1);
         break;
       case 'Home':
         focusAt(0);
@@ -266,8 +218,9 @@ function MenuList({
         close(true);
         break;
       case 'Tab':
-        // Moves on to what follows the trigger, as the menu sits right after it
-        close(false);
+        // Moves on to what follows the trigger, as the menu sits right after it. A context menu
+        // may be elsewhere: from the element it was opened on
+        close(isContextMenu);
         return;
       case ' ': {
         // Links don't react to Space natively
@@ -296,11 +249,13 @@ function MenuList({
 
   if (!isMounted) return null;
 
-  return (
+  const list = (
     <div
       id={listId}
       role="menu"
-      aria-labelledby={props['aria-label'] ? undefined : triggerId}
+      aria-labelledby={
+        isContextMenu || props['aria-label'] ? undefined : triggerId
+      }
       tabIndex={-1}
       data-state={state}
       data-placement={floating.placement}
@@ -309,6 +264,11 @@ function MenuList({
       {...props}
       ref={setListRef}
       onKeyDown={handleKeyDown}
+      onContextMenu={(event) => {
+        onContextMenu?.(event);
+        // NOTE: Windows sends it when the Menu key comes up, after this menu opened on its press
+        if (isContextMenu) event.preventDefault();
+      }}
       onBlur={(event) => {
         onBlur?.(event);
         const nextFocus = event.relatedTarget as Node | null;
@@ -324,6 +284,8 @@ function MenuList({
       {children}
     </div>
   );
+
+  return container ? createPortal(list, container) : list;
 }
 
 type MenuItemElementType = 'button' | 'a' | AnyComponent;

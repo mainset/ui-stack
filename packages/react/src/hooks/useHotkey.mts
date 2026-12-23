@@ -2,15 +2,13 @@
 
 import React from 'react';
 
-import { isComposing } from '../elements/utils/index.mjs';
+import { isComposing, isTypingField } from '../elements/utils/index.mjs';
 
 type HotkeyModifier = 'mod' | 'ctrl' | 'meta' | 'alt' | 'shift';
 
 const APPLE_PLATFORM_RE = /mac|iphone|ipad|ipod/i;
 const LATIN_LETTER_RE = /^[a-z]$/;
 const LETTER_OR_DIGIT_RE = /^[\p{L}\d]$/u;
-const TYPING_FIELD_SELECTOR =
-  'input, textarea, select, [contenteditable]:not([contenteditable="false"])';
 
 /** Whether {event} is the {hotkey}: its key with exactly its modifiers */
 function matchesHotkey(event: KeyboardEvent, hotkey: string) {
@@ -59,13 +57,8 @@ function useHotkey(hotkey: string, handler: (event: KeyboardEvent) => void) {
       if (event.defaultPrevented || event.repeat || isComposing(event)) return;
       if (!matchesHotkey(event, hotkey)) return;
 
-      const isTyping =
-        !event.metaKey &&
-        !event.ctrlKey &&
-        !event.altKey &&
-        event.target instanceof Element &&
-        event.target.closest(TYPING_FIELD_SELECTOR) !== null;
-      if (isTyping) return;
+      const hasModifier = event.metaKey || event.ctrlKey || event.altKey;
+      if (!hasModifier && isTypingField(event.target)) return;
 
       event.preventDefault();
       handlerRef.current(event);

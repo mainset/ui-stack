@@ -1,6 +1,7 @@
 import { PageHeader } from '@mainset/react/blocks';
 import {
   Button,
+  ContextMenu,
   EmptyState,
   InputGroup,
   Menu,
@@ -33,62 +34,72 @@ const STATUS__LABEL_AND_TONE = {
   superseded: ['Superseded', 'muted'],
 } as const satisfies Record<DeployStatus, readonly [string, string]>;
 
+// The "…" button of a row and a right-click on the row open the same menu
+const DeployActions = ({ deploy }: { deploy: Deploy }) => (
+  <Menu.List aria-label={`Actions for ${deploy.id}`}>
+    <Menu.Item>View logs</Menu.Item>
+    <Menu.Item>Redeploy</Menu.Item>
+    <Menu.Item>Copy the preview URL</Menu.Item>
+    <Menu.Separator />
+    <Menu.Item mnuTone="error">Cancel deploy</Menu.Item>
+  </Menu.List>
+);
+
 const DeployRow = ({ deploy }: { deploy: Deploy }) => {
   const [label, tone] = STATUS__LABEL_AND_TONE[deploy.status];
 
   return (
-    <Table.Row>
-      <Table.HeaderCell scope="row">
-        <TextSection txtAs="div" txtSize="sm" txtWeight="medium">
-          {deploy.message}
-        </TextSection>
-        <TextSection
-          txtAs="div"
-          txtSize="xs"
-          txtColor="muted"
-          txtWeight="normal"
-        >
-          {deploy.service} · {deploy.author}
-        </TextSection>
-      </Table.HeaderCell>
-      <Table.Cell tblLabel="Status">
-        <Badge bdgSize="sm" srfVariant="soft" srfTheme={tone}>
-          {label}
-        </Badge>
-      </Table.Cell>
-      <Table.Cell tblLabel="Environment">{deploy.environment}</Table.Cell>
-      <Table.Cell tblLabel="Branch">
-        <TextSection txtAs="div" txtWrap="nowrap">
-          <Code>{deploy.branch}</Code>
-        </TextSection>
-      </Table.Cell>
-      <Table.Cell tblAlign="end" tblLabel="Duration">
-        {deploy.duration}
-      </Table.Cell>
-      <Table.Cell tblAlign="end" tblLabel="Started">
-        {deploy.createdAt}
-      </Table.Cell>
-      <Table.Cell tblAlign="end">
-        <Menu mnuAlign="end">
-          <Menu.Trigger>
-            <Button
-              btnIsIcon
-              btnSize="sm"
-              aria-label={`Actions for ${deploy.id}`}
+    <ContextMenu>
+      <ContextMenu.Trigger>
+        <Table.Row>
+          <Table.HeaderCell scope="row">
+            <TextSection txtAs="div" txtSize="sm" txtWeight="medium">
+              {deploy.message}
+            </TextSection>
+            <TextSection
+              txtAs="div"
+              txtSize="xs"
+              txtColor="muted"
+              txtWeight="normal"
             >
-              <Ellipsis aria-hidden />
-            </Button>
-          </Menu.Trigger>
-          <Menu.List>
-            <Menu.Item>View logs</Menu.Item>
-            <Menu.Item>Redeploy</Menu.Item>
-            <Menu.Item>Copy the preview URL</Menu.Item>
-            <Menu.Separator />
-            <Menu.Item mnuTone="error">Cancel deploy</Menu.Item>
-          </Menu.List>
-        </Menu>
-      </Table.Cell>
-    </Table.Row>
+              {deploy.service} · {deploy.author}
+            </TextSection>
+          </Table.HeaderCell>
+          <Table.Cell tblLabel="Status">
+            <Badge bdgSize="sm" srfVariant="soft" srfTheme={tone}>
+              {label}
+            </Badge>
+          </Table.Cell>
+          <Table.Cell tblLabel="Environment">{deploy.environment}</Table.Cell>
+          <Table.Cell tblLabel="Branch">
+            <TextSection txtAs="div" txtWrap="nowrap">
+              <Code>{deploy.branch}</Code>
+            </TextSection>
+          </Table.Cell>
+          <Table.Cell tblAlign="end" tblLabel="Duration">
+            {deploy.duration}
+          </Table.Cell>
+          <Table.Cell tblAlign="end" tblLabel="Started">
+            {deploy.createdAt}
+          </Table.Cell>
+          <Table.Cell tblAlign="end">
+            <Menu mnuAlign="end">
+              <Menu.Trigger>
+                <Button
+                  btnIsIcon
+                  btnSize="sm"
+                  aria-label={`Actions for ${deploy.id}`}
+                >
+                  <Ellipsis aria-hidden />
+                </Button>
+              </Menu.Trigger>
+              <DeployActions deploy={deploy} />
+            </Menu>
+          </Table.Cell>
+        </Table.Row>
+      </ContextMenu.Trigger>
+      <DeployActions deploy={deploy} />
+    </ContextMenu>
   );
 };
 

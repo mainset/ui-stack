@@ -1,6 +1,7 @@
 import {
   Button,
   ConfirmDialog,
+  ContextMenu,
   Dialog,
   Field,
   Menu,
@@ -8,12 +9,63 @@ import {
   Tooltip,
 } from '@mainset/react/components';
 import { useOverlay, useToast } from '@mainset/react/containers';
-import { Cluster, Input, Stack } from '@mainset/react/elements';
+import {
+  CardBasic,
+  Cluster,
+  HStack,
+  Input,
+  Stack,
+  TextSection,
+} from '@mainset/react/elements';
+import { Ellipsis } from 'lucide-react';
 import React from 'react';
 
 import { Example } from '../Example';
 
 const RENAME__DIALOG_ID = 'gallery-rename';
+
+const InvoiceActions = () => (
+  <Menu.List aria-label="Invoice KON-2026-118">
+    <Menu.Item>Download the PDF</Menu.Item>
+    <Menu.Item>Send a reminder</Menu.Item>
+    <Menu.Separator />
+    <Menu.Item mnuTone="error">Void the invoice</Menu.Item>
+  </Menu.List>
+);
+
+const ContextMenuExample = () => (
+  <Example title="Right-click the card: the same menu as its button">
+    <ContextMenu>
+      <ContextMenu.Trigger>
+        <CardBasic style={{ maxInlineSize: '24rem' }}>
+          <HStack layGapSize="sm" layJustify="space-between">
+            <div>
+              <TextSection txtAs="div" txtSize="sm" txtWeight="medium">
+                KON-2026-118
+              </TextSection>
+              <TextSection txtAs="div" txtSize="xs" txtColor="muted">
+                Studio Vlna · €1,240.00 · due 31 December
+              </TextSection>
+            </div>
+            <Menu mnuAlign="end">
+              <Menu.Trigger>
+                <Button
+                  btnIsIcon
+                  btnSize="sm"
+                  aria-label="Actions for KON-2026-118"
+                >
+                  <Ellipsis aria-hidden />
+                </Button>
+              </Menu.Trigger>
+              <InvoiceActions />
+            </Menu>
+          </HStack>
+        </CardBasic>
+      </ContextMenu.Trigger>
+      <InvoiceActions />
+    </ContextMenu>
+  </Example>
+);
 
 const OverlaysSection = () => {
   const renameDialog = useOverlay(RENAME__DIALOG_ID);
@@ -81,6 +133,8 @@ const OverlaysSection = () => {
         Studio Vlna can no longer pay it. A voided invoice stays in your
         records.
       </ConfirmDialog>
+
+      <ContextMenuExample />
 
       <Dialog dlgId={RENAME__DIALOG_ID} dlgSize="sm">
         <Dialog.Header>
