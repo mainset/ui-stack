@@ -484,6 +484,16 @@ Tokens of number inputs. Everything else: the `--ms-input-*` ones.
 | ---------------------------- | ------------------------------------ | ------ | ---- |
 | `--ms-number-input-step-gap` | `var(--ms-spacing-scale-element-xs)` | global |      |
 
+## One time code
+
+Tokens of one-time codes. Size: `--ms-control-*`, look: `--ms-input-*`.
+
+| Token                               | Default                                  | Scope  | Note |
+| ----------------------------------- | ---------------------------------------- | ------ | ---- |
+| `--ms-one-time-code-gap`            | `var(--ms-spacing-scale-element-lg)`     | global |      |
+| `--ms-one-time-code-gap-split`      | `var(--ms-spacing-scale-component-base)` | global |      |
+| `--ms-one-time-code-caret-duration` | `1s`                                     | global |      |
+
 ## Overlay
 
 Tokens of overlays (dialogs, drawers).

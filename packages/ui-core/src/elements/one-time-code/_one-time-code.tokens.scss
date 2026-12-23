@@ -1,0 +1,6 @@
+// Component tokens (Tier 3) of one-time codes. Size: `--ms-control-*`, look: `--ms-input-*`
+:where(:root) {
+  --ms-one-time-code-gap: var(--ms-spacing-scale-element-lg);
+  --ms-one-time-code-gap-split: var(--ms-spacing-scale-component-base);
+  --ms-one-time-code-caret-duration: 1s;
+}

@@ -1,0 +1,82 @@
+// Component tokens: data read by both layers, overridable like every token
+@forward './one-time-code.tokens';
+@use '../../styles/options';
+@use './one-time-code.variables' as oneTimeCodeVars;
+
+// Normalize layer: a row of square cells as tall as a control, which give way on a narrow screen.
+// The input lies over the whole row, its text and caret transparent, so typing, pasting and
+// autofill are the browser's own; the cells only draw what it holds.
+$code: oneTimeCodeVars.$class-selector;
+$input: '#{$code}__input';
+$cell: '#{$code}__cell';
+
+#{options.where($code)} {
+  position: relative;
+  display: inline-flex;
+  justify-content: flex-start;
+  justify-self: start;
+  gap: var(--ms-one-time-code-gap);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  padding: 0;
+}
+
+#{options.where($input)} {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  box-sizing: border-box;
+  inline-size: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: transparent;
+  caret-color: transparent;
+  font: inherit;
+  appearance: none;
+}
+
+#{options.where('#{$input}:disabled')} {
+  cursor: not-allowed;
+}
+
+// NOTE: its selection would show a second, displaced copy of the code
+#{options.where($input)}::selection {
+  background: transparent;
+  color: transparent;
+}
+
+// NOTE: browsers paint an autofilled input over the cells. Its own rule: an unknown pseudo-class
+// drops the rule it's in
+#{options.where('#{$input}:-webkit-autofill')} {
+  opacity: 0;
+}
+
+#{options.where($cell)} {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--ms-control-height);
+  min-inline-size: 0;
+  block-size: var(--ms-control-height);
+}
+
+#{options.where('#{$cell}--split')} {
+  margin-inline-start: calc(
+    var(--ms-one-time-code-gap-split) - var(--ms-one-time-code-gap)
+  );
+}
+
+// The caret of an empty cell
+#{options.where('#{$code}__caret')} {
+  display: none;
+  inline-size: 1px;
+  block-size: 1.25em;
+}
+
+#{options.where('#{$input}:focus ~ #{$cell}[data-active] > #{$code}__caret')} {
+  display: block;
+}

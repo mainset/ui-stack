@@ -4,6 +4,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, it } from 'vitest';
 
 import { NumberInput } from '../components/stateful/NumberInput/index.mjs';
+import { OneTimeCodeInput } from '../components/stateful/OneTimeCodeInput/index.mjs';
 import { Button } from '../components/stateless/Button/index.mjs';
 import { Field } from '../components/stateless/Field/index.mjs';
 import { InputGroup } from '../components/stateless/InputGroup/index.mjs';
@@ -104,4 +105,17 @@ it('number input', () => {
 
   expect(html).toContain('value="1.250,00\u00a0€"');
   expect(html).toContain('<input type="hidden" name="limit" value="1250"/>');
+});
+
+it('one-time code', () => {
+  const error = undefined;
+  const verify = (code: string) => code;
+
+  expect(
+    renderToStaticMarkup(
+      <Field fldLabel="Code from your authenticator app" fldError={error}>
+        <OneTimeCodeInput name="code" otcOnComplete={verify} />
+      </Field>,
+    ),
+  ).toContain('name="code"');
 });

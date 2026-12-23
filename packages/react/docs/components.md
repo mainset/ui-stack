@@ -6,7 +6,7 @@ behaviour. For customizing the looks (tokens, tones, dark mode), see [Theming in
 ## Conventions
 
 - **Prefixed props.** Each component family has a prefix (`btn*`, `srf*`, `spc*`, `flx*`,
-  `lay*`, `grd*`, `ctn*`, `txt*`, `lnk*`, `ctl*`, `fld*`, `ing*`, `nmb*`, `anm*`, `hvr*`…), so props are easy to grep and never
+  `lay*`, `grd*`, `ctn*`, `txt*`, `lnk*`, `ctl*`, `fld*`, `ing*`, `nmb*`, `otc*`, `anm*`, `hvr*`…), so props are easy to grep and never
   collide with HTML attributes.
 - **`*As` picks the tag**: `btnAs`, `srfAs`, `boxAs`, `stkAs`, `flxAs`, `grdAs`, `secAs`,
   `ctnAs`, `spcAs`, `txtAs`, `lnkAs`, `vhAs`, `hAs`, `alrtAs`, `mnuAs`, `anmAs`. Each allows only the tags that make sense
@@ -189,6 +189,7 @@ name it with an `aria-label`. The example is a split button: the action, and a m
 | `Fieldset`                      | `components` | `fdsLegend`, `fdsHint`, `fdsError`, `fdsIsRequired`; checkboxes, radios or fields as children                                                                                         |
 | `InputGroup`                    | `components` | `ingStart`, `ingEnd`, `ingOnClear`, `ingClearLabel`, `ctlSize`; one `Input` as child                                                                                                  |
 | `NumberInput`                   | `components` | `nmbDefaultValue` / `nmbValue` + `nmbOnValueChange`, `nmbMin`, `nmbMax`, `nmbStep`, `nmbLocale`, `nmbFormatOptions`, labels, `ctlSize`, native attributes                             |
+| `OneTimeCodeInput`              | `components` | `otcLength`, `otcCharacters`, `otcIsSplit`, `otcDefaultValue` / `otcValue` + `otcOnValueChange`, `otcOnComplete`, `ctlSize`, native attributes                                        |
 | `SegmentedControl`              | `components` | `sgcOptions` (`value`, `label`, `ariaLabel` for an icon-only option, `isDisabled`), `sgcValue` (`null`: none yet), `sgcOnChange` (controlled), `sgcName`, `sgcSize`, `sgcIsFullWidth` |
 | `Slider`                        | `elements`   | `value` (controlled), `min` (0), `max` (100), `onChange`, native range attributes                                                                                                     |
 
@@ -354,6 +355,26 @@ too, and go on while they're held. The mouse wheel never changes it.
 - **Phones** show a numeric keyboard when `nmbMin` is 0 or more; the iOS one has no minus.
 - **Labels:** `nmbDecrementLabel` ("Decrease"), `nmbIncrementLabel` ("Increase").
 - `ctlSize`, `disabled`, `readOnly`, `placeholder` and the other attributes are the input's.
+
+### One-time code
+
+A code from a message or an authenticator app, one cell per character. It's a single real input,
+so pasting `123-456`, filling it in from an SMS, password managers and screen readers all work.
+
+```tsx
+<Field fldLabel="Code from your authenticator app" fldError={error}>
+  <OneTimeCodeInput name="code" otcOnComplete={verify} />
+</Field>
+```
+
+- `otcLength` (6) and `otcCharacters`: `digits` (default) or `alphanumeric`. Anything else in
+  pasted text is left out; letters keep their case.
+- `otcOnComplete(code)` runs when the last character is there: submit the form.
+- `otcDefaultValue`, or `otcValue` + `otcOnValueChange`; `name` submits the code, and to the
+  browser the field is invalid until it's whole.
+- `otcIsSplit` leaves a wider gap in the middle, for a code that is read in two halves.
+- `ctlSize` is `lg` by default (44px cells). The other attributes are the input's.
+- The arrow keys and a click go from cell to cell; typing over a character replaces it.
 
 ### Segmented control and slider
 

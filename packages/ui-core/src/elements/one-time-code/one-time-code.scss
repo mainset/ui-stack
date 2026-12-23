@@ -1,0 +1,65 @@
+@use '../../styles/options';
+@use './one-time-code.variables' as oneTimeCodeVars;
+
+// Theme layer (mainset look) on top of `one-time-code-normalize.scss`: each cell looks like an
+// `.ms-input` (`input.scss`) in the state of the one real input before it
+$code: oneTimeCodeVars.$class-selector;
+$input: '#{$code}__input';
+$cell: '#{$code}__cell';
+
+@keyframes ms-one-time-code-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+#{options.where($cell)} {
+  border: var(--ms-control-border-width) solid var(--ms-input-border-color);
+  border-radius: inherit;
+  background-color: var(--ms-input-background);
+  color: var(--ms-color-text-base);
+  font-weight: var(--ms-font-weight-medium);
+  font-variant-numeric: tabular-nums;
+  transition: border-color var(--ms-duration-fast) var(--ms-easing-standard);
+}
+
+@media (any-hover: hover) {
+  #{options.where('#{$code}:hover > #{$input}:not(:disabled) ~ #{$cell}')} {
+    border-color: var(--ms-input-border-color-hover);
+  }
+}
+
+#{options.where('#{$input}[readonly] ~ #{$cell}')} {
+  border-color: var(--ms-input-border-color-readonly);
+  background-color: var(--ms-input-background-readonly);
+}
+
+#{options.where('#{$input}:focus ~ #{$cell}[data-active]')} {
+  border-color: var(--ms-color-focus-ring);
+  outline: var(--ms-input-focus-border-width) solid var(--ms-color-focus-ring);
+  outline-offset: calc(-1 * var(--ms-input-focus-border-width));
+}
+
+// NOTE: separate rules, a browser without `:user-invalid` (< 2023) drops a selector list using it
+@each $state in ('[aria-invalid="true"]', ':user-invalid') {
+  #{options.where('#{$input}#{$state} ~ #{$cell}')} {
+    border-color: var(--ms-color-error-accent);
+    outline-color: var(--ms-color-error-accent);
+  }
+}
+
+#{options.where('#{$input}:disabled ~ #{$cell}')} {
+  opacity: var(--ms-opacity-disabled);
+}
+
+#{options.where('#{$code}__caret')} {
+  background-color: var(--ms-color-text-base);
+  animation: ms-one-time-code-caret var(--ms-one-time-code-caret-duration)
+    steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #{options.where('#{$code}__caret')} {
+    animation: none;
+  }
+}

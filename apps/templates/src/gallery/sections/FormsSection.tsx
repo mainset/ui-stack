@@ -15,6 +15,7 @@ import React from 'react';
 import { Example } from '../Example';
 import { InputGroupExamples } from './InputGroupExamples';
 import { NumberInputExamples } from './NumberInputExamples';
+import { OneTimeCodeExamples } from './OneTimeCodeExamples';
 
 const FormsSection = () => {
   const [volume, setVolume] = React.useState(60);
@@ -53,6 +54,7 @@ const FormsSection = () => {
       </Grid>
       <InputGroupExamples />
       <NumberInputExamples />
+      <OneTimeCodeExamples />
       <Example title="Choices">
         <Grid grdColumns={{ base: 1, sm: 3 }} layGapSize="base">
           <Stack layGapSize="sm">
