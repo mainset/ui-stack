@@ -17,7 +17,8 @@ read.
 - It's deeper on a light page (`#6e00cd`), where a large fill or a headline of `#8b14fd` glows, and a hair
   lighter in the dark (`#8f29ff`), to stand out on a card. The hue is the same everywhere.
 - The grays keep the hue at half the strength, and read as neutral.
-- A light page is faintly tinted, and what stands on it is white. Higher is lighter in both schemes.
+- A light page is a soft gray (`#f7f6fa`), as light as the side panels of GitHub or Stripe, and what stands on it
+  is white. Higher is lighter in both schemes.
 - A dark page is a dark gray (`#19171f`), as light as the pages of other tools people keep open all day. On a near-black
   one the violet in the grays can't be seen, and a card has no room to be lighter.
 - Status colors come from the same ramp as the brand.
@@ -37,4 +38,6 @@ read.
 - **A violet nearer to blue, or a muted one**: Clerk and Proton have the first, Bootstrap the second.
 - **Pure grays**: next to a violet they look greenish.
 - **A near-black dark page** (`#0f0d14`): darker than GitHub's, Cloudflare's or VS Code's, and tiring next to them.
+- **A nearly white page** (`#fafafc`): everything looks white, and a card can't be told from the page.
+- **A grayer page** (`#f3f1f7`, like Apple's grouped screens): white cards stand out too hard against it.
 - **White page, gray cards**: what we had; a card then looks like a hole.

@@ -84,8 +84,8 @@ precomputed, so **override every role you want changed**, in each scheme:
   --ms-color-primary-solid: #0f766e;
   --ms-color-primary-solid-hover: #0a5e57;
   --ms-color-primary-on-solid: #ffffff;
-  --ms-color-primary-subtle: #e9f0ef;
-  --ms-color-primary-subtle-hover: #dde8e7;
+  --ms-color-primary-subtle: #e5edec;
+  --ms-color-primary-subtle-hover: #dae6e4;
   --ms-color-primary-accent: #0f766e;
   --ms-color-primary-text: #0f766e;
 }

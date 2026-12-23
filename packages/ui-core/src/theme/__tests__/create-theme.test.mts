@@ -11,8 +11,8 @@ describe('createThemeTokens', () => {
       '--ms-color-primary-solid': '#0f766e',
       '--ms-color-primary-solid-hover': '#0a5e57',
       '--ms-color-primary-on-solid': '#ffffff',
-      '--ms-color-primary-subtle': '#e9f0ef',
-      '--ms-color-primary-subtle-hover': '#dde8e7',
+      '--ms-color-primary-subtle': '#e5edec',
+      '--ms-color-primary-subtle-hover': '#dae6e4',
       '--ms-color-primary-accent': '#0f766e',
       '--ms-color-primary-text': '#0f766e',
     });
@@ -47,7 +47,7 @@ describe('createThemeTokens', () => {
   it('mixes the inverse soft fill against the base band, like the shipped CSS', () => {
     // the built-in inverse solids: its soft fill must match `_generated.scss`
     const inverse = createThemeTokens({
-      tones: { inverse: { light: '#fafafc', dark: '#19171f' } },
+      tones: { inverse: { light: '#f7f6fa', dark: '#19171f' } },
     });
     expect(inverse.light['--ms-color-inverse-subtle']).toBe('#29272f');
     expect(inverse.dark['--ms-color-inverse-subtle']).toBe('#eae9ec');

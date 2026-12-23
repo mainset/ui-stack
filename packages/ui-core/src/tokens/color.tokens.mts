@@ -61,25 +61,27 @@ const SCALE_RAMP__TOKENS = {
  * The neutral ramp: its steps are the surfaces, borders and text of both schemes, so they sit where
  * those roles need them, not on the hue ramp above. Its chroma grows toward the dark end, where the
  * eye sees less of it, so every step reads as the same gray with a trace of the brand's hue.
- *   light: raised white · page 50 · sunken 100 · fill 150 · borders 200 / 300 / 450 · text 900 / 600 / 500
+ *   light: raised white · page 50 · sunken 150 · fill 175 · borders 200 / 300 / 450 · text 900 / 600 / 500
  *   dark:  sunken 950 · page 900 · raised 850 · fill 800 · borders 750 / 700 / 475 · text 100 / 400 / 425
  * The dark page is a dark gray, not a black: there the hue shows, and a card has room to be lighter.
+ * The light page is a soft gray, not a near-white: a white card stands out on it.
  * NOTE: checked at every hue, since a runtime theme's grays take its brand's (`createTheme()`). The
  * pairs 425 / 450 and 475 / 500 are one role each, in the dark and the light scheme: the same step
  * can't be 4.5:1 (or 3:1) on the quiet fill of both
  */
 const NEUTRAL_RAMP__TOKENS = {
   lightness: {
-    50: 0.985,
+    50: 0.975,
     100: 0.968,
-    150: 0.957,
-    200: 0.925,
-    300: 0.87,
+    150: 0.959,
+    175: 0.95,
+    200: 0.917,
+    300: 0.86,
     400: 0.74,
     425: 0.668,
-    450: 0.634,
+    450: 0.627,
     475: 0.568,
-    500: 0.535,
+    500: 0.528,
     600: 0.455,
     700: 0.382,
     750: 0.33,
@@ -88,12 +90,13 @@ const NEUTRAL_RAMP__TOKENS = {
     900: 0.21,
     950: 0.175,
   },
-  // of the peak chroma (0.016 at the dark steps): 0.003 on a light page
+  // of the peak chroma (0.016 at the dark steps): 0.006 on a light page, enough to see the hue
   chromaShare: {
-    50: 0.2,
+    50: 0.375,
     100: 0.25,
-    150: 0.3,
-    200: 0.36,
+    150: 0.4125,
+    175: 0.43125,
+    200: 0.43125,
     300: 0.45,
     400: 0.6,
     425: 0.7,
@@ -283,11 +286,11 @@ const SCHEME__TOKENS = {
   // stripes, inline code). Higher is lighter in both: a white card on a tinted page, a lighter
   // card on a dark one.
   light: {
-    'bg-sunken': 'gray-100',
-    // tinted by a hair, so a white card stands on it with no more than a hairline around it
+    'bg-sunken': 'gray-150',
+    // soft enough for a white card to stand on it with no more than a hairline around it
     'bg-default': 'gray-50',
     'bg-raised': 'white',
-    'bg-fill': 'gray-150',
+    'bg-fill': 'gray-175',
     'text-base': 'gray-900',
     'text-muted': 'gray-600',
     'text-subtle': 'gray-500',

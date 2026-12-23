@@ -19,9 +19,9 @@ Literal colors. Elements never read them directly; semantic tokens point at them
 The scales are generated in OKLCH from one lightness ramp (so step N contrasts about alike in
 every hue) and emitted as `rgb()`; see [Maintaining tokens](./maintaining-tokens.md#the-palette-generator).
 Steps: `25 50 75 100 200 300 400 450 475 500 600 700 800 900 950`. `gray` has a ramp of its own
-(`NEUTRAL_RAMP__TOKENS`: `50 100 150 200 300 400 425 450 475 500 600 700 750 800 850 900 950`): its steps are
+(`NEUTRAL_RAMP__TOKENS`: `50 100 150 175 200 300 400 425 450 475 500 600 700 750 800 850 900 950`): its steps are
 the surfaces, borders and text of both schemes. It carries only a trace of the brand's hue, so it
-reads as gray next to white and next to the violet. Neither end of a page is pure: `50` (`#fafafc`) is
+reads as gray next to white and next to the violet. Neither end of a page is pure: `50` (`#f7f6fa`) is
 the light one, `900` (`#19171f`) the dark one.
 
 | Token                           | Value                                                                              |
@@ -41,16 +41,16 @@ the light one, `900` (`#19171f`) the dark one.
 
 Backgrounds are four, by elevation (`bgColor="sunken|default|raised"`) and a quiet fill on any of
 them (`bgColor="fill"`); the rest are text,
-borders and focus. Higher is lighter in both schemes: a white card on a faintly tinted page, a
+borders and focus. Higher is lighter in both schemes: a white card on a soft gray page, a
 lighter card on a dark one. `sunken` is darker than the page in both: the alternating section of a
 long page, or a well.
 
 | Token                       | Light                | Dark               | Used for                                                |
 | --------------------------- | -------------------- | ------------------ | ------------------------------------------------------- |
-| `--ms-color-bg-sunken`      | gray-100             | gray-950           | alternating page sections, wells (segmented tracks)     |
+| `--ms-color-bg-sunken`      | gray-150             | gray-950           | alternating page sections, wells (segmented tracks)     |
 | `--ms-color-bg-default`     | gray-50              | gray-900           | the page / theme root                                   |
 | `--ms-color-bg-raised`      | white                | gray-850           | cards, inputs, popovers, dialogs                        |
-| `--ms-color-bg-fill`        | gray-150             | gray-800           | a quiet fill: hover, table stripes, inline code         |
+| `--ms-color-bg-fill`        | gray-175             | gray-800           | a quiet fill: hover, table stripes, inline code         |
 | `--ms-color-text-base`      | gray-900             | gray-100           | body text                                               |
 | `--ms-color-text-muted`     | gray-600             | gray-400           | secondary text                                          |
 | `--ms-color-text-subtle`    | gray-500             | gray-425           | captions, meta (still AA)                               |
