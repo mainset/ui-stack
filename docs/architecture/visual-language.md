@@ -8,16 +8,16 @@ Cloudflare, Stripe, Linear, Vercel and Tailwind's own components are drawn, and 
 
 ## Color
 
-| Rule                                                 | Number                                               |
-| ---------------------------------------------------- | ---------------------------------------------------- |
-| One accent, for four things                          | the main action, links, selection, focus             |
-| One filled button per view                           | the rest are plain                                   |
-| Everything else is gray, with a trace of the brand   | hue 297.5°, OKLCH chroma ≤ 0.016                     |
-| The brand is deeper on a light page than in the dark | `#6e00cd` on white (8.3:1), `#8f29ff` in the dark    |
-| Cards are white on a soft gray page                  | `#f7f6fa`: 2.5 points of lightness below white       |
-| Higher is lighter, in both schemes                   | in the dark, 4 to 5 points of lightness per level    |
-| A dark page is a dark gray, not a black              | `#19171f`: OKLCH lightness 0.21, a card at 0.247     |
-| Status colors weigh the same as the brand            | one lightness for red, green, blue; amber is lighter |
+| Rule                                                    | Number                                               |
+| ------------------------------------------------------- | ---------------------------------------------------- |
+| One accent, for four things                             | the main action, links, selection, focus             |
+| One filled button per view                              | the rest are plain                                   |
+| Everything else is gray, with a trace of the brand      | hue 297.5°, OKLCH chroma ≤ 0.016                     |
+| The brand is one color, on a light page and in the dark | `#8f29ff`: 5.3:1 on white, 3:1 on a dark card        |
+| Cards are white on a soft gray page                     | `#f7f6fa`: 2.5 points of lightness below white       |
+| Higher is lighter, in both schemes                      | in the dark, 4 to 5 points of lightness per level    |
+| A dark page is a dark gray, not a black                 | `#19171f`: OKLCH lightness 0.21, a card at 0.247     |
+| Status colors weigh the same as the brand               | one lightness for red, green, blue; amber is lighter |
 
 **Contrast is a test, not a goal:** text 4.5:1 on every surface it can sit on, edges of fields, icons and focus
 rings 3:1, in both schemes and in every preset. `pnpm contrast:report` lists all of them.

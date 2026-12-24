@@ -14,8 +14,8 @@ read.
 ## Decision
 
 - Violet stays the brand and becomes rare: the main action, links, selection, focus.
-- It's deeper on a light page (`#6e00cd`), where a large fill or a headline of `#8b14fd` glows, and a hair
-  lighter in the dark (`#8f29ff`), to stand out on a card. The hue is the same everywhere.
+- It's one color, `#8f29ff`, on a light page and in the dark: a hair lighter than `#8b14fd`, to stand out on a dark
+  card. The error red and the magenta are the same in both schemes too. Small text in the dark is lighter, for its 4.5:1.
 - The grays keep the hue at half the strength, and read as neutral.
 - A light page is a soft gray (`#f7f6fa`), as light as the side panels of GitHub or Stripe, and what stands on it
   is white. Higher is lighter in both schemes.
@@ -36,6 +36,8 @@ read.
 - **Indigo or blue instead**: safer, and everyone has it.
 - **Green, red or blue as the brand**: they already mean live, failed and in progress here.
 - **A violet nearer to blue, or a muted one**: Clerk and Proton have the first, Bootstrap the second.
+- **A deeper violet on a light page** (`#6e00cd`): calmer in a large headline, but too dark, and next to the dark mode it
+  looks like another brand.
 - **Pure grays**: next to a violet they look greenish.
 - **A near-black dark page** (`#0f0d14`): darker than GitHub's, Cloudflare's or VS Code's, and tiring next to them.
 - **A nearly white page** (`#fafafc`): everything looks white, and a card can't be told from the page.

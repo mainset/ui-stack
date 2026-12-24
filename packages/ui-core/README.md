@@ -138,7 +138,7 @@ custom properties instead (e.g. `.ms-control` sets `--ms-surface-radius` for `.m
 
 | Tier         | Prefix                     | Example                                          |
 | ------------ | -------------------------- | ------------------------------------------------ |
-| 1. Palette   | `--ms-palette-*`           | `--ms-palette-violet-500`                        |
+| 1. Palette   | `--ms-palette-*`           | `--ms-palette-violet-475`                        |
 | 2. Semantic  | `--ms-color-*`             | `--ms-color-text-muted`, `--ms-color-bg-default` |
 | 2. Tone      | `--ms-color-{tone}-{role}` | `--ms-color-error-subtle`                        |
 | 3. Component | `--ms-{component}-*`       | `--ms-control-padding-block-base`                |
@@ -238,9 +238,8 @@ What the browser can't change at runtime (breakpoints, new tones) is set at buil
 Overrides are plain custom properties in app CSS:
 
 ```css
-/* 1. re-brand: change the palette steps `primary` is built on (light, dark) */
+/* 1. re-brand: change the palette step `primary` is built on */
 :root {
-  --ms-palette-violet-700: #0f766e;
   --ms-palette-violet-475: #0f766e;
 }
 

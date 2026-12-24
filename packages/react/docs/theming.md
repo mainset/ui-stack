@@ -216,7 +216,7 @@ function BrandColorPicker() {
   return (
     <input
       type="color"
-      value={typeof current === 'string' ? current : '#8b14fd'}
+      value={typeof current === 'string' ? current : '#8f29ff'}
       onChange={(event) => {
         const primary = event.target.value;
         setTheme((current) => ({
