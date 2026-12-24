@@ -106,6 +106,7 @@ $cell: '#{$table} > * > tr > th, #{$table} > * > tr > td';
   $row: '#{$stacked} > :not(thead) > tr';
   $selection: '.ms-table__selection';
   $title: '#{$row} > th, #{$row} > :first-child, #{$row} > #{$selection} + *';
+  $plain-row: '.ms-table-wrapper:not(.ms-table-wrapper--framed) > #{$stacked}:not(#{$table}--hoverable):not(#{$table}--striped) > :not(thead) > tr';
 
   #{options.where('#{$stacked}, #{$stacked} > *, #{$stacked} > thead > tr, #{$stacked} > thead > tr > *')} {
     display: block;
@@ -185,6 +186,20 @@ $cell: '#{$table} > * > tr > th, #{$table} > * > tr > td';
     grid-column: 1 / -1;
     padding-block: 0;
     text-align: start;
+  }
+
+  // Without a frame, and without a background behind the rows: they start and end where the text
+  // around the table does. The room between a checkbox, the title and the actions stays
+  #{options.where('#{$plain-row} > *')} {
+    padding-inline-start: 0;
+  }
+
+  #{options.where('#{$plain-row} > #{$selection} ~ *')} {
+    padding-inline-start: var(--ms-table-cell-padding-inline);
+  }
+
+  #{options.where('#{$plain-row} > [data-label], #{$plain-row} > :last-child')} {
+    padding-inline-end: 0;
   }
 
   // NOTE: a cell with nothing in it takes no line, but stays a cell: without it, assistive tech

@@ -1408,7 +1408,8 @@ is a block. Its row header (or its first cell) is the title; the last cell, with
 sits at the end of the title (the actions); every other cell is a line, its `data-label` in a column
 `--ms-table-stacked-label-width` wide and its `__value` beside it. An empty cell takes no line, a cell
 across the table (`colspan`) takes the whole width. The header row is visually hidden; a column's name shows only
-while the keyboard is on its sort button.
+while the keyboard is on its sort button. In a wrapper without a frame, the rows line up with the text
+around the table (not with `--hoverable` or `--striped`: a row's background needs its padding).
 Write the roles: a changed `display` takes a table's own semantics away.
 
 Sorting: the header label is a `__sort` button; only the sorted column has `aria-sort`, which
