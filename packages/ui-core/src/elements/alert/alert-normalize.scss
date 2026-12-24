@@ -1,5 +1,6 @@
 // Component tokens: data read by both layers, overridable like every token
 @forward './alert.tokens';
+@use '../../styles/mixins' as msMixin;
 @use '../../styles/options';
 @use './alert.variables' as alertVars;
 
@@ -60,4 +61,29 @@ $alert: alertVars.$class-selector;
 
 #{options.where('#{$alert} > .ms-button--icon')} {
   margin-inline-end: calc(-1 * var(--ms-spacing-scale-element-sm));
+}
+
+// On a phone the actions go under the text, on a line of their own that starts where the text does
+// NOTE: a toast keeps its one short action ("Undo") beside its text
+@include msMixin.media-down(sm) {
+  $wide: '#{$alert}:not(.ms-toast)';
+
+  #{options.where($wide)} {
+    flex-wrap: wrap;
+  }
+
+  #{options.where('#{$wide} > #{$alert}__content')} {
+    flex-basis: 0;
+  }
+
+  #{options.where('#{$wide} > #{$alert}__actions')} {
+    flex-basis: 100%;
+    order: 1;
+    box-sizing: border-box;
+    margin-block: 0;
+  }
+
+  #{options.where('#{$wide} > #{$alert}__icon ~ #{$alert}__actions')} {
+    padding-inline-start: calc(var(--ms-alert-icon-size) + var(--ms-alert-gap));
+  }
 }

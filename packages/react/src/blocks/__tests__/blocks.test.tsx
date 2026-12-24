@@ -55,7 +55,11 @@ describe('PageHeader', () => {
 describe('SettingsSection', () => {
   it('is a region named by its title, without a footer it has no use for', () => {
     const section = mount(
-      <SettingsSection blStsTitle="Project" id="project">
+      <SettingsSection
+        blStsTitle="Project"
+        blStsBadge={<span>Paused</span>}
+        id="project"
+      >
         <input />
       </SettingsSection>,
     );
@@ -70,6 +74,7 @@ describe('SettingsSection', () => {
     expect(section.querySelector('h2')!.className).toContain(
       'ms-text--size-base',
     );
+    expect(section.querySelector('h2 + span')!.textContent).toBe('Paused');
     expect(section.querySelector('.ms-card__footer')).toBeNull();
   });
 

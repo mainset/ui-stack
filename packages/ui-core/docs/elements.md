@@ -847,7 +847,7 @@ RTL sections), and Tab enters the group once.
 </div>
 ```
 
-- `--size-{sm|base|lg}` (`sgcSize`): as tall as a control of that size (32 / 40 / 48px); the
+- `--size-{sm|base|lg}` (`sgcSize`): as tall as a control of that size (28 / 36 / 44px); the
   track's padding and border come off the segments.
 - `--full-width` (`sgcIsFullWidth`): the track fills its container, the segments share it.
 - The radio is hidden but stays focusable; its label shows the focus ring. Segment corners are
@@ -1210,7 +1210,7 @@ hidden; the chevron turns while `open`. It opens at once (no height animation).
 Colors come from the surface + tone (`surfaceRecipe({ srfTheme, srfVariant })`): the fill and the
 icon take the tone, the text stays dark. Give every alert an icon (or say the kind in words), so
 the tone isn't told by color alone. Use `role="alert"` for urgent messages, `role="status"` for the
-rest.
+rest. On a phone the actions go under the text.
 
 Toasts are alerts with `ms-toast` (a raised panel with a shadow, enter / exit animations) in an
 `<ol class="ms-toast-region">`, fixed in the block-end / inline-end corner. Announce them through

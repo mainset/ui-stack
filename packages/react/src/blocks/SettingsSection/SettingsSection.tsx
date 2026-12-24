@@ -15,7 +15,9 @@ type SettingsSectionOwnProps = {
   blStsTitleAs?: 'h2' | 'h3' | undefined;
   /** A sentence under the title */
   blStsLead?: React.ReactNode;
-  /** Beside the title: "Add a member" */
+  /** Beside the title: a status ("Verified"), a count */
+  blStsBadge?: React.ReactNode;
+  /** At the inline end of the title: "Add a member" */
   blStsHeaderActions?: React.ReactNode;
   /** The buttons that save or send it, in the footer */
   blStsActions?: React.ReactNode;
@@ -46,6 +48,7 @@ function SettingsSection<C extends SettingsSectionElementType = 'section'>({
   blStsTitle,
   blStsTitleAs = 'h2',
   blStsLead,
+  blStsBadge,
   blStsHeaderActions,
   blStsActions,
   blStsNote,
@@ -69,6 +72,7 @@ function SettingsSection<C extends SettingsSectionElementType = 'section'>({
             blPghTitleAs={blStsTitleAs}
             blPghTitleSize="base"
             blPghTitleId={titleId}
+            blPghBadge={blStsBadge}
             blPghActions={blStsHeaderActions}
           >
             {blStsLead}

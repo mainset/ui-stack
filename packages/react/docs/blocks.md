@@ -220,7 +220,8 @@ narrow screen they go under the text.
 ```
 
 A card named by its title, an `h2` under the page's `h1` (`blStsTitleAs`: `h3` inside a section).
-`blStsAs`: `section` (default) or `form`. `blStsHeaderActions` sit beside the title ("Add a member");
+`blStsAs`: `section` (default) or `form`. `blStsBadge` sits beside the title (a status),
+`blStsHeaderActions` at the end of its line ("Add a member");
 `blStsActions` and `blStsNote` make the footer, and without both there is none.
 A dangerous action is a section with its button in the footer and nothing in between:
 

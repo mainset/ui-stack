@@ -2,8 +2,7 @@
 @forward './badge.tokens';
 @use '../../styles/options';
 
-// Normalize layer: a label as wide as its text, on one line, an icon beside it. In a flex column
-// or a grid cell it keeps that width too
+// Normalize layer: a label as wide as its text, on one line, an icon beside it
 $badge: '.ms-badge';
 $border: var(--ms-border-width-base);
 
@@ -15,10 +14,15 @@ $border: var(--ms-border-width-base);
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
-  place-self: center start;
   justify-content: center;
   gap: var(--ms-badge-gap);
   box-sizing: border-box;
+
+  // NOTE: a size of its own, so a flex or grid parent that stretches its items leaves it as it is, at
+  // the start; where the parent aligns them, the badge follows
+  inline-size: max-content;
+  max-inline-size: 100%;
+  block-size: max-content;
   padding: calc(var(--ms-badge-padding-block) - #{$border})
     calc(var(--ms-badge-padding-inline) - #{$border});
   border: $border solid transparent;
