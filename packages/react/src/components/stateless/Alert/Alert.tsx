@@ -17,7 +17,7 @@ type AlertOwnProps = Pick<SurfaceRecipeProps, 'srfTheme' | 'srfVariant'> & {
    * @default the icon of `srfTheme`, so the tone isn't told by color alone
    */
   alrtIcon?: React.ReactNode;
-  /** Buttons / links at the inline end */
+  /** Buttons / links at the inline end; under the text where the alert is narrow */
   alrtActions?: React.ReactNode;
   /** Shows a close button that calls it */
   alrtOnDismiss?: (() => void) | undefined;
@@ -111,11 +111,13 @@ function Alert<C extends AlertElementType = 'div'>({
         {alrtIcon}
       </span>
     ),
-    <div className={`${ALERT}__content`}>
-      {alrtTitle && <p className={`${ALERT}__title`}>{alrtTitle}</p>}
-      {children && <div className={`${ALERT}__description`}>{children}</div>}
+    <div className={`${ALERT}__body`}>
+      <div className={`${ALERT}__content`}>
+        {alrtTitle && <p className={`${ALERT}__title`}>{alrtTitle}</p>}
+        {children && <div className={`${ALERT}__description`}>{children}</div>}
+      </div>
+      {alrtActions && <div className={`${ALERT}__actions`}>{alrtActions}</div>}
     </div>,
-    alrtActions && <div className={`${ALERT}__actions`}>{alrtActions}</div>,
     alrtOnDismiss && (
       <CloseButton
         btnSize="sm"

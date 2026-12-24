@@ -136,7 +136,7 @@ describe('Alert', () => {
   it('role follows the urgency of the tone', () => {
     expect(html(<Alert alrtIcon={null}>Info</Alert>)).toBe(
       '<div role="status" class="ms-alert ms-background ms-border ms-surface ms-surface--variant-soft ms-tone-info">' +
-        '<div class="ms-alert__content"><div class="ms-alert__description">Info</div></div></div>',
+        '<div class="ms-alert__body"><div class="ms-alert__content"><div class="ms-alert__description">Info</div></div></div></div>',
     );
     expect(html(<Alert srfTheme="error">Failed</Alert>)).toContain(
       'role="alert"',
@@ -172,7 +172,8 @@ describe('Alert', () => {
     );
     expect(markup).toContain('<p class="ms-alert__title">Heads up</p>');
     expect(markup).toContain(
-      '<div class="ms-alert__actions"><a href="/x">Fix</a></div>',
+      // In the body with the text, so they go under it where there's no room; the close button isn't
+      '</div><div class="ms-alert__actions"><a href="/x">Fix</a></div></div><button',
     );
     expect(markup).toContain('aria-label="Dismiss"');
     expect(markup).toContain('ms-button--icon');

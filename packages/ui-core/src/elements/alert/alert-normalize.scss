@@ -1,12 +1,15 @@
 // Component tokens: data read by both layers, overridable like every token
 @forward './alert.tokens';
-@use '../../styles/mixins' as msMixin;
 @use '../../styles/options';
 @use './alert.variables' as alertVars;
 
-// Normalize layer: icon, content (title + description) and actions in a row; the colors come
-// from `.ms-surface` + a tone (`surfaceRecipe({ srfTheme: 'warning', srfVariant: 'soft' })`)
+// Normalize layer: an icon, a body — content (title + description) and actions — and a close
+// button in a row; the colors come from `.ms-surface` + a tone
+// (`surfaceRecipe({ srfTheme: 'warning', srfVariant: 'soft' })`)
 $alert: alertVars.$class-selector;
+
+// With less room than this beside the actions, the text takes the line and they go under it
+$content-min-width: 16rem;
 
 #{options.where($alert)} {
   display: flex;
@@ -30,9 +33,19 @@ $alert: alertVars.$class-selector;
   block-size: 100%;
 }
 
+// By the alert's own width: one in a dialog or a card is narrow on a wide screen too
+#{options.where('#{$alert}__body')} {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--ms-alert-gap);
+  min-inline-size: 0;
+}
+
 #{options.where('#{$alert}__content')} {
   display: grid;
-  flex: 1 1 auto;
+  flex: 1 1 $content-min-width;
   gap: var(--ms-spacing-scale-element-xs);
   min-inline-size: 0;
 }
@@ -47,6 +60,7 @@ $alert: alertVars.$class-selector;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--ms-spacing-scale-element-lg);
+  max-inline-size: 100%;
 }
 
 // The dismiss icon button sits at the inline end
@@ -61,29 +75,4 @@ $alert: alertVars.$class-selector;
 
 #{options.where('#{$alert} > .ms-button--icon')} {
   margin-inline-end: calc(-1 * var(--ms-spacing-scale-element-sm));
-}
-
-// On a phone the actions go under the text, on a line of their own that starts where the text does
-// NOTE: a toast keeps its one short action ("Undo") beside its text
-@include msMixin.media-down(sm) {
-  $wide: '#{$alert}:not(.ms-toast)';
-
-  #{options.where($wide)} {
-    flex-wrap: wrap;
-  }
-
-  #{options.where('#{$wide} > #{$alert}__content')} {
-    flex-basis: 0;
-  }
-
-  #{options.where('#{$wide} > #{$alert}__actions')} {
-    flex-basis: 100%;
-    order: 1;
-    box-sizing: border-box;
-    margin-block: 0;
-  }
-
-  #{options.where('#{$wide} > #{$alert}__icon ~ #{$alert}__actions')} {
-    padding-inline-start: calc(var(--ms-alert-icon-size) + var(--ms-alert-gap));
-  }
 }

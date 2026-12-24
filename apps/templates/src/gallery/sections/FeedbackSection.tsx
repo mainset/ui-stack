@@ -41,6 +41,21 @@ const FeedbackSection = () => (
       >
         The card ending in 4417 expires on 31 December.
       </Alert>
+      <Grid grdColumns={{ base: 1, sm: 2 }} layGapSize="base">
+        <Alert
+          srfTheme="info"
+          alrtTitle="Narrow, on any screen"
+          alrtActions={
+            <>
+              <Button btnSize="sm">Check again</Button>
+              <Button btnSize="sm">Send the link again</Button>
+            </>
+          }
+          alrtOnDismiss={() => undefined}
+        >
+          The actions go under the text where there is no room beside it.
+        </Alert>
+      </Grid>
       <Alert
         srfTheme="error"
         alrtIcon={<CircleAlert aria-hidden />}
