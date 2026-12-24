@@ -57,7 +57,7 @@ function shallowEqual<T>(a: T, b: T): boolean {
  * builds an object.
  *
  * @example
- * const isSignedIn = useMainSetState((state) => state.auth.status === 'authenticated');
+ * const hasToasts = useMainSetState((state) => state.ui.toast.ids.length > 0);
  * const { navBar } = useMainSetState((state) => state.ui.layout.byId.main) ?? {};
  * const cart = useMainSetState((state) => ({ count: state.custom.cart.length }), shallowEqual);
  */

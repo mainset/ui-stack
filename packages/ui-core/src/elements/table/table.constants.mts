@@ -5,6 +5,10 @@ import type { ClassNameFromPropConfig } from '../../utils/index.mjs';
  * `table.ms-table` with `caption`, `thead`, `tbody`, `tfoot`. A selected row is
  * `tr[aria-selected="true"]`; a sortable column header holds a `__sort` button with a
  * `__sort-icon`, its direction read from the `th`'s `aria-sort`.
+ * A selectable row starts with a `__selection` cell, its checkbox in a `label.__selection-target`.
+ * Stacked, a cell with a `data-label` shows it before its `__value`.
+ * NOTE: `--stacked-below-*` changes `display`, and with it browsers drop the table's semantics:
+ * its parts need their ARIA roles in the markup (`table`, `rowgroup`, `row`, `cell`…).
  */
 const TABLE__CLASS_NAME_CONFIG = {
   baseClass: 'ms-table',
@@ -33,6 +37,11 @@ const TABLE__CLASS_NAME_CONFIG = {
       modifier: 'size',
       options: ['sm', 'base', 'lg'],
       defaultValue: 'base',
+    },
+    // below this breakpoint every row is a block of "label: value" lines
+    tblStackedBelow: {
+      modifier: 'stacked-below',
+      options: ['sm', 'md', 'lg'],
     },
   },
 } as const satisfies ClassNameFromPropConfig;

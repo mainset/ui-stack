@@ -3,9 +3,8 @@ import type { ClassNameFromPropConfig } from '../../utils/index.mjs';
 /**
  * A secret shown on request: `div.ms-secret-value` with `data-state` (`hidden` · `revealing` ·
  * `revealed`) holds a `__value` box (a fixed-length `__mask` while hidden, the value as text once
- * revealed), and while revealed a `__timer` with the time left. Set the time the value stays
- * shown as `--ms-secret-value-duration` on the root: a bar along the box's bottom edge runs out
- * over it (`ms-tone-*` re-colors the bar). Never put the value in an attribute (a `title`, a
+ * revealed). When it hides by itself, a `__timer` tells the time left, and a bar along the box's
+ * bottom edge runs out over `--ms-secret-value-duration` on the root (`ms-tone-*` re-colors it). Never put the value in an attribute (a `title`, a
  * `data-*`, an input's `value`): it belongs in the text only, and only while revealed.
  */
 const SECRET_VALUE__CLASS_NAME_CONFIG = {

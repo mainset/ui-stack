@@ -9,18 +9,21 @@
 // elements
 export { AspectRatio } from './AspectRatio/index.mjs';
 export type { AspectRatioProps } from './AspectRatio/index.mjs';
-export { Backdrop } from './Backdrop/index.mjs';
 export { Badge } from './Badge/index.mjs';
 export { Box } from './Box/index.mjs';
 export { ButtonBasic } from './ButtonBasic/index.mjs';
 export { CardBasic } from './CardBasic/index.mjs';
-export type { CardBasicProps } from './CardBasic/index.mjs';
+export type { CardBasicProps, CardPartProps } from './CardBasic/index.mjs';
 export { Checkbox, Radio, Switch } from './Choice/index.mjs';
 export { Code } from './Code/index.mjs';
 export type { CodeProps } from './Code/index.mjs';
 export { Container } from './Container/index.mjs';
+export { DescriptionList } from './DescriptionList/index.mjs';
+export type {
+  DescriptionListItemProps,
+  DescriptionListProps,
+} from './DescriptionList/index.mjs';
 export { Flex } from './Flex/index.mjs';
-export { FloatingBox } from './FloatingBox/index.mjs';
 export { Grid } from './Grid/index.mjs';
 export { Hr } from './Hr/index.mjs';
 export { IconTile } from './IconTile/index.mjs';
@@ -31,7 +34,6 @@ export type { KeyboardKeyProps } from './KeyboardKey/index.mjs';
 export { Label } from './Label/index.mjs';
 export { Link } from './Link/index.mjs';
 export { ListBasic } from './ListBasic/index.mjs';
-export { Popper } from './Popper/index.mjs';
 export { Progress } from './Progress/index.mjs';
 export type { ProgressProps } from './Progress/index.mjs';
 export { Prose } from './Prose/index.mjs';

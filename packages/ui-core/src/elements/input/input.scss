@@ -1,4 +1,5 @@
 @use '../../styles/options';
+@use './input.mixins' as inputMixin;
 
 // Theme layer (mainset look) on top of `input-normalize.scss`
 $input: '.ms-input';
@@ -6,12 +7,9 @@ $select: '.ms-select';
 $fields: ':is(input, textarea, select)#{options.where($input)}';
 
 #{$fields} {
-  border: var(--ms-border-width-base) solid var(--ms-input-border-color);
-  background-color: var(--ms-input-background);
+  @include inputMixin.box;
+
   color: var(--ms-color-text-base);
-  transition:
-    border-color var(--ms-duration-fast) var(--ms-easing-standard),
-    background-color var(--ms-duration-fast) var(--ms-easing-standard);
 
   &::placeholder {
     color: var(--ms-input-placeholder-color);
@@ -23,26 +21,22 @@ $fields: ':is(input, textarea, select)#{options.where($input)}';
 // `.ms-control` (0,2,0) shows through hover and focus
 @media (any-hover: hover) {
   #{$fields}:where(:hover:not(:disabled)) {
-    border-color: var(--ms-input-border-color-hover);
+    @include inputMixin.box-hover;
   }
 }
 
-// Focused, by keyboard or pointer: the border turns to the focus color and thickens. The ring lies
-// over the border, inward (a negative offset as wide as the ring), so there's no second stroke and
-// the field keeps its size. It stays an outline, which forced-colors (high contrast) modes draw.
+#{$fields}:where([readonly]) {
+  @include inputMixin.box-readonly;
+}
+
+// Focused, by keyboard or pointer
 // NOTE: `:focus`, not only `:focus-visible`: a select clicked with a mouse isn't `:focus-visible`
 #{$fields}:where(:focus) {
-  border-color: var(--ms-color-focus-ring);
-  outline: var(--ms-input-focus-border-width) solid var(--ms-color-focus-ring);
-  outline-offset: calc(-1 * var(--ms-input-focus-border-width));
+  @include inputMixin.box-focus;
 }
 
 #{$fields}:where(:disabled) {
   opacity: var(--ms-opacity-disabled);
-}
-
-#{$fields}:where([readonly]) {
-  background-color: var(--ms-input-background-readonly);
 }
 
 // The chevron: a rotated corner in the muted text color
@@ -50,12 +44,12 @@ $fields: ':is(input, textarea, select)#{options.where($input)}';
   color: var(--ms-color-text-muted);
 
   &::after {
-    inline-size: 0.4em;
-    block-size: 0.4em;
+    inline-size: 0.375rem;
+    block-size: 0.375rem;
 
     // rtl-safe: a symmetric glyph (a down chevron), so its physical sides never need to flip
-    border-right: var(--ms-border-width-lg) solid currentcolor;
-    border-bottom: var(--ms-border-width-lg) solid currentcolor;
+    border-right: 0.0938rem solid currentcolor;
+    border-bottom: 0.0938rem solid currentcolor;
 
     // NOTE: the visible V sits below the box center (by ~0.35 of its side), so -85% centers it
     transform: translateY(-85%) rotate(45deg);

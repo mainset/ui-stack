@@ -21,24 +21,26 @@ type SecretValueProps = Omit<React.ComponentPropsWithRef<'div'>, 'children'> &
     /** What the value is, e.g. "DATABASE_PASSWORD": the group's accessible name */
     scvLabel: string;
     /**
-     * Gets the value when the person asks to see it (an API call, a step-up). Without it there
-     * is no reveal button: a value nobody can see again
+     * Gets the value when the person asks to see or copy it: the value itself, or a promise of it
+     * (an API call, a step-up). Without it there are no buttons: a value nobody can see again
      */
-    scvOnReveal?: (() => Promise<string>) | undefined;
-    /** Seconds the value stays shown before it hides itself @default 30 */
-    scvHideAfterSeconds?: number | undefined;
+    scvOnReveal?: (() => string | Promise<string>) | undefined;
+    /** Seconds the value stays shown before it hides itself; `null`: until it's hidden @default 30 */
+    scvHideAfterSeconds?: number | null | undefined;
     /** @default 'Reveal' */
     scvRevealLabel?: string | undefined;
     /** @default 'Hide' */
     scvHideLabel?: string | undefined;
     /** Read in place of the mask, and announced when the value hides @default 'Hidden' */
     scvHiddenLabel?: string | undefined;
+    /** Announced when the value appears, where it has no timer @default 'Shown' */
+    scvShownLabel?: string | undefined;
     /**
      * The time left, shown beside the value and announced once when it appears
      * @default (seconds) => `Hides in ${seconds} s`
      */
     scvTimerLabel?: ((seconds: number) => string) | undefined;
-    /** The reveal failed (or the person cancelled it): the value stays hidden. Without it, the error is thrown */
+    /** `scvOnReveal` failed (or the person cancelled it): the value stays hidden. Without it, the error is thrown */
     scvOnRevealError?: ((error: unknown) => void) | undefined;
     /** The value was hidden: by the timer or by the person */
     scvOnHide?: (() => void) | undefined;
@@ -48,18 +50,19 @@ type SecretValueProps = Omit<React.ComponentPropsWithRef<'div'>, 'children'> &
 
 interface ShownValue {
   value: string;
-  hidesAt: number;
+  /** `null`: until the person hides it */
+  hidesAt: number | null;
 }
 
 const defaultTimerLabel = (seconds: number) => `Hides in ${seconds} s`;
 
 /**
  * A secret shown on request, never longer than it has to be: masked until the person reveals it
- * (`scvOnReveal` fetches it then), shown as text with a copy button and a visible countdown, and
- * hidden again after `scvHideAfterSeconds` — the value is dropped from state, not just covered.
- * The value never goes into an attribute (no `title`, no input `value`), and the mask has one
- * length whatever the value's. Give it a `key` of the secret's version, so a new value can't show
- * the old one.
+ * (`scvOnReveal` gets it then), shown as text with a visible countdown, and hidden again after
+ * `scvHideAfterSeconds` — the value is dropped from state, not just covered. The copy button
+ * copies it without showing it. The value never goes into an attribute (no `title`, no input
+ * `value`), and the mask has one length whatever the value's. Give it a `key` of the secret's
+ * version, so a new value can't show the old one.
  *
  * @example
  * <SecretValue
@@ -76,6 +79,7 @@ function SecretValue({
   scvRevealLabel = 'Reveal',
   scvHideLabel = 'Hide',
   scvHiddenLabel = 'Hidden',
+  scvShownLabel = 'Shown',
   scvTimerLabel = defaultTimerLabel,
   scvOnRevealError,
   scvOnHide,
@@ -88,24 +92,16 @@ function SecretValue({
   style,
   ...props
 }: SecretValueProps) {
-  const hideAfterSeconds = Math.max(1, Math.round(scvHideAfterSeconds));
+  const hideAfterSeconds =
+    scvHideAfterSeconds === null
+      ? null
+      : Math.max(1, Math.round(scvHideAfterSeconds));
   const [state, setState] = React.useState<SecretValueState>('hidden');
   const [shown, setShown] = React.useState<ShownValue | null>(null);
   const [secondsLeft, setSecondsLeft] = React.useState(0);
   const [announcement, setAnnouncement] = React.useState('');
-  // NOTE: bumped by every hide and by unmounting, so a reveal answered after either is dropped
-  const requestRef = React.useRef(0);
-  const toggleRef = React.useRef<HTMLButtonElement>(null);
-  const shouldRefocusRef = React.useRef(false);
 
   const hide = () => {
-    requestRef.current += 1;
-    // NOTE: the copy button leaves with the value: keep the focus in the group, on the toggle
-    const group = toggleRef.current?.parentElement;
-    shouldRefocusRef.current = Boolean(
-      group?.contains(document.activeElement) &&
-      document.activeElement !== toggleRef.current,
-    );
     setShown(null);
     setState('hidden');
     setAnnouncement(scvHiddenLabel);
@@ -117,8 +113,6 @@ function SecretValue({
   const reveal = async () => {
     if (!scvOnReveal) return;
 
-    requestRef.current += 1;
-    const request = requestRef.current;
     setState('revealing');
     setAnnouncement('');
 
@@ -126,27 +120,44 @@ function SecretValue({
     try {
       value = await scvOnReveal();
     } catch (error) {
-      if (request !== requestRef.current) return;
       setState('hidden');
       if (!scvOnRevealError) throw error;
       scvOnRevealError(error);
       return;
     }
 
-    if (request !== requestRef.current) return;
-    setShown({ value, hidesAt: Date.now() + hideAfterSeconds * 1000 });
-    setSecondsLeft(hideAfterSeconds);
+    setShown({
+      value,
+      hidesAt:
+        hideAfterSeconds === null ? null : Date.now() + hideAfterSeconds * 1000,
+    });
+    setSecondsLeft(hideAfterSeconds ?? 0);
     setState('revealed');
-    setAnnouncement(scvTimerLabel(hideAfterSeconds));
+    setAnnouncement(
+      hideAfterSeconds === null
+        ? scvShownLabel
+        : scvTimerLabel(hideAfterSeconds),
+    );
+  };
+
+  // The value for the copy button while it's hidden: copied, never shown
+  const getHiddenValue = async () => {
+    try {
+      return (await scvOnReveal?.()) ?? '';
+    } catch (error) {
+      scvOnRevealError?.(error);
+      throw error;
+    }
   };
 
   // The countdown, by the clock: a background tab's timers are throttled, so each tick (and the
   // page becoming visible again) checks the time left instead of counting ticks
   React.useEffect(() => {
-    if (!shown) return undefined;
+    const hidesAt = shown?.hidesAt;
+    if (!hidesAt) return undefined;
 
     const tick = () => {
-      const left = Math.ceil((shown.hidesAt - Date.now()) / 1000);
+      const left = Math.ceil((hidesAt - Date.now()) / 1000);
       if (left <= 0) expire();
       else setSecondsLeft(left);
     };
@@ -159,19 +170,6 @@ function SecretValue({
     };
   }, [shown]);
 
-  React.useEffect(() => {
-    if (state !== 'hidden' || !shouldRefocusRef.current) return;
-    shouldRefocusRef.current = false;
-    toggleRef.current?.focus();
-  }, [state]);
-
-  React.useEffect(
-    () => () => {
-      requestRef.current += 1;
-    },
-    [],
-  );
-
   return (
     <div
       role="group"
@@ -181,7 +179,9 @@ function SecretValue({
       style={
         {
           ...style,
-          '--ms-secret-value-duration': `${hideAfterSeconds}s`,
+          ...(hideAfterSeconds !== null && {
+            '--ms-secret-value-duration': `${hideAfterSeconds}s`,
+          }),
         } as React.CSSProperties
       }
       {...props}
@@ -199,37 +199,30 @@ function SecretValue({
           </>
         )}
       </span>
-      {shown && (
+      {shown?.hidesAt && (
         <span className={`${SECRET_VALUE}__timer`} role="timer">
           {scvTimerLabel(secondsLeft)}
         </span>
       )}
       {scvOnReveal && (
-        <Button
-          ref={toggleRef}
-          type="button"
-          btnSize="sm"
-          srfVariant="outlined"
-          btnIsPending={state === 'revealing'}
-          onClick={() => {
-            if (shown) hide();
-            else reveal();
-          }}
-        >
-          {shown ? scvHideLabel : scvRevealLabel}
-        </Button>
-      )}
-      {shown && (
-        <CopyButton
-          cpyText={shown.value}
-          cpyLabel={cpyLabel}
-          cpyCopiedLabel={cpyCopiedLabel}
-          cpyFailedLabel={cpyFailedLabel}
-          cpyOnCopy={cpyOnCopy}
-          btnIsIcon
-          btnSize="sm"
-          srfVariant="ghost"
-        />
+        <>
+          <Button
+            btnSize="sm"
+            btnIsPending={state === 'revealing'}
+            onClick={shown ? hide : reveal}
+          >
+            {shown ? scvHideLabel : scvRevealLabel}
+          </Button>
+          <CopyButton
+            cpyText={shown ? shown.value : getHiddenValue}
+            cpyLabel={cpyLabel}
+            cpyCopiedLabel={cpyCopiedLabel}
+            cpyFailedLabel={cpyFailedLabel}
+            cpyOnCopy={cpyOnCopy}
+            btnIsIcon
+            btnSize="sm"
+          />
+        </>
       )}
       {/* NOTE: told once when the value appears and when it hides, not every second */}
       <VisuallyHidden role="status">{announcement}</VisuallyHidden>

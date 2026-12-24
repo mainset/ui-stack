@@ -35,10 +35,10 @@ describe('Table', () => {
 
     expect(markup).toBe(
       '<div tabindex="0" style="max-block-size:320px" class="ms-table-wrapper">' +
-        '<table class="ms-table ms-table--striped ms-table--sticky-header ms-table--size-sm" aria-label="Invoices">' +
-        '<tbody><tr aria-selected="true">' +
-        '<th scope="row" class="ms-table__cell">INV-1</th>' +
-        '<td class="ms-table__cell ms-table__cell--align-end">42</td>' +
+        '<table role="table" class="ms-table ms-table--striped ms-table--sticky-header ms-table--size-sm" aria-label="Invoices">' +
+        '<tbody role="rowgroup"><tr role="row" aria-selected="true">' +
+        '<th role="rowheader" scope="row" class="ms-table__cell">INV-1</th>' +
+        '<td role="cell" class="ms-table__cell ms-table__cell--align-end">42</td>' +
         '</tr></tbody></table></div>',
     );
   });
@@ -46,14 +46,85 @@ describe('Table', () => {
   it('the frame goes on the wrapper, never onto the table', () => {
     expect(html(<Table tblIsFramed />)).toBe(
       '<div class="ms-table-wrapper ms-table-wrapper--framed">' +
-        '<table class="ms-table ms-table--size-base"></table></div>',
+        '<table role="table" class="ms-table ms-table--size-base"></table></div>',
     );
   });
 
   it('header cells are column headers by default', () => {
     expect(html(<Table.HeaderCell>Name</Table.HeaderCell>)).toBe(
-      '<th scope="col" class="ms-table__cell">Name</th>',
+      '<th role="columnheader" scope="col" class="ms-table__cell">Name</th>',
     );
+  });
+
+  it('stacks below a breakpoint; a labelled cell says its column before its value', () => {
+    expect(
+      html(
+        <Table tblStackedBelow="md">
+          <Table.Body>
+            <Table.Row>
+              <Table.HeaderCell scope="row">INV-1</Table.HeaderCell>
+              <Table.Cell tblLabel="Amount">0</Table.Cell>
+              <Table.Cell tblLabel="Paid">{undefined}</Table.Cell>
+              <Table.Cell>
+                <button type="button">Remind</button>
+              </Table.Cell>
+            </Table.Row>
+          </Table.Body>
+        </Table>,
+      ),
+    ).toContain(
+      '<table role="table" class="ms-table ms-table--size-base ms-table--stacked-below-md">' +
+        '<tbody role="rowgroup"><tr role="row">' +
+        '<th role="rowheader" scope="row" class="ms-table__cell">INV-1</th>' +
+        '<td role="cell" class="ms-table__cell" data-label="Amount"><div class="ms-table__value">0</div></td>' +
+        // NOTE: truly empty, so the CSS shows no label for nothing
+        '<td role="cell" class="ms-table__cell" data-label="Paid"></td>' +
+        '<td role="cell" class="ms-table__cell"><button type="button">Remind</button></td>',
+    );
+  });
+
+  it('a selection cell is a named checkbox that says whether Shift was held', () => {
+    const onCheckedChange = vi.fn();
+    ({ unmount } = render(
+      <Table>
+        <Table.Head>
+          <Table.Row>
+            <Table.SelectionHeaderCell tblIsIndeterminate />
+          </Table.Row>
+        </Table.Head>
+        <Table.Body>
+          <Table.Row>
+            <Table.SelectionCell
+              tblLabel="Select INV-1"
+              tblIsChecked
+              tblOnCheckedChange={onCheckedChange}
+            />
+          </Table.Row>
+        </Table.Body>
+      </Table>,
+    ));
+
+    const checkboxes = document.querySelectorAll('input');
+    const all = at(checkboxes, 0);
+    const row = at(checkboxes, 1);
+    expect(all.closest('th')!.className).toBe(
+      'ms-table__selection ms-table__cell',
+    );
+    expect(all.getAttribute('aria-label')).toBe('Select all');
+    expect(all.checked).toBe(false);
+    expect(all.indeterminate).toBe(true);
+    expect(row.closest('td')!.className).toBe(
+      'ms-table__selection ms-table__cell',
+    );
+    expect(row.getAttribute('aria-label')).toBe('Select INV-1');
+    expect(row.checked).toBe(true);
+
+    React.act(() => {
+      row.dispatchEvent(
+        new MouseEvent('click', { bubbles: true, shiftKey: true }),
+      );
+    });
+    expect(onCheckedChange).toHaveBeenCalledWith(false, true);
   });
 
   it('a sortable header is a button; only the sorted column has aria-sort', () => {

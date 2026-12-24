@@ -9,12 +9,15 @@ const HEADING__CLASS_NAME_CONFIG = {
   classNameDefinitionByPropName: {},
 } as const satisfies ClassNameFromPropConfig;
 
-/** The text size each heading level gets by default */
+/**
+ * The text size each heading level gets by default: an app's sizes (a 24px page title, 20px
+ * sections, 16px panels). A site's larger headline asks for it: `txtSize="xxl"` or `"display-*"`.
+ */
 const HEADING_LEVEL__SIZES = {
-  h1: 'xxl',
-  h2: 'xl',
-  h3: 'lg',
-  h4: 'base',
+  h1: 'xl',
+  h2: 'lg',
+  h3: 'base',
+  h4: 'sm',
   h5: 'sm',
   h6: 'xs',
 } as const;

@@ -4,11 +4,11 @@
 //                    --ms-space-*              4px-grid spacing primitives
 // Tier 2 (semantic)  --ms-color-*              intent per color scheme (light / dark)
 //                    --ms-color-{tone}-*       tone contract: solid | solid-hover | on-solid |
-//                                              subtle | subtle-hover | border | text
+//                                              subtle | subtle-hover | accent | text
 //                    --ms-tone-*               the *current* tone, inherited; `.ms-tone-{tone}` re-points it
 // Tier 3 (component) --ms-{component}-*        declared next to each element (e.g. `_control.tokens.scss`)
 // Theming: set `data-theme="light" | "dark" | "system"` on any element (nesting is supported),
-// or override tokens from app CSS, e.g. `:root { --ms-palette-violet-500: #7c3aed; }`.
+// or override tokens from app CSS, e.g. `:root { --ms-color-primary-solid: #0f766e; }`.
 // Every token rule is `:where()` (0 specificity), so such an override always wins, in any order.
 @use 'sass:map';
 @use './variables' as msVariable;
@@ -44,19 +44,20 @@
   --ms-font-weight-bold: 700;
 
   // ----- Font size tokens -----
+  // Letter spacing: none for text sizes (Onest is spaced for them), tighter as text grows
   // xxs (Tiny labels, tertiary badges)
   --ms-font-size-text-xxs: 0.625rem; // 10px
-  --ms-letter-spacing-text-xxs: 0.05em;
+  --ms-letter-spacing-text-xxs: 0.02em;
   --ms-line-height-text-xxs: 1.2; // Tighter for small caps/labels
 
   // xs (Secondary captions, meta data)
   --ms-font-size-text-xs: 0.75rem; // 12px
-  --ms-letter-spacing-text-xs: 0.02em;
+  --ms-letter-spacing-text-xs: 0;
   --ms-line-height-text-xs: 1.333; // ~16px
 
-  // sm (Secondary body text, hints, helper text)
+  // sm (The text of an app: controls, tables, body copy in panels)
   --ms-font-size-text-sm: 0.875rem; // 14px
-  --ms-letter-spacing-text-sm: 0.01em;
+  --ms-letter-spacing-text-sm: 0;
   --ms-line-height-text-sm: 1.428; // ~20px
 
   // base (Core body text)
@@ -64,20 +65,20 @@
   --ms-letter-spacing-text-base: 0;
   --ms-line-height-text-base: 1.5; // 24px (optimal for readability)
 
-  // lg (Intro text, small headings, large buttons)
+  // lg (Section headings, intro text)
   --ms-font-size-text-lg: 1.25rem; // 20px
   --ms-letter-spacing-text-lg: -0.01em;
   --ms-line-height-text-lg: 1.4; // 28px
 
-  // xl (H3, Card Titles, Section Subheadings)
+  // xl (Page titles in an app)
   --ms-font-size-text-xl: 1.5rem; // 24px
-  --ms-letter-spacing-text-xl: -0.015em;
+  --ms-letter-spacing-text-xl: -0.018em;
   --ms-line-height-text-xl: 1.333; // 32px
 
-  // xxl (H2/H1, Main Page Titles, Hero Text)
+  // xxl (Page titles of a site)
   --ms-font-size-text-xxl: 2.25rem; // 36px
-  --ms-letter-spacing-text-xxl: -0.02em;
-  --ms-line-height-text-xxl: 1.25; // 45px
+  --ms-letter-spacing-text-xxl: -0.024em;
+  --ms-line-height-text-xxl: 1.2; // 43px
 
   // ----- Display size tokens (fluid) -----
   // Hero and landing headlines: they grow with the viewport between a floor and a ceiling, so a
@@ -183,8 +184,8 @@
   --ms-focus-ring-offset: 0.125rem; // 2px
 
   // ----- Opacity tokens -----
-  --ms-opacity-disabled: 0.7;
-  --ms-opacity-backdrop: 0.6;
+  --ms-opacity-disabled: 0.5;
+  --ms-opacity-backdrop: 0.4;
 }
 
 // Respect the OS motion preference for every mainset transition / animation

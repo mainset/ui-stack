@@ -2,14 +2,14 @@
 :where(:root) {
   // The header's height: it holds one row, and the panels stick below it. Override it per
   // breakpoint in app CSS when the header needs more room.
-  --ms-block-layout-header-height: 4rem; // 64px
+  --ms-block-layout-header-height: 3.5rem; // 56px
   --ms-block-layout-header-padding-inline: var(--ms-spacing-scale-component-sm);
   --ms-block-layout-header-gap: var(--ms-spacing-scale-component-xs);
 
   // A panel's width when open, and as a rail (`collapsible: rail`, collapsed)
-  --ms-block-layout-navbar-width: 16rem; // 256px
+  --ms-block-layout-navbar-width: 15rem; // 240px
   --ms-block-layout-aside-width: 20rem; // 320px
-  --ms-block-layout-rail-width: 4rem; // 64px
+  --ms-block-layout-rail-width: 3.5rem; // 56px: a nav list's 16px icon in the middle
   --ms-block-layout-panel-padding: var(--ms-spacing-scale-component-xs);
 
   // Room left beside an `overlay` panel on a narrow screen, to see (and tap) the page behind it

@@ -1,3 +1,5 @@
+// Component tokens: data read by the layers, overridable like every token
+@forward './hover.tokens';
 @use '../../styles/options';
 
 // Hover effects: motion only (transform / an inline offset), never color: colors belong to the
@@ -6,16 +8,6 @@
 $effects: (lift, zoom, nudge-end, nudge-up-end);
 
 @include options.assert-options('ms-hover', 'hvrEffect', $effects);
-
-// Component tokens (Tier 3)
-:where(:root) {
-  --ms-hover-duration: var(--ms-duration-base);
-  --ms-hover-easing: var(--ms-easing-standard);
-  --ms-hover-lift-distance: 0.25rem;
-  --ms-hover-zoom-scale: 1.05;
-  --ms-hover-zoom-duration: var(--ms-duration-slower);
-  --ms-hover-nudge-distance: 0.125rem;
-}
 
 // The resting state: what transitions. A surface keeps its own list (which has `transform`),
 // so its color transitions survive; anything else transitions the moved properties only.

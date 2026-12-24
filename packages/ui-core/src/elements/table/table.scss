@@ -10,7 +10,6 @@ $line: var(--ms-table-border-width) solid var(--ms-table-border-color);
 
 #{options.where($table)} {
   font-size: var(--ms-font-size-text-sm);
-  font-variant-numeric: tabular-nums;
   letter-spacing: var(--ms-letter-spacing-text-sm);
   line-height: var(--ms-line-height-text-sm);
 }
@@ -28,9 +27,24 @@ $line: var(--ms-table-border-width) solid var(--ms-table-border-color);
 }
 
 #{options.where('#{$table} > thead > tr > th')} {
+  font-size: var(--ms-font-size-text-xs);
   font-weight: var(--ms-font-weight-medium);
+  letter-spacing: var(--ms-letter-spacing-text-xs);
+  line-height: var(--ms-line-height-text-xs);
+  white-space: nowrap;
   color: var(--ms-table-header-color);
   background-color: var(--ms-table-header-background);
+}
+
+// Numbers, dates and amounts: digits of one width line up at the end, never broken over lines
+#{options.where('#{$table}__cell--align-end')} {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+// A row's header is its name: marked up as one, weighted by what's in it
+#{options.where('#{$table} > tbody > tr > th')} {
+  font-weight: inherit;
 }
 
 #{options.where('#{$table} > tfoot > tr > th, #{$table} > tfoot > tr > td')} {
@@ -43,7 +57,8 @@ $line: var(--ms-table-border-width) solid var(--ms-table-border-color);
   background-color: var(--ms-table-stripe-background);
 }
 
-#{options.where('#{$table}--hoverable > tbody > tr:hover')} {
+// NOTE: also while its context menu is open, though the pointer is over the menu then
+#{options.where('#{$table}--hoverable > tbody > tr:hover, #{$table}--hoverable > tbody > tr[data-state="open"]')} {
   background-color: var(--ms-table-row-background-hover);
 }
 
@@ -52,8 +67,9 @@ $line: var(--ms-table-border-width) solid var(--ms-table-border-color);
   background-color: var(--ms-tone-subtle);
 }
 
-// Framed: a rounded frame on the wrapper (which clips the cells' corners), rows lines only
+// Framed: a panel, rounded by the wrapper (which clips the cells' corners), rows lines only
 #{options.where('.ms-table-wrapper--framed')} {
+  background-color: var(--ms-table-frame-background);
   border: $line;
   border-radius: var(--ms-table-radius);
 }
@@ -65,22 +81,10 @@ $line: var(--ms-table-border-width) solid var(--ms-table-border-color);
     var(--ms-table-cell-padding-inline);
 }
 
-// Bordered: a frame, and a line between columns too
-#{options.where('#{$table}--bordered')} {
-  border: $line;
-  border-radius: var(--ms-table-radius);
-}
-
+// Bordered: a line between columns too. Its outer lines are the frame's, whose wrapper rounds and
+// clips: a header cell can't round only its own outer corner in both directions
 #{options.where('#{$table}--bordered > * > tr > * + *')} {
   border-inline-start: $line;
-}
-
-#{options.where('#{$table}--bordered > thead > tr:first-child > :first-child')} {
-  border-start-start-radius: var(--ms-table-radius);
-}
-
-#{options.where('#{$table}--bordered > thead > tr:first-child > :last-child')} {
-  border-start-end-radius: var(--ms-table-radius);
 }
 
 // Sort indicator: hidden until hovered, a chevron up / down once sorted
@@ -113,4 +117,29 @@ $line: var(--ms-table-border-width) solid var(--ms-table-border-color);
 #{options.where('th[aria-sort="ascending"] > #{$table}__sort > #{$table}__sort-icon')} {
   margin-block-start: calc(0.5 * var(--ms-table-sort-icon-size));
   transform: rotate(-135deg);
+}
+
+// Stacked: lines between rows only, a title of medium weight, small muted labels
+@include tableVars.stacked using ($stacked) {
+  $row: '#{$stacked} > :not(thead) > tr';
+
+  #{options.where('#{$row} > *')} {
+    white-space: normal;
+    border: 0;
+  }
+
+  #{options.where('#{$row} + tr, #{$stacked} > * + tfoot > tr')} {
+    border-block-start: $line;
+  }
+
+  #{options.where('#{$row} > th, #{$row} > :first-child, #{$row} > .ms-table__selection + *')} {
+    font-weight: var(--ms-font-weight-medium);
+  }
+
+  #{options.where('#{$row} > [data-label]')}::before {
+    font-size: var(--ms-font-size-text-xs);
+    letter-spacing: var(--ms-letter-spacing-text-xs);
+    line-height: var(--ms-line-height-text-xs);
+    color: var(--ms-color-text-muted);
+  }
 }

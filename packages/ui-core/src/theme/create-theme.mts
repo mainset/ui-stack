@@ -1,15 +1,20 @@
 import {
   COLOR_SCHEME__OPTIONS,
   type ColorScheme,
+  NEUTRAL_RAMP__TOKENS,
+  NEUTRAL_SCALE__SOURCES,
   PALETTE__TOKENS,
+  type PaletteColor,
+  SCHEME__TOKENS,
   TONE__OPTIONS,
   TONE__TOKENS,
   type Tone,
   type ToneDefinition,
 } from '../tokens/color.tokens.mjs';
-import { parseColor, parseColorOrThrow } from './color.mjs';
+import { parseColor, parseColorOrThrow, toOklch } from './color.mjs';
 import type { DeriveToneRolesInput } from './derive.mjs';
 import { deriveToneRoles } from './derive.mjs';
+import { generatePalette } from './palette.mjs';
 
 /** A `--ms-*` custom property, e.g. `--ms-color-bg-default` or `--ms-border-radius-sm` */
 type ThemeCustomPropertyName = `--ms-${string}`;
@@ -29,7 +34,10 @@ type ThemeToneInput =
   ToneColorInput | { light: ToneColorInput; dark: ToneColorInput };
 
 interface CreateThemeOptions {
-  /** Brand colors per tone, e.g. `{ primary: '#0f766e' }` */
+  /**
+   * Brand colors per tone, e.g. `{ primary: '#0f766e' }`. The grays take a trace of `primary`'s
+   * hue, as the built-in ones have of the built-in violet
+   */
   // NOTE: `null` / `undefined` keep the built-in tone (handy for optional user settings)
   tones?: { [tone in Tone]?: ThemeToneInput | null | undefined };
   /**
@@ -71,10 +79,14 @@ function assertCustomProperties(
   }
 }
 
-/** The built-in surface a tone sits on, when it isn't the page (`ToneDefinition.canvas`) */
-function toneCanvas(tone: Tone, scheme: ColorScheme): string | undefined {
+/** The surface a tone sits on, when it isn't the page (`ToneDefinition.canvas`) */
+function toneCanvas(
+  tone: Tone,
+  scheme: ColorScheme,
+  palette: Record<PaletteColor, string>,
+): string | undefined {
   const definition: ToneDefinition = TONE__TOKENS[tone][scheme];
-  return definition.canvas && PALETTE__TOKENS[definition.canvas];
+  return definition.canvas && palette[definition.canvas];
 }
 
 function isPerScheme(
@@ -83,14 +95,17 @@ function isPerScheme(
   return typeof input === 'object' && 'light' in input && 'dark' in input;
 }
 
+const solidOf = (input: ToneColorInput) =>
+  typeof input === 'string' ? input : input.solid;
+
 /** A tone's roles that may be given instead of derived */
 const EXPLICIT_ROLES = ['onSolid', 'text', 'accent'] as const;
 
 /** The surfaces a tone's roles are derived against, and the custom property that overrides each */
 const SURFACE_ROLE_PROPERTIES = [
-  ['canvas', '--ms-color-bg-default'],
-  ['contrastSurface', '--ms-color-bg-fill'],
-  ['surface', '--ms-color-bg-raised'],
+  ['canvas', '--ms-color-bg-default', 'bg-default'],
+  ['contrastSurface', '--ms-color-bg-fill', 'bg-fill'],
+  ['surface', '--ms-color-bg-raised', 'bg-raised'],
 ] as const;
 
 function toneTokensForScheme(
@@ -131,6 +146,75 @@ function toneTokensForScheme(
   );
 }
 
+/** The neutral tones, and the roles of theirs that are mixed: the others are grays of the palette */
+const NEUTRAL_TONES = ['base', 'muted', 'inverse'] as const;
+const NEUTRAL_MIXED_ROLES = ['solid-hover', 'subtle', 'subtle-hover'] as const;
+
+/**
+ * How much of a brand's chroma its grays take: what the built-in ones have of the built-in violet.
+ * NOTE: a share, not a fixed amount: a teal is never as vivid as a violet, and the violet's trace in
+ * its hue would read as green
+ */
+const NEUTRAL_CHROMA_SHARE = 0.0645;
+
+/**
+ * The grays of a brand: a trace of its hue in all of them, so a teal product has no violet shadows
+ * in the dark. A gray brand has plain grays. `palette`: every color of the palette with them.
+ */
+function brandNeutrals(brand: string, scheme: ColorScheme) {
+  const { c, h } = toOklch(parseColorOrThrow(brand, 'primary color'));
+  const grays = generatePalette(
+    {
+      gray: {
+        hue: h,
+        chroma: Math.min(
+          c * NEUTRAL_CHROMA_SHARE,
+          NEUTRAL_SCALE__SOURCES.gray.chroma,
+        ),
+      },
+    },
+    NEUTRAL_RAMP__TOKENS,
+  );
+  const palette: Record<PaletteColor, string> = {
+    ...PALETTE__TOKENS,
+    ...grays,
+  };
+  const properties: ThemeCustomProperties = Object.fromEntries(
+    Object.entries(grays).map(([name, value]) => [
+      `--ms-palette-${name}`,
+      value,
+    ]),
+  );
+
+  // The surfaces the tones are derived against
+  const surfaces: ThemeCustomProperties = Object.fromEntries(
+    SURFACE_ROLE_PROPERTIES.map(([, property, token]) => [
+      property,
+      palette[SCHEME__TOKENS[scheme][token]],
+    ]),
+  );
+
+  for (const tone of NEUTRAL_TONES) {
+    const definition: ToneDefinition = TONE__TOKENS[tone][scheme];
+    const roles = toneTokensForScheme(
+      tone,
+      { solid: palette[definition.solid] },
+      scheme,
+      definition.canvas
+        ? { ...surfaces, '--ms-color-bg-default': palette[definition.canvas] }
+        : surfaces,
+    );
+
+    for (const role of NEUTRAL_MIXED_ROLES) {
+      const property = `--ms-color-${tone}-${role}` as const;
+      const value = roles[property];
+      if (value) properties[property] = value;
+    }
+  }
+
+  return { palette, properties, surfaces };
+}
+
 /**
  * The 7 roles of any tone, built-in or not, for one scheme, derived exactly like `createTheme()`
  * does: `{ '--ms-color-{tone}-solid': '#…', … }`. Used by `buildStylesheet()` to add tones.
@@ -149,8 +233,8 @@ function deriveToneCustomProperties(
 
 /**
  * Every custom property of a theme, per scheme: each tone's 7 roles (derived exactly like the
- * shipped CSS) followed by the `light` / `dark` overrides.
- * When `primary` is set and no `--ms-color-focus-ring` is given, the focus ring follows it.
+ * shipped CSS) followed by the `light` / `dark` overrides. When `primary` is set, the grays take a
+ * trace of its hue, and the focus ring follows it unless `--ms-color-focus-ring` is given.
  *
  * @example createThemeTokens({ tones: { primary: '#0f766e' } }).dark['--ms-color-primary-text']
  */
@@ -161,6 +245,17 @@ function createThemeTokens(options: CreateThemeOptions = {}): ThemeTokens {
   for (const scheme of COLOR_SCHEME__OPTIONS) {
     const overrides = options[scheme] ?? {};
     assertCustomProperties(overrides, `${scheme} property`);
+
+    const { primary } = tones;
+    const neutrals = primary
+      ? brandNeutrals(
+          solidOf(isPerScheme(primary) ? primary[scheme] : primary),
+          scheme,
+        )
+      : null;
+    const palette = neutrals?.palette ?? PALETTE__TOKENS;
+    Object.assign(result[scheme], neutrals?.properties);
+    const surfaces = { ...neutrals?.surfaces, ...overrides };
 
     for (const [tone, input] of Object.entries(tones) as [
       Tone,
@@ -175,7 +270,7 @@ function createThemeTokens(options: CreateThemeOptions = {}): ThemeTokens {
       }
 
       // NOTE: a tone that sits on a surface of its own (`inverse`, on a `base` band) keeps it
-      const canvas = toneCanvas(tone, scheme);
+      const canvas = toneCanvas(tone, scheme, palette);
 
       Object.assign(
         result[scheme],
@@ -183,9 +278,7 @@ function createThemeTokens(options: CreateThemeOptions = {}): ThemeTokens {
           tone,
           isPerScheme(input) ? input[scheme] : input,
           scheme,
-          canvas
-            ? { ...overrides, '--ms-color-bg-default': canvas }
-            : overrides,
+          canvas ? { ...surfaces, '--ms-color-bg-default': canvas } : surfaces,
         ),
       );
     }

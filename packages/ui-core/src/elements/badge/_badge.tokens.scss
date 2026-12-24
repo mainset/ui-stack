@@ -1,0 +1,17 @@
+// Component tokens (Tier 3) of badges
+:where(:root) {
+  --ms-badge-radius: var(--ms-border-radius-xs);
+  --ms-badge-gap: var(--ms-spacing-scale-element-sm);
+
+  // sm: 16 + 2×2 = 20px · base: 20 + 2×2 = 24px (the border counts in)
+  --ms-badge-padding-block: var(--ms-spacing-scale-element-xs);
+  --ms-badge-padding-inline-sm: var(--ms-spacing-scale-element-base);
+  --ms-badge-padding-inline-base: var(--ms-spacing-scale-element-lg);
+}
+
+// A badge no variant paints
+// NOTE: on every theme root: they point at scheme colors
+:where(:root, [data-theme]) {
+  --ms-badge-background: var(--ms-color-bg-fill);
+  --ms-badge-color: var(--ms-color-text-muted);
+}

@@ -104,43 +104,38 @@ $header-variants: (
 
 // Motion per mode. A hidden panel leaves the tab order only once it has slid away
 // (`visibility` waits for the slide), and comes back at once.
-@each $name, $side in layoutMixin.$panels {
-  $self: '#{$layout}__#{$name}';
+// NOTE: both inline edges: a panel moves along its own, the other one stays `auto`
+@include layoutMixin.each-panel-mode using ($mode, $suffix) {
+  @if $mode == push {
+    #{layoutMixin.panels-in-mode($mode, $suffix)} {
+      box-shadow: none;
+      transition:
+        inline-size $duration var(--ms-easing-standard),
+        inset-block-start $duration var(--ms-easing-standard),
+        visibility 0s;
+    }
 
-  @include layoutMixin.each-panel-mode($name) using ($mode, $root) {
-    $panel-in-mode: '#{$root} > #{$self}';
+    #{layoutMixin.panels-in-mode($mode, $suffix, hide, '[data-collapsed]')} {
+      transition:
+        inline-size $duration var(--ms-easing-standard),
+        inset-block-start $duration var(--ms-easing-standard),
+        visibility 0s linear $duration;
+    }
+  } @else {
+    #{layoutMixin.panels-in-mode($mode, $suffix)} {
+      box-shadow: none;
+      transition:
+        inset-inline $duration var(--ms-easing-exit),
+        box-shadow $duration var(--ms-easing-exit),
+        visibility 0s linear $duration;
+    }
 
-    @if $mode == push {
-      #{options.where($panel-in-mode)} {
-        box-shadow: none;
-        transition:
-          inline-size $duration var(--ms-easing-standard),
-          inset-block-start $duration var(--ms-easing-standard),
-          visibility 0s;
-      }
-
-      #{options.where('#{$root}#{$layout}--#{$name}-collapsible-hide > #{$self}[data-collapsed]')} {
-        transition:
-          inline-size $duration var(--ms-easing-standard),
-          inset-block-start $duration var(--ms-easing-standard),
-          visibility 0s linear $duration;
-      }
-    } @else {
-      #{options.where($panel-in-mode)} {
-        box-shadow: none;
-        transition:
-          inset-inline-#{$side} $duration var(--ms-easing-exit),
-          box-shadow $duration var(--ms-easing-exit),
-          visibility 0s linear $duration;
-      }
-
-      #{options.where('#{$panel-in-mode}[data-open]')} {
-        box-shadow: var(--ms-block-layout-overlay-shadow);
-        transition:
-          inset-inline-#{$side} $duration var(--ms-easing-enter),
-          box-shadow $duration var(--ms-easing-enter),
-          visibility 0s;
-      }
+    #{layoutMixin.panels-in-mode($mode, $suffix, null, '[data-open]')} {
+      box-shadow: var(--ms-block-layout-overlay-shadow);
+      transition:
+        inset-inline $duration var(--ms-easing-enter),
+        box-shadow $duration var(--ms-easing-enter),
+        visibility 0s;
     }
   }
 }

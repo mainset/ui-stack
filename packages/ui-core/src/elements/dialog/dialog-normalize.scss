@@ -60,11 +60,26 @@ $overlay: overlayVars.$class-selector;
   margin: 0;
 }
 
+// The close button: its × on the edge of the content, without making the header taller
+#{options.where('#{$dialog}__header > .ms-button--icon')} {
+  margin-block: calc(-1 * var(--ms-spacing-scale-element-lg));
+  margin-inline-end: calc(-1 * var(--ms-spacing-scale-element-xl));
+}
+
 #{options.where('#{$dialog}__body')} {
   flex: 1 1 auto;
   min-block-size: 0;
-  padding: var(--ms-dialog-padding);
+
+  // NOTE: some room above, so the focus ring of a first field isn't clipped by the scrolling body
+  padding: var(--ms-spacing-scale-component-sm) var(--ms-dialog-padding)
+    var(--ms-dialog-padding);
   overflow: auto;
+}
+
+// Half of the room between the body and the footer is the footer's, which doesn't scroll: a long
+// body ends above the buttons, not at their edge
+#{options.where('#{$dialog}__body:not(:last-child)')} {
+  padding-block-end: calc(var(--ms-dialog-padding) / 2);
 }
 
 #{options.where('#{$dialog}__footer')} {
@@ -72,7 +87,8 @@ $overlay: overlayVars.$class-selector;
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: var(--ms-dialog-gap);
-  padding: 0 var(--ms-dialog-padding) var(--ms-dialog-padding);
+  padding: calc(var(--ms-dialog-padding) / 2) var(--ms-dialog-padding)
+    var(--ms-dialog-padding);
 }
 
 // ----- Drawer: full height at an inline edge, full width at a block edge -----

@@ -1,20 +1,28 @@
 // Component tokens (Tier 3) of tables
 :where(:root) {
-  --ms-table-cell-padding-block-sm: var(--ms-spacing-scale-element-sm);
+  --ms-table-cell-padding-block-sm: var(--ms-spacing-scale-element-base);
   --ms-table-cell-padding-inline-sm: var(--ms-spacing-scale-element-lg);
-  --ms-table-cell-padding-block-base: var(--ms-spacing-scale-element-lg);
-  --ms-table-cell-padding-inline-base: var(--ms-spacing-scale-element-xl);
-  --ms-table-cell-padding-block-lg: var(--ms-spacing-scale-element-xl);
-  --ms-table-cell-padding-inline-lg: var(--ms-spacing-scale-component-xs);
+  --ms-table-cell-padding-block-base: var(--ms-spacing-scale-element-xl);
+  --ms-table-cell-padding-inline-base: var(--ms-spacing-scale-component-xs);
+  --ms-table-cell-padding-block-lg: var(--ms-spacing-scale-component-xs);
+  --ms-table-cell-padding-inline-lg: var(--ms-spacing-scale-component-sm);
   --ms-table-border-width: var(--ms-border-width-base);
   --ms-table-radius: var(--ms-border-radius-base);
   --ms-table-sort-icon-size: 0.5em;
+
+  // Stacked: the column of labels, and the room around a row and between its lines
+  --ms-table-stacked-label-width: 7.5rem;
+  --ms-table-stacked-row-padding-block: var(--ms-spacing-scale-component-xs);
+  --ms-table-stacked-line-padding-block: var(--ms-spacing-scale-element-xs);
 }
 
 // NOTE: on every theme root: they point at scheme colors
 :where(:root, [data-theme]) {
   --ms-table-border-color: var(--ms-color-border-subtle);
-  --ms-table-header-background: var(--ms-color-bg-raised);
+
+  // the page's color: a quiet strip on a framed table or a card, unseen on the page itself
+  --ms-table-header-background: var(--ms-color-bg-default);
+  --ms-table-frame-background: var(--ms-color-bg-raised);
   --ms-table-header-color: var(--ms-color-text-muted);
   --ms-table-stripe-background: var(--ms-color-bg-fill);
   --ms-table-row-background-hover: var(--ms-color-bg-fill);

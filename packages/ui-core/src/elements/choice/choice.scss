@@ -14,7 +14,7 @@ input:where(.ms-checkbox__input, .ms-radio) {
 }
 
 input:where(.ms-checkbox__input) {
-  border-radius: var(--ms-border-radius-xs);
+  border-radius: var(--ms-border-radius-xxs);
 }
 
 input:where(.ms-radio) {
@@ -87,4 +87,27 @@ input:where(
 :where(.ms-choice) {
   font-size: var(--ms-font-size-text-sm);
   line-height: var(--ms-line-height-text-sm);
+}
+
+// ----- Card -----
+:where(.ms-choice--card) {
+  border: var(--ms-border-width-base) solid var(--ms-choice-card-border-color);
+  border-radius: var(--ms-choice-card-border-radius);
+  background-color: var(--ms-choice-card-background);
+  transition: background-color $motion;
+}
+
+@media (any-hover: hover) {
+  :where(.ms-choice--card:hover) {
+    background-color: var(--ms-choice-card-background-hover);
+  }
+}
+
+:where(.ms-choice--card > .ms-radio:checked + *)::before {
+  border: var(--ms-choice-card-checked-border-width) solid var(--ms-tone-solid);
+  border-radius: var(--ms-choice-card-border-radius);
+}
+
+:where(.ms-choice__hint) {
+  color: var(--ms-color-text-muted);
 }

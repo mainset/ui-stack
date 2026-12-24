@@ -1,0 +1,30 @@
+// Component tokens (Tier 3) of calendars
+:where(:root) {
+  --ms-calendar-day-size: 2.25rem;
+  --ms-calendar-day-radius: var(--ms-border-radius-sm);
+
+  // between two weeks; the days of one stand side by side, so a range is one band
+  --ms-calendar-week-gap: var(--ms-spacing-scale-element-xs);
+  --ms-calendar-arrow-size: 0.75em;
+  --ms-calendar-today-size: 0.25rem;
+}
+
+// Fingers
+@media (pointer: coarse) {
+  :where(:root) {
+    --ms-calendar-day-size: 2.5rem;
+  }
+}
+
+// NOTE: on every theme root: they point at scheme colors
+:where(:root, [data-theme]) {
+  --ms-calendar-weekday-color: var(--ms-color-text-subtle);
+  --ms-calendar-day-color: var(--ms-color-text-base);
+  --ms-calendar-day-color-outside: var(--ms-color-text-subtle);
+  --ms-calendar-day-background-hover: var(--ms-color-bg-fill);
+  --ms-calendar-day-color-selected: var(--ms-tone-on-solid);
+  --ms-calendar-day-background-selected: var(--ms-tone-solid);
+  --ms-calendar-day-background-selected-hover: var(--ms-tone-solid-hover);
+  --ms-calendar-range-background: var(--ms-tone-subtle);
+  --ms-calendar-range-background-hover: var(--ms-tone-subtle-hover);
+}

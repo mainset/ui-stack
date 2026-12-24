@@ -64,10 +64,11 @@ describe('SecretValue', () => {
       'Hidden',
     );
     expect(container.textContent).not.toContain(SECRET);
-    // Only the reveal button: nothing to copy yet
-    expect(buttons(container).map((button) => button.textContent)).toEqual([
-      'Reveal',
-    ]);
+    expect(
+      buttons(container).map(
+        (button) => button.getAttribute('aria-label') ?? button.textContent,
+      ),
+    ).toEqual(['Reveal', 'Copy']);
   });
 
   it('reveals the value as text only, with a countdown, then hides it and drops it', async () => {
@@ -110,50 +111,74 @@ describe('SecretValue', () => {
     expect(onHide).toHaveBeenCalledOnce();
   });
 
-  it('hides on request, and copies only while shown', async () => {
+  it('hides on request', async () => {
+    let container: HTMLElement;
+    ({ container, unmount } = render(
+      <SecretValue scvLabel="API_KEY" scvOnReveal={() => SECRET} />,
+    ));
+
+    await clickAndSettle(at(buttons(container), 0));
+    expect(container.textContent).toContain(SECRET);
+
+    await clickAndSettle(at(buttons(container), 0));
+    expect(byRole('group', container)!.dataset.state).toBe('hidden');
+    expect(container.textContent).not.toContain(SECRET);
+  });
+
+  it('copies it, shown or not, without showing it', async () => {
     writeText.mockResolvedValue(undefined);
+    const onReveal = vi.fn(async () => SECRET);
     const onCopy = vi.fn();
     let container: HTMLElement;
     ({ container, unmount } = render(
       <SecretValue
         scvLabel="API_KEY"
-        scvOnReveal={async () => SECRET}
+        scvOnReveal={onReveal}
         cpyLabel="Copy the key"
         cpyOnCopy={onCopy}
       />,
     ));
-
-    await clickAndSettle(at(buttons(container), 0));
     const copy = container.querySelector<HTMLButtonElement>(
       'button[aria-label="Copy the key"]',
     )!;
+
     await clickAndSettle(copy);
     expect(writeText).toHaveBeenCalledWith(SECRET);
     expect(onCopy).toHaveBeenCalledWith(true);
-
-    await clickAndSettle(at(buttons(container), 0));
     expect(byRole('group', container)!.dataset.state).toBe('hidden');
     expect(container.textContent).not.toContain(SECRET);
-    expect(
-      container.querySelector('button[aria-label="Copy the key"]'),
-    ).toBeNull();
+
+    // Once it's shown it copies what's there
+    await clickAndSettle(at(buttons(container), 0));
+    await clickAndSettle(copy);
+    expect(onReveal).toHaveBeenCalledTimes(2);
+    expect(writeText).toHaveBeenCalledTimes(2);
   });
 
-  it('keeps the focus in the group when the copy button leaves with the value', async () => {
+  it('without a timer it stays until the person hides it', async () => {
     let container: HTMLElement;
     ({ container, unmount } = render(
-      <SecretValue scvLabel="API_KEY" scvOnReveal={async () => SECRET} />,
+      <SecretValue
+        scvLabel="API_KEY"
+        scvOnReveal={() => SECRET}
+        scvHideAfterSeconds={null}
+      />,
     ));
 
     await clickAndSettle(at(buttons(container), 0));
-    container.querySelector<HTMLButtonElement>('button[aria-label]')!.focus();
+    expect(byRole('timer', container)).toBeNull();
+    expect(announced(container)).toBe('Shown');
+    expect(
+      byRole('group', container)!.style.getPropertyValue(
+        '--ms-secret-value-duration',
+      ),
+    ).toBe('');
 
-    await React.act(async () => vi.advanceTimersByTime(30_000));
-    expect(document.activeElement).toBe(at(buttons(container), 0));
-    expect(document.activeElement!.textContent).toBe('Reveal');
+    await React.act(async () => vi.advanceTimersByTime(600_000));
+    expect(container.textContent).toContain(SECRET);
   });
 
-  it('drops a value answered after the person hid it, and one answered after unmounting', async () => {
+  it('drops a value answered after unmounting', async () => {
     let resolveReveal: (value: string) => void = () => undefined;
     const onReveal = () =>
       new Promise<string>((resolve) => {
@@ -189,9 +214,15 @@ describe('SecretValue', () => {
     await clickAndSettle(at(buttons(container), 0));
     expect(byRole('group', container)!.dataset.state).toBe('hidden');
     expect(onRevealError).toHaveBeenCalledWith(failure);
+
+    await clickAndSettle(at(buttons(container), 1));
+    expect(onRevealError).toHaveBeenCalledTimes(2);
+    expect(at(buttons(container), 1).getAttribute('aria-label')).toBe(
+      'Copy failed',
+    );
   });
 
-  it('has no reveal button for a value nobody can see again', () => {
+  it('has no buttons for a value nobody can see again', () => {
     let container: HTMLElement;
     ({ container, unmount } = render(<SecretValue scvLabel="SESSION_KEY" />));
 

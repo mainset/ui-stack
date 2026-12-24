@@ -203,14 +203,15 @@ describe('buildStylesheet()', () => {
     });
 
     it('derives a new tone like createTheme() derives a built-in one', () => {
-      // the same derivation `primary` gets from createTheme() with the same color
+      // the same derivation `error` gets from createTheme() with the same color (`primary` tints
+      // the page too, which its soft fill is mixed with)
       const expected = createThemeTokens({
-        tones: { primary: tones.brand },
+        tones: { error: tones.brand },
       }).light;
 
       for (const role of ['solid', 'solid-hover', 'subtle', 'text', 'accent']) {
         expect(css).toContain(
-          `--ms-color-brand-${role}: ${expected[`--ms-color-primary-${role}`]}`,
+          `--ms-color-brand-${role}: ${expected[`--ms-color-error-${role}`]}`,
         );
       }
     });

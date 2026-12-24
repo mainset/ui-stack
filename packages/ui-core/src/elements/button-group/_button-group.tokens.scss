@@ -1,0 +1,17 @@
+// Component tokens (Tier 3) of button groups
+:where(:root) {
+  --ms-button-group-radius: var(--ms-control-radius);
+  --ms-button-group-line-width: var(--ms-border-width-base);
+
+  // how much of their color the frame and the lines between the buttons take: on a light fill they
+  // look like a plain button's hairline, on a solid one like a quiet edge
+  --ms-button-group-line-opacity: 0.18;
+
+  // the lines between solid buttons, in the color of their label
+  --ms-button-group-solid-line-opacity: 0.32;
+}
+
+// NOTE: on every theme root: it points at a scheme color
+:where(:root, [data-theme]) {
+  --ms-button-group-line-color: var(--ms-color-text-base);
+}

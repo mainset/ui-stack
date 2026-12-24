@@ -8,7 +8,11 @@ $overlay: overlayVars.$class-selector;
 
 #{options.where($dialog)} {
   color: var(--ms-dialog-color);
+  font-size: var(--ms-font-size-text-sm);
+  letter-spacing: var(--ms-letter-spacing-text-sm);
+  line-height: var(--ms-line-height-text-sm);
   background-color: var(--ms-dialog-background);
+  border: var(--ms-border-width-base) solid var(--ms-dialog-border-color);
   border-radius: var(--ms-dialog-radius);
   box-shadow: var(--ms-dialog-shadow);
 }
@@ -18,10 +22,10 @@ $overlay: overlayVars.$class-selector;
 }
 
 #{options.where('#{$dialog}__title')} {
-  font-size: var(--ms-font-size-text-lg);
+  font-size: var(--ms-font-size-text-base);
   font-weight: var(--ms-font-weight-semibold);
-  letter-spacing: var(--ms-letter-spacing-text-lg);
-  line-height: var(--ms-line-height-text-lg);
+  letter-spacing: var(--ms-letter-spacing-text-base);
+  line-height: var(--ms-line-height-text-base);
 }
 
 // ----- Enter / exit: a fade, plus a slight zoom (centered) or a slide from the edge (drawer) -----
@@ -54,7 +58,7 @@ $overlay: overlayVars.$class-selector;
 }
 
 #{options.where('#{$overlay}--placement-center > #{$dialog}')} {
-  --ms-dialog-enter-scale: 0.96;
+  --ms-dialog-enter-scale: 0.97;
 }
 
 #{options.where('#{$overlay}--placement-start > #{$dialog}')} {

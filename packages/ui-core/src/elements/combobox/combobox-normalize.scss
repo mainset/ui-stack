@@ -1,0 +1,162 @@
+// Component tokens: data read by both layers, overridable like every token
+@forward './combobox.tokens';
+@use '../../styles/options';
+
+// Normalize layer: a field that picks from a list. Its size is a `.ms-control`'s, its chevron a
+// `.ms-select`'s; the popup is a `.ms-popover.ms-menu` as wide as the field.
+$combobox: '.ms-combobox';
+
+#{options.where($combobox)} {
+  min-inline-size: 0;
+
+  // NOTE: not stretched by a grid or a row, or the chevron would leave the middle of the field
+  block-size: fit-content;
+}
+
+// NOTE: a stacking context of its own, for the box behind the content. The popup is outside of it,
+// or what follows the field on the page would cover it
+#{options.where('#{$combobox}__field')} {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  inline-size: 100%;
+  cursor: pointer;
+
+  // as in `.ms-input`: room for the border, and for the chevron at the end
+  border: var(--ms-control-border-width) solid transparent;
+  padding-inline-end: calc(
+    var(--ms-control-padding-inline) + var(--ms-spacing-scale-component-sm)
+  );
+}
+
+// The field as one sees it (edge, fill, focus ring), under its content.
+// NOTE: an element after the input, so the input's own state draws it (`:focus`, `:user-invalid`):
+// a × button focused inside the field has its own ring, and `:has()` is newer than the baseline
+#{options.where('#{$combobox}__box')} {
+  position: absolute;
+  inset: calc(-1 * var(--ms-control-border-width));
+  z-index: -1;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+#{options.where('#{$combobox}__values')} {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ms-combobox-tag-gap);
+  min-inline-size: 0;
+}
+
+// The chosen option's icon
+#{options.where('#{$combobox}__icon')} {
+  display: inline-flex;
+  flex-shrink: 0;
+
+  // as far from the text as in the list
+  margin-inline-end: calc(var(--ms-menu-item-gap) - var(--ms-combobox-tag-gap));
+}
+
+#{options.where('#{$combobox}__icon > svg')} {
+  inline-size: var(--ms-menu-item-icon-size);
+  block-size: var(--ms-menu-item-icon-size);
+}
+
+// An `<input>`, or a `<button>` when nothing can be typed (a custom select)
+#{options.where('#{$combobox}__input')} {
+  flex: 1 1 0;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: none;
+  border: 0;
+  appearance: none;
+}
+
+#{options.where('button#{$combobox}__input, #{$combobox}__input:disabled')} {
+  cursor: inherit;
+}
+
+// ----- Several values: rows of tags -----
+// The tags are as far from every edge as one row of them is in a field of this size, so the field
+// keeps its height with the first tag, and grows by whole rows
+#{options.where('#{$combobox}--multiple > #{$combobox}__field')} {
+  --ms-combobox-tag-height: var(--ms-combobox-tag-height-base);
+  --ms-combobox-inset: calc(
+    (var(--ms-control-height) - var(--ms-combobox-tag-height)) / 2
+  );
+
+  padding-block: calc(
+    var(--ms-combobox-inset) - var(--ms-control-border-width)
+  );
+  padding-inline-start: calc(
+    var(--ms-combobox-inset) - var(--ms-control-border-width)
+  );
+}
+
+#{options.where('#{$combobox}--multiple > #{$combobox}__field:is(.ms-control--size-xs, .ms-control--size-sm)')} {
+  --ms-combobox-tag-height: var(--ms-combobox-tag-height-sm);
+}
+
+// NOTE: a row's height, as with a tag in it
+#{options.where('#{$combobox}--multiple > #{$combobox}__field > #{$combobox}__values')} {
+  min-block-size: var(--ms-combobox-tag-height);
+}
+
+// NOTE: as wide as what is typed (its `size`) at least, so it moves to a new row only when it has to.
+// Its text starts where the text of an input does
+#{options.where('#{$combobox}--multiple > #{$combobox}__field #{$combobox}__input')} {
+  --ms-combobox-text-start: calc(
+    var(--ms-control-padding-inline) + var(--ms-control-border-width)
+  );
+
+  flex-basis: auto;
+  max-block-size: var(--ms-combobox-tag-height);
+  margin-inline-start: calc(
+    var(--ms-combobox-text-start) - var(--ms-combobox-inset)
+  );
+}
+
+// Empty it needs room for the caret only: no row of its own under tags that fill theirs
+#{options.where('#{$combobox}--multiple > #{$combobox}__field #{$combobox}__input[size="1"]')} {
+  inline-size: 1px;
+}
+
+// The × that clears it, without making the field taller
+#{options.where('#{$combobox}__field > .ms-button--icon')} {
+  margin-block: calc(-1 * var(--ms-spacing-scale-element-sm));
+}
+
+// The browser's own validation of a `required` field that has no `<input>` of its own to check
+#{options.where('#{$combobox}__validation')} {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  inline-size: 100%;
+  block-size: 1px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#{options.where('#{$combobox}--disabled > #{$combobox}__field, fieldset:disabled #{$combobox}__field')} {
+  cursor: not-allowed;
+}
+
+#{options.where('#{$combobox}__popup')} {
+  // as wide as the field, whatever its width
+  --ms-popover-max-width: 100vw;
+  --ms-popover-gutter: 0px;
+
+  inline-size: var(--ms-popover-anchor-width);
+}

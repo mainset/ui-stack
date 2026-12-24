@@ -28,6 +28,7 @@ $vertical: '#{$tabs}--orientation-vertical';
 #{options.where('#{$tabs}__list')} {
   display: flex;
   flex-shrink: 0;
+  gap: var(--ms-tabs-list-gap);
 
   // A long row of tabs scrolls instead of overflowing the page
   overflow-x: auto;
@@ -35,6 +36,7 @@ $vertical: '#{$tabs}--orientation-vertical';
 
 #{options.where('#{$vertical} > #{$tabs}__list')} {
   flex-direction: column;
+  gap: 0;
   overflow-x: visible;
 }
 
@@ -50,6 +52,10 @@ $vertical: '#{$tabs}--orientation-vertical';
   background: none;
   border: 0;
   appearance: none;
+}
+
+#{options.where('#{$vertical} #{$tabs}__tab')} {
+  padding-inline: var(--ms-tabs-vertical-tab-padding-inline);
 }
 
 #{options.where('#{$tabs}__tab:disabled')} {

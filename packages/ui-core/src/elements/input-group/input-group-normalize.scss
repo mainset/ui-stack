@@ -1,0 +1,107 @@
+// Component tokens: data read by both layers, overridable like every token
+@forward './input-group.tokens';
+@use '../../styles/options';
+@use './input-group.variables' as inputGroupVars;
+
+// Normalize layer: a control-sized row of the input and what stands beside it, as tall as an input
+// alone. The frame is drawn by an element after the input, below everything (`z-index: -1` in the
+// group's own stacking context), so it follows the native states of the input (`:focus`,
+// `:disabled`, `:user-invalid`…) without a script.
+$group: inputGroupVars.$class-selector;
+$start: '#{$group}__start';
+$end: '#{$group}__end';
+$input: 'input#{options.where('#{$group}>.ms-input')}';
+
+#{options.where($group)} {
+  // A button inside is as far from the frame's side as from its top: half the block padding.
+  // NOTE: computed here, a button has `--ms-control-*` values of its own size
+  --ms-input-group-button-inset: calc(var(--ms-control-padding-block) / 2);
+  --ms-input-group-button-size: calc(
+    var(--ms-control-height) - 2 * var(--ms-input-group-button-inset)
+  );
+  --ms-input-group-side: calc(
+    var(--ms-control-border-width) + var(--ms-control-padding-inline)
+  );
+  --ms-input-group-button-margin: calc(
+    var(--ms-input-group-button-inset) - var(--ms-input-group-side)
+  );
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  justify-content: flex-start;
+  gap: 0;
+  inline-size: 100%;
+  min-inline-size: 0;
+  padding: 0;
+
+  // the room of the frame's border
+  border: var(--ms-control-border-width) solid transparent;
+  cursor: text;
+}
+
+// NOTE: (0,0,1), as `.ms-input` itself, and after it
+#{$input} {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  min-block-size: 0;
+  border: 0;
+}
+
+// Its own clear button, where the browser draws one, would be a second one
+#{$input}::-webkit-search-cancel-button {
+  display: none;
+}
+
+#{options.where('#{$group}__frame')} {
+  position: absolute;
+  inset: calc(-1 * var(--ms-control-border-width));
+  z-index: -1;
+  pointer-events: none;
+}
+
+// NOTE: the negative margin lets them stand in the input's own padding, a gap away from its text
+#{options.where('#{$start}, #{$end}')} {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--ms-control-gap);
+}
+
+#{options.where($start)} {
+  padding-inline-start: var(--ms-control-padding-inline);
+  margin-inline-end: calc(
+    var(--ms-control-gap) - var(--ms-control-padding-inline)
+  );
+}
+
+#{options.where($end)} {
+  padding-inline-end: var(--ms-control-padding-inline);
+  margin-inline-start: calc(
+    var(--ms-control-gap) - var(--ms-control-padding-inline)
+  );
+}
+
+#{options.where('#{$start} > svg, #{$end} > svg')} {
+  flex-shrink: 0;
+  inline-size: var(--ms-input-group-icon-size);
+  block-size: var(--ms-input-group-icon-size);
+}
+
+// A small button inside, whatever its own size
+#{options.where('#{$start} > .ms-button, #{$end} > .ms-button')} {
+  --ms-control-height: var(--ms-input-group-button-size);
+}
+
+#{options.where('#{$start} > .ms-button:first-child')} {
+  margin-inline-start: var(--ms-input-group-button-margin);
+}
+
+#{options.where('#{$end} > .ms-button:last-child')} {
+  margin-inline-end: var(--ms-input-group-button-margin);
+}
+
+// NOTE: an input with no placeholder is never `:placeholder-shown`: give it a space
+#{options.where('#{$group} > .ms-input:placeholder-shown ~ #{$end} > #{$group}__clear')} {
+  display: none;
+}

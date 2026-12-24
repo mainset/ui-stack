@@ -83,6 +83,33 @@ input:where(.ms-switch__input) {
 :where(.ms-choice) {
   display: inline-flex;
   align-items: center;
-  gap: var(--ms-spacing-scale-element-xl);
+  gap: var(--ms-spacing-scale-element-lg);
   cursor: pointer;
+}
+
+// ----- Card: a radio and what it stands for, framed; all of it picks it -----
+:where(.ms-choice--card) {
+  position: relative;
+  box-sizing: border-box;
+  align-items: flex-start;
+  padding: var(--ms-choice-card-padding-block)
+    var(--ms-choice-card-padding-inline);
+}
+
+// In the middle of the first line
+input:where(.ms-choice--card > .ms-radio) {
+  margin-block-start: var(--ms-choice-card-radio-offset);
+}
+
+// NOTE: the picked card's frame is drawn by what follows its radio: a label can't know (`:has()`
+// is newer than the supported browsers)
+:where(.ms-choice--card > .ms-radio:checked + *)::before {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--ms-border-width-base));
+  pointer-events: none;
+}
+
+:where(.ms-choice__hint) {
+  display: block;
 }

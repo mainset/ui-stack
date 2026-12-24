@@ -1,0 +1,14 @@
+// Component tokens (Tier 3) of selection bars
+:where(:root) {
+  // From the bottom of the viewport
+  --ms-selection-bar-offset: var(--ms-spacing-scale-component-sm);
+  --ms-selection-bar-padding: var(--ms-spacing-scale-element-lg);
+  --ms-selection-bar-radius: var(--ms-border-radius-base);
+}
+
+// NOTE: on every theme root: they point at scheme colors
+:where(:root, [data-theme]) {
+  --ms-selection-bar-background: var(--ms-color-bg-raised);
+  --ms-selection-bar-border-color: var(--ms-color-border-default);
+  --ms-selection-bar-shadow: var(--ms-shadow-lg);
+}

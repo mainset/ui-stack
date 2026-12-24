@@ -1,0 +1,42 @@
+// Component tokens: data read by both layers, overridable like every token
+@forward './sign-in.tokens';
+@use '../../styles/options';
+
+// Normalize layer: one column in the middle of the page, as wide as a form needs
+$sign-in: '.ms-block-sign-in';
+
+#{options.where($sign-in)} {
+  display: grid;
+  gap: var(--ms-block-sign-in-gap);
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: var(--ms-block-sign-in-width);
+  margin-inline: auto;
+}
+
+#{options.where('#{$sign-in} > *')} {
+  min-inline-size: 0;
+}
+
+#{options.where('#{$sign-in}__logo')} {
+  display: flex;
+}
+
+#{options.where('#{$sign-in}__providers')} {
+  display: grid;
+  gap: var(--ms-block-sign-in-providers-gap);
+}
+
+// "or" between two lines
+#{options.where('#{$sign-in}__divider')} {
+  display: flex;
+  align-items: center;
+  gap: var(--ms-spacing-scale-component-xs);
+}
+
+#{options.where('#{$sign-in}__divider')}::before,
+#{options.where('#{$sign-in}__divider')}::after {
+  flex: 1;
+  block-size: var(--ms-border-width-base);
+  content: '';
+}

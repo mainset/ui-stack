@@ -1,7 +1,8 @@
 @use '../../styles/options';
 @use './avatar.variables' as avatarVars;
 
-// Theme layer (mainset look) on top of `avatar-normalize.scss`: a round, soft-toned avatar;
+// Theme layer (mainset look) on top of `avatar-normalize.scss`: a round, neutral avatar,
+// tinted by a tone of its own;
 // in a group, a ring in the page color separates them
 $avatar: avatarVars.$class-selector;
 
@@ -9,9 +10,14 @@ $avatar: avatarVars.$class-selector;
   font-size: calc(var(--ms-avatar-font-scale) * var(--ms-avatar-size));
   font-weight: var(--ms-font-weight-medium);
   line-height: 1;
-  color: var(--ms-tone-text);
-  background-color: var(--ms-tone-subtle);
+  color: var(--ms-avatar-color);
+  background-color: var(--ms-avatar-background);
   border-radius: var(--ms-border-radius-circle);
+}
+
+#{options.where('#{$avatar}[class*="ms-tone-"]')} {
+  color: var(--ms-tone-text);
+  background-color: var(--ms-tone-subtle-hover);
 }
 
 #{options.where('#{$avatar}--shape-square')} {

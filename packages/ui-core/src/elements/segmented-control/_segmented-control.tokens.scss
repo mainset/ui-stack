@@ -13,7 +13,6 @@
       ) - var(--ms-segmented-control-border-width)
   );
   --ms-segmented-control-item-font-weight: var(--ms-font-weight-medium);
-  --ms-segmented-control-item-selected-shadow: var(--ms-shadow-xs);
 }
 
 // NOTE: on every theme root: they point at scheme colors
@@ -27,4 +26,5 @@
     --ms-color-border-subtle
   );
   --ms-segmented-control-item-selected-color: var(--ms-color-text-base);
+  --ms-segmented-control-item-selected-shadow: var(--ms-shadow-xs);
 }

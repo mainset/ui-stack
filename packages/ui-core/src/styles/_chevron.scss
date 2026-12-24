@@ -1,0 +1,35 @@
+// A chevron pointing at the inline start or end, so it turns with the `direction` of its section:
+// no `[dir]`, no mirrored icon. It's a square standing on its corner, the same seen from both sides,
+// clipped to the half on the side it points to.
+// NOTE: no CSS output of its own. A pseudo-element can't be inside `:where()`, so its parts are
+// separate mixins for the element and its `::before`
+
+// Half as wide as it's tall, and a pixel more, so its tip is never cut
+@mixin box($size) {
+  display: block;
+  flex-shrink: 0;
+  overflow: hidden;
+  inline-size: calc(#{$size} / 2 + 1px);
+  block-size: $size;
+}
+
+// NOTE: 0.7071 = 1/√2, the side of a square whose diagonal is the chevron's height; 0.1464 is half
+// of what's left, which centers it
+@mixin stroke($size, $width: 0.0938rem) {
+  content: '';
+  display: block;
+  box-sizing: border-box;
+  inline-size: calc(#{$size} * 0.7071);
+  block-size: calc(#{$size} * 0.7071);
+  margin-block-start: calc(#{$size} * 0.1464);
+  border: $width solid currentcolor;
+  transform: rotate(45deg);
+}
+
+@mixin point-start($size) {
+  margin-inline-start: calc(#{$size} * 0.1464 + 1px);
+}
+
+@mixin point-end($size) {
+  margin-inline-start: calc(#{$size} * -0.3536);
+}

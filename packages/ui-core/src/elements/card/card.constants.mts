@@ -6,6 +6,7 @@ import type { ClassNameFromPropConfig } from '../../utils/index.mjs';
  * A panel on the page: surface background, a subtle hairline, card radius and padding, all
  * `--ms-card-*` tokens. A surface variant on the same element (`ms-surface--variant-*` and a
  * tone) paints a toned card instead; `bgColor` / `brdColor` utilities win over both.
+ * `--flush` has no padding: its content reaches the edges, or sits in a `__body` over a `__footer`.
  */
 const CARD__CLASS_NAME_CONFIG = {
   baseClass: 'ms-card',

@@ -1,0 +1,52 @@
+@use '../../styles/options';
+
+// Theme layer (mainset look) on top of `button-group-normalize.scss`: one fill and one shadow for all,
+// a see-through frame and lines, so they fit plain and solid buttons alike
+$group: '.ms-button-group';
+$button: '#{$group} > .ms-button';
+
+#{options.where($group)} {
+  background-color: var(--ms-button-background);
+  border-radius: var(--ms-button-group-radius);
+  box-shadow: var(--ms-button-shadow);
+}
+
+#{options.where($group)}::after {
+  border: var(--ms-button-group-line-width) solid
+    var(--ms-button-group-line-color);
+  border-radius: inherit;
+  opacity: var(--ms-button-group-line-opacity);
+}
+
+// NOTE: a pressed button stays in its place: shrinking, it would come off its neighbors
+#{options.where($button)} {
+  --ms-button-border-color: transparent;
+  --ms-button-shadow: none;
+  --ms-button-press-scale: 1;
+
+  border-radius: 0;
+}
+
+#{options.where('#{$button} ~ .ms-button')}::before {
+  background-color: var(--ms-button-group-line-color);
+  opacity: var(--ms-button-group-line-opacity);
+}
+
+#{options.where('#{$button} ~ .ms-surface--variant-solid')}::before {
+  background: currentcolor;
+  opacity: var(--ms-button-group-solid-line-opacity);
+}
+
+#{options.where('#{$button}:focus-visible')}::after {
+  border: var(--ms-focus-ring-width) solid var(--ms-color-focus-ring);
+  border-radius: var(--ms-button-group-radius);
+}
+
+// On a solid button the ring takes the color of its label, a step away from the edge
+#{options.where('#{$button}.ms-surface--variant-solid:focus-visible')}::after {
+  inset: var(--ms-focus-ring-offset);
+  border: var(--ms-focus-ring-width) solid currentcolor;
+  border-radius: calc(
+    var(--ms-button-group-radius) - var(--ms-focus-ring-offset)
+  );
+}

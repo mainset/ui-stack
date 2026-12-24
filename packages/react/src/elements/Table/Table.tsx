@@ -14,6 +14,7 @@ import {
 } from '@mainset/ui-core';
 import React from 'react';
 
+import { Checkbox } from '../Choice/index.mjs';
 import { splitStyleProps } from '../utils/index.mjs';
 
 const { baseClass: TABLE } = TABLE__CLASS_NAME_CONFIG;
@@ -33,7 +34,8 @@ type TableProps = React.ComponentPropsWithRef<'table'> &
  * A data table in a wrapper that scrolls it when it's wider than its container. Compose it from
  * native parts: `Table.Caption`, `Table.Head` / `Body` / `Foot`, `Table.Row`,
  * `Table.HeaderCell` / `Table.Cell`, and `Table.SortableHeaderCell` for a sortable column (the
- * sort state is yours).
+ * sort state is yours). With `tblStackedBelow` it's a list of labelled values on a phone: give
+ * each `Table.Cell` its column's name as `tblLabel`.
  *
  * @example
  * <Table tblIsFramed tblIsHoverable>
@@ -48,6 +50,8 @@ type TableProps = React.ComponentPropsWithRef<'table'> &
  *   <Table.Body>…</Table.Body>
  * </Table>
  */
+// NOTE: every part says its native role again: a stacked table changes `display`, and with it
+// browsers take the table's semantics away
 function Table({
   tblIsFramed,
   tblWrapperProps,
@@ -69,6 +73,7 @@ function Table({
       )}
     >
       <table
+        role="table"
         className={cnx(className, classNames)}
         style={style}
         {...tableProps}
@@ -83,9 +88,15 @@ type TableCaptionProps = React.ComponentPropsWithRef<'caption'>;
 type TableSectionProps = React.ComponentPropsWithRef<'tbody'>;
 
 const TableCaption = (props: TableCaptionProps) => <caption {...props} />;
-const TableHead = (props: TableSectionProps) => <thead {...props} />;
-const TableBody = (props: TableSectionProps) => <tbody {...props} />;
-const TableFoot = (props: TableSectionProps) => <tfoot {...props} />;
+const TableHead = (props: TableSectionProps) => (
+  <thead role="rowgroup" {...props} />
+);
+const TableBody = (props: TableSectionProps) => (
+  <tbody role="rowgroup" {...props} />
+);
+const TableFoot = (props: TableSectionProps) => (
+  <tfoot role="rowgroup" {...props} />
+);
 
 type TableRowProps = React.ComponentPropsWithRef<'tr'> & {
   /** Highlights it in the current tone (`aria-selected`) */
@@ -93,7 +104,9 @@ type TableRowProps = React.ComponentPropsWithRef<'tr'> & {
 };
 
 function TableRow({ tblIsSelected, ...props }: TableRowProps) {
-  return <tr aria-selected={tblIsSelected || undefined} {...props} />;
+  return (
+    <tr role="row" aria-selected={tblIsSelected || undefined} {...props} />
+  );
 }
 
 function cellClassNames(
@@ -115,15 +128,43 @@ type TableHeaderCellProps = React.ComponentPropsWithRef<'th'> &
 function TableHeaderCell({ scope = 'col', ...props }: TableHeaderCellProps) {
   const [className, cellProps] = cellClassNames(props);
 
-  return <th scope={scope} className={className} {...cellProps} />;
+  return (
+    <th
+      role={scope.startsWith('row') ? 'rowheader' : 'columnheader'}
+      scope={scope}
+      className={className}
+      {...cellProps}
+    />
+  );
 }
 
-type TableCellProps = React.ComponentPropsWithRef<'td'> & TableCellStyleProps;
+type TableCellProps = React.ComponentPropsWithRef<'td'> &
+  TableCellStyleProps & {
+    /**
+     * Its column's name, shown before the value while the table is stacked (`tblStackedBelow`).
+     * None for the cell with the row's actions: it goes to the end of the row's title
+     */
+    tblLabel?: string | undefined;
+  };
 
-function TableCell(props: TableCellProps) {
+function TableCell({ tblLabel, children, ...props }: TableCellProps) {
   const [className, cellProps] = cellClassNames(props);
+  // NOTE: without a value the cell stays `:empty`, so no label stands alone
+  const hasValue =
+    children !== undefined &&
+    children !== null &&
+    children !== false &&
+    children !== '';
 
-  return <td className={className} {...cellProps} />;
+  return (
+    <td role="cell" className={className} data-label={tblLabel} {...cellProps}>
+      {tblLabel !== undefined && hasValue ? (
+        <div className={`${TABLE}__value`}>{children}</div>
+      ) : (
+        children
+      )}
+    </td>
+  );
 }
 
 type TableSortableHeaderCellProps = Omit<TableHeaderCellProps, 'aria-sort'> & {
@@ -153,6 +194,105 @@ function TableSortableHeaderCell({
   );
 }
 
+type TableSelectionProps = {
+  tblIsChecked?: boolean | undefined;
+  /** `isShiftKey`: it was toggled with Shift held, which selects a range */
+  tblOnCheckedChange?:
+    ((isChecked: boolean, isShiftKey: boolean) => void) | undefined;
+};
+
+function TableSelectionCheckbox({
+  tblIsChecked = false,
+  tblIsIndeterminate,
+  tblOnCheckedChange,
+  tblLabel,
+}: TableSelectionProps & {
+  tblIsIndeterminate?: boolean | undefined;
+  tblLabel: string;
+}) {
+  return (
+    // NOTE: a label: the room around the checkbox toggles it too. `data-label` is shown beside
+    // the header's one while the table is stacked
+    <label className={`${TABLE}__selection-target`} data-label={tblLabel}>
+      <Checkbox
+        aria-label={tblLabel}
+        checked={tblIsChecked}
+        chkIsIndeterminate={tblIsIndeterminate}
+        onChange={({ target, nativeEvent }) =>
+          tblOnCheckedChange?.(
+            target.checked,
+            // NOTE: a checkbox changes on its `click`, which knows the keys held
+            (nativeEvent as MouseEvent).shiftKey,
+          )
+        }
+      />
+    </label>
+  );
+}
+
+type TableSelectionHeaderCellProps = Omit<
+  TableHeaderCellProps,
+  'children' | 'tblAlign'
+> &
+  TableSelectionProps & {
+    /** Some rows are selected, not all */
+    tblIsIndeterminate?: boolean | undefined;
+    /** The checkbox's name, and its text while the table is stacked @default 'Select all' */
+    tblLabel?: string | undefined;
+  };
+
+/** The first header cell of a table with selectable rows: a checkbox for all of them */
+function TableSelectionHeaderCell({
+  tblIsChecked,
+  tblIsIndeterminate,
+  tblOnCheckedChange,
+  tblLabel = 'Select all',
+  className,
+  ...props
+}: TableSelectionHeaderCellProps) {
+  return (
+    <TableHeaderCell
+      className={cnx(className, `${TABLE}__selection`)}
+      {...props}
+    >
+      <TableSelectionCheckbox
+        tblIsChecked={tblIsChecked}
+        tblIsIndeterminate={tblIsIndeterminate}
+        tblOnCheckedChange={tblOnCheckedChange}
+        tblLabel={tblLabel}
+      />
+    </TableHeaderCell>
+  );
+}
+
+type TableSelectionCellProps = Omit<
+  TableCellProps,
+  'children' | 'tblAlign' | 'tblLabel'
+> &
+  TableSelectionProps & {
+    /** The checkbox's name, with the row's in it: "Select INV-0412" */
+    tblLabel: string;
+  };
+
+/** The first cell of a selectable row: its checkbox. The row itself takes `tblIsSelected` */
+function TableSelectionCell({
+  tblIsChecked,
+  tblOnCheckedChange,
+  tblLabel,
+  className,
+  ...props
+}: TableSelectionCellProps) {
+  return (
+    <TableCell className={cnx(className, `${TABLE}__selection`)} {...props}>
+      <TableSelectionCheckbox
+        tblIsChecked={tblIsChecked}
+        tblOnCheckedChange={tblOnCheckedChange}
+        tblLabel={tblLabel}
+      />
+    </TableCell>
+  );
+}
+
 Table.Caption = TableCaption;
 Table.Head = TableHead;
 Table.Body = TableBody;
@@ -161,6 +301,8 @@ Table.Row = TableRow;
 Table.HeaderCell = TableHeaderCell;
 Table.Cell = TableCell;
 Table.SortableHeaderCell = TableSortableHeaderCell;
+Table.SelectionHeaderCell = TableSelectionHeaderCell;
+Table.SelectionCell = TableSelectionCell;
 
 export { Table };
 export type {
@@ -170,5 +312,7 @@ export type {
   TableProps,
   TableRowProps,
   TableSectionProps,
+  TableSelectionCellProps,
+  TableSelectionHeaderCellProps,
   TableSortableHeaderCellProps,
 };

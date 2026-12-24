@@ -1,0 +1,16 @@
+// Component tokens: data read by both layers, overridable like every token
+@forward './number-input.tokens';
+@use '../../styles/options';
+
+// Normalize layer: an input group whose two step buttons stand close together
+$number-input: '.ms-number-input';
+
+#{options.where('#{$number-input} > .ms-input-group__end')} {
+  gap: var(--ms-number-input-step-gap);
+}
+
+// Quick taps don't zoom the page, a long press opens no menu
+#{options.where('#{$number-input}__step')} {
+  touch-action: manipulation;
+  -webkit-touch-callout: none;
+}

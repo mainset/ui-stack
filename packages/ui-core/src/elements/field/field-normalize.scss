@@ -14,6 +14,9 @@
 
 #{options.where('.ms-field')} {
   display: grid;
+
+  // NOTE: beside a taller field in a row, its own rows stay together at the top
+  align-content: start;
   gap: var(--ms-spacing-scale-element-base);
   min-inline-size: 0;
 }

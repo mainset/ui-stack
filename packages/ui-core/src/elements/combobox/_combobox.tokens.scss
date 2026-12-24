@@ -1,0 +1,9 @@
+// Component tokens (Tier 3) of comboboxes. The field's look: the `--ms-input-*` and
+// `--ms-control-*` ones, the popup's: `--ms-popover-*` and `--ms-menu-*`
+:where(:root) {
+  --ms-combobox-tag-gap: var(--ms-spacing-scale-element-sm);
+
+  // A row of tags inside the field (`ms-tag`): small ones in the fields up to `sm`
+  --ms-combobox-tag-height-sm: 1.25rem;
+  --ms-combobox-tag-height-base: 1.5rem;
+}

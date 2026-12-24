@@ -1,0 +1,67 @@
+// Component tokens: data read by both layers, overridable like every token
+@forward './button-group.tokens';
+@use '../../styles/options';
+
+// Normalize layer: buttons side by side (or one under the other) without a gap, clipped to the corners
+// of the group. Where there's no room for them in a line, their labels wrap instead of overflowing.
+// NOTE: the group rounds and clips: a button can't round only its outer corners in both directions,
+// `border-start-start-radius` needs Safari 15. What a button opens (a menu) is `position: fixed`,
+// which the group doesn't clip
+$group: '.ms-button-group';
+$button: '#{$group} > .ms-button';
+
+#{options.where($group)} {
+  position: relative;
+  display: inline-flex;
+  max-inline-size: 100%;
+  overflow: hidden;
+  vertical-align: middle;
+}
+
+#{options.where('#{$group}--vertical')} {
+  flex-direction: column;
+}
+
+#{options.where($button)} {
+  position: relative;
+  text-align: center;
+  white-space: normal;
+}
+
+// The frame, over the buttons' edges: it adds nothing to their size
+#{options.where($group)}::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+// The line before every button but the first
+// NOTE: `~`, not `+`: an open menu's list, a copy button's status can be between two buttons
+#{options.where('#{$button} ~ .ms-button')}::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: var(--ms-button-group-line-width);
+}
+
+#{options.where('#{$group}--vertical > .ms-button ~ .ms-button')}::before {
+  inset-block-end: auto;
+  inset-inline-end: 0;
+  inline-size: auto;
+  block-size: var(--ms-button-group-line-width);
+}
+
+// The focus ring, drawn inside the button: the group would clip an outline around it
+#{options.where('#{$button}:focus-visible')} {
+  z-index: 1;
+  outline: none;
+}
+
+#{options.where('#{$button}:focus-visible')}::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}

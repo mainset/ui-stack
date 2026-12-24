@@ -1,0 +1,26 @@
+// Component tokens (Tier 3) of tags
+:where(:root) {
+  --ms-tag-radius: var(--ms-border-radius-xs);
+  --ms-tag-gap: var(--ms-spacing-scale-element-xs);
+
+  // sm: 16 + 2×2 = 20px · base: 20 + 2×2 = 24px
+  --ms-tag-padding-block: var(--ms-spacing-scale-element-xs);
+  --ms-tag-padding-inline-sm: var(--ms-spacing-scale-element-base);
+  --ms-tag-padding-inline-base: var(--ms-spacing-scale-element-lg);
+
+  // A longer text is cut with an ellipsis
+  --ms-tag-max-width: 15rem;
+
+  // The × itself; the area that takes the click is 24px around it (WCAG 2.5.8)
+  --ms-tag-remove-size: 1rem;
+  --ms-tag-remove-hit-size: 1.5rem;
+  --ms-tag-remove-radius: var(--ms-border-radius-xxs);
+}
+
+// NOTE: on every theme root: they point at scheme colors
+:where(:root, [data-theme]) {
+  --ms-tag-background: var(--ms-color-bg-fill);
+  --ms-tag-color: var(--ms-color-text-base);
+  --ms-tag-remove-color: var(--ms-color-text-muted);
+  --ms-tag-remove-color-hover: var(--ms-color-text-base);
+}

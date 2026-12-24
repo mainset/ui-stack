@@ -11,11 +11,8 @@ import { Animate } from '../components/stateful/Animate/index.mjs';
 import { Avatar } from '../components/stateful/Avatar/index.mjs';
 import { CopyButton } from '../components/stateful/CopyButton/index.mjs';
 import { Dialog } from '../components/stateful/Dialog/index.mjs';
-import type { DnsRecord } from '../components/stateful/DnsRecords/index.mjs';
-import { DnsRecords } from '../components/stateful/DnsRecords/index.mjs';
 import { Menu } from '../components/stateful/Menu/index.mjs';
 import { Popover } from '../components/stateful/Popover/index.mjs';
-import { RecoveryCodes } from '../components/stateful/RecoveryCodes/index.mjs';
 import { SecretValue } from '../components/stateful/SecretValue/index.mjs';
 import { Tabs } from '../components/stateful/Tabs/index.mjs';
 import { Tooltip } from '../components/stateful/Tooltip/index.mjs';
@@ -25,12 +22,11 @@ import { Breadcrumb } from '../components/stateless/Breadcrumb/index.mjs';
 import { Button } from '../components/stateless/Button/index.mjs';
 import { Disclosure } from '../components/stateless/Disclosure/index.mjs';
 import { Field } from '../components/stateless/Field/index.mjs';
-import { HtmlPreview } from '../components/stateless/HtmlPreview/index.mjs';
+import { Meter } from '../components/stateless/Meter/index.mjs';
 import { NavList } from '../components/stateless/NavList/index.mjs';
 import { Pagination } from '../components/stateless/Pagination/index.mjs';
 import { Stat } from '../components/stateless/Stat/index.mjs';
 import { Timeline } from '../components/stateless/Timeline/index.mjs';
-import { UsageMeter } from '../components/stateless/UsageMeter/index.mjs';
 import { useOverlay } from '../containers/MainSetContext/MainSetContext.mjs';
 import { MainSetProvider } from '../containers/MainSetContext/MainSetProvider.js';
 import { useToast } from '../containers/Toast/index.mjs';
@@ -51,9 +47,7 @@ import { Stack } from '../elements/Stack/index.mjs';
 import { Table } from '../elements/Table/index.mjs';
 import { Heading, TextSection } from '../elements/Typography/index.mjs';
 import { VisuallyHidden } from '../elements/VisuallyHidden/index.mjs';
-import { useActiveSectionId, useFormHandler } from '../hooks/index.mjs';
-
-type SignupValues = { email: string; plan: string; news: boolean };
+import { useActiveSectionId } from '../hooks/index.mjs';
 
 function RouterLink({
   to,
@@ -62,42 +56,25 @@ function RouterLink({
   return <a href={to} {...props} />;
 }
 
-function SignupForm({
-  onSignup,
-}: {
-  onSignup: (values: SignupValues) => void;
-}) {
-  const [values, { handleInputChange }] = useFormHandler<SignupValues>({
-    email: '',
-    plan: 'free',
-    news: false,
-  });
-
+function SignupForm({ onSignup }: { onSignup: (form: FormData) => void }) {
   return (
     <Stack
       stkAs="form"
       onSubmit={(event) => {
         event.preventDefault();
-        onSignup(values);
+        onSignup(new FormData(event.currentTarget));
       }}
     >
       <Field fldLabel="Email" fldHint="We never share it" fldIsRequired>
-        <Input
-          name="email"
-          type="email"
-          autoComplete="email"
-          onChange={handleInputChange}
-        />
+        <Input name="email" type="email" autoComplete="email" />
       </Field>
       <Field fldLabel="Plan">
-        <Select name="plan" defaultValue="free" onChange={handleInputChange}>
+        <Select name="plan" defaultValue="free">
           <option value="free">Free</option>
           <option value="pro">Pro</option>
         </Select>
       </Field>
-      <Checkbox name="news" onChange={handleInputChange}>
-        Send me product news
-      </Checkbox>
+      <Checkbox name="news">Send me product news</Checkbox>
       <Button type="submit" srfVariant="solid">
         Sign up
       </Button>
@@ -321,7 +298,7 @@ it('the data display and navigation examples compile and render', () => {
   );
 });
 
-// The usage meter, stat and timeline examples' names
+// The meter, stat and timeline examples' names
 const usage = { recipients: 4200, storageGb: 1.5 };
 const plan = { recipientLimit: 5000 };
 const i18n = { language: 'en' };
@@ -347,17 +324,17 @@ const formatTime = (at: string) => at.slice(11, 19);
 function UsageOverview() {
   return (
     <>
-      <UsageMeter
-        usmLabel="Recipients this month"
-        usmValue={usage.recipients}
-        usmLimit={plan.recipientLimit}
-        usmUnit="recipients"
-        usmLocale={i18n.language}
+      <Meter
+        mtrLabel="Recipients this month"
+        mtrValue={usage.recipients}
+        mtrLimit={plan.recipientLimit}
+        mtrUnit="recipients"
+        mtrLocale={i18n.language}
       />
-      <UsageMeter
-        usmLabel="Storage"
-        usmValue={usage.storageGb}
-        usmFormatOptions={{ style: 'unit', unit: 'gigabyte' }}
+      <Meter
+        mtrLabel="Storage"
+        mtrValue={usage.storageGb}
+        mtrFormatOptions={{ style: 'unit', unit: 'gigabyte' }}
       />
       <Grid grdColumns={{ base: 1, sm: 2 }} layGapSize="base">
         <CardBasic>
@@ -376,6 +353,7 @@ function UsageOverview() {
             sttValue={stats.bounceRate}
             sttFormatOptions={{ style: 'percent', maximumFractionDigits: 1 }}
             sttHint="Last 30 days"
+            sttLocale={i18n.language}
           />
         </CardBasic>
       </Grid>
@@ -396,7 +374,7 @@ function UsageOverview() {
   );
 }
 
-it('the usage meter, stat and timeline examples compile and render', () => {
+it('the meter, stat and timeline examples compile and render', () => {
   const markup = renderToStaticMarkup(<UsageOverview />);
 
   expect(markup).toContain('aria-valuetext="4,200 / 5,000 recipients"');
@@ -406,79 +384,11 @@ it('the usage meter, stat and timeline examples compile and render', () => {
   );
 });
 
-// The DNS records example's names
-function DomainRecords({
-  domain,
-  t,
-}: {
-  domain: { records: DnsRecord[] };
-  t: (key: string) => string;
-}) {
-  return (
-    <DnsRecords
-      dnsRecords={domain.records}
-      dnsGetStatusLabel={(status) => t(`dns.status.${status}`)}
-    />
-  );
-}
-
-it('the DNS records example compiles and renders', () => {
-  const records: DnsRecord[] = [
-    {
-      type: 'MX',
-      name: 'send',
-      value: 'feedback.mail.example.com',
-      priority: 10,
-      status: 'verified',
-    },
-    {
-      type: 'TXT',
-      name: 'send',
-      value: 'v=spf1 include:_spf.example.com ~all',
-      status: 'pending',
-    },
-    {
-      type: 'TXT',
-      name: '_dmarc',
-      value: 'v=DMARC1; p=none;',
-      isOptional: true,
-    },
-  ];
-  const markup = renderToStaticMarkup(
-    <DomainRecords domain={{ records }} t={(key) => key} />,
-  );
-
-  expect(markup).toContain('>dns.status.verified</div>');
-  expect(markup).toContain(
-    '<span class="ms-dns-records__marker">Optional</span>',
-  );
-});
-
-// The HTML preview example's names
-const message = { html: '<p>Welcome aboard</p>', subject: 'Welcome' };
-const viewport = 'mobile';
-
-it('the HTML preview example compiles and renders', () => {
-  const markup = renderToStaticMarkup(
-    <HtmlPreview
-      hpvHtml={message.html}
-      hpvTitle={`Preview: ${message.subject}`}
-      hpvViewport={viewport}
-      hpvHeight={640}
-    />,
-  );
-
-  expect(markup).toContain('sandbox=""');
-  expect(markup).toContain('--ms-html-preview-height:640px');
-});
-
-// The secret value and recovery codes examples' names
+// The secret value example's names
 const secret = { name: 'API_KEY', version: 3 };
 const api = { revealSecret: async (name: string) => `${name}:${secretKey}` };
 const showError = (error: unknown) => error;
 const t = (key: string, { count }: { count: number }) => `${key} ${count}`;
-const codes = ['abcde-fghij', 'klmno-pqrst'];
-const email = 'ada@example.com';
 
 it('the overlay, disclosure and feedback examples compile and render', () => {
   const markup = renderToStaticMarkup(
@@ -498,18 +408,12 @@ it('the overlay, disclosure and feedback examples compile and render', () => {
         scvOnRevealError={showError}
         scvTimerLabel={(seconds) => t('secrets.hidesIn', { count: seconds })}
       />
-      <RecoveryCodes
-        rccCodes={codes}
-        rccFileName="mainset-recovery-codes.txt"
-        rccFileIntro={`mainset recovery codes for ${email}. Each works once.`}
-      />
     </MainSetProvider>,
   );
 
   expect(markup).toContain('aria-label="Copy key"');
   expect(markup).toContain('aria-label="API_KEY"');
   expect(markup).not.toContain(secretKey.slice(0, 8));
-  expect(markup).toContain('<code translate="no">abcde-fghij</code>');
 
   expect(markup).toContain('aria-haspopup="menu"');
   expect(markup).toContain('role="tablist"');
@@ -719,7 +623,9 @@ it('the code, prose, disclosure and nav list examples compile and render', () =>
   );
   expect(markup).toContain('<details class="ms-disclosure">');
   expect(markup).toContain('<details class="ms-nav-list__group" open="">');
-  expect(markup).toContain('aria-current="page">Introduction</a>');
+  expect(markup).toContain(
+    'aria-current="page"><span class="ms-nav-list__label">Introduction</span></a>',
+  );
 });
 
 it('the blocks examples (docs/blocks.md) compile and render', () => {

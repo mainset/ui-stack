@@ -1,26 +1,26 @@
 # State
 
-`MainSetProvider` keeps one store for the whole app: who is signed in, the open overlays, the
-toasts, the layout's panels, the runtime theme, and whatever state the app wants to share.
+`MainSetProvider` keeps one store for the whole app: the open overlays, the toasts, the layout's
+panels, the runtime theme, and whatever state the app wants to share (who is signed in, a cart).
 Components read only the part they need, and re-render only when that part changes. The
 provider itself never re-renders the app.
 
 ```tsx
 import { MainSetProvider } from '@mainset/react/containers';
 
-<MainSetProvider session={session} toastRegionLabel="Notifications">
+<MainSetProvider toastRegionLabel="Notifications">
   <RouterProvider router={router} />
 </MainSetProvider>;
 ```
 
-| Prop               | What                                                                             |
-| ------------------ | -------------------------------------------------------------------------------- |
-| `session`          | who is signed in, mirrored into `state.auth` ([Sessions](./session.md))          |
-| `initialState`     | the app's own state to start from: `{ custom, ui: { custom } }`                  |
-| `store`            | a store you made (`createMainSetStore()`), instead of `session` / `initialState` |
-| `theme`            | runtime tone colors and tokens ([Theming](./theming.md#4-live-theming))          |
-| `themeNonce`       | the CSP nonce for the theme's `<style>`                                          |
-| `toastRegionLabel` | the toast list's name, in your language (default `Notifications`)                |
+| Prop               | What                                                                                           |
+| ------------------ | ---------------------------------------------------------------------------------------------- |
+| `initialState`     | the app's own state to start from: `{ custom, ui: { custom } }`                                |
+| `store`            | a store you made (`createMainSetStore()`), instead of `initialState`                           |
+| `theme`            | runtime tone colors and tokens ([Theming](./theming.md#4-live-theming))                        |
+| `themeStorageKey`  | keeps a visitor's own theme in the browser ([Theming](./theming.md#keeping-a-visitors-choice)) |
+| `themeNonce`       | the CSP nonce for the theme's `<style>`                                                        |
+| `toastRegionLabel` | the toast list's name, in your language (default `Notifications`)                              |
 
 Mount it once, at the root. Micro-frontends that share `@mainset/react` as a Module Federation
 singleton render under the host's provider and use its state.
@@ -29,7 +29,6 @@ singleton render under the host's provider and use its state.
 
 ```ts
 {
-  auth: SessionState,              // { status: 'loading' | 'authenticated' | 'anonymous' | 'unavailable', … }
   ui: {
     theme,                         // the runtime theme (`useTheme()`)
     overlay: { byId, stackIds },   // open overlays by id; the stack, top-most last
@@ -48,9 +47,6 @@ The library writes everything but the two `custom` keys, which belong to the app
 ```tsx
 import { shallowEqual, useMainSetState } from '@mainset/react/containers';
 
-const isSignedIn = useMainSetState(
-  (state) => state.auth.status === 'authenticated',
-);
 const hasOpenOverlay = useMainSetState(
   (state) => state.ui.overlay.stackIds.length > 0,
 );
@@ -66,8 +62,7 @@ const counts = useMainSetState(
 ```
 
 Select a primitive or a branch of the state as it is: those keep their identity until they
-change. The feature hooks are selectors too: `useSession()`, `useOverlay(id)`, `useTheme()`,
-`useLayout()`.
+change. The feature hooks are selectors too: `useOverlay(id)`, `useTheme()`, `useLayout()`.
 
 ## Changing it
 
@@ -112,6 +107,20 @@ Start it with `initialState`:
 <MainSetProvider initialState={{ custom: { cart: [] }, ui: { custom: { isPaletteOpen: false } } }}>
 ```
 
+### Who is signed in
+
+The library doesn't know how your app signs people in, so the signed-in person is state of the app
+like any other: a `user` key, set when the session answers, read anywhere.
+
+```tsx
+// Where the app starts, and after signing in or out
+store.custom.set('user', await api.getCurrentUser());
+
+// Anywhere in the app
+const [user] = useCustomState('user');
+if (!user) return <Link href="/sign-in">Sign in</Link>;
+```
+
 ## Typing it once (`MainSetRegister`)
 
 Declare the app's types once; every hook, action and `initialState` is checked against them:
@@ -122,15 +131,14 @@ import type { Product, User } from './api';
 
 declare module '@mainset/react/containers' {
   interface MainSetRegister {
-    user: User; // useSession().user, useSessionUser(), state.auth
-    custom: { cart: Product[] };
+    custom: { cart: Product[]; user: User | null };
     customUi: { isPaletteOpen: boolean };
   }
 }
 ```
 
 With a required key in `custom` / `customUi`, the provider requires `initialState` with it.
-Without a register, the user is `unknown` and the custom keys are `unknown` values.
+Without a register, the custom keys are `unknown` values.
 
 ## Outside React
 
@@ -140,7 +148,7 @@ a toast on an error, a WebSocket that opens a dialog — and hand it to the prov
 ```tsx
 import { MainSetProvider, createMainSetStore } from '@mainset/react/containers';
 
-const store = createMainSetStore({ session });
+const store = createMainSetStore();
 
 api.onError((error) =>
   store.toast.show({ tstTitle: error.message, srfTheme: 'error' }),

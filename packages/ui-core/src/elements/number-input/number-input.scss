@@ -1,0 +1,7 @@
+@use '../../styles/options';
+
+// Theme layer (mainset look) on top of `number-input-normalize.scss`: digits of one width, so the
+// number doesn't move while it counts
+#{options.where('.ms-number-input')} {
+  font-variant-numeric: tabular-nums;
+}

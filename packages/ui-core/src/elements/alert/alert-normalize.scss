@@ -3,9 +3,13 @@
 @use '../../styles/options';
 @use './alert.variables' as alertVars;
 
-// Normalize layer: icon, content (title + description) and actions in a row; the colors come
-// from `.ms-surface` + a tone (`surfaceRecipe({ srfTheme: 'warning', srfVariant: 'soft' })`)
+// Normalize layer: an icon, a body — content (title + description) and actions — and a close
+// button in a row; the colors come from `.ms-surface` + a tone
+// (`surfaceRecipe({ srfTheme: 'warning', srfVariant: 'soft' })`)
 $alert: alertVars.$class-selector;
+
+// With less room than this beside the actions, the text takes the line and they go under it
+$content-min-width: 16rem;
 
 #{options.where($alert)} {
   display: flex;
@@ -29,9 +33,19 @@ $alert: alertVars.$class-selector;
   block-size: 100%;
 }
 
+// By the alert's own width: one in a dialog or a card is narrow on a wide screen too
+#{options.where('#{$alert}__body')} {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--ms-alert-gap);
+  min-inline-size: 0;
+}
+
 #{options.where('#{$alert}__content')} {
   display: grid;
-  flex: 1 1 auto;
+  flex: 1 1 $content-min-width;
   gap: var(--ms-spacing-scale-element-xs);
   min-inline-size: 0;
 }
@@ -46,9 +60,19 @@ $alert: alertVars.$class-selector;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--ms-spacing-scale-element-lg);
+  max-inline-size: 100%;
 }
 
 // The dismiss icon button sits at the inline end
 #{options.where('#{$alert} > .ms-button--icon')} {
   flex-shrink: 0;
+}
+
+// Small buttons (28px) are centered on the first line of text (20px), without making it taller
+#{options.where('#{$alert}__actions, #{$alert} > .ms-button--icon')} {
+  margin-block: calc(-1 * var(--ms-spacing-scale-element-sm));
+}
+
+#{options.where('#{$alert} > .ms-button--icon')} {
+  margin-inline-end: calc(-1 * var(--ms-spacing-scale-element-sm));
 }

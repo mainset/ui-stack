@@ -1,6 +1,5 @@
 import type { CreateThemeOptions } from '@mainset/ui-core/theme';
 
-import type { SessionState } from '../Session/session.types.mjs';
 import type { ToastEntry, ToastOptions } from '../Toast/toast.types.mjs';
 
 // ---------------------------------------------------------------------------------------------
@@ -15,8 +14,7 @@ import type { ToastEntry, ToastOptions } from '../Toast/toast.types.mjs';
  * // e.g. src/@types/mainset.d.ts
  * declare module '@mainset/react/containers' {
  *   interface MainSetRegister {
- *     user: ApiUser; // `state.auth`'s user: useSession(), useSessionUser(), SecureRoute
- *     custom: { cart: CartItem[] }; // `state.custom`: useCustomState('cart')
+ *     custom: { user: ApiUser | null }; // `state.custom`: useCustomState('user')
  *     customUi: { isPaletteOpen: boolean }; // `state.ui.custom`: useCustomUiState('isPaletteOpen')
  *   }
  * }
@@ -28,9 +26,6 @@ type Registered<TKey extends string, TFallback> =
   MainSetRegister extends Record<TKey, infer TRegistered>
     ? TRegistered
     : TFallback;
-
-/** The signed-in user: `MainSetRegister['user']`, `unknown` until the app registers one */
-type MainSetUser = Registered<'user', unknown>;
 
 /** The app's own state, `state.custom`: `MainSetRegister['custom']` */
 type MainSetCustomState = Registered<'custom', Record<string, unknown>>;
@@ -104,8 +99,6 @@ interface MainSetUiState {
 
 /** Everything `MainSetProvider` keeps: read it with `useMainSetState(selector)` */
 interface MainSetState {
-  /** Who is signed in: the provider's `session`, mirrored; `anonymous` without one */
-  auth: SessionState<MainSetUser>;
   ui: MainSetUiState;
   /** The app's own state (`MainSetRegister['custom']`) */
   custom: MainSetCustomState;
@@ -148,6 +141,5 @@ export type {
   MainSetTheme,
   MainSetToastState,
   MainSetUiState,
-  MainSetUser,
   OverlayState,
 };

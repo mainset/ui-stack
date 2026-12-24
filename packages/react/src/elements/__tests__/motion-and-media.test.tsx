@@ -143,11 +143,19 @@ describe('cards and links', () => {
     expect(html(<CardBasic />)).not.toContain('ms-link-area');
   });
 
-  it('small badges', () => {
-    const badge = html(<Badge bdgSize="sm">New</Badge>);
-
-    expect(badge).toContain('ms-text--size-xs');
-    expect(badge).toContain('ms-spacing--ph-element-lg');
+  it('Badge is a neutral span; a tone, a size and its element are options', () => {
+    expect(html(<Badge>New</Badge>)).toBe(
+      '<span class="ms-badge ms-badge--size-base ms-background ms-border ms-surface">New</span>',
+    );
+    expect(
+      html(
+        <Badge srfAs="div" srfTheme="success" srfVariant="soft" bdgSize="sm">
+          Live
+        </Badge>,
+      ),
+    ).toBe(
+      '<div class="ms-badge ms-badge--size-sm ms-background ms-border ms-surface ms-surface--variant-soft ms-tone-success">Live</div>',
+    );
   });
 });
 

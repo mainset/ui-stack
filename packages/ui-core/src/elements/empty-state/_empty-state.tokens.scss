@@ -1,0 +1,22 @@
+// Component tokens (Tier 3) of empty states
+:where(:root) {
+  // In `em`, like `--ms-text-readable-width`: about 42 characters
+  --ms-empty-state-text-width: 20em;
+  --ms-empty-state-icon-size: 1.25rem;
+
+  // under the icon, between the title and the text, above the actions
+  --ms-empty-state-icon-gap: var(--ms-spacing-scale-component-xs);
+  --ms-empty-state-text-gap: var(--ms-spacing-scale-element-sm);
+  --ms-empty-state-actions-gap: var(--ms-spacing-scale-component-sm);
+  --ms-empty-state-padding-block-sm: var(--ms-spacing-scale-component-lg);
+  --ms-empty-state-padding-inline-sm: var(--ms-spacing-scale-component-xs);
+  --ms-empty-state-padding-block-base: var(--ms-spacing-scale-block-base);
+  --ms-empty-state-padding-inline-base: var(--ms-spacing-scale-component-lg);
+}
+
+// NOTE: on every theme root: they point at scheme colors
+:where(:root, [data-theme]) {
+  --ms-empty-state-icon-color: var(--ms-color-text-muted);
+  --ms-empty-state-title-color: var(--ms-color-text-base);
+  --ms-empty-state-text-color: var(--ms-color-text-muted);
+}

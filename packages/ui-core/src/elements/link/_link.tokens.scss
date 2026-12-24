@@ -1,0 +1,5 @@
+// Component tokens (Tier 3) of links
+:where(:root) {
+  // the focus ring of a link that fills its card: round like the card
+  --ms-link-stretched-radius: var(--ms-border-radius-lg);
+}

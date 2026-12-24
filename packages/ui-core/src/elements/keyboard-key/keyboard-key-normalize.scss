@@ -8,3 +8,10 @@
 #{options.where(keyboardKeyVars.$class-selector)} {
   @include keyboardKeyMixin.normalize;
 }
+
+// NOTE: a hint for people with a keyboard: a touch screen doesn't show it
+@media (hover: none) {
+  #{options.where('.ms-button #{keyboardKeyVars.$class-selector}')} {
+    display: none;
+  }
+}

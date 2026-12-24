@@ -10,8 +10,6 @@
 // (the mainset look); `normalize.scss` bundles the normalize layers alone.
 @use './fonts';
 @use './foundation';
-@use '../elements/alert/alert-normalize';
-@use '../elements/alert/alert';
 @use '../elements/animate/animate';
 @use '../elements/aspect-ratio/aspect-ratio-normalize';
 @use '../elements/avatar/avatar-normalize';
@@ -24,37 +22,49 @@
 @use '../elements/breadcrumb/breadcrumb';
 @use '../elements/button/button-normalize';
 @use '../elements/button/button';
+@use '../elements/calendar/calendar-normalize';
+@use '../elements/calendar/calendar';
 @use '../elements/choice/choice-normalize';
 @use '../elements/choice/choice';
 @use '../elements/code/code-normalize';
 @use '../elements/code/code';
-@use '../elements/code-list/code-list-normalize';
-@use '../elements/code-list/code-list';
+@use '../elements/code-block/code-block-normalize';
+@use '../elements/code-block/code-block';
 @use '../elements/container/container-normalize';
 @use '../elements/control/control-normalize';
 @use '../elements/control/control';
+@use '../elements/description-list/description-list-normalize';
+@use '../elements/description-list/description-list';
+@use '../elements/date-picker/date-picker-normalize';
+@use '../elements/date-picker/date-picker';
 @use '../elements/dialog/dialog-normalize';
 @use '../elements/dialog/dialog';
 @use '../elements/disclosure/disclosure-normalize';
 @use '../elements/disclosure/disclosure';
-@use '../elements/dns-records/dns-records-normalize';
-@use '../elements/dns-records/dns-records';
+@use '../elements/empty-state/empty-state-normalize';
+@use '../elements/empty-state/empty-state';
 @use '../elements/field/field-normalize';
 @use '../elements/field/field';
+@use '../elements/fieldset/fieldset-normalize';
+@use '../elements/file-upload/file-upload-normalize';
+@use '../elements/file-upload/file-upload';
 @use '../elements/flex/flex';
-@use '../elements/floating-box/floating-box-normalize';
 @use '../elements/grid/grid';
 @use '../elements/heading/heading-normalize';
 @use '../elements/heading/heading';
 @use '../elements/hr/hr-normalize';
 @use '../elements/hr/hr';
 @use '../elements/hover/hover';
-@use '../elements/html-preview/html-preview-normalize';
-@use '../elements/html-preview/html-preview';
 @use '../elements/icon-tile/icon-tile-normalize';
 @use '../elements/icon-tile/icon-tile';
 @use '../elements/input/input-normalize';
 @use '../elements/input/input';
+@use '../elements/input-group/input-group-normalize';
+@use '../elements/input-group/input-group';
+
+// NOTE: the combobox after the control, whose padding it changes
+@use '../elements/combobox/combobox-normalize';
+@use '../elements/combobox/combobox';
 @use '../elements/keyboard-key/keyboard-key-normalize';
 @use '../elements/keyboard-key/keyboard-key';
 @use '../elements/layout/layout';
@@ -64,14 +74,23 @@
 @use '../elements/list/list';
 @use '../elements/menu/menu-normalize';
 @use '../elements/menu/menu';
+@use '../elements/meter/meter-normalize';
+@use '../elements/meter/meter';
+
+// NOTE: after the dialog, whose place and width it changes
+@use '../elements/command-palette/command-palette-normalize';
+@use '../elements/command-palette/command-palette';
 @use '../elements/nav-list/nav-list-normalize';
 @use '../elements/nav-list/nav-list';
+@use '../elements/number-input/number-input-normalize';
+@use '../elements/number-input/number-input';
+@use '../elements/one-time-code/one-time-code-normalize';
+@use '../elements/one-time-code/one-time-code';
 @use '../elements/overlay/overlay-normalize';
 @use '../elements/pagination/pagination-normalize';
 @use '../elements/pagination/pagination';
 @use '../elements/popover/popover-normalize';
 @use '../elements/popover/popover';
-@use '../elements/popper/popper-normalize';
 @use '../elements/progress/progress-normalize';
 @use '../elements/progress/progress';
 @use '../elements/prose/prose-normalize';
@@ -81,6 +100,8 @@
 @use '../elements/section/section';
 @use '../elements/segmented-control/segmented-control-normalize';
 @use '../elements/segmented-control/segmented-control';
+@use '../elements/selection-bar/selection-bar-normalize';
+@use '../elements/selection-bar/selection-bar';
 @use '../elements/slider/slider-normalize';
 @use '../elements/slider/slider';
 @use '../elements/skeleton/skeleton-normalize';
@@ -95,12 +116,20 @@
 @use '../elements/surface/surface';
 
 // NOTE: the card after the surface, so its radius wins on an element that is both
+@use '../elements/alert/alert-normalize';
+@use '../elements/alert/alert';
+@use '../elements/badge/badge-normalize';
+@use '../elements/badge/badge';
+@use '../elements/button-group/button-group-normalize';
+@use '../elements/button-group/button-group';
 @use '../elements/card/card-normalize';
 @use '../elements/card/card';
 @use '../elements/table/table-normalize';
 @use '../elements/table/table';
 @use '../elements/tabs/tabs-normalize';
 @use '../elements/tabs/tabs';
+@use '../elements/tag/tag-normalize';
+@use '../elements/tag/tag';
 @use '../elements/text-base/text-base';
 @use '../elements/timeline/timeline-normalize';
 @use '../elements/timeline/timeline';
@@ -108,9 +137,13 @@
 @use '../elements/toast/toast';
 @use '../elements/tooltip/tooltip-normalize';
 @use '../elements/tooltip/tooltip';
-@use '../elements/usage-meter/usage-meter-normalize';
-@use '../elements/usage-meter/usage-meter';
 
 // Blocks: compositions of elements, after them
 @use '../blocks/layout/layout-normalize' as block-layout-normalize;
 @use '../blocks/layout/layout' as block-layout;
+@use '../blocks/page-header/page-header-normalize' as
+  block-page-header-normalize;
+@use '../blocks/pricing/pricing-normalize' as block-pricing-normalize;
+@use '../blocks/pricing/pricing' as block-pricing;
+@use '../blocks/sign-in/sign-in-normalize' as block-sign-in-normalize;
+@use '../blocks/sign-in/sign-in' as block-sign-in;

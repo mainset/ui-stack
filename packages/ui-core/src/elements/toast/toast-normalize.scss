@@ -37,6 +37,11 @@ $region: '#{$toast}-region';
   position: relative;
 }
 
+// Its one short action ("Undo") stays beside its text
+#{options.where('#{$toast} > .ms-alert__body')} {
+  flex-wrap: nowrap;
+}
+
 // Leaving: still rendered for its exit animation, no longer interactive
 #{options.where('#{$toast}[data-state="closed"]')} {
   pointer-events: none;

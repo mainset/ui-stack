@@ -16,6 +16,9 @@ $borders: 'var(--ms-segmented-control-padding) - 2 * var(--ms-segmented-control-
 
   box-sizing: border-box;
   display: inline-flex;
+
+  // NOTE: as wide as its segments in a stack too, which stretches what it holds
+  max-inline-size: max-content;
   gap: var(--ms-segmented-control-padding);
   padding: var(--ms-segmented-control-padding);
   border: var(--ms-segmented-control-border-width) solid transparent;
@@ -34,6 +37,7 @@ $borders: 'var(--ms-segmented-control-padding) - 2 * var(--ms-segmented-control-
 
 #{options.where('#{$sgc}--full-width')} {
   display: flex;
+  max-inline-size: none;
 }
 
 #{options.where('#{$sgc}--full-width > #{$sgc}__item')} {

@@ -1,2 +1,15 @@
+@use '../../styles/mixins' as msMixin;
+@use '../../styles/options';
+
 $base-class: 'ms-table';
 $class-selector: '.#{$base-class}';
+
+// Styles of a stacked table: once per `tblStackedBelow` breakpoint, below it. The content block
+// receives the selector of the table
+@mixin stacked {
+  @each $breakpoint in options.options($base-class, 'tblStackedBelow') {
+    @include msMixin.media-down($breakpoint) {
+      @content (options.class-selector($base-class, 'tblStackedBelow', $breakpoint));
+    }
+  }
+}

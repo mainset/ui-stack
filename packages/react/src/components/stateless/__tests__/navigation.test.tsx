@@ -31,11 +31,15 @@ describe('Pagination', () => {
     const nav = document.querySelector('nav')!;
     expect(nav.getAttribute('aria-label')).toBe('Pagination');
     expect(nav.className).toBe('ms-pagination ms-pagination--size-base');
-    expect(labels()).toEqual(['‹', '1', '…', '5', '[6]', '7', '…', '20', '›']);
+    expect(labels()).toEqual(['', '1', '…', '5', '[6]', '7', '…', '20', '']);
 
     const current = document.querySelector('[aria-current="page"]')!;
     expect(current.getAttribute('aria-label')).toBe('Page 6');
-    expect(current.className).toContain('ms-surface--variant-solid');
+    // The current page is a plain button, the others only their number
+    expect(current.className).not.toContain('ms-surface--variant-');
+    expect(
+      document.querySelector('[aria-label="Page 7"]')!.className,
+    ).toContain('ms-surface--variant-ghost');
     expect(
       document
         .querySelector('.ms-pagination__ellipsis')!
@@ -134,7 +138,8 @@ describe('NavList', () => {
       ),
     ).toBe(
       '<ul class="ms-nav-list ms-nav-list--variant-soft"><li class="ms-nav-list__item">' +
-        '<a class="ms-nav-list__link" href="/a" aria-current="page">A</a></li></ul>',
+        '<a class="ms-nav-list__link" href="/a" aria-current="page">' +
+        '<span class="ms-nav-list__label">A</span></a></li></ul>',
     );
   });
 
@@ -158,7 +163,21 @@ describe('NavList', () => {
 
     expect(markup).toContain('class="ms-nav-list ms-nav-list--variant-line"');
     expect(markup).toContain(
-      '<a href="/b" data-router="" class="ms-nav-list__link">B</a>',
+      '<a href="/b" data-router="" class="ms-nav-list__link"><span class="ms-nav-list__label">B</span></a>',
+    );
+  });
+
+  it('has a hidden icon before the label and a count after it', () => {
+    expect(
+      html(
+        <NavList.Link href="/deploys" navIconStart={<svg />} navIconEnd="4">
+          Deploys
+        </NavList.Link>,
+      ),
+    ).toBe(
+      '<a class="ms-nav-list__link" href="/deploys">' +
+        '<span class="ms-nav-list__icon" aria-hidden="true"><svg></svg></span>' +
+        '<span class="ms-nav-list__label">Deploys</span>4</a>',
     );
   });
 

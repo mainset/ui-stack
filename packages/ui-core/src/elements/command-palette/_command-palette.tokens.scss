@@ -1,0 +1,22 @@
+// Component tokens (Tier 3) of command palettes. The panel: the `--ms-dialog-*` ones, the rows:
+// `--ms-menu-item-*`
+:where(:root) {
+  --ms-command-palette-width: 35rem; // 560px
+
+  // NOTE: half of the screen at most: on a phone the keyboard takes the other half
+  --ms-command-palette-max-height: min(28rem, 50vh);
+
+  // How far from the top it is, where the screen is wider than the palette
+  --ms-command-palette-offset: 12vh;
+  --ms-command-palette-search-height: 3rem;
+
+  // Around the rows. NOTE: with their 8px radius it makes the 16px of the panel
+  --ms-command-palette-padding: var(--ms-spacing-scale-element-lg);
+}
+
+// NOTE: on every theme root: they point at scheme colors
+:where(:root, [data-theme]) {
+  --ms-command-palette-icon-color: var(--ms-color-text-muted);
+  --ms-command-palette-placeholder-color: var(--ms-color-text-subtle);
+  --ms-command-palette-separator-color: var(--ms-color-border-subtle);
+}

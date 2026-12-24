@@ -7,8 +7,8 @@
  */
 
 // The provider system, mounted once at the root: `MainSetProvider` and the state it keeps —
-// who is signed in (`auth`), the UI the library manages (`ui`: theme, overlays, toasts, layouts)
-// and the app's own (`custom`, `ui.custom`) — with the hooks that read and change it.
+// the UI the library manages (`ui`: theme, overlays, toasts, layouts) and the app's own
+// (`custom`, `ui.custom`) — with the hooks that read and change it.
 
 export {
   createMainSetStore,
@@ -43,7 +43,6 @@ export type {
   MainSetToastActions,
   MainSetToastState,
   MainSetUiState,
-  MainSetUser,
   OverlayRegistration,
   OverlayState,
   SetStateAction,
@@ -55,10 +54,3 @@ export type {
   ToastOptions,
   UseToastValue,
 } from './Toast/index.mjs';
-export { useSession, useSessionUser } from './Session/index.mjs';
-export type {
-  SessionState,
-  SessionStore,
-  SignedOutReason,
-  UseSessionValue,
-} from './Session/index.mjs';

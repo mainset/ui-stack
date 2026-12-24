@@ -1,6 +1,6 @@
 {
   "name": "@mainset/react",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "description": "Set of UI React elements, components, hooks, etc for creating user interfaces, based on the mainset design system.",
   "repository": {
     "type": "git",
@@ -16,6 +16,8 @@
   "files": [
     "dist",
     "docs",
+    "src/blocks",
+    "!src/blocks/**/__tests__",
     "src/elements/styles/_mixins.scss"
   ],
   "exports": {
@@ -39,10 +41,6 @@
       "types": "./dist/types/src/hooks/index.d.mts",
       "import": "./dist/esm/hooks/index.mjs"
     },
-    "./react-router": {
-      "types": "./dist/types/src/react-router/index.d.mts",
-      "import": "./dist/esm/react-router/index.mjs"
-    },
     "./styles/main.css": "./dist/esm/elements/styles/main.css",
     "./scss/mixins": "./src/elements/styles/_mixins.scss"
   },
@@ -63,18 +61,11 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "react-router": "^8.5.5"
+    "react-dom": "^19.3.1"
   },
   "peerDependencies": {
     "react": ">=19.2.0 <20.0.0",
-    "react-dom": ">=19.2.0 <20.0.0",
-    "react-router": ">=8.0.0 <9.0.0"
-  },
-  "peerDependenciesMeta": {
-    "react-router": {
-      "optional": true
-    }
+    "react-dom": ">=19.2.0 <20.0.0"
   },
   "packageManager": "pnpm@12.30.1"
 }

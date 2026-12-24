@@ -1,6 +1,6 @@
 # Blocks
 
-Blocks are compositions whose structure is defined: a whole page skeleton, not a part of one.
+Blocks are compositions whose structure is defined: a page's skeleton, its header, its plans.
 Their classes start with `ms-block-`. Like elements, each has two layers — the normalize layer
 (where the parts sit and how they move) and the theme layer (the look) — and their tokens are
 `--ms-block-*`. In React they're `@mainset/react/blocks` ([Blocks in React](../../react/docs/blocks.md)),
@@ -82,25 +82,8 @@ a script to read with `getComputedStyle()`. An open `overlay` panel is a modal d
 
 ### Tokens
 
-| Token                                     | Default                                     |
-| ----------------------------------------- | ------------------------------------------- |
-| `--ms-block-layout-header-height`         | `4rem`                                      |
-| `--ms-block-layout-header-padding-inline` | `--ms-spacing-scale-component-sm`           |
-| `--ms-block-layout-header-gap`            | `--ms-spacing-scale-component-xs`           |
-| `--ms-block-layout-navbar-width`          | `16rem`                                     |
-| `--ms-block-layout-aside-width`           | `20rem`                                     |
-| `--ms-block-layout-rail-width`            | `4rem`                                      |
-| `--ms-block-layout-panel-padding`         | `--ms-spacing-scale-component-xs`           |
-| `--ms-block-layout-overlay-gutter`        | `3.5rem`: room left beside an overlay panel |
-| `--ms-block-layout-footer-padding`        | `--ms-spacing-scale-component-sm`           |
-| `--ms-block-layout-frosted-opacity`       | `0.8`                                       |
-| `--ms-block-layout-frosted-blur`          | `1.5rem`                                    |
-| `--ms-block-layout-duration`              | `--ms-duration-slow`                        |
-| `--ms-block-layout-header-background`     | `--ms-color-bg-default`                     |
-| `--ms-block-layout-header-shadow`         | `--ms-shadow-base` (`elevated`)             |
-| `--ms-block-layout-panel-background`      | `--ms-color-bg-default`                     |
-| `--ms-block-layout-overlay-shadow`        | `--ms-shadow-xl`                            |
-| `--ms-block-layout-border-color`          | `--ms-color-border-subtle`                  |
+`--ms-block-layout-*`: the sizes of the header and the panels, their colors, how long they slide.
+Every one with its default: [Layout tokens](./component-tokens.md#layout).
 
 The color tokens are set on every theme root (`[data-theme]`), so a dark section gets its own.
 A taller header on large screens is one override:
@@ -112,3 +95,74 @@ A taller header on large screens is one override:
   }
 }
 ```
+
+## Page header (`ms-block-page-header`)
+
+The top of a page or of a section. The actions sit beside the text, and go under it where less than
+`--ms-block-page-header-text-min-width` would be left for it.
+
+```html
+<header class="ms-block-page-header">
+  <div class="ms-block-page-header__breadcrumb">…</div>
+  <div class="ms-block-page-header__text">
+    <div class="ms-block-page-header__title">
+      <h1 class="ms-heading">Deploys</h1>
+      <span class="ms-badge …">Paused</span>
+    </div>
+    <p class="…">Every release of this project, newest first.</p>
+  </div>
+  <div class="ms-block-page-header__actions">
+    <button class="… ms-button">Deploy</button>
+  </div>
+</header>
+```
+
+It has no look of its own: the parts inside are elements. A settings section is one in the `__body`
+of a [card](./elements.md#card), the buttons in the card's `__footer`.
+
+## Sign in (`ms-block-sign-in`)
+
+A narrow column (`--ms-block-sign-in-width`) with a `__logo` over a card. In the card: a page header,
+`__providers` (full-width buttons), a `__divider` and the form.
+
+```html
+<div class="ms-block-sign-in">
+  <div class="ms-block-sign-in__logo">…</div>
+  <div class="ms-card ms-surface">
+    <header class="ms-block-page-header">…</header>
+    <div class="ms-block-sign-in__providers">…</div>
+    <div class="ms-block-sign-in__divider">or</div>
+    <form>…</form>
+  </div>
+</div>
+```
+
+## Pricing (`ms-block-pricing`)
+
+As many plans in a row as fit (`--ms-block-pricing-plan-min-width`), all of one height. A plan is a
+card with four rows; browsers with `subgrid` (2023) line them up from plan to plan.
+
+```html
+<ul class="ms-block-pricing" role="list">
+  <li
+    class="ms-card ms-surface ms-block-pricing__plan ms-block-pricing__plan--highlighted"
+  >
+    <div class="ms-block-pricing__header">
+      <div class="ms-block-pricing__title">
+        <h3 class="ms-heading">Team</h3>
+        <span class="ms-badge …">Most teams</span>
+      </div>
+      <p class="…">For a product that people rely on.</p>
+    </div>
+    <p class="ms-block-pricing__price">
+      <span class="ms-text--size-xxl …">€24</span> a month
+    </p>
+    <div class="ms-block-pricing__action">…</div>
+    <ul class="ms-block-pricing__features">
+      <li class="ms-list__item">…</li>
+    </ul>
+  </li>
+</ul>
+```
+
+`--highlighted` frames the plan to look at first in the tone.

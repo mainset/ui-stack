@@ -8,10 +8,10 @@
 
 export { useActiveSectionId } from './useActiveSectionId.mjs';
 export type { UseActiveSectionIdOptions } from './useActiveSectionId.mjs';
-export { useCallbackDebounce } from './useCallbackDebounce.mjs';
 export { useCopyToClipboard } from './useCopyToClipboard.mjs';
 export type {
   CopyStatus,
+  CopyText,
   UseCopyToClipboardOptions,
 } from './useCopyToClipboard.mjs';
 export {
@@ -24,6 +24,8 @@ export type {
   ResolvedColorScheme,
   UseColorSchemeOptions,
 } from './useColorScheme.mjs';
-export { useFormHandler } from './useFormHandler.mjs';
+export { useHotkey } from './useHotkey.mjs';
 export { useIsClient } from './useIsClient.mjs';
 export { usePresence } from './usePresence.mjs';
+export { useRowSelection } from './useRowSelection.mjs';
+export type { UseRowSelectionOptions } from './useRowSelection.mjs';

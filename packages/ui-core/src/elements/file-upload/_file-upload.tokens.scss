@@ -1,0 +1,19 @@
+// Component tokens (Tier 3) of file uploads. The edge and the fill: the `--ms-input-*` ones
+:where(:root) {
+  --ms-file-upload-padding: var(--ms-spacing-scale-component-sm);
+  --ms-file-upload-gap: var(--ms-spacing-scale-element-xl);
+
+  // as tall as the title's line, so it's centered on it
+  --ms-file-upload-icon-size: 1.25rem;
+  --ms-file-upload-radius: var(--ms-control-radius);
+  --ms-file-upload-item-padding-block: var(--ms-spacing-scale-element-lg);
+}
+
+// NOTE: on every theme root: they point at scheme colors
+:where(:root, [data-theme]) {
+  --ms-file-upload-icon-color: var(--ms-color-text-muted);
+  --ms-file-upload-hint-color: var(--ms-color-text-muted);
+  --ms-file-upload-border-color-dragging: var(--ms-tone-accent);
+  --ms-file-upload-background-dragging: var(--ms-tone-subtle);
+  --ms-file-upload-separator-color: var(--ms-color-border-subtle);
+}

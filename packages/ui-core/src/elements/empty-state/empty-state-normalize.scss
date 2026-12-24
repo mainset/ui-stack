@@ -1,0 +1,62 @@
+// Component tokens: data read by both layers, overridable like every token
+@forward './empty-state.tokens';
+@use '../../styles/options';
+
+// Normalize layer: icon, title, text and actions in one centered column, in the middle of the box
+// when that is taller; short lines, so the text keeps its shape in a wide table
+$empty-state: '.ms-empty-state';
+
+#{options.where($empty-state)} {
+  --ms-empty-state-padding-block: var(--ms-empty-state-padding-block-base);
+  --ms-empty-state-padding-inline: var(--ms-empty-state-padding-inline-base);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: var(--ms-empty-state-padding-block)
+    var(--ms-empty-state-padding-inline);
+  text-align: center;
+}
+
+@include options.each-class('ms-empty-state', 'empSize') using ($size, $value) {
+  --ms-empty-state-padding-block: var(--ms-empty-state-padding-block-#{$size});
+  --ms-empty-state-padding-inline: var(
+    --ms-empty-state-padding-inline-#{$size}
+  );
+}
+
+#{options.where('#{$empty-state}__icon')} {
+  display: flex;
+  margin-block-end: var(--ms-empty-state-icon-gap);
+}
+
+#{options.where('#{$empty-state}__icon > svg')} {
+  inline-size: var(--ms-empty-state-icon-size);
+  block-size: var(--ms-empty-state-icon-size);
+}
+
+// NOTE: `text-wrap` evens out the lines where supported (2023), no last line of a single word
+#{options.where('#{$empty-state}__title, #{$empty-state}__description')} {
+  max-inline-size: min(100%, var(--ms-empty-state-text-width));
+  margin: 0;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+#{options.where('#{$empty-state}__description')} {
+  margin-block-start: var(--ms-empty-state-text-gap);
+}
+
+#{options.where('#{$empty-state}__description > p')} {
+  margin: 0;
+}
+
+#{options.where('#{$empty-state}__actions')} {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--ms-spacing-scale-element-lg);
+  margin-block-start: var(--ms-empty-state-actions-gap);
+}

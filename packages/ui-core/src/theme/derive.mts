@@ -2,6 +2,7 @@ import {
   type ColorScheme,
   PALETTE__TOKENS,
   type PaletteColor,
+  SCALE_RAMP__TOKENS,
   SCHEME__TOKENS,
   TONE_DERIVATION__TOKENS,
   type ToneRole,
@@ -19,7 +20,7 @@ import {
 const paletteColor = (name: PaletteColor): RgbaColor =>
   parseColorOrThrow(PALETTE__TOKENS[name], `palette color ${name}`);
 
-const LIGHT_ON_SOLID = paletteColor('gray-50');
+const LIGHT_ON_SOLID = paletteColor('white');
 const DARK_ON_SOLID = paletteColor('gray-900');
 
 /**
@@ -73,14 +74,14 @@ function reachContrast(
 
   const from = toOklch(color);
   const targetLightness = toOklch(target).l;
-  // the shortest way round to yellow, and how far it is (the shift never passes it)
+  // the shortest way round to yellow, and how far it is
   const toLightHue = ((LIGHT_HUE - from.h + 540) % 360) - 180;
   const atShare = (share: number) => {
     const lightness = from.l * share + targetLightness * (1 - share);
-    const turn = Math.min(
-      Math.abs(toLightHue),
-      hueShift * Math.max(0, lightness - from.l),
-    );
+    // NOTE: scaled by the distance to yellow: a violet takes the whole turn, a red less than half
+    // of it, which keeps a lightened error red instead of orange
+    const turn =
+      hueShift * Math.max(0, lightness - from.l) * (Math.abs(toLightHue) / 180);
 
     return oklchToSrgb({
       ...from,
@@ -101,7 +102,7 @@ function reachContrast(
   return atShare(low);
 }
 
-/** Light text on `solid` (`gray-50`), unless dark text (`gray-900`) has more WCAG contrast */
+/** Light text on `solid` (`white`), unless dark text (`gray-900`) has more WCAG contrast */
 function pickOnSolid(solid: RgbaColor): RgbaColor {
   return contrastRatio(solid, LIGHT_ON_SOLID) >=
     contrastRatio(solid, DARK_ON_SOLID)
@@ -109,9 +110,28 @@ function pickOnSolid(solid: RgbaColor): RgbaColor {
     : DARK_ON_SOLID;
 }
 
+// The lightness the `subtle` amounts are tuned for: the one the built-in solids share
+const REFERENCE_SOLID_LIGHTNESS = SCALE_RAMP__TOKENS.lightness[500];
+const MAX_SUBTLE_SHARE = 0.4;
+const NEAR_BLACK_LIGHTNESS = 0.3;
+
+/**
+ * How much of `solid` a soft fill takes on `canvas`, so soft fills of every tone weigh the same: a
+ * bright amber needs more of itself than a violet to tint a white page, a near-black much less.
+ */
+function balancedAmount(solid: RgbaColor, amount: number, canvas: RgbaColor) {
+  const canvasLightness = toOklch(canvas).l;
+  const reach = Math.abs(canvasLightness - toOklch(solid).l);
+  if (reach === 0) return MAX_SUBTLE_SHARE;
+
+  const referenceReach = Math.abs(canvasLightness - REFERENCE_SOLID_LIGHTNESS);
+
+  return Math.min(MAX_SUBTLE_SHARE, (amount * referenceReach) / reach);
+}
+
 type DeriveToneRolesInput = {
   solid: RgbaColor;
-  /** default: the better-contrast of `gray-50` / `gray-900` */
+  /** default: the better-contrast of `white` / `gray-900` */
   onSolid?: RgbaColor;
   /** explicit roles skip derivation (neutral tones keep text / accent = solid) */
   text?: RgbaColor;
@@ -144,7 +164,13 @@ function deriveToneRoles(
   }: DeriveToneRolesInput,
 ): Record<ToneRole, string> {
   const derive = TONE_DERIVATION__TOKENS[scheme];
-  const subtle = mixOklab(solid, derive.subtleAmount, canvas);
+  // NOTE: by the canvas, not the scheme: a tone on a dark band of a light page (`inverse`) needs the
+  // dark scheme's amounts to show
+  const softDerive =
+    TONE_DERIVATION__TOKENS[toOklch(canvas).l < 0.5 ? 'dark' : 'light'];
+  const soft = (amount: number) =>
+    mixOklab(solid, balancedAmount(solid, amount, canvas), canvas);
+  const subtle = soft(softDerive.subtleAmount);
   // NOTE: tinted text sits on any quiet fill: the scheme's (`bg-fill`: table stripes, menus) and
   // the tone's own (a soft badge / alert). The accent (borders, focus, display text) sits on the
   // page and on cards, so the brand color itself is kept wherever it has 3:1 there.
@@ -164,16 +190,18 @@ function deriveToneRoles(
         }),
     );
 
+  // NOTE: a near-black solid (`base` in light) can't get visibly darker, so it lightens on hover
+  const hoverTarget: PaletteColor =
+    toOklch(solid).l < NEAR_BLACK_LIGHTNESS ? 'white' : derive.hoverTarget;
+
   return {
     solid: formatHex(solid),
     'solid-hover': formatHex(
-      mixOklab(solid, derive.hoverAmount, paletteColor(derive.hoverTarget)),
+      mixOklab(solid, derive.hoverAmount, paletteColor(hoverTarget)),
     ),
     'on-solid': formatHex(onSolid),
     subtle: formatHex(subtle),
-    'subtle-hover': formatHex(
-      mixOklab(solid, derive.subtleHoverAmount, canvas),
-    ),
+    'subtle-hover': formatHex(soft(softDerive.subtleHoverAmount)),
     text: tint(text, textSurfaces, derive.textContrast),
     accent: tint(accent, accentSurfaces, derive.accentContrast),
   };

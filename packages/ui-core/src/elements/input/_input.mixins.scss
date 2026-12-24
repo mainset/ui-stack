@@ -1,0 +1,27 @@
+// The look of a field, shared with `ms-combobox`, whose field is a box around an input and tags.
+// NOTE: no CSS output of its own, so a stylesheet using it doesn't repeat the tokens
+@mixin box {
+  border: var(--ms-border-width-base) solid var(--ms-input-border-color);
+  background-color: var(--ms-input-background);
+  transition:
+    border-color var(--ms-duration-fast) var(--ms-easing-standard),
+    background-color var(--ms-duration-fast) var(--ms-easing-standard);
+}
+
+@mixin box-hover {
+  border-color: var(--ms-input-border-color-hover);
+}
+
+@mixin box-readonly {
+  border-color: var(--ms-input-border-color-readonly);
+  background-color: var(--ms-input-background-readonly);
+}
+
+// The border turns to the focus color and thickens. The ring lies over the border, inward (a
+// negative offset as wide as the ring), so there's no second stroke and the field keeps its size.
+// It stays an outline, which forced-colors (high contrast) modes draw.
+@mixin box-focus {
+  border-color: var(--ms-color-focus-ring);
+  outline: var(--ms-input-focus-border-width) solid var(--ms-color-focus-ring);
+  outline-offset: calc(-1 * var(--ms-input-focus-border-width));
+}

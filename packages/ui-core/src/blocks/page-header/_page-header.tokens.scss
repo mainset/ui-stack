@@ -1,0 +1,10 @@
+// Component tokens (Tier 3) of page headers
+:where(:root) {
+  // the actions go under the text where this much of it wouldn't fit beside them
+  --ms-block-page-header-text-min-width: 18rem;
+  --ms-block-page-header-gap: var(--ms-spacing-scale-component-sm);
+
+  // from the title to the sentence under it, and to the badge beside it
+  --ms-block-page-header-text-gap: var(--ms-spacing-scale-element-sm);
+  --ms-block-page-header-title-gap: var(--ms-spacing-scale-element-lg);
+}

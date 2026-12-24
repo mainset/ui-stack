@@ -1,0 +1,65 @@
+// Component tokens: data read by both layers, overridable like every token
+@forward './pricing.tokens';
+@use '../../styles/options';
+
+// Normalize layer: as many plans in a row as fit, all of one height
+$pricing: '.ms-block-pricing';
+$plan: '#{$pricing}__plan';
+
+#{options.where($pricing)} {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, var(--ms-block-pricing-plan-min-width)), 1fr)
+  );
+  gap: var(--ms-block-pricing-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#{options.where($plan)} {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  gap: var(--ms-block-pricing-gap);
+  min-inline-size: 0;
+}
+
+#{options.where('#{$plan}--highlighted')}::before {
+  position: absolute;
+  inset: calc(-1 * var(--ms-card-border-width));
+  pointer-events: none;
+  content: '';
+}
+
+// Prices, buttons and features on one line across the plans, however long the text above them is
+@supports (grid-template-rows: subgrid) {
+  #{options.where($plan)} {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+  }
+
+  @each $row, $part in (1: header, 2: price, 3: action, 4: features) {
+    #{options.where('#{$pricing}__#{$part}')} {
+      grid-row: $row;
+    }
+  }
+}
+
+#{options.where('#{$pricing}__title')} {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ms-spacing-scale-element-lg);
+}
+
+#{options.where('#{$pricing}__price')} {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--ms-spacing-scale-element-lg);
+  margin: 0;
+}

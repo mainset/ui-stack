@@ -3,8 +3,15 @@
   --ms-toast-gutter: var(--ms-spacing-scale-component-base);
   --ms-toast-gap: var(--ms-spacing-scale-element-xl);
   --ms-toast-width: 24rem;
-  --ms-toast-shadow: var(--ms-shadow-lg);
 
   // How far a toast slides in from the inline end
   --ms-toast-enter-distance: var(--ms-space-8);
+  --ms-toast-radius: var(--ms-border-radius-base);
+}
+
+// NOTE: on every theme root: they point at scheme colors
+:where(:root, [data-theme]) {
+  --ms-toast-background: var(--ms-color-bg-raised);
+  --ms-toast-border-color: var(--ms-color-border-default);
+  --ms-toast-shadow: var(--ms-shadow-lg);
 }

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <!-- NOTE: no icon of its own; an empty one saves the request for /favicon.ico -->
+    <link rel="icon" href="data:," />
+    <title>mainset templates</title>
+
+    <!-- styles -->
+
+    <!-- The output of `colorSchemeScript()`: the scheme picked in Settings → Appearance, before the
+         first paint. The page is empty until React mounts, so the theme needs no script of its own;
+         a server-rendered one adds `savedThemeScript()` here -->
+    <script>
+      try {
+        var s = localStorage.getItem('ms-color-scheme');
+        document.documentElement.dataset.theme =
+          s === 'light' || s === 'dark'
+            ? s
+            : matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light';
+      } catch (e) {}
+    </script>
+  </head>
+
+  <body>
+    <div id="templates--react"></div>
+
+    <!-- SPA -->
+  </body>
+</html>

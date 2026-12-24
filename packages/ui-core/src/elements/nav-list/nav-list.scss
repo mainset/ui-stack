@@ -2,8 +2,8 @@
 @use './nav-list.variables' as navListVars;
 
 // Theme layer (mainset look) on top of `nav-list-normalize.scss`. The current link
-// (`aria-current`: `page`, `location`, …) is in the current tone: `soft` tints its row (a
-// sidebar), `line` marks it on the list's guide line (contents of a page). Nested lists hang
+// (`aria-current`: `page`, `location`, …) takes the text color: `soft` fills its row (a
+// sidebar), `line` marks it on the list's guide line in the current tone (contents of a page). Nested lists hang
 // on a guide line.
 // NOTE: logical borders, so the guide line is on the start side in RTL too
 $nav: navListVars.$class-selector;
@@ -42,12 +42,12 @@ $current: '[aria-current]:not([aria-current="false"])';
 
 #{options.where('#{$soft-link}#{$current}')} {
   font-weight: var(--ms-font-weight-medium);
-  color: var(--ms-tone-text);
-  background-color: var(--ms-tone-subtle);
+  color: var(--ms-nav-list-link-color-current);
+  background-color: var(--ms-nav-list-link-bg-current);
 }
 
 #{options.where('#{$nav}__group-label')} {
-  font-weight: var(--ms-font-weight-semibold);
+  font-weight: var(--ms-font-weight-medium);
   color: var(--ms-nav-list-group-label-color);
 }
 
@@ -69,6 +69,6 @@ $current: '[aria-current]:not([aria-current="false"])';
 }
 
 #{options.where('#{$line-link}#{$current}')} {
-  color: var(--ms-tone-text);
+  color: var(--ms-nav-list-link-color-current);
   border-inline-start-color: var(--ms-tone-solid);
 }

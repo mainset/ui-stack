@@ -14,11 +14,14 @@ theme here is themed in React too**.
 | [Blocks](./blocks.md)                                   | page skeletons with their structure defined (`ms-block-layout`): classes, states, tokens |
 | [Live theming (`createTheme`)](./live-theming.md)       | derive a full theme from one brand color, at runtime, on the server or in a build        |
 | [Custom builds (`buildStylesheet`)](./custom-builds.md) | move the breakpoints, add a tone, bake brand colors in; what can change where; limits    |
-| [Token reference](./tokens.md)                          | look up every `--ms-*` custom property                                                   |
+| [Token reference](./tokens.md)                          | look up the global `--ms-*` custom properties: colors, type, spacing, shape, motion      |
+| [Component token reference](./component-tokens.md)      | look up every `--ms-{component}-*` custom property and its default                       |
 | [Changing the built-in tokens](./maintaining-tokens.md) | maintainers: add a palette color or tone, or change the defaults in this package         |
 
 Using React? Start with [Theming in React](../../react/docs/theming.md), which covers the props,
 `<MainSetProvider theme>` and `useTheme()`.
+
+Why it's built this way: [architecture](https://github.com/mainset/ui-stack/tree/main/docs/architecture).
 
 Package-level details (entries, codegen, responsive props, browser support) are in the
 [package README](../README.md).

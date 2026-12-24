@@ -19,6 +19,17 @@ $card: '.ms-card';
   overflow: hidden;
 }
 
+// The parts of a flush card: a padded body, and a strip along its bottom edge
+#{options.where('#{$card}__body')} {
+  box-sizing: border-box;
+  padding: var(--ms-card-padding);
+}
+
+#{options.where('#{$card}__footer')} {
+  box-sizing: border-box;
+  padding: var(--ms-card-footer-padding-block) var(--ms-card-padding);
+}
+
 // An accordion in a flush card: its rows reach the edges (lines, hover, focus ring), their text
 // sits at the card's padding
 #{options.where('#{$card}--flush .ms-disclosure')} {

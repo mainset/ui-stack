@@ -9,6 +9,9 @@ $table: tableVars.$class-selector;
 $cell: '#{$table} > * > tr > th, #{$table} > * > tr > td';
 
 #{options.where('.ms-table-wrapper')} {
+  // NOTE: the box of what's positioned in it: a visually hidden label in a scrolled-out cell would
+  // widen the page instead
+  position: relative;
   overflow: auto;
   max-inline-size: 100%;
 }
@@ -71,4 +74,141 @@ $cell: '#{$table} > * > tr > th, #{$table} > * > tr > td';
   box-sizing: border-box;
   inline-size: var(--ms-table-sort-icon-size);
   block-size: var(--ms-table-sort-icon-size);
+}
+
+// The checkbox of a row, or of all of them: a column as narrow as it is
+#{options.where('#{$table}__selection')} {
+  inline-size: 1px;
+  padding-inline-end: 0;
+}
+
+// NOTE: its padding is room to hit it, without room in the cell; `user-select`: a click with Shift
+// (a range of rows) would select the text up to it
+#{options.where('#{$table}__selection-target')} {
+  display: inline-flex;
+  align-items: center;
+  margin: calc(-1 * var(--ms-spacing-scale-element-lg));
+  padding: var(--ms-spacing-scale-element-lg);
+  vertical-align: middle;
+  cursor: pointer;
+  user-select: none;
+}
+
+// NOTE: a selection bar covers the bottom of the viewport: a checkbox the keyboard goes to scrolls
+// clear of it
+#{options.where('#{$table}__selection-target input')} {
+  scroll-margin-block-end: 5rem;
+}
+
+// ----- Stacked: a row is a block: its title (the row header, or the first cell) with the actions
+// (a last cell without a label) at its end, then a line per cell, its column's name first -----
+@include tableVars.stacked using ($stacked) {
+  $row: '#{$stacked} > :not(thead) > tr';
+  $selection: '.ms-table__selection';
+  $title: '#{$row} > th, #{$row} > :first-child, #{$row} > #{$selection} + *';
+  $plain-row: '.ms-table-wrapper:not(.ms-table-wrapper--framed) > #{$stacked}:not(#{$table}--hoverable):not(#{$table}--striped) > :not(thead) > tr';
+
+  #{options.where('#{$stacked}, #{$stacked} > *, #{$stacked} > thead > tr, #{$stacked} > thead > tr > *')} {
+    display: block;
+    inline-size: auto;
+    text-align: start;
+  }
+
+  // The column names stay for assistive tech, the checkbox of all rows for everybody
+  // NOTE: a name shows while its sort button has the keyboard focus, which must never be out of sight
+  #{options.where('#{$stacked} > thead > tr > :not(#{$selection}):not(:focus-within)')} {
+    position: absolute;
+    overflow: hidden;
+    inline-size: 1px;
+    block-size: 1px;
+    clip-path: inset(50%);
+  }
+
+  #{options.where('#{$stacked} > thead > tr > #{$selection} > .ms-table__selection-target')}::after {
+    content: attr(data-label);
+    content: attr(data-label) / '';
+    padding-inline-start: var(--ms-table-cell-padding-inline);
+  }
+
+  // The checkbox, the title and the lines, the actions
+  #{options.where($row)} {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) fit-content(50%);
+    align-items: center;
+    padding-block: var(--ms-table-stacked-row-padding-block);
+  }
+
+  #{options.where('#{$row} > *')} {
+    display: block;
+    grid-column: 2 / -1;
+    padding-block: var(--ms-table-stacked-line-padding-block);
+    text-align: start;
+    overflow-wrap: break-word;
+  }
+
+  #{options.where('#{$row} > [data-label]')} {
+    display: grid;
+    grid-template-columns: var(--ms-table-stacked-label-width) minmax(0, 1fr);
+    column-gap: var(--ms-table-cell-padding-inline);
+    align-items: baseline;
+  }
+
+  // NOTE: the second `content` (with empty alt text) keeps screen readers from saying the column's
+  // name twice, where supported
+  #{options.where('#{$row} > [data-label]')}::before {
+    content: attr(data-label);
+    content: attr(data-label) / '';
+    min-inline-size: 0;
+    hyphens: auto;
+  }
+
+  #{options.where($title)} {
+    display: block;
+    grid-column: 2;
+    padding-block: 0 var(--ms-spacing-scale-element-base);
+  }
+
+  #{options.where('#{$row} > #{$selection}')} {
+    grid-row: 1;
+    grid-column: 1;
+    inline-size: auto;
+  }
+
+  #{options.where('#{$row} > td:last-child:not([data-label])')} {
+    grid-row: 1;
+    grid-column: 3;
+    padding-block: 0 var(--ms-spacing-scale-element-base);
+    text-align: end;
+  }
+
+  // A cell across the table, e.g. an empty state
+  #{options.where('#{$row} > :only-child')} {
+    grid-column: 1 / -1;
+    padding-block: 0;
+    text-align: start;
+  }
+
+  // Without a frame, and without a background behind the rows: they start and end where the text
+  // around the table does. The room between a checkbox, the title and the actions stays
+  #{options.where('#{$plain-row} > *')} {
+    padding-inline-start: 0;
+  }
+
+  #{options.where('#{$plain-row} > #{$selection} ~ *')} {
+    padding-inline-start: var(--ms-table-cell-padding-inline);
+  }
+
+  #{options.where('#{$plain-row} > [data-label], #{$plain-row} > :last-child')} {
+    padding-inline-end: 0;
+  }
+
+  // NOTE: a cell with nothing in it takes no line, but stays a cell: without it, assistive tech
+  // would count the ones after it into the wrong columns
+  #{options.where('#{$row} > :empty')} {
+    padding-block: 0;
+  }
+
+  #{options.where('#{$title}, #{$row} > :empty')}::before {
+    content: none;
+  }
 }

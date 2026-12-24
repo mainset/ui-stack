@@ -1,0 +1,68 @@
+@use '../../styles/options';
+@use './input-group.variables' as inputGroupVars;
+
+// Theme layer (mainset look) on top of `input-group-normalize.scss`: the frame looks like an
+// `.ms-input` in every state (`input.scss`), the input inside is bare
+$group: inputGroupVars.$class-selector;
+$input: '#{$group} > .ms-input';
+$frame: '#{$group}__frame';
+
+// NOTE: (0,0,1), as `.ms-input` itself, and after it
+input#{options.where($input)} {
+  background-color: transparent;
+  outline: none;
+  opacity: 1;
+}
+
+#{options.where($frame)} {
+  border: var(--ms-control-border-width) solid var(--ms-input-border-color);
+  border-radius: inherit;
+  background-color: var(--ms-input-background);
+  transition:
+    border-color var(--ms-duration-fast) var(--ms-easing-standard),
+    background-color var(--ms-duration-fast) var(--ms-easing-standard);
+}
+
+#{options.where('#{$group}__start, #{$group}__end')} {
+  color: var(--ms-input-group-addon-color);
+}
+
+@media (any-hover: hover) {
+  #{options.where('#{$group}:hover > .ms-input:not(:disabled) ~ #{$frame}')} {
+    border-color: var(--ms-input-border-color-hover);
+  }
+}
+
+#{options.where('#{$input}[readonly] ~ #{$frame}')} {
+  border-color: var(--ms-input-border-color-readonly);
+  background-color: var(--ms-input-background-readonly);
+}
+
+// The focus of the input only: a button inside shows a ring of its own
+#{options.where('#{$input}:focus ~ #{$frame}')} {
+  border-color: var(--ms-color-focus-ring);
+  outline: var(--ms-input-focus-border-width) solid var(--ms-color-focus-ring);
+  outline-offset: calc(-1 * var(--ms-input-focus-border-width));
+}
+
+// NOTE: separate rules, a browser without `:user-invalid` (< 2023) drops a selector list using it
+@each $state in ('[aria-invalid="true"]', ':user-invalid') {
+  #{options.where('#{$input}#{$state} ~ #{$frame}')} {
+    border-color: var(--ms-color-error-accent);
+    outline-color: var(--ms-color-error-accent);
+  }
+}
+
+#{options.where('#{$group}--disabled, fieldset:disabled #{$group}')} {
+  opacity: var(--ms-opacity-disabled);
+}
+
+// Faded with the group already
+#{options.where('#{$group}--disabled .ms-button:disabled, fieldset:disabled #{$group} .ms-button:disabled')} {
+  opacity: 1;
+}
+
+// NOTE: its own rule: a browser without `:focus-visible` drops a selector list using it
+#{options.where('#{$group}__start > :focus-visible, #{$group}__end > :focus-visible')} {
+  outline-offset: 0;
+}

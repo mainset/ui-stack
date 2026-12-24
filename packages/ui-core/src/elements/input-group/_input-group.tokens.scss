@@ -1,0 +1,9 @@
+// Component tokens (Tier 3) of input groups. Border, fill and focus: the `--ms-input-*` ones
+:where(:root) {
+  --ms-input-group-icon-size: 1rem;
+}
+
+// NOTE: on every theme root: they point at scheme colors
+:where(:root, [data-theme]) {
+  --ms-input-group-addon-color: var(--ms-color-text-muted);
+}

@@ -1,0 +1,37 @@
+@use '../../styles/options';
+
+// Theme layer (mainset look) on top of `empty-state-normalize.scss`: a plain muted icon, a title in
+// the text color and a muted text. No border or background: the card or the table around it has them
+$empty-state: '.ms-empty-state';
+
+#{options.where($empty-state)} {
+  font-size: var(--ms-font-size-text-sm);
+  letter-spacing: var(--ms-letter-spacing-text-sm);
+  line-height: var(--ms-line-height-text-sm);
+}
+
+#{options.where('#{$empty-state}__icon')} {
+  color: var(--ms-empty-state-icon-color);
+}
+
+#{options.where('#{$empty-state}__icon--toned')} {
+  color: var(--ms-tone-text);
+}
+
+#{options.where('#{$empty-state}__title')} {
+  font-size: var(--ms-font-size-text-base);
+  font-weight: var(--ms-font-weight-semibold);
+  letter-spacing: var(--ms-letter-spacing-text-base);
+  line-height: var(--ms-line-height-text-base);
+  color: var(--ms-empty-state-title-color);
+}
+
+#{options.where('#{$empty-state}--size-sm > #{$empty-state}__title')} {
+  font-size: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+}
+
+#{options.where('#{$empty-state}__description')} {
+  color: var(--ms-empty-state-text-color);
+}

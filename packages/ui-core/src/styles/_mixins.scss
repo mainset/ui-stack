@@ -33,6 +33,20 @@
   }
 }
 
+// The exact opposite of `media-up`, down to a fraction of a pixel
+// @example @include media-down(md) { ... } // < 768px
+@mixin media-down($breakpoint) {
+  $min-width: map.get(msVariable.$breakpoint-map, $breakpoint);
+
+  @if not $min-width or $min-width == 0 {
+    @error 'Nothing is below the breakpoint `#{$breakpoint}`. Expected one of: #{map.keys(msVariable.$breakpoint-map)}, except the first';
+  }
+
+  @media not all and (min-width: $min-width) {
+    @content;
+  }
+}
+
 // Emits the content once as-is, then once per breakpoint with a `@{breakpoint}` class suffix,
 // e.g. `.ms-flex--flex-direction-row` + `.ms-flex--flex-direction-row\@md` inside `min-width: 48rem`.
 // Matches the class names produced by responsive props: `flxDirection={{ base: 'column', md: 'row' }}`.

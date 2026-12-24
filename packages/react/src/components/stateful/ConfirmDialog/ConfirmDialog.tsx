@@ -13,11 +13,22 @@ import { Dialog } from '../Dialog/index.mjs';
 interface ConfirmDialogProps {
   /** Controlled: open while the action waits for an answer */
   cfmIsOpen: boolean;
+  /**
+   * Asks to close (`false`): Cancel, Escape, and once the promise of `cfmOnConfirm` is done; never
+   * while pending
+   */
+  cfmOnOpenChange: (isOpen: boolean) => void;
+  /**
+   * Runs the action. Return its promise and the dialog does the rest: the confirm button is
+   * pending until it settles, then the dialog closes, or stays open and tells why it failed.
+   * Return nothing, or pass `cfmIsPending` or `cfmError`, and the rest is yours, closing it too
+   */
+  cfmOnConfirm: () => unknown;
   /** The question, e.g. "Delete the project?" */
   cfmTitle: React.ReactNode;
-  /** What happens, and that it can't be undone */
+  /** What happens, and whether it can be undone */
   children?: React.ReactNode;
-  /** The confirm button, e.g. "Delete" */
+  /** The confirm button: the action's own verb, e.g. "Delete" */
   cfmConfirmLabel: React.ReactNode;
   /** @default 'Cancel' */
   cfmCancelLabel?: React.ReactNode;
@@ -27,36 +38,42 @@ interface ConfirmDialogProps {
   cfmTypeToConfirm?: string | undefined;
   /** The label of that field @default 'Type “<cfmTypeToConfirm>” to confirm' */
   cfmTypeToConfirmLabel?: React.ReactNode;
-  /** The action runs: the confirm button spins, nothing closes the dialog */
+  /**
+   * What to say when the promise fails, shown above the content; `null` says nothing (the person
+   * cancelled a step of it). Report the error here too
+   * @default () => 'Something went wrong. Try again.'
+   */
+  cfmGetErrorText?: ((error: unknown) => React.ReactNode) | undefined;
+  /** The action runs, when you keep that yourself: the confirm button is pending */
   cfmIsPending?: boolean | undefined;
-  /** Why the action failed, shown above the content */
+  /** Why the action failed, when you keep that yourself */
   cfmError?: React.ReactNode;
-  cfmOnConfirm: () => void;
-  /** Cancel, Escape or the close request — never while pending */
-  cfmOnCancel: () => void;
 }
 
+const defaultErrorText = () => 'Something went wrong. Try again.';
+
 /**
- * A destructive action, asked once more: an `alertdialog` (a backdrop click doesn't close it)
- * whose confirm button is in the error tone, with — for the worst actions — a name to type
- * first. Controlled: the app opens it, runs the action on `cfmOnConfirm`, and closes it.
+ * An action worth a second thought, asked once more: an `alertdialog` (a backdrop click doesn't
+ * close it) whose confirm button is in the error tone, with — for the worst actions — a name to
+ * type first. Return the action's promise from `cfmOnConfirm` and it waits, closes or tells the
+ * error by itself.
  *
  * @example
  * <ConfirmDialog
  *   cfmIsOpen={isDeleting}
+ *   cfmOnOpenChange={setIsDeleting}
  *   cfmTitle="Delete the project?"
  *   cfmConfirmLabel="Delete"
  *   cfmTypeToConfirm={project.name}
- *   cfmIsPending={isPending}
- *   cfmError={error}
- *   cfmOnConfirm={deleteProject}
- *   cfmOnCancel={() => setIsDeleting(false)}
+ *   cfmOnConfirm={() => api.deleteProject(project.id)}
  * >
  *   Its deploys and data go with it. This can’t be undone.
  * </ConfirmDialog>
  */
 function ConfirmDialog({
   cfmIsOpen,
+  cfmOnOpenChange,
+  cfmOnConfirm,
   cfmTitle,
   children,
   cfmConfirmLabel,
@@ -64,28 +81,51 @@ function ConfirmDialog({
   cfmTheme = 'error',
   cfmTypeToConfirm,
   cfmTypeToConfirmLabel,
-  cfmIsPending = false,
+  cfmGetErrorText = defaultErrorText,
+  cfmIsPending,
   cfmError,
-  cfmOnConfirm,
-  cfmOnCancel,
 }: ConfirmDialogProps) {
   const [typed, setTyped] = React.useState('');
+  const [isRunning, setIsRunning] = React.useState(false);
+  const [failure, setFailure] = React.useState<React.ReactNode>(null);
 
   // NOTE: a dialog opened again starts empty
   React.useEffect(() => {
-    if (cfmIsOpen) setTyped('');
+    if (!cfmIsOpen) return;
+
+    setTyped('');
+    setFailure(null);
   }, [cfmIsOpen]);
 
+  const isPending = cfmIsPending || isRunning;
+  // An app that keeps the error catches it, so its promise is fulfilled even when the action
+  // failed: closing on it would hide why
+  const isKeptByApp = cfmIsPending !== undefined || cfmError !== undefined;
   const isConfirmable =
     cfmTypeToConfirm === undefined || typed.trim() === cfmTypeToConfirm;
-  const hasError =
-    cfmError !== undefined && cfmError !== null && cfmError !== false;
+  const error = cfmError || failure;
+
+  const confirm = async () => {
+    const result = cfmOnConfirm();
+    if (isKeptByApp || !(result instanceof Promise)) return;
+
+    setFailure(null);
+    setIsRunning(true);
+    try {
+      await result;
+      cfmOnOpenChange(false);
+    } catch (reason) {
+      setFailure(cfmGetErrorText(reason));
+    } finally {
+      setIsRunning(false);
+    }
+  };
 
   return (
     <Dialog
       dlgIsOpen={cfmIsOpen}
       dlgOnOpenChange={(isOpen) => {
-        if (!isOpen && !cfmIsPending) cfmOnCancel();
+        if (!isOpen && !isPending) cfmOnOpenChange(false);
       }}
       dlgRole="alertdialog"
       dlgSize="sm"
@@ -93,7 +133,7 @@ function ConfirmDialog({
       <Dialog.Form
         onSubmit={(event: React.FormEvent<HTMLFormElement>) => {
           event.preventDefault();
-          if (isConfirmable && !cfmIsPending) cfmOnConfirm();
+          if (isConfirmable && !isPending) confirm();
         }}
       >
         <Dialog.Header>
@@ -101,7 +141,7 @@ function ConfirmDialog({
         </Dialog.Header>
         <Dialog.Body>
           <Stack>
-            {hasError && <Alert srfTheme="error">{cfmError}</Alert>}
+            {error && <Alert srfTheme="error">{error}</Alert>}
             {children}
             {cfmTypeToConfirm !== undefined && (
               <Field
@@ -121,14 +161,14 @@ function ConfirmDialog({
           </Stack>
         </Dialog.Body>
         <Dialog.Footer>
-          <Button type="button" onClick={cfmOnCancel} disabled={cfmIsPending}>
+          <Button onClick={() => cfmOnOpenChange(false)} disabled={isPending}>
             {cfmCancelLabel}
           </Button>
           <Button
             type="submit"
             srfTheme={cfmTheme}
             srfVariant="solid"
-            btnIsPending={cfmIsPending}
+            btnIsPending={isPending}
             disabled={!isConfirmable}
           >
             {cfmConfirmLabel}

@@ -1,0 +1,5 @@
+/* In CSS, not as JS imports: an import sorter would put index.css before reset.css, and a later
+   reset would undo the components. No styles of its own: a template that needs some has found a gap
+   in the library. */
+@import '@mainset/ui-core/styles/reset.css';
+@import '@mainset/ui-core/styles/index.css';

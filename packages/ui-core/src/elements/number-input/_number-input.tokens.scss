@@ -1,0 +1,4 @@
+// Component tokens (Tier 3) of number inputs. Everything else: the `--ms-input-*` ones
+:where(:root) {
+  --ms-number-input-step-gap: var(--ms-spacing-scale-element-xs);
+}

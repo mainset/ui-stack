@@ -20,8 +20,8 @@ type NavListProps = React.ComponentPropsWithRef<'ul'> & NavListStyleProps;
 /**
  * A vertical list of links (put it in a `nav` with an `aria-label`): `NavList.Item`s, each a
  * `NavList.Link`, a nested `NavList`, or a `NavList.Group` that opens without script. The
- * current link is the one with `aria-current` (`page`, `location`, …), in the current tone.
- * `navVariant`: `soft` (default) tints the current row, `line` marks it on a guide line.
+ * current link is the one with `aria-current` (`page`, `location`, …).
+ * `navVariant`: `soft` (default) fills the current row, `line` marks it on a guide line.
  *
  * @example
  * <nav aria-label="Docs">
@@ -57,19 +57,46 @@ function NavListItem({ className, ...props }: NavListItemProps) {
 type NavListLinkElementType = 'a' | AnyComponent;
 
 type NavListLinkProps<C extends NavListLinkElementType = 'a'> =
-  PolymorphicProps<'navAs', C>;
+  PolymorphicProps<
+    'navAs',
+    C,
+    {
+      /** Before the label: an icon (decorative, hidden from assistive tech) */
+      navIconStart?: React.ReactNode;
+      /** After the label, at the end of the row: a count, a badge */
+      navIconEnd?: React.ReactNode;
+    }
+  >;
 
-/** A whole-row link; `navAs={RouterLink}` keeps the router's navigation */
+/**
+ * A whole-row link; `navAs={RouterLink}` keeps the router's navigation
+ *
+ * @example <NavList.Link href="/deploys" navIconStart={<Rocket />}>Deploys</NavList.Link>
+ */
 function NavListLink<C extends NavListLinkElementType = 'a'>({
   navAs,
+  navIconStart,
+  navIconEnd,
 
   className,
+  children,
   ...props
 }: NavListLinkProps<C>): React.ReactElement {
-  return React.createElement(navAs || 'a', {
-    className: cnx(className, `${NAV_LIST}__link`),
-    ...props,
-  });
+  return React.createElement(
+    navAs || 'a',
+    {
+      className: cnx(className, `${NAV_LIST}__link`),
+      ...props,
+    },
+    navIconStart && (
+      <span className={`${NAV_LIST}__icon`} aria-hidden="true">
+        {navIconStart}
+      </span>
+    ),
+    // NOTE: one box, so a label of several parts (text and `<code>`) wraps as text
+    <span className={`${NAV_LIST}__label`}>{children}</span>,
+    navIconEnd,
+  );
 }
 
 type NavListGroupProps = React.ComponentPropsWithRef<'details'> & {

@@ -1,5 +1,9 @@
 'use client';
 
+import {
+  BACKDROP__CLASS_NAME_CONFIG,
+  composeClassNames,
+} from '@mainset/ui-core';
 import React from 'react';
 import ReactDOMClient from 'react-dom';
 
@@ -8,7 +12,6 @@ import {
   useGlobalBodyScrollLock,
   useGlobalEscapeOverlay,
 } from '../../components/stateful/Overlay/overlay-hooks/index.mjs';
-import { Backdrop } from '../../elements/Backdrop/index.mjs';
 import { useIsClient } from '../../hooks/useIsClient.mjs';
 // NOTE: avoid loop dependency as MainSetProvider uses OverlayContainer
 import {
@@ -32,9 +35,12 @@ const OverlayContainer = () => {
 
   return ReactDOMClient.createPortal(
     <div id={OVERLAY_CONTAINER_ID}>
-      <Backdrop
-        bckIsVisible={isAnyOverlayOpen}
-        bckOnClick={() => dismissTop('backdrop')}
+      <div
+        className={composeClassNames([BACKDROP__CLASS_NAME_CONFIG], {
+          bckIsVisible: isAnyOverlayOpen,
+        })}
+        aria-hidden="true"
+        onClick={() => dismissTop('backdrop')}
       />
     </div>,
     document.body,

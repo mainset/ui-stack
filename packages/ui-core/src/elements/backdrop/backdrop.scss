@@ -4,5 +4,5 @@
 // Theme layer (mainset look) on top of `backdrop-normalize.scss`
 #{options.where(backdropVars.$class-selector)} {
   background-color: var(--ms-backdrop-color);
-  transition: opacity var(--ms-duration-slow) var(--ms-easing-standard);
+  transition: opacity var(--ms-duration-base) var(--ms-easing-standard);
 }

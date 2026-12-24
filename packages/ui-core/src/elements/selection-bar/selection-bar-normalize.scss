@@ -1,0 +1,49 @@
+// Component tokens: data read by both layers, overridable like every token
+@forward './selection-bar.tokens';
+@use '../../styles/options';
+
+// Normalize layer: a row, as wide as its content, at the bottom of the viewport as long as its
+// parent is in view; on a narrow screen the actions go under the count
+$bar: '.ms-selection-bar';
+
+// NOTE: empty but there (see the TS constants), and out of the flow: a parent with a gap leaves
+// no room for it
+#{options.where($bar)} {
+  position: absolute;
+  outline: none;
+}
+
+#{options.where('#{$bar}[data-state="open"]')} {
+  position: sticky;
+  inset-block-end: calc(
+    var(--ms-selection-bar-offset) + env(safe-area-inset-bottom, 0px)
+  );
+  z-index: var(--ms-z-index-sticky);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ms-spacing-scale-element-lg) var(--ms-spacing-scale-component-lg);
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  inline-size: max-content;
+  max-inline-size: 100%;
+  margin-inline: auto;
+  padding: var(--ms-selection-bar-padding);
+}
+
+#{options.where('#{$bar}__summary, #{$bar}__actions')} {
+  display: flex;
+  align-items: center;
+  gap: var(--ms-spacing-scale-element-base);
+  min-inline-size: 0;
+}
+
+#{options.where('#{$bar}__actions')} {
+  flex-wrap: wrap;
+}
+
+#{options.where('#{$bar}__count')} {
+  min-inline-size: 0;
+  padding-inline-start: var(--ms-spacing-scale-element-base);
+  overflow-wrap: break-word;
+}

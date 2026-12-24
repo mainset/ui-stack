@@ -81,7 +81,6 @@ function ToastItem({ entry, isPaused, onDismiss, onRemove }: ToastItemProps) {
         tstAction && (
           <Button
             btnSize="sm"
-            srfVariant="outlined"
             onClick={() => {
               tstAction.onClick();
               onDismiss(tstId);

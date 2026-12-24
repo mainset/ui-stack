@@ -1,0 +1,20 @@
+@use '../../styles/options';
+
+// Theme layer (mainset look) on top of `meter-normalize.scss`: small text, the label in the
+// body color, the amount muted; the bar takes its tone (`ms-tone-*` on the `ms-progress`)
+$meter: '.ms-meter';
+
+#{options.where($meter)} {
+  font-size: var(--ms-font-size-text-sm);
+  letter-spacing: var(--ms-letter-spacing-text-sm);
+  line-height: var(--ms-line-height-text-sm);
+}
+
+#{options.where('#{$meter}__label')} {
+  font-weight: var(--ms-font-weight-medium);
+  color: var(--ms-meter-label-color);
+}
+
+#{options.where('#{$meter}__value')} {
+  color: var(--ms-meter-value-color);
+}

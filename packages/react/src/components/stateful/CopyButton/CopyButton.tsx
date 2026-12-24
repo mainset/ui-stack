@@ -3,16 +3,17 @@
 import React from 'react';
 
 import { VisuallyHidden } from '../../../elements/VisuallyHidden/index.mjs';
+import type { CopyText } from '../../../hooks/useCopyToClipboard.mjs';
 import { useCopyToClipboard } from '../../../hooks/useCopyToClipboard.mjs';
 import type { ButtonProps } from '../../stateless/Button/index.mjs';
 import { Button } from '../../stateless/Button/index.mjs';
 
 type CopyButtonProps = Omit<
   ButtonProps<'button'>,
-  'btnAs' | 'onClick' | 'children'
+  'btnAs' | 'btnIsPending' | 'onClick' | 'children'
 > & {
-  /** The text it copies */
-  cpyText: string;
+  /** The text it copies, or a function that gets it on the click (the button is pending then) */
+  cpyText: CopyText;
   /** @default 'Copy' */
   cpyLabel?: string | undefined;
   /** Shown (and announced) for a moment after copying @default 'Copied' */
@@ -66,6 +67,7 @@ function CopyButton({
   const { copy, status } = useCopyToClipboard();
   const label = {
     idle: cpyLabel,
+    pending: cpyLabel,
     copied: cpyCopiedLabel,
     failed: cpyFailedLabel,
   }[status];
@@ -77,6 +79,7 @@ function CopyButton({
         type="button"
         {...props}
         btnIsIcon={btnIsIcon}
+        btnIsPending={status === 'pending'}
         btnIconStart={btnIsIcon ? undefined : (btnIconStart ?? icon)}
         aria-label={btnIsIcon ? label : undefined}
         onClick={async () => {
@@ -89,7 +92,7 @@ function CopyButton({
       </Button>
       {/* NOTE: next to the button, not in it — a button's content is presentational */}
       <VisuallyHidden role="status">
-        {status === 'idle' ? '' : label}
+        {status === 'copied' || status === 'failed' ? label : ''}
       </VisuallyHidden>
     </>
   );

@@ -1,11 +1,10 @@
 'use client';
 
-import { createTheme } from '@mainset/ui-core/theme';
+import { createTheme, readSavedTheme, saveTheme } from '@mainset/ui-core/theme';
 import React from 'react';
 
 // NOTE: avoid loop dependency as MainSetProvider uses OverlayContainer
 import { OverlayContainer } from '../Overlay/OverlayContainer.js';
-import type { SessionStore } from '../Session/session.types.mjs';
 import { ToastRegion } from '../Toast/ToastRegion.js';
 import { MainSetStoreContext, useMainSetState } from './MainSetContext.mjs';
 import type { MainSetStore } from './main-set-store.mjs';
@@ -13,8 +12,8 @@ import { createMainSetStore } from './main-set-store.mjs';
 import type {
   MainSetInitialStateOption,
   MainSetTheme,
-  MainSetUser,
 } from './main-set.types.mjs';
+import { useThemeStorage } from './use-theme-storage.mjs';
 
 interface MainSetProviderOwnProps {
   children?: React.ReactNode;
@@ -25,6 +24,13 @@ interface MainSetProviderOwnProps {
    * Invalid colors throw (see `createTheme` in `@mainset/ui-core/theme`).
    */
   theme?: MainSetTheme | undefined;
+  /**
+   * Keeps the theme a visitor picks (`useTheme().setTheme`) in `localStorage` under this key, e.g.
+   * `THEME__STORAGE_KEY`: it wins over `theme` on their next visits, until `setTheme(undefined)`
+   * forgets it. Add `savedThemeScript()` of `@mainset/ui-core/theme` to the `<head>`, so it's
+   * there in the first paint
+   */
+  themeStorageKey?: string | undefined;
   /** CSP nonce for the theme `<style>` element */
   themeNonce?: string | undefined;
   /** The name of the toast list for assistive tech, in the page's language @default 'Notifications' */
@@ -33,22 +39,13 @@ interface MainSetProviderOwnProps {
 
 type MainSetProviderProps = MainSetProviderOwnProps &
   (
-    | ({
-        /**
-         * Who is signed in — `createSession()` of `@mainset/web/session`, or any store of its
-         * shape — mirrored into `state.auth` for `useSession()` and `SecureRoute`. It starts
-         * loading once the provider mounts; a server render shows its current state (`loading`)
-         */
-        session?: SessionStore<MainSetUser> | undefined;
-        store?: undefined;
-      } & MainSetInitialStateOption)
+    | ({ store?: undefined } & MainSetInitialStateOption)
     | {
         /**
          * A store made with `createMainSetStore()`, to reach it outside React too; give it the
-         * session and the starting state there
+         * starting state there
          */
         store: MainSetStore;
-        session?: undefined;
         initialState?: undefined;
       }
   );
@@ -75,18 +72,19 @@ function ThemeStyle({ nonce }: { nonce?: string | undefined }) {
 }
 
 /**
- * The root of every mainset React app, mounted once: keeps the MainSet state — who is signed in
- * (`auth`), the UI the library manages (`ui`: theme, overlays, toasts, layouts) and the app's own
- * (`custom`, `ui.custom`) — and renders the theme, the overlays' backdrop and the toasts.
+ * The root of every mainset React app, mounted once: keeps the MainSet state — the UI the library
+ * manages (`ui`: theme, overlays, toasts, layouts) and the app's own (`custom`, `ui.custom`) —
+ * and renders the theme, the overlays' backdrop and the toasts.
  *
  * @example
- * <MainSetProvider session={session} toastRegionLabel={t('notifications')}>
+ * <MainSetProvider toastRegionLabel={t('notifications')}>
  *   <RouterProvider router={router} />
  * </MainSetProvider>
  */
 function MainSetProvider({
   children,
   theme,
+  themeStorageKey,
   themeNonce,
   toastRegionLabel,
   ...storeProps
@@ -96,12 +94,11 @@ function MainSetProvider({
       storeProps.store ??
       createMainSetStore({
         ...(storeProps as MainSetInitialStateOption),
-        ...(storeProps.session && { session: storeProps.session }),
         theme,
       }),
   );
 
-  React.useEffect(() => store.connect(), [store]);
+  useThemeStorage(store, themeStorageKey);
 
   // A new `theme` prop (by its CSS, so an inline `theme={{ … }}` object doesn't reset
   // `setTheme` changes on every render) replaces the theme
@@ -114,8 +111,17 @@ function MainSetProvider({
     if (themePropCssRef.current === themePropCss) return;
 
     themePropCssRef.current = themePropCss;
+    if (themeStorageKey) {
+      // NOTE: the visitor's own pick stays
+      if (readSavedTheme(themeStorageKey)) return;
+      store.theme.set(theme);
+      // The app's theme isn't a pick: nothing to keep
+      saveTheme(null, themeStorageKey);
+      return;
+    }
+
     store.theme.set(theme);
-  }, [store, theme, themePropCss]);
+  }, [store, theme, themePropCss, themeStorageKey]);
 
   return (
     <MainSetStoreContext.Provider value={store}>

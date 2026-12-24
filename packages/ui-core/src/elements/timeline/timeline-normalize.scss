@@ -66,7 +66,6 @@ $timeline: '.ms-timeline';
 
 #{options.where('#{$timeline}__time')} {
   flex-shrink: 0;
-  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 

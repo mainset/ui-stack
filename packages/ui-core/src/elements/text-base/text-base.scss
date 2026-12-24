@@ -5,10 +5,7 @@
 @use './text-base.variables' as vars;
 
 // Utility: every `txt*` class is generated from `TEXT_BASE__CLASS_NAME_CONFIG` options.
-// The bare `.ms-text` default is 0-specificity, so any `txt*` / app class overrides it.
-#{options.where(vars.$class-selector)} {
-  line-height: 1;
-}
+// The bare `.ms-text` sets nothing: size, line height and color are the surrounding text's.
 
 #{options.where('#{vars.$class-selector}--readable-width')} {
   max-inline-size: var(--ms-text-readable-width);

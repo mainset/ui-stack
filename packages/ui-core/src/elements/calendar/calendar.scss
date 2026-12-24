@@ -1,0 +1,105 @@
+@use '../../styles/chevron';
+@use '../../styles/options';
+@use './calendar.variables' as calendarVars;
+
+// Theme layer (mainset look) on top of `calendar-normalize.scss`
+$calendar: calendarVars.$class-selector;
+$cell: '#{$calendar}__cell';
+$day: '#{$calendar}__day';
+
+// The one day, or the ends of a range
+$selected: '#{$cell}[aria-selected="true"]:not([data-range="middle"]) > #{$day}';
+$between: '#{$cell}[data-range="middle"] > #{$day}';
+
+#{options.where($calendar)} {
+  color: var(--ms-calendar-day-color);
+  font-size: var(--ms-font-size-text-sm);
+  letter-spacing: var(--ms-letter-spacing-text-sm);
+  line-height: var(--ms-line-height-text-sm);
+}
+
+#{options.where('#{$calendar}__title')} {
+  font-weight: var(--ms-font-weight-semibold);
+}
+
+// The arrows turn with the direction of their section
+#{options.where('#{$calendar}__arrow')} {
+  @include chevron.box(var(--ms-calendar-arrow-size));
+}
+
+#{options.where('#{$calendar}__arrow')}::before {
+  @include chevron.stroke(var(--ms-calendar-arrow-size));
+}
+
+#{options.where('#{$calendar}__arrow--start')}::before {
+  @include chevron.point-start(var(--ms-calendar-arrow-size));
+}
+
+#{options.where('#{$calendar}__arrow--end')}::before {
+  @include chevron.point-end(var(--ms-calendar-arrow-size));
+}
+
+#{options.where('#{$calendar}__weekday')} {
+  color: var(--ms-calendar-weekday-color);
+  font-size: var(--ms-font-size-text-xs);
+  font-weight: var(--ms-font-weight-regular);
+}
+
+#{options.where($day)} {
+  border-radius: var(--ms-calendar-day-radius);
+}
+
+#{options.where('#{$day}[data-outside], #{$day}[aria-disabled="true"]')} {
+  color: var(--ms-calendar-day-color-outside);
+}
+
+// Fainter than the days of another month, which can be chosen
+#{options.where('#{$day}[aria-disabled="true"]')} {
+  opacity: var(--ms-opacity-disabled);
+}
+
+#{options.where('#{$day}[aria-current="date"]')}::after {
+  border: calc(var(--ms-calendar-today-size) / 2) solid currentcolor;
+  border-radius: 50%;
+}
+
+// ----- The range -----
+#{options.where('#{$cell}[data-range]')}::before {
+  background-color: var(--ms-calendar-range-background);
+}
+
+// Rounded where it goes on in the next week. The other two corners lie under the day beside it.
+// NOTE: not a radius per corner: the logical ones are Safari 15+
+#{options.where('#{$cell}[data-range="middle"]:first-child')}::before {
+  inset-inline-end: calc(-1 * var(--ms-calendar-day-radius));
+  border-radius: var(--ms-calendar-day-radius);
+}
+
+#{options.where('#{$cell}[data-range="middle"]:last-child')}::before {
+  inset-inline-start: calc(-1 * var(--ms-calendar-day-radius));
+  border-radius: var(--ms-calendar-day-radius);
+}
+
+// Nothing to go on to beside it
+#{options.where('#{$cell}[data-range="end"]:first-child, #{$cell}[data-range="start"]:last-child')}::before {
+  background-color: transparent;
+}
+
+#{options.where($selected)} {
+  color: var(--ms-calendar-day-color-selected);
+  background-color: var(--ms-calendar-day-background-selected);
+}
+
+@media (any-hover: hover) {
+  #{options.where('#{$day}:hover')} {
+    background-color: var(--ms-calendar-day-background-hover);
+  }
+
+  #{options.where('#{$between}:hover')} {
+    background-color: var(--ms-calendar-range-background-hover);
+  }
+
+  #{options.where('#{$selected}:hover')} {
+    background-color: var(--ms-calendar-day-background-selected-hover);
+  }
+}

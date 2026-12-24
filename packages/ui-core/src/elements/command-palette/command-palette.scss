@@ -1,0 +1,27 @@
+@use '../../styles/options';
+
+// Theme layer (mainset look) on top of `command-palette-normalize.scss`
+$palette: '.ms-command-palette';
+
+#{options.where('#{$palette}__search')} {
+  border-block-end: var(--ms-border-width-base) solid
+    var(--ms-command-palette-separator-color);
+}
+
+#{options.where('#{$palette}__search > svg, #{$palette}__search > .ms-spinner, #{$palette}__search > .ms-button--icon')} {
+  color: var(--ms-command-palette-icon-color);
+}
+
+// NOTE: no ring: the whole panel is about this field, and its caret shows the focus
+#{options.where('#{$palette}__input')} {
+  font-family: inherit;
+  font-size: var(--ms-font-size-text-base);
+  letter-spacing: var(--ms-letter-spacing-text-base);
+  line-height: var(--ms-line-height-text-base);
+  outline: none;
+}
+
+#{options.where('#{$palette}__input')}::placeholder {
+  color: var(--ms-command-palette-placeholder-color);
+  opacity: 1;
+}
