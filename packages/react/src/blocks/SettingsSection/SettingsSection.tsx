@@ -82,13 +82,19 @@ function SettingsSection<C extends SettingsSectionElementType = 'section'>({
       </CardBasic.Body>
       {(blStsActions || blStsNote) && (
         <CardBasic.Footer>
-          <HStack flxWrap="wrap" layGapSize="xs">
+          {/* NOTE: a long note wraps beside the buttons; on a phone they go under it, at the end */}
+          <HStack flxWrap={{ base: 'wrap', md: 'nowrap' }} layGapSize="xs">
             <Flex.Item flxGrow={1}>
-              <TextSection txtSize="sm" txtColor="muted">
+              <TextSection txtAs="div" txtSize="sm" txtColor="muted">
                 {blStsNote}
               </TextSection>
             </Flex.Item>
-            <Cluster layGapSize="xs">{blStsActions}</Cluster>
+            <Cluster
+              layGapSize="xs"
+              style={{ flexShrink: 0, marginInlineStart: 'auto' }}
+            >
+              {blStsActions}
+            </Cluster>
           </HStack>
         </CardBasic.Footer>
       )}
