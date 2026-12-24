@@ -3,8 +3,8 @@ import type { CreateThemeOptions } from './create-theme.mjs';
 import { generateScale } from './palette.mjs';
 
 /**
- * A brand of any hue on the built-in ramp, so they all contrast alike. Not as deep as the built-in
- * violet on a light page: an orange or a teal that dark turns into a brown or a gray.
+ * A brand of any hue on the built-in ramp, so they all contrast alike. One step deeper on a light
+ * page than in the dark.
  * `darkStep`: 475 for a hue from violet to red, which needs it for 3:1 on a dark card; with the
  * others, white text would lose its 4.5:1
  */

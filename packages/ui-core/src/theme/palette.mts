@@ -90,7 +90,7 @@ function generatePalette<Name extends string, Step extends number>(
   return palette as Record<`${Name}-${Step}`, string>;
 }
 
-/** `{ 'red-500': 'rgb(…)', … }`: one step of every source, for hues that need no whole scale */
+/** `{ 'green-500': 'rgb(…)', … }`: one step of every source, for hues that need no whole scale */
 function generatePaletteStep<
   Name extends string,
   Step extends number,

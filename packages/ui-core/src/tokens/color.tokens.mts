@@ -15,9 +15,9 @@ import {
  * The lightness ramp every generated scale shares (OKLCH L per step), so step N has about the same
  * contrast in every hue, and the share of each scale's peak chroma per step (low at the ends).
  *   500: the solids. White text on it has 4.5:1 in every hue
- *   475: 500 for a dark card, where violet, magenta and red need a hair more light for 3:1
- *   600: a solid one step deeper, for a light page
- *   700: two steps deeper, for the brand there: a hue this vivid still glows at 600
+ *   475: the solids of violet, magenta and red, which need a hair more light for 3:1 on a dark card.
+ *        Both schemes use it, so a color is the same one in the light and in the dark
+ *   600: a solid one step deeper, for a light page (`THEME__PRESETS`)
  * The neutrals have a ramp of their own (`NEUTRAL_RAMP__TOKENS`).
  */
 const SCALE_RAMP__TOKENS = {
@@ -135,8 +135,8 @@ const SCALE__SOURCES = {
 } as const satisfies Record<string, ScaleSource>;
 
 /**
- * The status hues: one color each (`{name}-500`), on the same ramp as the brand, so an error, a
- * success and an info of one variant weigh the same next to each other and next to the brand
+ * The status hues: one color each, on the same ramp as the brand, so an error, a success and an
+ * info of one variant weigh the same next to each other and next to the brand
  */
 const STATUS__SOURCES = {
   red: { hue: 23, chroma: 0.2 },
@@ -149,8 +149,12 @@ const PALETTE__TOKENS = {
   black: 'rgb(0 0 0)',
   ...generatePalette(NEUTRAL_SCALE__SOURCES, NEUTRAL_RAMP__TOKENS),
   ...generatePalette(SCALE__SOURCES, SCALE_RAMP__TOKENS),
-  ...generatePaletteStep(STATUS__SOURCES, SCALE_RAMP__TOKENS, 500),
   ...generatePaletteStep({ red: STATUS__SOURCES.red }, SCALE_RAMP__TOKENS, 475),
+  ...generatePaletteStep(
+    { green: STATUS__SOURCES.green, blue: STATUS__SOURCES.blue },
+    SCALE_RAMP__TOKENS,
+    500,
+  ),
   // the one light solid: an amber only looks like a warning when it's bright, so it stands above
   // the ramp and takes dark text
   'amber-400': 'rgb(247 174 27)',
@@ -193,11 +197,10 @@ type ToneDefinition = {
 };
 
 const TONE__TOKENS = {
-  // the brand, the one accent: the main action, links, selection and focus. #8b14fd (500) a hair
-  // lighter in the dark, to stand out on a card; two steps deeper on a light page, where a large
-  // fill or a headline of it glows
+  // the brand, the one accent: the main action, links, selection and focus. #8f29ff in both
+  // schemes: as deep as it can be and still stand out on a dark card
   primary: {
-    light: { solid: 'violet-700', 'on-solid': 'white' },
+    light: { solid: 'violet-475', 'on-solid': 'white' },
     dark: { solid: 'violet-475', 'on-solid': 'white' },
   },
   // calm emphasis in the brand's family: deep ink on light, lavender on dark (it flips like the
@@ -209,11 +212,11 @@ const TONE__TOKENS = {
   // the highlight next to the brand, for human moments ("new", notes), never a second call to
   // action
   tertiary: {
-    light: { solid: 'magenta-500', 'on-solid': 'white' },
+    light: { solid: 'magenta-475', 'on-solid': 'white' },
     dark: { solid: 'magenta-475', 'on-solid': 'white' },
   },
   error: {
-    light: { solid: 'red-500', 'on-solid': 'white' },
+    light: { solid: 'red-475', 'on-solid': 'white' },
     dark: { solid: 'red-475', 'on-solid': 'white' },
   },
   info: {
@@ -302,7 +305,7 @@ const SCHEME__TOKENS = {
     'border-default': 'gray-300',
     // the edge of a field, a checkbox: 3:1 on every surface (WCAG 1.4.11), it's all that shows them
     'border-strong': 'gray-450',
-    'focus-ring': 'violet-500',
+    'focus-ring': 'violet-475',
   },
   dark: {
     'bg-sunken': 'gray-950',

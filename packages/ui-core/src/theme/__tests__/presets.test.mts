@@ -105,7 +105,7 @@ describe('the grays of a brand', () => {
 
   it("are the built-in ones for the built-in brand's color", () => {
     const { light, dark } = createThemeTokens({
-      tones: { primary: { light: '#6e00cd', dark: '#8f29ff' } },
+      tones: { primary: '#8f29ff' },
     });
 
     for (const [name, value] of Object.entries(PALETTE__TOKENS)) {
