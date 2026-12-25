@@ -130,6 +130,8 @@ export { POPOVER__CLASS_NAME_CONFIG } from './popover/index.mjs';
 export { PROGRESS__CLASS_NAME_CONFIG } from './progress/index.mjs';
 export type { ProgressStyleProps } from './progress/index.mjs';
 export { PROSE__CLASS_NAME_CONFIG } from './prose/index.mjs';
+export { SCROLL_AREA__CLASS_NAME_CONFIG } from './scroll-area/index.mjs';
+export type { ScrollAreaStyleProps } from './scroll-area/index.mjs';
 export { SECRET_VALUE__CLASS_NAME_CONFIG } from './secret-value/index.mjs';
 export type { SecretValueState } from './secret-value/index.mjs';
 export { SECTION__CLASS_NAME_CONFIG } from './section/index.mjs';
@@ -160,6 +162,7 @@ export { TOOLTIP__CLASS_NAME_CONFIG } from './tooltip/index.mjs';
 export { TOAST__CLASS_NAME_CONFIG } from './toast/index.mjs';
 export { TABS__CLASS_NAME_CONFIG } from './tabs/index.mjs';
 export type { TabsStyleProps } from './tabs/index.mjs';
+export { SORTABLE_LIST__CLASS_NAME_CONFIG } from './sortable-list/index.mjs';
 export {
   extractSpacingClassNamesFromProps,
   SPACING__CLASS_NAME_CONFIG,

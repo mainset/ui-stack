@@ -15,6 +15,7 @@
     "codegen:check": "pnpm --filter \"./packages/**\" --if-present codegen:check",
     "check:browser-support": "pnpm --filter \"./packages/**\" --if-present check:browser-support",
     "purge": "ms-cli purge",
+    "link:app": "node ./scripts/link-app.mjs",
     "lint": "ms-cli lint",
     "test": "ms-cli test",
     "test:changed": "ms-cli test --changed origin/main --coverage --coverage.thresholds.perFile --coverage.thresholds.lines=98 --coverage.thresholds.branches=95"

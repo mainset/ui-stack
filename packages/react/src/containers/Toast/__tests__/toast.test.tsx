@@ -130,6 +130,29 @@ describe('useToast', () => {
   });
 });
 
+describe('MainSetProvider', () => {
+  it('names the toast list and the close button in the language of the page', () => {
+    unmount();
+    ({ unmount } = render(
+      <MainSetProvider
+        toastRegionLabel="Сповіщення"
+        toastDismissLabel="Закрити сповіщення"
+      >
+        <Capture />
+      </MainSetProvider>,
+    ));
+    React.act(() => {
+      api.toast({ tstTitle: 'Збережено' });
+    });
+
+    expect(
+      document.querySelector('.ms-toast-region')!.getAttribute('aria-label'),
+    ).toBe('Сповіщення');
+    click(at(toasts(), 0).querySelector('[aria-label="Закрити сповіщення"]')!);
+    expect(toasts()).toHaveLength(0);
+  });
+});
+
 describe('Alert', () => {
   const html = (element: React.ReactElement) => renderToStaticMarkup(element);
 

@@ -95,6 +95,8 @@
 @use '../elements/progress/progress';
 @use '../elements/prose/prose-normalize';
 @use '../elements/prose/prose';
+@use '../elements/scroll-area/scroll-area-normalize';
+@use '../elements/scroll-area/scroll-area';
 @use '../elements/secret-value/secret-value-normalize';
 @use '../elements/secret-value/secret-value';
 @use '../elements/section/section';
@@ -106,6 +108,8 @@
 @use '../elements/slider/slider';
 @use '../elements/skeleton/skeleton-normalize';
 @use '../elements/skeleton/skeleton';
+@use '../elements/sortable-list/sortable-list-normalize';
+@use '../elements/sortable-list/sortable-list';
 @use '../elements/spacing/spacing';
 @use '../elements/spinner/spinner-normalize';
 @use '../elements/spinner/spinner';
