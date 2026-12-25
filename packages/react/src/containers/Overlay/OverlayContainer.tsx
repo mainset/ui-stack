@@ -7,11 +7,11 @@ import {
 import React from 'react';
 import ReactDOMClient from 'react-dom';
 
-import { OVERLAY_CONTAINER_ID } from '../../components/stateful/Overlay/OverlayContent.js';
 import {
   useGlobalBodyScrollLock,
   useGlobalEscapeOverlay,
 } from '../../components/stateful/Overlay/overlay-hooks/index.mjs';
+import { OVERLAY_CONTAINER_ID } from '../../components/stateful/Overlay/overlay.constants.mjs';
 import { useIsClient } from '../../hooks/useIsClient.mjs';
 // NOTE: avoid loop dependency as MainSetProvider uses OverlayContainer
 import {

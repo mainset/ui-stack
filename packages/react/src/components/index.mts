@@ -157,6 +157,12 @@ export { SecretValue } from './stateful/SecretValue/index.mjs';
 export type { SecretValueProps } from './stateful/SecretValue/index.mjs';
 export { SelectionBar } from './stateful/SelectionBar/index.mjs';
 export type { SelectionBarProps } from './stateful/SelectionBar/index.mjs';
+export { SortableList } from './stateful/SortableList/index.mjs';
+export type {
+  SortableListHandleProps,
+  SortableListItemState,
+  SortableListProps,
+} from './stateful/SortableList/index.mjs';
 export { Tabs } from './stateful/Tabs/index.mjs';
 export { Tooltip } from './stateful/Tooltip/index.mjs';
 export type { TooltipProps } from './stateful/Tooltip/index.mjs';

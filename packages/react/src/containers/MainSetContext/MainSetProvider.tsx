@@ -35,6 +35,8 @@ interface MainSetProviderOwnProps {
   themeNonce?: string | undefined;
   /** The name of the toast list for assistive tech, in the page's language @default 'Notifications' */
   toastRegionLabel?: string | undefined;
+  /** The name of a toast's close button, in the page's language @default 'Dismiss' */
+  toastDismissLabel?: string | undefined;
 }
 
 type MainSetProviderProps = MainSetProviderOwnProps &
@@ -87,6 +89,7 @@ function MainSetProvider({
   themeStorageKey,
   themeNonce,
   toastRegionLabel,
+  toastDismissLabel,
   ...storeProps
 }: MainSetProviderProps) {
   const [store] = React.useState(
@@ -128,7 +131,10 @@ function MainSetProvider({
       <ThemeStyle nonce={themeNonce} />
       <OverlayContainer />
       {children}
-      <ToastRegion toastRegionLabel={toastRegionLabel} />
+      <ToastRegion
+        toastRegionLabel={toastRegionLabel}
+        toastDismissLabel={toastDismissLabel}
+      />
     </MainSetStoreContext.Provider>
   );
 }

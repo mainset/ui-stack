@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import React from 'react';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {
   byRole,
@@ -131,5 +131,79 @@ describe('Tooltip', () => {
     expect(byRole('tooltip')!.hidden).toBe(true);
     expect(document.activeElement).toBe(button);
     expect(byRole('dialog')).not.toBeNull();
+  });
+
+  it('renders its trigger once on mount', () => {
+    const Trigger = vi.fn((props: React.ComponentProps<'button'>) => (
+      <button type="button" {...props}>
+        Copy
+      </button>
+    ));
+    ({ unmount } = render(
+      <Tooltip tipContent="Copy link">
+        <Trigger />
+      </Tooltip>,
+    ));
+    expect(Trigger).toHaveBeenCalledTimes(1);
+  });
+
+  it('is measured only while shown: a table can have thousands of hidden ones', async () => {
+    const measure = vi.spyOn(Element.prototype, 'getBoundingClientRect');
+    ({ unmount } = render(
+      <Tooltip tipContent="Copy link">
+        <Button>Copy</Button>
+      </Tooltip>,
+    ));
+    expect(measure).not.toHaveBeenCalled();
+
+    await React.act(async () => byText('Copy').closest('button')!.focus());
+    expect(measure).toHaveBeenCalled();
+    measure.mockRestore();
+  });
+
+  const PortaledTooltip = () => (
+    <section>
+      <Tooltip tipContent="Copy link" tipIsPortaled>
+        <Button>Copy</Button>
+      </Tooltip>
+    </section>
+  );
+
+  it('tipIsPortaled: in the overlay root while shown, beside its trigger otherwise', () => {
+    ({ unmount } = render(
+      <MainSetProvider>
+        <PortaledTooltip />
+      </MainSetProvider>,
+    ));
+    const button = byText('Copy').closest('button')!;
+    const section = document.querySelector('section')!;
+    const describes = () =>
+      document.getElementById(button.getAttribute('aria-describedby')!) ===
+      byRole('tooltip');
+    expect(byRole('tooltip')!.parentElement).toBe(section);
+    expect(describes()).toBe(true);
+
+    React.act(() => button.focus());
+    expect(byRole('tooltip')!.hidden).toBe(false);
+    expect(byRole('tooltip')!.parentElement!.id).toBe('ms-overlay__root');
+    expect(describes()).toBe(true);
+
+    React.act(() => button.blur());
+    expect(byRole('tooltip')!.hidden).toBe(true);
+    expect(byRole('tooltip')!.parentElement).toBe(section);
+  });
+
+  it('tipIsPortaled: in a dialog it stays in the dialog', () => {
+    ({ unmount } = render(
+      <MainSetProvider>
+        <Dialog dlgIsOpen aria-label="Share">
+          <PortaledTooltip />
+        </Dialog>
+      </MainSetProvider>,
+    ));
+    React.act(() => byText('Copy').closest('button')!.focus());
+
+    expect(byRole('tooltip')!.hidden).toBe(false);
+    expect(byRole('tooltip')!.parentElement).toBe(byRole('dialog'));
   });
 });

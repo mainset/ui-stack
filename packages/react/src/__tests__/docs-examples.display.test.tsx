@@ -6,13 +6,17 @@ import { expect, it } from 'vitest';
 import { CodeBlock } from '../components/stateful/CodeBlock/index.mjs';
 import { Menu } from '../components/stateful/Menu/index.mjs';
 import { SelectionBar } from '../components/stateful/SelectionBar/index.mjs';
+import { SortableList } from '../components/stateful/SortableList/index.mjs';
 import { Button } from '../components/stateless/Button/index.mjs';
 import { ButtonGroup } from '../components/stateless/ButtonGroup/index.mjs';
 import { EmptyState } from '../components/stateless/EmptyState/index.mjs';
 import { Fieldset } from '../components/stateless/Fieldset/index.mjs';
 import { Badge } from '../elements/Badge/index.mjs';
+import { CardBasic } from '../elements/CardBasic/index.mjs';
 import { Checkbox } from '../elements/Choice/index.mjs';
 import { DescriptionList } from '../elements/DescriptionList/index.mjs';
+import { ScrollArea } from '../elements/ScrollArea/index.mjs';
+import { HStack } from '../elements/Stack/index.mjs';
 import { Table } from '../elements/Table/index.mjs';
 import { useRowSelection } from '../hooks/index.mjs';
 
@@ -263,4 +267,51 @@ it('the row selection example compiles and renders', () => {
 
   expect(markup).toContain('aria-label="Select INV-0412"');
   expect(markup).toContain('data-state="closed"');
+});
+
+it('the scroll area example compiles and renders', () => {
+  expect(
+    renderToStaticMarkup(
+      <ScrollArea
+        scrAs="main"
+        scrAxis={{ base: 'none', lg: 'block' }}
+        scrScrollbar="hover"
+      >
+        …
+      </ScrollArea>,
+    ),
+  ).toContain('ms-scroll-area--axis-block@lg');
+});
+
+const SortableListExample = () => {
+  const [stages, setStages] = React.useState([
+    { id: 'draft', name: 'Draft' },
+    { id: 'sent', name: 'Sent' },
+  ]);
+
+  return (
+    <SortableList
+      aria-label="Stages"
+      srtItems={stages}
+      srtGetId={(stage) => stage.id}
+      srtGetLabel={(stage) => stage.name}
+      srtOnReorder={setStages}
+    >
+      {(stage) => (
+        <CardBasic>
+          <HStack>
+            <SortableList.Handle />
+            {stage.name}
+          </HStack>
+        </CardBasic>
+      )}
+    </SortableList>
+  );
+};
+
+it('the sortable list example compiles and renders', () => {
+  const markup = renderToStaticMarkup(<SortableListExample />);
+
+  expect(markup).toContain('aria-label="Stages"');
+  expect(markup).toContain('aria-label="Move Draft"');
 });

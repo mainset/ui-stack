@@ -6,10 +6,10 @@ behaviour. For customizing the looks (tokens, tones, dark mode), see [Theming in
 ## Conventions
 
 - **Prefixed props.** Each component family has a prefix (`btn*`, `srf*`, `spc*`, `flx*`,
-  `lay*`, `grd*`, `ctn*`, `txt*`, `lnk*`, `ctl*`, `fld*`, `ing*`, `nmb*`, `otc*`, `cal*`, `dtp*`, `flu*`, `anm*`, `hvr*`…), so props are easy to grep and never
+  `lay*`, `grd*`, `ctn*`, `txt*`, `lnk*`, `ctl*`, `fld*`, `ing*`, `nmb*`, `otc*`, `cal*`, `dtp*`, `flu*`, `scr*`, `srt*`, `anm*`, `hvr*`…), so props are easy to grep and never
   collide with HTML attributes.
 - **`*As` picks the tag**: `btnAs`, `srfAs`, `boxAs`, `stkAs`, `flxAs`, `grdAs`, `secAs`,
-  `ctnAs`, `spcAs`, `txtAs`, `lnkAs`, `vhAs`, `hAs`, `alrtAs`, `mnuAs`, `anmAs`. Each allows only the tags that make sense
+  `ctnAs`, `scrAs`, `spcAs`, `txtAs`, `lnkAs`, `vhAs`, `hAs`, `alrtAs`, `mnuAs`, `anmAs`. Each allows only the tags that make sense
   for the component. `btnAs`, `srfAs` and `lnkAs` also take a component, e.g. a router link,
   whose props are then type-checked:
 
@@ -50,6 +50,7 @@ effects, timers or DOM side effects, or the provider's context). Both export fro
 | `Grid`, `Grid.Item`            | `grdAs`, `grdColumns`, `grdAutoFlow`, `lay*`; item `grdColSpan`, `grdIsFullRow`                  | auto-fit columns by default                           |
 | `Container`                    | `ctnAs`, `ctnSize` (default `xl`), `ctnIsGutterless`, spacing                                    | centered max width + gutters                          |
 | `Section`                      | `secAs`, `secMaxWidth`, `bgColor`                                                                | a page band                                           |
+| `ScrollArea`                   | `scrAs`, `scrAxis`, `scrScrollbar`, spacing                                                      | scrolls by itself, see [below](#scroll-area)          |
 | `Spacing`                      | `spcAs`, spacing                                                                                 | spacing only                                          |
 | `AspectRatio`                  | `aspRatio` (`1-1` … `16-9` default … `21-9`), `aspFit` (`cover` · `contain`), `brd*`             | media that keeps its shape while it loads             |
 | `Hr`                           | `hrColor` (any tone, or `subtle` · `default` · `strong`; default `base`), `hrDirection`, spacing | a 1px line; between page sections: `hrColor="subtle"` |
@@ -73,6 +74,28 @@ gutters) > `Stack` (the gap between children).
   </Container>
 </Section>
 ```
+
+### Scroll area
+
+A box that scrolls what doesn't fit in it, instead of the page. In an app whose columns scroll by themselves
+on a wide screen, while a phone scrolls the page:
+
+```tsx
+<ScrollArea
+  scrAs="main"
+  scrAxis={{ base: 'none', lg: 'block' }}
+  scrScrollbar="hover"
+>
+  …
+</ScrollArea>
+```
+
+`scrAxis`: `block` (default) · `inline` · `both` · `none`. `scrScrollbar`: `auto` (default) · `hover`, a thin
+bar whose thumb shows while the pointer or the focus is in the area. It needs a limit from around it, see
+[the element](../../ui-core/docs/elements.md#scroll-area).
+
+With nothing focusable inside (a long text), a keyboard can't reach it in every browser: give it
+`tabIndex={0}`, `role="region"` and an `aria-label`.
 
 ## Typography (`elements`)
 
@@ -866,6 +889,10 @@ the focus; a press outside or Tab-ing away closes it too.
 Props: `popPlacement` (`top` · `bottom` · `start` · `end`), `popAlign` (`start` · `center` ·
 `end`), `popIsOpen` + `popOnOpenChange`, `popDefaultIsOpen`.
 
+The panel sits next to its trigger in the page, and so does the list of a `Menu`. A scrolling parent doesn't
+cut them off, but a parent with `transform`, `filter`, `contain` or `content-visibility` misplaces them and
+does: put that property on an element that doesn't hold the trigger.
+
 ### Tooltip
 
 ```tsx
@@ -879,7 +906,11 @@ Props: `popPlacement` (`top` · `bottom` · `start` · `end`), `popAlign` (`star
 On hover (after `tipDelay`, 400ms) and on keyboard focus; it stays while the pointer is over it,
 Escape hides it (WCAG 1.4.13). It's the trigger's description (`aria-describedby`), so an icon
 button still needs its `aria-label`. Props: `tipPlacement` (default `top`), `tipAlign`,
-`tipDelay`, `tipIsDisabled`. Disabled buttons fire no pointer events: wrap them in a `span`.
+`tipDelay`, `tipIsDisabled`, `tipIsPortaled`. Disabled buttons fire no pointer events: wrap them in a `span`.
+
+`tipIsPortaled` shows it outside of the box its trigger is in: for a trigger inside an element with `transform`,
+`filter`, `contain` or `content-visibility` (a long table that renders only what is on screen), which would
+misplace the tooltip and cut it off. It then has the theme and the direction of the page, not of the section.
 
 ### Copy button
 
@@ -1170,8 +1201,9 @@ toast({
 | `tstAction`      | `{ label, onClick }`, also dismisses                                |
 | `tstId`          | the same id shows it again in place ("Saving…" → "Saved")           |
 
-`toast()` returns the id, `dismissToast(id)` closes it. At most 5 are shown. Name the list in
-your language with `<MainSetProvider toastRegionLabel="Сповіщення">`. Outside React (an API
+`toast()` returns the id, `dismissToast(id)` closes it. At most 5 are shown. Name the list and the
+close button in your language with
+`<MainSetProvider toastRegionLabel="Сповіщення" toastDismissLabel="Закрити">`. Outside React (an API
 client's error handler), `store.toast.show({ … })` on a store you made
 ([State](./state.md#outside-react)) does the same.
 
@@ -1229,7 +1261,7 @@ time, or a height animation, use `Accordion`.
 
 ## Data display
 
-`Table`, `DescriptionList`, `Skeleton` and `Progress` are in `elements`; `EmptyState`, `SelectionBar`, `Tag`,
+`Table`, `DescriptionList`, `Skeleton` and `Progress` are in `elements`; `EmptyState`, `SelectionBar`, `SortableList`, `Tag`,
 `Avatar`, `AvatarGroup`, `Meter`, `Stat` and `Timeline` in `components`.
 
 ### Table
@@ -1359,6 +1391,48 @@ action reaches a row nobody sees.
 clear button without it), `slbClearLabel` ("Clear the selection"), and the actions as `children`.
 Render it always, after the list and in the same parent: it shows when something is selected,
 announces how many, and stays at the bottom of the viewport as long as the list is in view.
+
+### Sortable list
+
+A list that people put in order: stages, columns, the filters of a page.
+
+```tsx
+<SortableList
+  aria-label="Stages"
+  srtItems={stages}
+  srtGetId={(stage) => stage.id}
+  srtGetLabel={(stage) => stage.name}
+  srtOnReorder={setStages}
+>
+  {(stage) => (
+    <CardBasic>
+      <HStack>
+        <SortableList.Handle />
+        {stage.name}
+      </HStack>
+    </CardBasic>
+  )}
+</SortableList>
+```
+
+An item is dragged by its `SortableList.Handle` and by nothing else, so the text in it can still be selected
+and its fields still work. ↑ / ↓ on the handle move it too. Place the handle anywhere in the item, or leave it out
+where there's nothing to put in order.
+
+| Prop                | What                                                                                          |
+| ------------------- | --------------------------------------------------------------------------------------------- |
+| `srtItems`          | the items, in their order; you keep them                                                      |
+| `srtGetId`          | a key that stays with the item when it moves, never its index: the focus would stay behind    |
+| `srtGetLabel`       | the item's name, for its handle and for what is announced                                     |
+| `srtOnReorder`      | gets all the items in their new order                                                         |
+| `srtGetHandleLabel` | the handle's name, `` (label) => `Move ${label}` ``                                           |
+| `srtGetMovedLabel`  | announced after a move, `` (label, position, count) => `${label}: ${position} of ${count}` `` |
+| `children`          | `(item, { index, isDragging }) => …`                                                          |
+
+- The space between the items is `--ms-sortable-list-gap`, on the list's `style` or in your CSS.
+- An item can hold a list of its own: each moves its own items only.
+- **Dragging needs a mouse or a trackpad**: it is the browser's own, which a touch screen may not start. Where a
+  list has to be sorted on a phone, add "Move up" and "Move down" to the item's menu.
 
 ### Empty state
 

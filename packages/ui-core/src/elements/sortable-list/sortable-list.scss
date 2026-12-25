@@ -1,0 +1,24 @@
+@use '../../styles/options';
+
+// Theme layer (mainset look) on top of `sortable-list-normalize.scss`
+$list: '.ms-sortable-list';
+
+#{options.where('#{$list}__item[data-state="dragging"]')} {
+  opacity: var(--ms-opacity-disabled);
+}
+
+#{options.where('#{$list}__handle')} {
+  color: var(--ms-sortable-list-handle-color);
+  border-radius: var(--ms-sortable-list-handle-radius);
+  transition: color var(--ms-duration-fast) var(--ms-easing-standard);
+}
+
+#{options.where('#{$list}__handle:hover')} {
+  color: var(--ms-sortable-list-handle-color-hover);
+}
+
+// NOTE: read here, not through a token, so `ms-tone-*` on the list re-colors it
+#{options.where('#{$list}__item[data-drop]')}::after {
+  background-color: var(--ms-tone-solid);
+  border-radius: var(--ms-border-radius-pill);
+}

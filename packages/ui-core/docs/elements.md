@@ -57,7 +57,7 @@ sides (the select chevron) is marked `rtl-safe:` on the line above. Your own CSS
 follow the same rule.
 
 Props with a prefix (`spc*`, `flx*`, `lay*`, `grd*`, `ctn*`, `txt*`, `lnk*`, `ctl*`, `spn*`,
-`btn*`, `ovr*`, `dlg*`, `tbs*`) map
+`btn*`, `ovr*`, `dlg*`, `tbs*`, `scr*`) map
 to modifier classes: `ctlSize: 'lg'` → `ms-control--size-lg`. Props marked _responsive_ also take
 a per-breakpoint object, see [Responsive props](../README.md#responsive-props).
 
@@ -141,6 +141,36 @@ Auto-fit columns by default; equal columns with `grdColumns`.
 | `grdAutoFlow` (responsive)     | `row` `column` `row-dense` `column-dense` |
 | item `grdColSpan` (responsive) | 1–12                                      |
 | item `grdIsFullRow`            | spans the whole row                       |
+
+### Scroll area
+
+A box that scrolls what doesn't fit in it, instead of the page: a column of an app, a long list in a
+panel.
+
+```html
+<div
+  class="ms-scroll-area ms-scroll-area--axis-block ms-scroll-area--scrollbar-hover"
+  style="max-block-size: 20rem"
+>
+  …
+</div>
+```
+
+| Prop / class                                      | Values                                                                                                 |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `scrAxis` (responsive) / `ms-scroll-area--axis-*` | `block` (default) · `inline` · `both` · `none`: the page scrolls instead                               |
+| `scrScrollbar` / `ms-scroll-area--scrollbar-*`    | `auto` (default) · `hover`: a thin bar whose thumb shows while the pointer or the focus is in the area |
+
+It scrolls only when something limits it: a `max-block-size`, or a flex or grid parent with a height. In a
+layout where the columns scroll and the page doesn't, every box between that parent and the area needs
+`min-block-size: 0`, or it grows with its content and nothing scrolls.
+
+- Along one axis, what is wider (or taller) than the area is cut off: `both` where that can happen.
+- At its end the page goes on scrolling, as everywhere on the web. Sideways it doesn't, so a swipe never
+  leaves the page.
+- `hover` keeps the bar's room, so nothing moves. Older browsers and touch screens show their own bar.
+
+Customize: `--ms-scroll-area-thumb-color`.
 
 ### Card
 
@@ -1471,6 +1501,34 @@ covers its last row. While nothing is selected keep it in the page, empty, with
 `data-state="closed"` and no `role`: only a status that was there before is announced. When the
 button that emptied the selection had the focus, move it to the bar.
 Tokens: `--ms-selection-bar-*` (`-offset`: how far from the bottom).
+
+### Sortable list
+
+```html
+<div class="ms-sortable-list">
+  <ul class="ms-sortable-list__items" role="list" aria-label="Stages">
+    <li class="ms-sortable-list__item" data-state="dragging">
+      <span
+        class="ms-sortable-list__handle"
+        role="button"
+        tabindex="0"
+        aria-label="Move Draft"
+        aria-keyshortcuts="ArrowUp ArrowDown"
+      >
+        <svg aria-hidden="true">…</svg>
+      </span>
+      Draft
+    </li>
+    <li class="ms-sortable-list__item" data-drop="after">…</li>
+  </ul>
+  <span class="ms-visually-hidden" role="status">Draft: 2 of 3</span>
+</div>
+```
+
+A list that people put in order. The dragging is a script's: `draggable="true"` on an item while its handle is
+pressed, `data-state="dragging"` on it while it moves, and `data-drop="before"` or `"after"` on the item it is
+over, for the line where it will land. The handle is a `span`: Firefox starts no drag from a `<button>`.
+Tokens: `--ms-sortable-list-*` (`-gap`: between the items).
 
 ### Empty state
 

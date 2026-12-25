@@ -6,6 +6,7 @@ import {
   Meter,
   SecretValue,
   SelectionBar,
+  SortableList,
   Stat,
   Timeline,
 } from '@mainset/react/components';
@@ -19,6 +20,7 @@ import {
   Heading,
   IconTile,
   Link,
+  ScrollArea,
   Stack,
   Table,
   TextSection,
@@ -111,6 +113,57 @@ const RowSelectionExample = () => {
   );
 };
 
+const STAGES = [
+  { name: 'Draft', hint: 'Only your team sees it' },
+  { name: 'Sent to the client', hint: 'They get the link by email' },
+  { name: 'Paid', hint: 'Closes by itself when the transfer arrives' },
+];
+
+const STAGES__RTL = [
+  { name: 'مسودة', hint: 'يراها فريقك فقط' },
+  {
+    name: 'بانتظار موافقة قسم المحاسبة على الفاتورة',
+    hint: 'https://api.kolvane.example/hooks/v2/deployments/prj_4mT8vQ2xL0?signature=9f86d081884c7d659a2f',
+  },
+  { name: 'مدفوعة', hint: 'تُغلق تلقائيًا عند وصول التحويل' },
+];
+
+/** Cards put in order by their handle */
+const StagesExample = ({
+  initialStages,
+  ...props
+}: Pick<React.ComponentProps<'div'>, 'aria-label' | 'dir' | 'lang'> & {
+  initialStages: typeof STAGES;
+}) => {
+  const [stages, setStages] = React.useState(initialStages);
+
+  return (
+    <SortableList
+      {...props}
+      srtItems={stages}
+      srtGetId={({ name }) => name}
+      srtGetLabel={({ name }) => name}
+      srtOnReorder={setStages}
+    >
+      {({ name, hint }) => (
+        <CardBasic>
+          <HStack layGapSize="sm">
+            <SortableList.Handle />
+            <div style={{ minInlineSize: 0, overflowWrap: 'break-word' }}>
+              <TextSection txtAs="div" txtSize="sm" txtWeight="medium">
+                {name}
+              </TextSection>
+              <TextSection txtAs="div" txtSize="xs" txtColor="muted">
+                {hint}
+              </TextSection>
+            </div>
+          </HStack>
+        </CardBasic>
+      )}
+    </SortableList>
+  );
+};
+
 const DOMAINS = [
   {
     name: 'shop.hafen-soehne.example',
@@ -190,6 +243,43 @@ const DataSection = () => (
       </Table>
     </Example>
     <RowSelectionExample />
+    <Example title="Sortable lists">
+      <Grid grdColumns={{ base: 1, sm: 2 }} layGapSize="base">
+        <StagesExample aria-label="Invoice stages" initialStages={STAGES} />
+        <StagesExample
+          aria-label="مراحل الفاتورة"
+          dir="rtl"
+          lang="ar"
+          initialStages={STAGES__RTL}
+        />
+      </Grid>
+    </Example>
+    <Example title="Scroll areas: the browser’s scrollbar, and one that shows on hover">
+      <Grid grdColumns={{ base: 1, sm: 2 }} layGapSize="base">
+        {(['auto', 'hover'] as const).map((scrollbar) => (
+          <CardBasic key={scrollbar} crdIsFlush>
+            <ScrollArea
+              scrScrollbar={scrollbar}
+              spcType="p"
+              spcScale="component"
+              spcSize="sm"
+              tabIndex={0}
+              role="region"
+              aria-label={`Activity (${scrollbar})`}
+              style={{ maxBlockSize: '12rem' }}
+            >
+              <Stack layGapSize="sm">
+                {[...OVERDUE_INVOICES, ...INVOICES].map(([id, client, due]) => (
+                  <TextSection key={id} txtAs="p" txtSize="sm">
+                    {id} was sent to {client}, due {due}
+                  </TextSection>
+                ))}
+              </Stack>
+            </ScrollArea>
+          </CardBasic>
+        ))}
+      </Grid>
+    </Example>
     <Example title="Table: labelled lines on a phone">
       <Table tblIsFramed tblStackedBelow="md" aria-label="Domains" lang="de">
         <Table.Head>

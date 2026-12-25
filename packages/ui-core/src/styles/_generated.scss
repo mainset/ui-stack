@@ -1425,6 +1425,29 @@ $class-name-config-map: (
     'composed': false,
     'props': (),
   ),
+  'ms-scroll-area': (
+    'composed': false,
+    'props': (
+      'scrAxis': (
+        'modifier': 'axis',
+        'options': (
+          'none',
+          'block',
+          'inline',
+          'both',
+        ),
+        'responsive': 'class',
+      ),
+      'scrScrollbar': (
+        'modifier': 'scrollbar',
+        'options': (
+          'auto',
+          'hover',
+        ),
+        'responsive': false,
+      ),
+    ),
+  ),
   'ms-secret-value': (
     'composed': false,
     'props': (),
@@ -1494,6 +1517,10 @@ $class-name-config-map: (
     ),
   ),
   'ms-slider': (
+    'composed': false,
+    'props': (),
+  ),
+  'ms-sortable-list': (
     'composed': false,
     'props': (),
   ),

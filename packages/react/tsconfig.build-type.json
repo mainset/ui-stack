@@ -4,5 +4,6 @@
     // the declarations keep their `src/` folder: `dist/types/src/*`, as package.json's exports expect
     "rootDir": "."
   },
+  "include": ["src/**/*", "@types/**/*"],
   "exclude": ["src/**/__tests__/**"]
 }

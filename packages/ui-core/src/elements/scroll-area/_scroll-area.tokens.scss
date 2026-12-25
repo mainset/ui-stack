@@ -1,0 +1,5 @@
+// Component tokens (Tier 3) of scroll areas
+// NOTE: on every theme root: it points at a scheme color
+:where(:root, [data-theme]) {
+  --ms-scroll-area-thumb-color: var(--ms-color-border-strong);
+}

@@ -1,0 +1,23 @@
+@use '../../styles/options';
+
+// Theme layer (mainset look) on top of `scroll-area-normalize.scss`: a quiet scrollbar
+$area: '.ms-scroll-area';
+
+// NOTE: `scrollbar-color` is inherited: what scrolls inside follows, until an area says otherwise
+#{options.where('#{$area}--scrollbar-auto')} {
+  /* stylelint-disable-next-line scale-unlimited/declaration-strict-value -- not a color */
+  scrollbar-color: auto;
+}
+
+// The bar keeps its room, so nothing moves when the thumb shows. Browsers without these properties
+// keep their own bar, and so does a touch screen, where nothing hovers
+@media (hover: hover) {
+  #{options.where('#{$area}--scrollbar-hover')} {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+  }
+
+  #{options.where('#{$area}--scrollbar-hover:hover, #{$area}--scrollbar-hover:focus-within')} {
+    scrollbar-color: var(--ms-scroll-area-thumb-color) transparent;
+  }
+}

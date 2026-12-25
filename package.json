@@ -14,6 +14,7 @@
     "codegen:check": "pnpm --filter \"./packages/**\" --if-present codegen:check",
     "check:browser-support": "pnpm --filter \"./packages/**\" --if-present check:browser-support",
     "purge": "ms-cli purge",
+    "link:app": "node ./scripts/link-app.mjs",
     "lint": "ms-cli lint",
     "test": "vitest run"
   },
