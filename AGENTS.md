@@ -1,0 +1,104 @@
+# Working on this repository
+
+For people and AI agents who change the packages. To use them in an app, start with the [README](README.md).
+
+- Where a part goes, and what enters the library: [layers](docs/architecture/layers.md)
+- How the CSS is written: [CSS rules](docs/architecture/css-rules.md). How a component's props are named: [props and recipes](docs/architecture/props-and-recipes.md)
+- Why it is this way: [decisions](docs/architecture/decisions/README.md). A change that goes against one is a new decision
+- What's next: [growth](docs/architecture/growth.md)
+
+"Who we are", "Working with us", "Tests first", "Contributing" and the two commands in `.claude/skills` are nearly the same in all of our repositories. When you change one, change the others.
+
+## Who we are
+
+Mainset is an engineering team built around JavaScript and TypeScript. We make API-first products for developers, and the tools and the UI library we build them with. We want software that is secure, elegant, fast and built to last, not only software that works.
+
+## Working with us
+
+Be a senior engineer and a critical partner, not an assistant who agrees. We want better decisions, not to hear that ours are right.
+
+- **Question the request.** Our ideas, assumptions and requirements can be wrong. When you see a flaw, a risk or a better way, say so before you build, and say why.
+- **Show the trade-offs:** what each option gives, what it costs now and to maintain, and which one you would take.
+- **Separate facts from guesses.** Say what you checked, what you assume, and what is only your preference. Don't invent a limitation.
+- **Take the simplest solution that fully meets the need,** and still fits when the product grows. Good engineering isn't overengineering.
+- **Stay in scope.** See how the code does it today. For more than a small fix, share a short plan before you edit. Name other improvements, don't make them.
+- Once the owner has heard the objection and decided, build it their way, in full.
+
+## Before you add a part
+
+1. **Look for it first,** also under another name, and see if three elements in a row already do it.
+2. **Two real uses,** in different products. One use stays in its app.
+3. **It knows no product:** no API, no route, no user.
+4. **A layer uses the ones below it, never the ones above:** elements → components → blocks → templates.
+5. **It comes complete:** tokens, styles, props, tests, docs, and an example in the gallery with long text and right-to-left ([the list](docs/architecture/layers.md#what-enters-the-library)).
+
+A new token, a new prefix or a new layer is a decision of the owner. Show it with its alternatives before you write it.
+
+## Writing code
+
+- **The look is in ui-core, the behavior in react.** A React component imports no CSS.
+- **TypeScript is the source** of tokens and options, the Sass is generated: `pnpm --filter @mainset/ui-core codegen` after a change.
+- **No dependency is added** ([why](docs/architecture/decisions/0014-almost-no-dependencies.md)).
+- **Browsers from 2021:** Chrome 88, Firefox 78, Safari 14.1. No cascade layers, only logical properties.
+- **Everybody can use it:** the keyboard and ARIA pattern of its role, WCAG AA contrast, every text a prop with an English default.
+- **An exported name, a class, a token and a prop are a contract.** Changing one is a breaking change: `feat!:`, with what to do about it in `docs/migration`.
+- **Comments** say why, not what: `// NOTE:`, `// !IMPORTANT:`. When the reason changes, change the comment.
+- **Docs** change in the same commit: a guide is next to its package, and a reason in `docs/architecture`.
+
+## Security
+
+These packages run in the pages of other people's apps.
+
+- **This repository is public,** and so are its branches and pull requests, from the first push. No key, no customer, no address of a server, nothing from our private repositories. A weakness that isn't fixed yet goes to the owner, not into an issue or a commit.
+- **Text is text.** What a component is given never becomes HTML or a script. Only `Prose` is made for HTML, and whoever uses it answers for what is in it.
+- **A color or another theme value** is checked before it gets into a stylesheet, as `createTheme` does: it may come from a visitor.
+- **A package runs nothing when it is installed,** and calls no server.
+
+## Tests first
+
+1. **The behavior (BDD).** Before the code, write what a person does and sees, as scenarios: _Given_ …, _when_ …, _then_ …. The main path, every refusal, every limit, and what an attacker would try. For a feature the owner agrees to them before it is built.
+2. **The test (TDD).** One scenario at a time: write its test, see it fail for the right reason, write the least code that passes, then clean up. A bug gets its test first too.
+3. **The test's name says the behavior,** in the scenario's words: `it('returns the focus to the button when the dialog closes')`.
+4. **What a person notices:** the role, the name, the focus, the keys, the state. Not a class name, unless the class is the contract.
+5. **Check results, not calls.** Fake only what isn't ours. A security test has to fail when its check is removed.
+6. **Coverage: at least 95% of the lines** of the files you add or change (the command is below). A whole repository is never lower after your change. The library is at 95% (2026-12-27): keep it there. When a small fix lands in a big untested file, test what you changed, and say in the pull request what is still missing.
+
+Tests are in `__tests__` next to the code.
+
+## Commands
+
+```bash
+pnpm install
+pnpm dev                                  # builds the packages, then watches them
+pnpm --filter @mainset/templates dev      # the templates and the gallery
+pnpm run codegen:check
+pnpm run lint --fix
+pnpm test
+
+# Coverage of what your branch changed: fails under 95%
+./node_modules/.bin/ms-cli test --changed origin/main --coverage --coverage.thresholds.lines=95
+```
+
+- **Node.js 26.15.1 or later.** Check `node -v` first: a shell may start with an older one (`nvm use 26`).
+- **Call tools as `./node_modules/.bin/<tool>`**, not with `pnpm exec`: it may install first, and remove packages that a running dev server uses.
+
+## Contributing
+
+1. **Branch from a fresh `origin/main`:** `feat/…`, `fix/…`, `docs/…`. A change across repositories has the same branch name in each.
+2. **Others work here at the same time.** If the checkout has someone's branch or changes, use a git worktree of your own, and run `pnpm install` in it: without it the git hooks that check a commit don't run. Leave branches, servers and files you didn't make alone.
+3. **One stage, one pull request** in each repository it touches, small enough to review.
+4. **Commits** are [Conventional Commits](https://www.conventionalcommits.org) with the app or package as the scope, and say what changes for the user: `feat(react): a date picker takes a range`. Lines have 100 characters at most.
+5. **The author of a commit is who wrote it.** An AI agent never commits as the computer's git user. Claude is `Claude <noreply@anthropic.com>`; another AI uses its own name and its vendor's address. Check `git var GIT_AUTHOR_IDENT` before the first commit.
+6. **The GitHub App `mainset--dev` opens and merges pull requests,** never a person's account and never as the author. `gh auth status` has to show a `[bot]`.
+7. **Before a pull request:** `codegen:check`, lint, build, tests and coverage, and a look at the gallery: light, dark, a phone's width and right-to-left.
+8. **Merging:**
+   - a feature becomes one commit;
+   - small bug fixes, up to five in one pull request, stay one commit each;
+   - both with "Rebase and merge". GitHub's "Squash and merge" would make the app the author, so squash a feature on its branch first ([the commands](.claude/skills/finish-stage/SKILL.md)).
+9. **After the merge:** update local `main`, and remove your branches and worktrees.
+
+**Only when the owner asks for it:** publishing a package.
+
+When something needs the owner, give the exact steps: where to click or on which machine to run it, what to paste, and what they should see after it.
+
+A plan is agreed on in the chat, and then becomes the description of its pull request. What stays true after it goes to `docs/architecture`.
