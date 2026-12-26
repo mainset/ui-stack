@@ -10,7 +10,9 @@ import browserslist from 'browserslist';
 import { browserslistToTargets, transform } from 'lightningcss';
 import { readFileSync, writeFileSync } from 'node:fs';
 
-import { BROWSERSLIST } from '../../../scripts/browserslist.mjs';
+const targets = browserslistToTargets(
+  browserslist(null, { path: import.meta.dirname }),
+);
 
 // The two bundles meant for `<link>`: everything, and the headless normalize layers
 for (const name of ['index', 'normalize']) {
@@ -21,7 +23,7 @@ for (const name of ['index', 'normalize']) {
     filename: `${name}.css`,
     code: readFileSync(source),
     minify: true,
-    targets: browserslistToTargets(browserslist(BROWSERSLIST)),
+    targets,
   });
 
   writeFileSync(target, code);

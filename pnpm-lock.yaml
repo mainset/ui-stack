@@ -189,11 +189,11 @@ importers:
         specifier: ^21.3.0
         version: 21.3.0(@typescript/typescript6@6.0.2)(conventional-commits-parser@7.1.5)
       '@mainset/cli':
-        specifier: ^0.8.0
-        version: 0.8.0(@mainset/dev-stack-fe@0.3.0(@commitlint/cli@21.3.0(@typescript/typescript6@6.0.2)(conventional-commits-parser@7.1.5))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1))(supports-color@8.1.1)
+        specifier: ^0.10.0
+        version: 0.10.0(@mainset/dev-stack-fe@0.4.0(@commitlint/cli@21.3.0(@typescript/typescript6@6.0.2)(conventional-commits-parser@7.1.5))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1))(jiti@2.7.0)(sass-embedded@1.109.0)(sass@1.109.0)(supports-color@8.1.1)(terser@5.51.4)(yaml@2.9.1)
       '@mainset/dev-stack-fe':
-        specifier: ^0.3.0
-        version: 0.3.0(@commitlint/cli@21.3.0(@typescript/typescript6@6.0.2)(conventional-commits-parser@7.1.5))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1)
+        specifier: ^0.4.0
+        version: 0.4.0(@commitlint/cli@21.3.0(@typescript/typescript6@6.0.2)(conventional-commits-parser@7.1.5))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1)
       cross-env:
         specifier: ^10.1.0
         version: 10.1.0
@@ -217,7 +217,7 @@ importers:
         version: 18.2.0
       vitest:
         specifier: ^5.1.2
-        version: 5.1.2(@types/node@26.6.12)(jsdom@31.3.0)(vite@8.4.4(@types/node@26.6.12)(jiti@2.7.0)(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1))
+        version: 5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(jsdom@31.3.0)(vite@8.4.4(@types/node@26.6.12)(jiti@2.7.0)(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1))
 
   apps/templates:
     dependencies:
@@ -241,14 +241,14 @@ importers:
         version: 8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
     devDependencies:
       '@mainset/bundler-webpack':
-        specifier: ^0.6.3
-        version: 0.6.3(@mainset/cli@0.8.0(@mainset/dev-stack-fe@0.3.0(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.5)(typescript@7.1.2))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1))(supports-color@8.1.1))(@mainset/dev-stack-fe@0.3.0(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.5)(typescript@7.1.2))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1))(@rspack/core@2.3.7(@module-federation/runtime-tools@2.9.7)(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(html-minifier-terser@6.1.0)(js-yaml@5.6.0)(json5@2.2.3)(lightningcss@1.33.0)(sass@1.109.0)(supports-color@8.1.1)(svgo@4.1.0)(typescript@7.1.2)
+        specifier: ^0.7.0
+        version: 0.7.0(@mainset/cli@0.10.0(@mainset/dev-stack-fe@0.4.0(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.5)(typescript@7.1.2))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1))(jiti@2.7.0)(sass-embedded@2.2.0)(sass@1.109.0)(supports-color@8.1.1)(terser@5.51.4)(yaml@2.9.1))(@mainset/dev-stack-fe@0.4.0(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.5)(typescript@7.1.2))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1))(@rspack/core@2.3.7(@module-federation/runtime-tools@2.9.7)(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(html-minifier-terser@6.1.0)(js-yaml@5.6.0)(json5@2.2.3)(lightningcss@1.33.0)(sass@1.109.0)(supports-color@8.1.1)(svgo@4.1.0)(typescript@7.1.2)
       '@mainset/cli':
-        specifier: ^0.8.0
-        version: 0.8.0(@mainset/dev-stack-fe@0.3.0(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.5)(typescript@7.1.2))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1))(supports-color@8.1.1)
+        specifier: ^0.10.0
+        version: 0.10.0(@mainset/dev-stack-fe@0.4.0(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.5)(typescript@7.1.2))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1))(jiti@2.7.0)(sass-embedded@2.2.0)(sass@1.109.0)(supports-color@8.1.1)(terser@5.51.4)(yaml@2.9.1)
       '@mainset/dev-stack-fe':
-        specifier: ^0.3.0
-        version: 0.3.0(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.5)(typescript@7.1.2))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1)
+        specifier: ^0.4.0
+        version: 0.4.0(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.5)(typescript@7.1.2))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1)
       '@types/react':
         specifier: ^19.3.4
         version: 19.3.4
@@ -275,17 +275,14 @@ importers:
         version: link:../ui-core
     devDependencies:
       '@mainset/builder-rslib':
-        specifier: ^0.4.1
-        version: 0.4.1(fc06dfcafe222e042f844fda43e4bb21)
+        specifier: ^0.5.0
+        version: 0.5.0(@mainset/cli@0.10.0(@mainset/dev-stack-fe@0.4.0(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.5)(typescript@7.1.2))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1))(jiti@2.7.0)(sass-embedded@1.109.0)(sass@1.109.0)(supports-color@8.1.1)(terser@5.51.4)(yaml@2.9.1))(@mainset/dev-stack-fe@0.4.0(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.5)(typescript@7.1.2))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1))(@module-federation/runtime-tools@2.9.7)(@rsbuild/core@2.3.10(@module-federation/runtime-tools@2.9.7))(@rspack/core@2.3.7(@module-federation/runtime-tools@2.9.7)(@swc/helpers@0.5.24))(typescript@7.1.2)
       '@mainset/cli':
-        specifier: ^0.8.0
-        version: 0.8.0(@mainset/dev-stack-fe@0.3.0(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.5)(typescript@7.1.2))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1))(supports-color@8.1.1)
+        specifier: ^0.10.0
+        version: 0.10.0(@mainset/dev-stack-fe@0.4.0(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.5)(typescript@7.1.2))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1))(jiti@2.7.0)(sass-embedded@1.109.0)(sass@1.109.0)(supports-color@8.1.1)(terser@5.51.4)(yaml@2.9.1)
       '@mainset/dev-stack-fe':
-        specifier: ^0.3.0
-        version: 0.3.0(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.5)(typescript@7.1.2))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1)
-      '@mainset/toolkit-js':
-        specifier: ^0.2.2
-        version: 0.2.2(@mainset/dev-stack-fe@0.3.0(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.5)(typescript@7.1.2))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1))
+        specifier: ^0.4.0
+        version: 0.4.0(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.5)(typescript@7.1.2))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1)
       '@types/react':
         specifier: ^19.3.4
         version: 19.3.4
@@ -306,17 +303,14 @@ importers:
         version: 1.109.0
     devDependencies:
       '@mainset/builder-rslib':
-        specifier: ^0.4.1
-        version: 0.4.1(fc06dfcafe222e042f844fda43e4bb21)
+        specifier: ^0.5.0
+        version: 0.5.0(@mainset/cli@0.10.0(@mainset/dev-stack-fe@0.4.0(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.5)(typescript@7.1.2))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1))(jiti@2.7.0)(sass-embedded@2.2.0)(sass@1.109.0)(supports-color@8.1.1)(terser@5.51.4)(yaml@2.9.1))(@mainset/dev-stack-fe@0.4.0(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.5)(typescript@7.1.2))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1))(@module-federation/runtime-tools@2.9.7)(@rsbuild/core@2.3.10(@module-federation/runtime-tools@2.9.7))(@rspack/core@2.3.7(@module-federation/runtime-tools@2.9.7)(@swc/helpers@0.5.24))(typescript@7.1.2)
       '@mainset/cli':
-        specifier: ^0.8.0
-        version: 0.8.0(@mainset/dev-stack-fe@0.3.0(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.5)(typescript@7.1.2))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1))(supports-color@8.1.1)
+        specifier: ^0.10.0
+        version: 0.10.0(@mainset/dev-stack-fe@0.4.0(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.5)(typescript@7.1.2))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1))(jiti@2.7.0)(sass-embedded@2.2.0)(sass@1.109.0)(supports-color@8.1.1)(terser@5.51.4)(yaml@2.9.1)
       '@mainset/dev-stack-fe':
-        specifier: ^0.3.0
-        version: 0.3.0(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.5)(typescript@7.1.2))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1)
-      '@mainset/toolkit-js':
-        specifier: ^0.2.2
-        version: 0.2.2(@mainset/dev-stack-fe@0.3.0(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.5)(typescript@7.1.2))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1))
+        specifier: ^0.4.0
+        version: 0.4.0(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.5)(typescript@7.1.2))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1)
       '@types/node':
         specifier: ^26.6.12
         version: 26.6.12
@@ -331,13 +325,6 @@ importers:
         version: 2.2.0
 
 packages:
-
-  '@babel/cli@8.1.8':
-    resolution: {integrity: sha512-7B602GnJ8BEckiKy4/IupM5yF5SCaC7lxHTnNaQhlATV0t1NnBp3grijbona7VUihWJzhxMgnZbYSgYkHdEyXg==}
-    engines: {node: ^22.18.0 || >=24.11.0}
-    hasBin: true
-    peerDependencies:
-      '@babel/core': ^8.0.0
 
   '@babel/code-frame@7.29.20':
     resolution: {integrity: sha512-ftjFDL2cqMzvvK/x59SijatQjZM4E3T3bPdE7SyLerjEKvoVwQ6KZHGNqadPM75GWCIWNf6oH5HhF+0zP1bVIA==}
@@ -888,6 +875,10 @@ packages:
     resolution: {integrity: sha512-w3mTVpalNxUkJYefGAdlRZv+58cxy/DbyR1/78a98hZosWRkGxWGy4Kj4kuMxB0N25vOrKo26G1TU4N+43Loqw==}
     engines: {node: ^22.18.0 || >=24.11.0}
 
+  '@bcoe/v8-coverage@1.0.2':
+    resolution: {integrity: sha512-6zABk/ECA/QYSCQ1NGiVwwbQerUCZ+TQbp64Q3AgmfNvurHH0j8TtXa1qbShXA6qqkpAj4V5W8pP6mLe1mcMqA==}
+    engines: {node: '>=18'}
+
   '@bufbuild/protobuf@2.17.0':
     resolution: {integrity: sha512-hcPkSz6D7MiTU/5VBBhK+kxaYDoOdQ6yJRFJ3kS8Nydp+VZXfg1vrpABKPNod8bXMufsVCmiUJVIKFzCzta4uw==}
 
@@ -1350,21 +1341,20 @@ packages:
   '@leichtgewicht/ip-codec@2.0.5':
     resolution: {integrity: sha512-Vo+PSpZG2/fmgmiNzYK9qWRh8h/CHrwD0mo1h1DzL4yzHNSfWYujGTYsWGreD000gcgmZ7K4Ys6Tx9TxtsKdDw==}
 
-  '@mainset/builder-rslib@0.4.1':
-    resolution: {integrity: sha512-MfounuoekkmKRWTmyKeka0bL3kCndcE+WriV3h5DBB1v8ASfOXDUFOxW+9vg1hW1B2oWx1fqi0szP7ad4ZUJyQ==}
-    peerDependencies:
-      '@mainset/cli': '>=0.8.0 <1.0.0'
-      '@mainset/dev-stack-fe': '>=0.3.0 <1.0.0'
-      '@mainset/toolkit-js': '>=0.2.2 <1.0.0'
-
-  '@mainset/bundler-webpack@0.6.3':
-    resolution: {integrity: sha512-2nqcvlUqJhNZspSS5fLoyxUj5ys9L99v+Sye36FwUZfAm677UTcKOshJnbvvr5qyYu6pHYdD0IyqA/CndtyCFA==}
+  '@mainset/builder-rslib@0.5.0':
+    resolution: {integrity: sha512-eaFYkMoTg6nt97/elRXb6C7phm4+5kRx5dWv31FZWqCCMxu1k/yTXL1fl1+kcmzpugu8m26YA3ifSk0lNQKyjw==}
     peerDependencies:
       '@mainset/cli': '>=0.8.0 <1.0.0'
       '@mainset/dev-stack-fe': '>=0.3.0 <1.0.0'
 
-  '@mainset/cli@0.8.0':
-    resolution: {integrity: sha512-sIUw+4k/65HuIaox/1rIvmYkqjYuFQZWlxsmjUYUlySrmsKOp95NZmfweEKLy+jTvbSvj+VSGqDx56dZQHmI5Q==}
+  '@mainset/bundler-webpack@0.7.0':
+    resolution: {integrity: sha512-/Zf9MQAQ/MGA1/nHhPCLQk/ZKES7XLdvzJkEQIdE4RJftt7N5YPF3i5Jwdu8bhs1nPjVxDluJ2+XCEWVaD/VPA==}
+    peerDependencies:
+      '@mainset/cli': '>=0.10.0 <1.0.0'
+      '@mainset/dev-stack-fe': '>=0.3.0 <1.0.0'
+
+  '@mainset/cli@0.10.0':
+    resolution: {integrity: sha512-kCdM+BGL2foXr43Hkg2J1mMjZ5y3a/R4Adw+kaUS4sv+BkpEGsbUtHYKrrjxD8TL+K0V8LsnG25NOeG4t/+V5g==}
     hasBin: true
     peerDependencies:
       '@mainset/dev-stack-fe': '>=0.3.0 <1.0.0'
@@ -1372,8 +1362,8 @@ packages:
       '@mainset/dev-stack-fe':
         optional: true
 
-  '@mainset/dev-stack-fe@0.3.0':
-    resolution: {integrity: sha512-Oza+EZH1LxDQQn0cN7SCvo2f+4oEkUvAghtMhxGddGZ7CgIwPqXq+8wOnnORmBmHN7UUS3uJv4nad3xfjtcK6w==}
+  '@mainset/dev-stack-fe@0.4.0':
+    resolution: {integrity: sha512-kvEc6QjJvHnURRfvlVa0XJpRaXf/Wb/bbrcSsuO3Uzm9CI3PXtr3YqZzlBA/rv1ewZy/Xd0oeann4VsYCxFgRw==}
     peerDependencies:
       '@commitlint/cli': '>=21.3.0 <22.0.0'
       cross-env: '>=10.1.0 <11.0.0'
@@ -1383,10 +1373,8 @@ packages:
       prettier: '>=3.10.3 <4.0.0'
       stylelint: '>=18.2.0 <19.0.0'
 
-  '@mainset/toolkit-js@0.2.2':
-    resolution: {integrity: sha512-Asar1REhCn+Tb1c/LgkzQEEXOkl/e2SNT1desQvEiPtzU0D0KTM5gkdFffVECnQfxVmnSHj6pqVcy0Im5g62sA==}
-    peerDependencies:
-      '@mainset/dev-stack-fe': '>=0.3.0 <1.0.0'
+  '@mainset/toolkit-js@0.3.0':
+    resolution: {integrity: sha512-dgwnMiSoXAO+yM6jrwkj04IqkAReO8AFYkLXneZVXMg0QUIUQ7BcXtcuhXyFdGrEfrlMjqwdQux2th+M8yfW3g==}
 
   '@module-federation/bridge-react-webpack-plugin@2.9.7':
     resolution: {integrity: sha512-xZmSwmXRtVbYZRyxuQrvJ61gmnUJdtIfDZb0d1Enrrg0nv7+WzwfyLdA8+YO3sQiBz2FkqnOrvXT1fmeP2yDYw==}
@@ -1567,6 +1555,11 @@ packages:
   '@pkgr/core@0.3.6':
     resolution: {integrity: sha512-SEeaJLb3qBNF/OaXnaR1NmmBbFYk1zC0ZH/52fATcRPLFg/p791YrcyFFy44Bo9sLaGuSuLp5Q6axbb/O+v/RA==}
     engines: {node: ^14.18.0 || >=16.0.0}
+
+  '@playwright/test@1.66.1':
+    resolution: {integrity: sha512-JDVkFvGJAOGyod8pCw6ts/Xz/IWaL0zo9VFLMRwZhrHocq2jEohmLJo1urZBTISHj2OGodaJX9y+O5Jpi85TgA==}
+    engines: {node: '>=20'}
+    hasBin: true
 
   '@remix-run/route-pattern@0.22.1':
     resolution: {integrity: sha512-czdGJWh09Lapvcqt7Vb09KlrU2PhRJ8xQaI+AItTuD9aDJ5MAgxnS38lnys6Ll+6RJEqPiaUqTwIQhVLwFvv+w==}
@@ -2234,6 +2227,23 @@ packages:
   '@ungap/structured-clone@1.4.0':
     resolution: {integrity: sha512-1mEZtMKPM09vDmQt5y7YvmN2+DFTP7Tg0EWXdic8/C6VRnpb33e4ghisCIE3WZjsE2N8mf+QV1Zqh7ZFYLWInQ==}
 
+  '@vitest/coverage-v8@5.1.2':
+    resolution: {integrity: sha512-VG0JLv0T4kr1fR6QAfe8PTou+Frc4t0u4j+oKgDH3djJpFawzBfGyX14/z56NXoCTNem3OEphzCJhc4DkE62xQ==}
+    peerDependencies:
+      '@vitest/browser': 5.1.2
+      vitest: 5.1.2
+    peerDependenciesMeta:
+      '@vitest/browser':
+        optional: true
+
+  '@vitest/istanbul-lib-coverage@2.2.0':
+    resolution: {integrity: sha512-EE9K4fKe9DNzEqtQfjZQrWssv8PbZvOPY4lPjmG9aBPiUfcqBzUTqvy1/hqX65x/cCa5o39tAHRw7BDfiWZz4w==}
+    engines: {node: '>=22'}
+
+  '@vitest/istanbul-lib-report@2.2.0':
+    resolution: {integrity: sha512-NwsIDdBMdORDIaX8BXuc+k5aiPg54QKth1Wahsify29rggY1okDdHgAATw64LuzEFcDIBf74uQx1yB1xDeVbTQ==}
+    engines: {node: '>=22'}
+
   '@vitest/mocker@5.1.2':
     resolution: {integrity: sha512-UGc97wUIy0Ji2+9GxzHEJiOhiwkaukgE7VYcUNnjpX3sWnwQ8XogmNXX4WyOukxYgKb8Nh2XFa7KId0ZjpmVhQ==}
     peerDependencies:
@@ -2403,6 +2413,9 @@ packages:
     resolution: {integrity: sha512-Izi8RQcffqCeNVgFigKli1ssklIbpHnCYc6AknXGYoB6grJqyeby7jv12JUQgmTAnIDnbck1uxksT4dzN3PWBA==}
     engines: {node: '>=12'}
 
+  ast-v8-to-istanbul@1.1.1:
+    resolution: {integrity: sha512-QmzOa8xpnVjk2botMMjRTxzL7EpsIvZ7sViopWNNJRDrBD5M+ayjPn7zkqwlY5YF7Wrn1nBHZIhZh2AaeEPeXg==}
+
   async-function@1.0.0:
     resolution: {integrity: sha512-hsU18Ae8CDTR6Kgu9DYf0EbCr/a5iGL0rytQDobUcdpYOKokk8LEjVphnXkDkgpi0wYVsqrXuP0bZxJaTqdgoA==}
     engines: {node: '>= 0.4'}
@@ -2526,10 +2539,6 @@ packages:
 
   chokidar@5.0.0:
     resolution: {integrity: sha512-TQMmc3w+5AxjpL8iIiwebF73dRDF4fBIieAqGn9RGCWaEVwQ6Fb2cGe31Yns0RRIzii5goJ1Y7xbMwo1TxMplw==}
-    engines: {node: '>= 20.19.0'}
-
-  chokidar@6.0.1:
-    resolution: {integrity: sha512-DdCUGv60+pqzfkIoaZhg1n+tbyRB7BpSoBgcTX0d+rIVjrOqOC0VjBjkqMN207DzuCyzSpKOS4rqNCTS7VMCpA==}
     engines: {node: '>= 20.19.0'}
 
   chrome-trace-event@1.0.4:
@@ -3199,10 +3208,6 @@ packages:
     peerDependencies:
       tslib: '2'
 
-  glob@15.0.9:
-    resolution: {integrity: sha512-EhPyXcDQZ2vj4bNPJp4+W69z70+i0WgA5CwgQhvGfJ7liP7r2hFHBC3n9W6eS/dxWqOgvWLHDw26W/PO7LVsAA==}
-    engines: {node: 20 || >=22}
-
   global-directory@5.0.0:
     resolution: {integrity: sha512-1pgFdhK3J2LeM+dVf2Pd424yHx2ou338lC0ErNP2hPx4j8eW1Sp0XqSjNxtk6Tc4Kr5wlWtSvz8cn2yb7/SG/w==}
     engines: {node: '>=20'}
@@ -3761,6 +3766,9 @@ packages:
   magic-string@1.5.1:
     resolution: {integrity: sha512-moag5MKy0yEu7j9XCuhob2sKCCnflNEAS3hIDi1Pra8zmU+V+A2rLXYzIvibdYWyAXW6ZPhYBMcgGsweR+uEWA==}
 
+  magicast@0.5.5:
+    resolution: {integrity: sha512-UicdXN8zQ3JHlxVq+28afMXPr1z7WNY6+7EJnzTdQWkTAlMLF5fNCCKxJHBQwGaNGR11581EiQmQzx73+MvszA==}
+
   math-intrinsics@1.1.0:
     resolution: {integrity: sha512-/IXtbwEk5HTPyEwyKX6hGkYXxM9nbj64B+ilVJnC/R6B0pH5G4V3b0pVbL7DBj4tkhBAppbQUlf6F6Xl9LHu1g==}
     engines: {node: '>= 0.4'}
@@ -4055,10 +4063,6 @@ packages:
   path-parse@1.0.7:
     resolution: {integrity: sha512-LDJzPVEEEPR+y48z93A0Ed0yXb8pAByGWo/k5YYdYgpY2/2EsOsksJrq7lOHxryrVOn1ejG6oAp8ahvOIQD8sw==}
 
-  path-scurry@4.1.4:
-    resolution: {integrity: sha512-BbWFe6YCp4XxBVXBsoZwkQWr+hvVJnfVQNIQ8uE1OqLklAdM2WMRtY4qrMQZHyLT7bQPrkoA4HZB7grXy9vCRw==}
-    engines: {node: 20 || >=22}
-
   path-to-regexp@8.4.2:
     resolution: {integrity: sha512-qRcuIdP69NPm4qbACK+aDogI5CBDMi1jKe0ry5rSQJz8JVLsC7jV8XpiJjGRLLol3N+R5ihGYcrPLTno6pAdBA==}
 
@@ -4075,6 +4079,11 @@ packages:
 
   playwright-core@1.66.1:
     resolution: {integrity: sha512-lP5efAl+gYWinAxY57w9Nmrx84KG5xTxwNkMp+wygEFVXHLLjSIoVqRqW0DgJlLcTdr4qOKjyiyMb3tLHxJBAg==}
+    engines: {node: '>=20'}
+    hasBin: true
+
+  playwright@1.66.1:
+    resolution: {integrity: sha512-dc9JMi1mUPTn0lNKkxLZQBFbFV3pU2xJjjCKx6mNi20ipII36WjWGsf+Yh/J7HrL5dxl4QtR3G892K/FLabMPw==}
     engines: {node: '>=20'}
     hasBin: true
 
@@ -4868,10 +4877,6 @@ packages:
     resolution: {integrity: sha512-bzyZ1e88w9O1iNJbKnOlvYTrWPDl46O1bG0D3XInv+9tkPrxrN8jUUTiFlDkkmKWgn1M6CfIA13SuGqOa9Korw==}
     engines: {node: '>=14'}
 
-  slash@5.1.0:
-    resolution: {integrity: sha512-ZA6oR3T/pEyuqwMgAKT0/hAv8oAXckzbkmR0UkUosQ+Mc4RxGoJkRmwHgHufaenlyAgE1Mxgpdcrf75y6XcnDg==}
-    engines: {node: '>=14.16'}
-
   source-map-js@1.3.0:
     resolution: {integrity: sha512-pdUVfIWcK0kCgK831ibqkZDcL7I9zljjOu0TQFnA+fiQ6y1CYqYB7RkTOHHO45FGMg5P/Mvk/+4ToQ7gAYAL5Q==}
     engines: {node: '>=6.0.0'}
@@ -5103,6 +5108,10 @@ packages:
   tinyglobby@0.2.17:
     resolution: {integrity: sha512-wXR/dYpcqKmfWpEdZjiKJOwCNFndD0DMnrW/cYjVGttEkBfVgcLFHoNrlj47mjOVic9yyNu65alsgF4NQyTa2g==}
     engines: {node: '>=12.0.0'}
+
+  tinyrainbow@3.2.1:
+    resolution: {integrity: sha512-r3yUlyWK2Y942xGPwo7OOb0Qsb6/XtFfcyZxbCbvHjhg5BsyjbWwaWIrubnOprzT22aJQo5JgC4ChRlg6AscgA==}
+    engines: {node: '>=14.0.0'}
 
   tldts-core@7.6.9:
     resolution: {integrity: sha512-Zg/E+Ea4gdr/IyTKRb6oZIR5e5DmtHZxwaYZTd1reO0zF68TgmFBbBlVmmewzmT+qpFZ9U9jKKR/eLlThcBhjQ==}
@@ -5540,16 +5549,6 @@ packages:
     engines: {node: '>=18'}
 
 snapshots:
-
-  '@babel/cli@8.1.8(@babel/core@8.1.9)':
-    dependencies:
-      '@babel/core': 8.1.9
-      '@jridgewell/trace-mapping': 0.3.31
-      chokidar: 6.0.1
-      commander: 15.1.0
-      convert-source-map: 2.0.0
-      glob: 15.0.9
-      slash: 5.1.0
 
   '@babel/code-frame@7.29.20':
     dependencies:
@@ -6200,6 +6199,9 @@ snapshots:
       '@babel/helper-string-parser': 8.1.8
       '@babel/helper-validator-identifier': 8.1.8
 
+  '@bcoe/v8-coverage@1.0.2':
+    optional: true
+
   '@bufbuild/protobuf@2.17.0': {}
 
   '@cacheable/memory@2.2.2':
@@ -6724,14 +6726,15 @@ snapshots:
 
   '@leichtgewicht/ip-codec@2.0.5': {}
 
-  '@mainset/builder-rslib@0.4.1(fc06dfcafe222e042f844fda43e4bb21)':
+  '@mainset/builder-rslib@0.5.0(@mainset/cli@0.10.0(@mainset/dev-stack-fe@0.4.0(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.5)(typescript@7.1.2))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1))(jiti@2.7.0)(sass-embedded@1.109.0)(sass@1.109.0)(supports-color@8.1.1)(terser@5.51.4)(yaml@2.9.1))(@mainset/dev-stack-fe@0.4.0(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.5)(typescript@7.1.2))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1))(@module-federation/runtime-tools@2.9.7)(@rsbuild/core@2.3.10(@module-federation/runtime-tools@2.9.7))(@rspack/core@2.3.7(@module-federation/runtime-tools@2.9.7)(@swc/helpers@0.5.24))(typescript@7.1.2)':
     dependencies:
-      '@mainset/cli': 0.8.0(@mainset/dev-stack-fe@0.3.0(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.5)(typescript@7.1.2))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1))(supports-color@8.1.1)
-      '@mainset/dev-stack-fe': 0.3.0(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.5)(typescript@7.1.2))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1)
-      '@mainset/toolkit-js': 0.2.2(@mainset/dev-stack-fe@0.3.0(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.5)(typescript@7.1.2))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1))
+      '@mainset/cli': 0.10.0(@mainset/dev-stack-fe@0.4.0(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.5)(typescript@7.1.2))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1))(jiti@2.7.0)(sass-embedded@1.109.0)(sass@1.109.0)(supports-color@8.1.1)(terser@5.51.4)(yaml@2.9.1)
+      '@mainset/dev-stack-fe': 0.4.0(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.5)(typescript@7.1.2))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1)
+      '@mainset/toolkit-js': 0.3.0
       '@rsbuild/plugin-react': 2.1.1(@rsbuild/core@2.3.10(@module-federation/runtime-tools@2.9.7))(@rspack/core@2.3.7(@module-federation/runtime-tools@2.9.7)(@swc/helpers@0.5.24))
       '@rsbuild/plugin-sass': 2.1.0(@rsbuild/core@2.3.10(@module-federation/runtime-tools@2.9.7))
       '@rslib/core': 1.1.3(@module-federation/runtime-tools@2.9.7)(typescript@7.1.2)
+      browserslist: 4.29.6
     transitivePeerDependencies:
       - '@microsoft/api-extractor'
       - '@module-federation/runtime-tools'
@@ -6741,18 +6744,36 @@ snapshots:
       - core-js
       - typescript
 
-  '@mainset/bundler-webpack@0.6.3(@mainset/cli@0.8.0(@mainset/dev-stack-fe@0.3.0(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.5)(typescript@7.1.2))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1))(supports-color@8.1.1))(@mainset/dev-stack-fe@0.3.0(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.5)(typescript@7.1.2))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1))(@rspack/core@2.3.7(@module-federation/runtime-tools@2.9.7)(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(html-minifier-terser@6.1.0)(js-yaml@5.6.0)(json5@2.2.3)(lightningcss@1.33.0)(sass@1.109.0)(supports-color@8.1.1)(svgo@4.1.0)(typescript@7.1.2)':
+  '@mainset/builder-rslib@0.5.0(@mainset/cli@0.10.0(@mainset/dev-stack-fe@0.4.0(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.5)(typescript@7.1.2))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1))(jiti@2.7.0)(sass-embedded@2.2.0)(sass@1.109.0)(supports-color@8.1.1)(terser@5.51.4)(yaml@2.9.1))(@mainset/dev-stack-fe@0.4.0(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.5)(typescript@7.1.2))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1))(@module-federation/runtime-tools@2.9.7)(@rsbuild/core@2.3.10(@module-federation/runtime-tools@2.9.7))(@rspack/core@2.3.7(@module-federation/runtime-tools@2.9.7)(@swc/helpers@0.5.24))(typescript@7.1.2)':
     dependencies:
-      '@babel/cli': 8.1.8(@babel/core@8.1.9)
+      '@mainset/cli': 0.10.0(@mainset/dev-stack-fe@0.4.0(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.5)(typescript@7.1.2))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1))(jiti@2.7.0)(sass-embedded@2.2.0)(sass@1.109.0)(supports-color@8.1.1)(terser@5.51.4)(yaml@2.9.1)
+      '@mainset/dev-stack-fe': 0.4.0(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.5)(typescript@7.1.2))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1)
+      '@mainset/toolkit-js': 0.3.0
+      '@rsbuild/plugin-react': 2.1.1(@rsbuild/core@2.3.10(@module-federation/runtime-tools@2.9.7))(@rspack/core@2.3.7(@module-federation/runtime-tools@2.9.7)(@swc/helpers@0.5.24))
+      '@rsbuild/plugin-sass': 2.1.0(@rsbuild/core@2.3.10(@module-federation/runtime-tools@2.9.7))
+      '@rslib/core': 1.1.3(@module-federation/runtime-tools@2.9.7)(typescript@7.1.2)
+      browserslist: 4.29.6
+    transitivePeerDependencies:
+      - '@microsoft/api-extractor'
+      - '@module-federation/runtime-tools'
+      - '@rsbuild/core'
+      - '@rspack/core'
+      - '@swc-next/parser-wasm'
+      - core-js
+      - typescript
+
+  '@mainset/bundler-webpack@0.7.0(@mainset/cli@0.10.0(@mainset/dev-stack-fe@0.4.0(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.5)(typescript@7.1.2))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1))(jiti@2.7.0)(sass-embedded@2.2.0)(sass@1.109.0)(supports-color@8.1.1)(terser@5.51.4)(yaml@2.9.1))(@mainset/dev-stack-fe@0.4.0(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.5)(typescript@7.1.2))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1))(@rspack/core@2.3.7(@module-federation/runtime-tools@2.9.7)(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(html-minifier-terser@6.1.0)(js-yaml@5.6.0)(json5@2.2.3)(lightningcss@1.33.0)(sass@1.109.0)(supports-color@8.1.1)(svgo@4.1.0)(typescript@7.1.2)':
+    dependencies:
       '@babel/core': 8.1.9
       '@babel/preset-env': 8.1.5(@babel/core@8.1.9)
       '@babel/preset-react': 8.1.5(@babel/core@8.1.9)
       '@babel/preset-typescript': 8.1.8(@babel/core@8.1.9)
-      '@mainset/cli': 0.8.0(@mainset/dev-stack-fe@0.3.0(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.5)(typescript@7.1.2))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1))(supports-color@8.1.1)
-      '@mainset/dev-stack-fe': 0.3.0(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.5)(typescript@7.1.2))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1)
+      '@mainset/cli': 0.10.0(@mainset/dev-stack-fe@0.4.0(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.5)(typescript@7.1.2))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1))(jiti@2.7.0)(sass-embedded@2.2.0)(sass@1.109.0)(supports-color@8.1.1)(terser@5.51.4)(yaml@2.9.1)
+      '@mainset/dev-stack-fe': 0.4.0(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.5)(typescript@7.1.2))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1)
       '@module-federation/enhanced': 2.9.7(@rspack/core@2.3.7(@module-federation/runtime-tools@2.9.7)(@swc/helpers@0.5.24))(typescript@7.1.2)(webpack@5.110.3)
       '@module-federation/node': 2.7.57(@rspack/core@2.3.7(@module-federation/runtime-tools@2.9.7)(@swc/helpers@0.5.24))(typescript@7.1.2)(webpack@5.110.3)
       babel-loader: 10.1.1(@babel/core@8.1.9)(@rspack/core@2.3.7(@module-federation/runtime-tools@2.9.7)(@swc/helpers@0.5.24))(webpack@5.110.3)
+      browserslist: 4.29.6
       copy-webpack-plugin: 14.0.0(webpack@5.110.3)
       css-loader: 7.1.5(@rspack/core@2.3.7(@module-federation/runtime-tools@2.9.7)(@swc/helpers@0.5.24))(webpack@5.110.3)
       css-minimizer-webpack-plugin: 8.0.0(clean-css@5.3.3)(csso@5.0.5)(lightningcss@1.33.0)(webpack@5.110.3)
@@ -6800,33 +6821,127 @@ snapshots:
       - vue-tsc
       - webpack-bundle-analyzer
 
-  '@mainset/cli@0.8.0(@mainset/dev-stack-fe@0.3.0(@commitlint/cli@21.3.0(@typescript/typescript6@6.0.2)(conventional-commits-parser@7.1.5))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1))(supports-color@8.1.1)':
+  '@mainset/cli@0.10.0(@mainset/dev-stack-fe@0.4.0(@commitlint/cli@21.3.0(@typescript/typescript6@6.0.2)(conventional-commits-parser@7.1.5))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1))(jiti@2.7.0)(sass-embedded@1.109.0)(sass@1.109.0)(supports-color@8.1.1)(terser@5.51.4)(yaml@2.9.1)':
     dependencies:
       '@dotenvx/dotenvx': 2.38.2
       '@types/node': 26.6.12
       commander: 15.1.0
-      cross-env: 10.1.0
       express: 5.3.0(supports-color@8.1.1)
       http-proxy-middleware: 4.2.2(supports-color@8.1.1)
     optionalDependencies:
-      '@mainset/dev-stack-fe': 0.3.0(@commitlint/cli@21.3.0(@typescript/typescript6@6.0.2)(conventional-commits-parser@7.1.5))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1)
+      '@mainset/dev-stack-fe': 0.4.0(@commitlint/cli@21.3.0(@typescript/typescript6@6.0.2)(conventional-commits-parser@7.1.5))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1)
+      '@playwright/test': 1.66.1
+      '@vitest/coverage-v8': 5.1.2(vitest@5.1.2)
+      jsdom: 31.3.0
+      vite: 8.4.4(@types/node@26.6.12)(jiti@2.7.0)(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1)
+      vitest: 5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(jsdom@31.3.0)(vite@8.4.4(@types/node@26.6.12)(jiti@2.7.0)(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1))
     transitivePeerDependencies:
+      - '@edge-runtime/vm'
+      - '@napi-rs/canvas'
+      - '@noble/hashes'
+      - '@opentelemetry/api'
+      - '@vitejs/devtools'
+      - '@vitest/browser'
+      - '@vitest/browser-playwright'
+      - '@vitest/browser-preview'
+      - '@vitest/browser-webdriverio'
+      - '@vitest/coverage-istanbul'
+      - '@vitest/ui'
+      - esbuild
+      - happy-dom
+      - jiti
+      - less
+      - msw
+      - sass
+      - sass-embedded
+      - stylus
+      - sugarss
       - supports-color
+      - terser
+      - tsx
+      - yaml
 
-  '@mainset/cli@0.8.0(@mainset/dev-stack-fe@0.3.0(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.5)(typescript@7.1.2))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1))(supports-color@8.1.1)':
+  '@mainset/cli@0.10.0(@mainset/dev-stack-fe@0.4.0(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.5)(typescript@7.1.2))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1))(jiti@2.7.0)(sass-embedded@1.109.0)(sass@1.109.0)(supports-color@8.1.1)(terser@5.51.4)(yaml@2.9.1)':
     dependencies:
       '@dotenvx/dotenvx': 2.38.2
       '@types/node': 26.6.12
       commander: 15.1.0
-      cross-env: 10.1.0
       express: 5.3.0(supports-color@8.1.1)
       http-proxy-middleware: 4.2.2(supports-color@8.1.1)
     optionalDependencies:
-      '@mainset/dev-stack-fe': 0.3.0(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.5)(typescript@7.1.2))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1)
+      '@mainset/dev-stack-fe': 0.4.0(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.5)(typescript@7.1.2))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1)
+      '@playwright/test': 1.66.1
+      '@vitest/coverage-v8': 5.1.2(vitest@5.1.2)
+      jsdom: 31.3.0
+      vite: 8.4.4(@types/node@26.6.12)(jiti@2.7.0)(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1)
+      vitest: 5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(jsdom@31.3.0)(vite@8.4.4(@types/node@26.6.12)(jiti@2.7.0)(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1))
     transitivePeerDependencies:
+      - '@edge-runtime/vm'
+      - '@napi-rs/canvas'
+      - '@noble/hashes'
+      - '@opentelemetry/api'
+      - '@vitejs/devtools'
+      - '@vitest/browser'
+      - '@vitest/browser-playwright'
+      - '@vitest/browser-preview'
+      - '@vitest/browser-webdriverio'
+      - '@vitest/coverage-istanbul'
+      - '@vitest/ui'
+      - esbuild
+      - happy-dom
+      - jiti
+      - less
+      - msw
+      - sass
+      - sass-embedded
+      - stylus
+      - sugarss
       - supports-color
+      - terser
+      - tsx
+      - yaml
 
-  '@mainset/dev-stack-fe@0.3.0(@commitlint/cli@21.3.0(@typescript/typescript6@6.0.2)(conventional-commits-parser@7.1.5))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1)':
+  '@mainset/cli@0.10.0(@mainset/dev-stack-fe@0.4.0(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.5)(typescript@7.1.2))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1))(jiti@2.7.0)(sass-embedded@2.2.0)(sass@1.109.0)(supports-color@8.1.1)(terser@5.51.4)(yaml@2.9.1)':
+    dependencies:
+      '@dotenvx/dotenvx': 2.38.2
+      '@types/node': 26.6.12
+      commander: 15.1.0
+      express: 5.3.0(supports-color@8.1.1)
+      http-proxy-middleware: 4.2.2(supports-color@8.1.1)
+    optionalDependencies:
+      '@mainset/dev-stack-fe': 0.4.0(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.5)(typescript@7.1.2))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1)
+      '@playwright/test': 1.66.1
+      '@vitest/coverage-v8': 5.1.2(vitest@5.1.2)
+      jsdom: 31.3.0
+      vite: 8.4.4(@types/node@26.6.12)(jiti@2.7.0)(sass-embedded@2.2.0)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1)
+      vitest: 5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(jsdom@31.3.0)(vite@8.4.4(@types/node@26.6.12)(jiti@2.7.0)(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1))
+    transitivePeerDependencies:
+      - '@edge-runtime/vm'
+      - '@napi-rs/canvas'
+      - '@noble/hashes'
+      - '@opentelemetry/api'
+      - '@vitejs/devtools'
+      - '@vitest/browser'
+      - '@vitest/browser-playwright'
+      - '@vitest/browser-preview'
+      - '@vitest/browser-webdriverio'
+      - '@vitest/coverage-istanbul'
+      - '@vitest/ui'
+      - esbuild
+      - happy-dom
+      - jiti
+      - less
+      - msw
+      - sass
+      - sass-embedded
+      - stylus
+      - sugarss
+      - supports-color
+      - terser
+      - tsx
+      - yaml
+
+  '@mainset/dev-stack-fe@0.4.0(@commitlint/cli@21.3.0(@typescript/typescript6@6.0.2)(conventional-commits-parser@7.1.5))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1)':
     dependencies:
       '@commitlint/cli': 21.3.0(@typescript/typescript6@6.0.2)(conventional-commits-parser@7.1.5)
       '@commitlint/config-conventional': 21.3.0
@@ -6859,7 +6974,7 @@ snapshots:
       - svelte
       - tsrs
 
-  '@mainset/dev-stack-fe@0.3.0(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.5)(typescript@7.1.2))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1)':
+  '@mainset/dev-stack-fe@0.4.0(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.5)(typescript@7.1.2))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1)':
     dependencies:
       '@commitlint/cli': 21.3.0(conventional-commits-parser@7.1.5)(typescript@7.1.2)
       '@commitlint/config-conventional': 21.3.0
@@ -6892,9 +7007,7 @@ snapshots:
       - svelte
       - tsrs
 
-  '@mainset/toolkit-js@0.2.2(@mainset/dev-stack-fe@0.3.0(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.5)(typescript@7.1.2))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1))':
-    dependencies:
-      '@mainset/dev-stack-fe': 0.3.0(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.5)(typescript@7.1.2))(cross-env@10.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(husky@9.1.7)(lint-staged@17.7.0)(postcss@8.5.35)(prettier@3.10.3)(stylelint@18.2.0)(supports-color@8.1.1)
+  '@mainset/toolkit-js@0.3.0': {}
 
   '@module-federation/bridge-react-webpack-plugin@2.9.7':
     dependencies:
@@ -7097,6 +7210,11 @@ snapshots:
     optional: true
 
   '@pkgr/core@0.3.6': {}
+
+  '@playwright/test@1.66.1':
+    dependencies:
+      playwright: 1.66.1
+    optional: true
 
   '@remix-run/route-pattern@0.22.1': {}
 
@@ -7356,7 +7474,7 @@ snapshots:
       '@babel/parser': 7.29.21
       '@babel/types': 7.29.20
       javascript-natural-sort: 0.7.1
-      minimatch: 11.0.18
+      minimatch: 11.0.21
       parse-imports-exports: 0.2.4
       prettier: 3.10.3
 
@@ -7535,7 +7653,7 @@ snapshots:
       '@typescript-eslint/types': 8.76.0
       '@typescript-eslint/visitor-keys': 8.76.0
       debug: 4.4.3(supports-color@8.1.1)
-      minimatch: 11.0.18
+      minimatch: 11.0.21
       semver: 7.8.6
       tinyglobby: 0.2.17
       ts-api-utils: 2.5.0(@typescript/typescript6@6.0.2)
@@ -7631,6 +7749,27 @@ snapshots:
       '@typescript/old': typescript@6.0.3
 
   '@ungap/structured-clone@1.4.0': {}
+
+  '@vitest/coverage-v8@5.1.2(vitest@5.1.2)':
+    dependencies:
+      '@bcoe/v8-coverage': 1.0.2
+      '@vitest/istanbul-lib-coverage': 2.2.0
+      '@vitest/istanbul-lib-report': 2.2.0
+      ast-v8-to-istanbul: 1.1.1
+      magicast: 0.5.5
+      obug: 3.0.0
+      std-env: 4.3.0
+      tinyrainbow: 3.2.1
+      vitest: 5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(jsdom@31.3.0)(vite@8.4.4(@types/node@26.6.12)(jiti@2.7.0)(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1))
+    optional: true
+
+  '@vitest/istanbul-lib-coverage@2.2.0':
+    optional: true
+
+  '@vitest/istanbul-lib-report@2.2.0':
+    dependencies:
+      '@vitest/istanbul-lib-coverage': 2.2.0
+    optional: true
 
   '@vitest/mocker@5.1.2(vite@8.4.4(@types/node@26.6.12)(jiti@2.7.0)(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1))':
     dependencies:
@@ -7843,6 +7982,13 @@ snapshots:
 
   assertion-error@2.0.1: {}
 
+  ast-v8-to-istanbul@1.1.1:
+    dependencies:
+      '@jridgewell/trace-mapping': 0.3.31
+      estree-walker: 3.0.3
+      js-tokens: 10.0.3
+    optional: true
+
   async-function@1.0.0: {}
 
   available-typed-arrays@1.0.7:
@@ -7976,10 +8122,6 @@ snapshots:
   character-entities@2.0.2: {}
 
   chokidar@5.0.0:
-    dependencies:
-      readdirp: 5.1.1
-
-  chokidar@6.0.1:
     dependencies:
       readdirp: 5.1.1
 
@@ -8785,11 +8927,6 @@ snapshots:
     dependencies:
       tslib: 2.9.1
 
-  glob@15.0.9:
-    dependencies:
-      minimatch: 11.0.21
-      path-scurry: 4.1.4
-
   global-directory@5.0.0:
     dependencies:
       ini: 6.0.0
@@ -9315,6 +9452,13 @@ snapshots:
     dependencies:
       '@jridgewell/sourcemap-codec': 1.6.0
 
+  magicast@0.5.5:
+    dependencies:
+      '@babel/parser': 7.29.21
+      '@babel/types': 7.29.20
+      source-map-js: 1.3.0
+    optional: true
+
   math-intrinsics@1.1.0: {}
 
   mdn-data@2.0.28: {}
@@ -9581,8 +9725,6 @@ snapshots:
 
   path-parse@1.0.7: {}
 
-  path-scurry@4.1.4: {}
-
   path-to-regexp@8.4.2: {}
 
   picocolors@1.1.1: {}
@@ -9592,6 +9734,11 @@ snapshots:
   picomatch@4.0.7: {}
 
   playwright-core@1.66.1: {}
+
+  playwright@1.66.1:
+    dependencies:
+      playwright-core: 1.66.1
+    optional: true
 
   possible-typed-array-names@1.1.0: {}
 
@@ -10360,8 +10507,6 @@ snapshots:
 
   signal-exit@4.1.0: {}
 
-  slash@5.1.0: {}
-
   source-map-js@1.3.0: {}
 
   source-map-support@0.5.21:
@@ -10598,6 +10743,9 @@ snapshots:
       fdir: 6.5.0(picomatch@4.0.7)
       picomatch: 4.0.7
 
+  tinyrainbow@3.2.1:
+    optional: true
+
   tldts-core@7.6.9: {}
 
   tldts@7.6.9:
@@ -10776,7 +10924,25 @@ snapshots:
       terser: 5.51.4
       yaml: 2.9.1
 
-  vitest@5.1.2(@types/node@26.6.12)(jsdom@31.3.0)(vite@8.4.4(@types/node@26.6.12)(jiti@2.7.0)(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1)):
+  vite@8.4.4(@types/node@26.6.12)(jiti@2.7.0)(sass-embedded@2.2.0)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1):
+    dependencies:
+      lightningcss: 1.33.0
+      picomatch: 4.0.7
+      postcss: 8.5.35
+      rolldown: 1.5.1
+      tinyglobby: 0.2.17
+    optionalDependencies:
+      '@types/node': 26.6.12
+      fsevents: 2.3.3
+      jiti: 2.7.0
+      napi-windows-process-start-time: 0.1.0
+      sass: 1.109.0
+      sass-embedded: 2.2.0
+      terser: 5.51.4
+      yaml: 2.9.1
+    optional: true
+
+  vitest@5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(jsdom@31.3.0)(vite@8.4.4(@types/node@26.6.12)(jiti@2.7.0)(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1)):
     dependencies:
       '@types/chai': 5.2.3
       '@vitest/mocker': 5.1.2(vite@8.4.4(@types/node@26.6.12)(jiti@2.7.0)(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1))
@@ -10794,6 +10960,7 @@ snapshots:
       why-is-node-running: 3.2.1
     optionalDependencies:
       '@types/node': 26.6.12
+      '@vitest/coverage-v8': 5.1.2(vitest@5.1.2)
       jsdom: 31.3.0
     transitivePeerDependencies:
       - msw
