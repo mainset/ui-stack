@@ -5,5 +5,10 @@ export default defineConfig({
     include: ['packages/*/src/**/*.test.{mts,tsx}'],
     // NOTE: stylesheets imported by element modules are irrelevant to class-name logic
     css: false,
+    coverage: {
+      // NOTE: with {include}, a file no test loads is in the report too, at 0%
+      include: ['packages/*/src/**/*.{mts,tsx}'],
+      exclude: ['**/__tests__/**'],
+    },
   },
 });
