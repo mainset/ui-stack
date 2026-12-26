@@ -62,6 +62,7 @@ These packages run in the pages of other people's apps.
 4. **What a person notices:** the role, the name, the focus, the keys, the state. Not a class name, unless the class is the contract.
 5. **Check results, not calls.** Fake only what isn't ours. A security test has to fail when its check is removed.
 6. **Coverage: never under 95%** of the lines and of the branches, in each file you add or change: `pnpm test:changed` fails below it. The minimum is fixed: it doesn't follow what the repository has today, and a small fix or an old file is no exception. A file you touch that is under it gets its missing tests in the same pull request. Never lower the number, take a file out of the count or hide a line from it: split code that a test can't reach until it can. The gallery (`apps/templates`) is examples, and isn't counted. Only the owner makes an exception.
+7. **Run only the tests of what you changed.** While you write: the test file you work on, `pnpm test <path>`. Before the pull request: `pnpm test:changed`, once. It runs the tests that use a changed file and checks its coverage; when `package.json` or the test setup changed, it runs everything by itself. After a later fix: only the tests of that fix. Never run the whole suite to finish a task: only when the owner asks.
 
 Tests are in `__tests__` next to the code.
 
@@ -95,7 +96,7 @@ pnpm test:changed
 4. **Commits** are [Conventional Commits](https://www.conventionalcommits.org) with the app or package as the scope, and say what changes for the user: `feat(react): a date picker takes a range`. Lines have 100 characters at most.
 5. **The author of a commit is who wrote it.** An AI agent never commits as the computer's git user. Claude is `Claude <noreply@anthropic.com>`; another AI uses its own name and its vendor's address. Check `git var GIT_AUTHOR_IDENT` before the first commit.
 6. **The GitHub App `mainset--dev` opens and merges pull requests,** never a person's account and never as the author. `gh auth status` has to show a `[bot]`.
-7. **Before a pull request:** `codegen:check`, lint, build, tests and coverage, and a look at the gallery: light, dark, a phone's width and right-to-left.
+7. **Before a pull request:** `codegen:check`, lint, build, `pnpm test:changed`, and a look at the gallery: light, dark, a phone's width and right-to-left.
 8. **Merging:**
    - a feature becomes one commit;
    - small bug fixes, up to five in one pull request, stay one commit each;
