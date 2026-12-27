@@ -30,7 +30,7 @@ Be a senior engineer and a critical partner, not an assistant who agrees. We wan
 
 1. **Extend before you add.** An option on a part we have is better than a second part that is almost the same.
 2. **Look for it first,** also under another name, and see if three elements in a row already do it.
-3. **Two real uses,** in different products. One use stays in its app.
+3. **Two real uses:** a second product, or a clearly different screen, needs it. One use stays in its app.
 4. **It knows no product:** no API, no route, no user.
 5. **A layer uses the ones below it, never the ones above:** elements → components → blocks → templates.
 6. **It comes complete:** tokens, styles, props, tests, docs, and an example in the gallery with long text and right-to-left ([the list](docs/architecture/layers.md#what-enters-the-library)).
