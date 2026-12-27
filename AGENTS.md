@@ -143,7 +143,8 @@ Every app, package and service keeps its plans and docs in its own folder, next 
 
 <!-- /agents:plans-and-docs -->
 
-**The reasons are about all packages,** so they are in [docs/architecture](docs/architecture/README.md), and each decision is a file of its own there.
+- **The reasons are about all packages,** so they are in [docs/architecture](docs/architecture/README.md), and each decision is a file of its own there.
+- **A guide is next to its package,** in `packages/<name>/docs`. The docs site also has pages of ui-core: change those too. It has none of React yet, and starting them is the owner's decision.
 
 ## Contributing
 
