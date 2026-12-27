@@ -15,7 +15,7 @@
     "check:browser-support": "pnpm --filter \"./packages/**\" --if-present check:browser-support",
     "purge": "ms-cli purge",
     "lint": "ms-cli lint",
-    "test": "vitest run",
+    "test": "ms-cli test",
     "test:changed": "ms-cli test --changed origin/main --coverage --coverage.thresholds.perFile --coverage.thresholds.lines=95 --coverage.thresholds.branches=95"
   },
   "devDependencies": {

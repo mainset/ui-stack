@@ -15,35 +15,14 @@ permissions:
 
 jobs:
   check:
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
-        with:
-          # NOTE: all of the history: `test:changed` compares with origin/main
-          fetch-depth: 0
-
-      - uses: ./.github/actions/install-and-cache-dependencies
-
-      # Generated Sass must match the TS tokens / class-name configs it is generated from
-      - name: Generated code is up to date
-        run: pnpm run codegen:check
-
-      - name: Lint
-        run: pnpm run lint
-
-      # Builds + type-checks every package, then guards the output against the browser baseline
-      - uses: ./.github/actions/build-packages
-
-      - name: Test
-        run: pnpm run test
-
-      # NOTE: not on main: there is nothing to compare it with
-      - name: At least 95% coverage in every changed file
-        if: github.ref != 'refs/heads/main'
-        run: pnpm run test:changed
-
+    uses: mainset/gh-actions/.github/workflows/check-pull-request.yml@pipelines-v1
+    with:
+      # Generated Sass must match the TS tokens / class-name configs it is generated from:
+      # checked before the build, which generates it again. The build type-checks every
+      # package, then guards the output against the browser baseline
+      build-command: pnpm run codegen:check && pnpm run build:packages
+      coverage-command: pnpm run test:changed
       # The templates are built from the workspace packages, so a change that breaks them is caught
-      - name: Build the templates
-        run: pnpm run build:apps
+      build-apps-command: pnpm run build:apps
+      # Everything is linted and tested, also on a pull request
+      only-changed: false
