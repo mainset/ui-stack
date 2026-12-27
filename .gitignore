@@ -6,6 +6,7 @@ node_modules
 
 # architecture base structure
 dist
+coverage
 
 # secrets
 .npmrc
