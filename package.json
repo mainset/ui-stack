@@ -7,6 +7,7 @@
     "node": ">=26.15.1"
   },
   "scripts": {
+    "prepare": "husky",
     "dev": "pnpm run build:packages && pnpm --filter \"./packages/**\" --parallel dev",
     "dev:packages": "pnpm --filter \"./packages/**\" dev",
     "build:packages": "pnpm --filter \"./packages/**\" build",
@@ -16,7 +17,7 @@
     "purge": "ms-cli purge",
     "lint": "ms-cli lint",
     "test": "ms-cli test",
-    "test:changed": "ms-cli test --changed origin/main --coverage --coverage.thresholds.perFile --coverage.thresholds.lines=95 --coverage.thresholds.branches=95"
+    "test:changed": "ms-cli test --changed origin/main --coverage --coverage.thresholds.perFile --coverage.thresholds.lines=98 --coverage.thresholds.branches=95"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",
