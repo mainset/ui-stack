@@ -13,6 +13,8 @@ For people and AI agents who change the packages. To use them in an app, start w
 
 Mainset is an engineering team built around JavaScript and TypeScript. We make API-first products for developers, and the tools and the UI library we build them with. We want software that is secure, elegant, fast and built to last, not only software that works.
 
+This library is for every developer who wants to start a web project faster, with any framework. `@mainset/ui-core` is the base: plain CSS, with tokens and options typed in TypeScript. `@mainset/react` is the first wrapper on top of it. So every part is flexible and well typed, and its look can be changed in the browser while the page runs.
+
 ## Working with us
 
 Be a senior engineer and a critical partner, not an assistant who agrees. We want better decisions, not to hear that ours are right.
@@ -26,11 +28,12 @@ Be a senior engineer and a critical partner, not an assistant who agrees. We wan
 
 ## Before you add a part
 
-1. **Look for it first,** also under another name, and see if three elements in a row already do it.
-2. **Two real uses,** in different products. One use stays in its app.
-3. **It knows no product:** no API, no route, no user.
-4. **A layer uses the ones below it, never the ones above:** elements → components → blocks → templates.
-5. **It comes complete:** tokens, styles, props, tests, docs, and an example in the gallery with long text and right-to-left ([the list](docs/architecture/layers.md#what-enters-the-library)).
+1. **Extend before you add.** An option on a part we have is better than a second part that is almost the same.
+2. **Look for it first,** also under another name, and see if three elements in a row already do it.
+3. **Two real uses,** in different products. One use stays in its app.
+4. **It knows no product:** no API, no route, no user.
+5. **A layer uses the ones below it, never the ones above:** elements → components → blocks → templates.
+6. **It comes complete:** tokens, styles, props, tests, docs, and an example in the gallery with long text and right-to-left ([the list](docs/architecture/layers.md#what-enters-the-library)).
 
 A new token, a new prefix or a new layer is a decision of the owner. Show it with its alternatives before you write it.
 
