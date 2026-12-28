@@ -2,7 +2,10 @@ import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   test: {
-    include: ['packages/*/src/**/*.test.{mts,tsx}'],
+    include: [
+      'packages/*/src/**/*.test.{mts,tsx}',
+      'scripts/__tests__/*.test.mts',
+    ],
     // NOTE: stylesheets imported by element modules are irrelevant to class-name logic
     css: false,
     coverage: {
