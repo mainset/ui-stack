@@ -85,6 +85,30 @@ describe('ConfirmDialog', () => {
     expect(onConfirm).toHaveBeenCalledTimes(1);
   });
 
+  it('asks for the name again when it is opened again', () => {
+    const { rerender } = setup({ cfmTypeToConfirm: 'acme' });
+    type(byRole('alertdialog')!.querySelector('input')!, 'acme');
+    expect(byText('Delete')!.closest('button')!.disabled).toBe(false);
+
+    rerender({ cfmIsOpen: false });
+    rerender({ cfmIsOpen: true });
+    expect(byRole('alertdialog')!.querySelector('input')!.value).toBe('');
+    expect(byText('Delete')!.closest('button')!.disabled).toBe(true);
+  });
+
+  it('says its own texts in the words it’s given', () => {
+    setup({
+      cfmCancelLabel: 'Zrušit',
+      cfmTypeToConfirm: 'acme',
+      cfmTypeToConfirmLabel: 'Pro potvrzení napište acme',
+    });
+
+    expect(byText('Zrušit')).toBeDefined();
+    expect(byText('Pro potvrzení napište acme')).toBeDefined();
+    expect(byText('Cancel')).toBeUndefined();
+    expect(byText('Type “acme” to confirm')).toBeUndefined();
+  });
+
   it('while pending: shows why it failed, keeps cancel off and the action from running twice', () => {
     const { onConfirm, onOpenChange, rerender } = setup();
     rerender({ cfmIsPending: true });

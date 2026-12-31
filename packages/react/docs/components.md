@@ -811,8 +811,9 @@ function DeleteProject({ onDelete }: { onDelete: () => void }) {
 
 - Parts: `Header`, `Title` (names the dialog; `hAs`, default `h2`), `CloseButton`, `Body`,
   `Footer`, the same on `Drawer`. Without a `Title`, give it an `aria-label`.
-- A dialog with fields: wrap the parts in `Dialog.Form` (a `<form>` that keeps their layout), so
-  the submit button in the footer and Enter in a field both submit it.
+- A dialog with fields is a [`FormDialog`](#form-dialog). For a form it doesn't fit, wrap the parts
+  in `Dialog.Form` (a `<form>` that keeps their layout), so the submit button in the footer and
+  Enter in a field both submit it.
 - `useDialog().dismiss()` closes the one it's rendered in; `useOverlay(id)` gives
   `{ isOpen, open, close, toggle }`; outside a component, the store has the same
   (`store.overlay.open(id)`, [State](./state.md)).
@@ -820,10 +821,51 @@ function DeleteProject({ onDelete }: { onDelete: () => void }) {
   focusable one.
 - `start` / `end` follow `dir`: a drawer at `end` opens on the left in an RTL section.
 
+### Form dialog
+
+A dialog that is a form: create, rename, invite. Return the call's promise from `fdlgOnSubmit`: the
+dialog waits for it, then closes, or stays open, says why it failed above the fields and keeps
+what was typed.
+
+```tsx
+<FormDialog
+  fdlgIsOpen={isRenaming}
+  fdlgOnOpenChange={setIsRenaming}
+  fdlgTitle="Rename the project"
+  fdlgSubmitLabel="Rename"
+  fdlgGetErrorText={(error) => (error as Error).message}
+  fdlgOnSubmit={(form) => api.renameProject(project.id, form.get('name'))}
+>
+  <Field fldLabel="Name">
+    <Input name="name" defaultValue={project.name} autoFocus />
+  </Field>
+</FormDialog>
+```
+
+- **The fields** are in `children` and mount when it opens, so each time starts from their
+  `defaultValue`. `fdlgOnSubmit` gets them as `FormData`. Give the first one `autoFocus`: without it
+  the × has the focus.
+- **Pending:** the submit button shows a spinner, and nothing closes the dialog: not Cancel, the ×,
+  Escape or a backdrop click. A second submit does nothing.
+- **Errors:** `fdlgGetErrorText(error)` says what went wrong ("Something went wrong. Try again.");
+  `fdlgErrorTitle` adds a summary above it. Return `null` for what isn't a failure, like a cancelled
+  step. What is wrong with one field goes on that `Field` (`fldError`).
+- **Labels:** `fdlgCancelLabel` ("Cancel") and `fdlgCloseLabel` ("Close", the ×); pass translated ones.
+- **The look:** `fdlgSize` (the `dlgSize` values, default `sm`), `fdlgTheme` (the submit button's
+  tone).
+- `fdlgIsSubmitDisabled` while there is nothing to submit, e.g. nothing to choose from.
+- `fdlgRole="alertdialog"` for a question that needs an answer: no ×, and a backdrop click doesn't
+  close it.
+- **Your own state** (a mutation library's): pass `fdlgIsPending` and `fdlgError`, and close the
+  dialog yourself. A promise that `fdlgOnSubmit` returns is then left alone.
+- **A result to show** (a key that is seen once): keep it in a state of its own, and open a second
+  `Dialog` with it. The first one closes as usual.
+- Native attributes (`id`, `autoComplete`, `noValidate`) go to its `<form>`.
+
 ### Confirm dialog
 
-A destructive action, asked once more: an `alertdialog` whose confirm button is in the error
-tone. For the worst actions, `cfmTypeToConfirm` asks to type a name first. Return the action's
+A destructive action, asked once more: a form dialog without fields, an `alertdialog` whose confirm
+button is in the error tone. For the worst actions, `cfmTypeToConfirm` asks to type a name first. Return the action's
 promise from `cfmOnConfirm`: the dialog waits for it, then closes, or stays open and says it
 failed.
 
