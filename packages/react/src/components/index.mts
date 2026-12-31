@@ -130,6 +130,8 @@ export type {
   FileUploadRejection,
   FileUploadRejectionReason,
 } from './stateful/FileUpload/index.mjs';
+export { FormDialog } from './stateful/FormDialog/index.mjs';
+export type { FormDialogProps } from './stateful/FormDialog/index.mjs';
 export { Menu } from './stateful/Menu/index.mjs';
 export type {
   MenuGroupProps,

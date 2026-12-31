@@ -11,6 +11,7 @@ import { Animate } from '../components/stateful/Animate/index.mjs';
 import { Avatar } from '../components/stateful/Avatar/index.mjs';
 import { CopyButton } from '../components/stateful/CopyButton/index.mjs';
 import { Dialog } from '../components/stateful/Dialog/index.mjs';
+import { FormDialog } from '../components/stateful/FormDialog/index.mjs';
 import { Menu } from '../components/stateful/Menu/index.mjs';
 import { Popover } from '../components/stateful/Popover/index.mjs';
 import { SecretValue } from '../components/stateful/SecretValue/index.mjs';
@@ -105,6 +106,32 @@ function DeleteProject({ onDelete }: { onDelete: () => void }) {
   );
 }
 
+const project = { id: 'prj_1', name: 'storefront' };
+const projectApi = {
+  renameProject: async (id: string, name: unknown) => ({ id, name }),
+};
+
+function RenameProject() {
+  const [isRenaming, setIsRenaming] = React.useState(false);
+
+  return (
+    <FormDialog
+      fdlgIsOpen={isRenaming}
+      fdlgOnOpenChange={setIsRenaming}
+      fdlgTitle="Rename the project"
+      fdlgSubmitLabel="Rename"
+      fdlgGetErrorText={(error) => (error as Error).message}
+      fdlgOnSubmit={(form) =>
+        projectApi.renameProject(project.id, form.get('name'))
+      }
+    >
+      <Field fldLabel="Name">
+        <Input name="name" defaultValue={project.name} autoFocus />
+      </Field>
+    </FormDialog>
+  );
+}
+
 const CopyIcon = () => <svg aria-hidden="true" />;
 const secretKey = 'ms_sk_example';
 const rename = () => undefined;
@@ -181,6 +208,7 @@ function Overlays() {
         Your card was declined.
       </Alert>
       <DeleteProject onDelete={() => undefined} />
+      <RenameProject />
     </>
   );
 }

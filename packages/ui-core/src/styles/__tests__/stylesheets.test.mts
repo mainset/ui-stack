@@ -76,6 +76,19 @@ describe('bundles', () => {
       bundle.indexOf("@use '../elements/surface/surface'"),
     );
   });
+
+  it.each(['index', 'normalize'])(
+    '%s: the alert comes after the code, so a long word in code breaks in an alert',
+    (name) => {
+      const bundle = readBundle(name);
+
+      expect(
+        bundle.indexOf("@use '../elements/alert/alert-normalize'"),
+      ).toBeGreaterThan(
+        bundle.indexOf("@use '../elements/code/code-normalize'"),
+      );
+    },
+  );
 });
 
 describe('layers', () => {

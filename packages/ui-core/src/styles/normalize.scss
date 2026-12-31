@@ -5,7 +5,6 @@
 //   <link rel="stylesheet" href="/my-theme.css" />
 // Utilities (spacing, flex, grid, text…) are included: they only apply token values.
 @use './foundation';
-@use '../elements/alert/alert-normalize';
 @use '../elements/animate/animate';
 @use '../elements/aspect-ratio/aspect-ratio-normalize';
 @use '../elements/avatar/avatar-normalize';
@@ -19,6 +18,9 @@
 @use '../elements/card/card-normalize';
 @use '../elements/choice/choice-normalize';
 @use '../elements/code/code-normalize';
+
+// NOTE: the alert after the code, whose long words it breaks
+@use '../elements/alert/alert-normalize';
 @use '../elements/code-block/code-block-normalize';
 @use '../elements/container/container-normalize';
 @use '../elements/control/control-normalize';

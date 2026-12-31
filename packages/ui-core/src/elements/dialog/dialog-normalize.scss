@@ -60,6 +60,12 @@ $overlay: overlayVars.$class-selector;
   margin: 0;
 }
 
+// A long name in them breaks, where the body would scroll sideways.
+// NOTE: not `anywhere`: the columns of a table in the body would shrink to a letter
+#{options.where('#{$dialog}__title, #{$dialog}__body')} {
+  overflow-wrap: break-word;
+}
+
 // The close button: its × on the edge of the content, without making the header taller
 #{options.where('#{$dialog}__header > .ms-button--icon')} {
   margin-block: calc(-1 * var(--ms-spacing-scale-element-lg));
