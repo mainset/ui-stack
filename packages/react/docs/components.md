@@ -766,7 +766,8 @@ toasts, so any of them can be opened from any place of the app.
 ### Dialog and Drawer
 
 Modal: focus trapped while on top and given back to the trigger on close, Escape and a
-backdrop click close the top one only, the page doesn't scroll behind them.
+backdrop click close the top one only, the page doesn't scroll behind them. When a dialog gives way
+to a second one, closing that one gives the focus to what opened the first.
 
 Open one by id from anywhere, or control it:
 

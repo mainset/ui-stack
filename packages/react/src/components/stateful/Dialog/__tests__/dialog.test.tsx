@@ -63,9 +63,66 @@ function App({ children }: { children?: React.ReactNode }) {
   );
 }
 
+type Step = 'form' | 'result' | null;
+
+// A form in a dialog, and what came of it in a second one
+function CreateInvite({
+  hasResultField = false,
+  onForm,
+}: {
+  /** The second dialog has a field that asks for the focus */
+  hasResultField?: boolean;
+  /** Hands out `setSteps`: which of the two dialogs are open */
+  onForm?: (setSteps: (steps: Step[]) => void) => void;
+}) {
+  const [steps, setSteps] = React.useState<Step[]>([]);
+  React.useEffect(() => onForm?.(setSteps), [onForm]);
+  const close = () => setSteps([]);
+
+  return (
+    <MainSetProvider>
+      <Button onClick={() => setSteps(['form'])}>Invite</Button>
+      <Dialog
+        dlgIsOpen={steps.includes('form')}
+        dlgOnOpenChange={close}
+        aria-label="Invite a person"
+      >
+        <Dialog.Body>
+          <input aria-label="Email" autoFocus />
+          <Button onClick={() => setSteps(['result'])}>Send</Button>
+        </Dialog.Body>
+      </Dialog>
+      <Dialog
+        dlgIsOpen={steps.includes('result')}
+        dlgOnOpenChange={close}
+        aria-label="The link"
+      >
+        <Dialog.Header>
+          <Dialog.CloseButton />
+        </Dialog.Header>
+        <Dialog.Body>
+          {hasResultField && <input aria-label="Link" autoFocus />}
+        </Dialog.Body>
+      </Dialog>
+    </MainSetProvider>
+  );
+}
+
+// NOTE: `<body>` by its tag: its text is the text of whatever is left on the page
+const focusedName = () => {
+  const node = document.activeElement!;
+
+  return node === document.body
+    ? '<body>'
+    : (node.getAttribute('aria-label') ?? node.textContent);
+};
+
 let unmount: () => void = () => undefined;
 
-afterEach(() => unmount());
+afterEach(() => {
+  unmount();
+  vi.restoreAllMocks();
+});
 
 describe('Dialog', () => {
   it('opens by id from anywhere, named by its title, focus inside', async () => {
@@ -145,6 +202,89 @@ describe('Dialog', () => {
     expect(document.activeElement).toBe(reset);
   });
 
+  describe('a dialog that gives way to a second one', () => {
+    const openForm = async (
+      props: React.ComponentProps<typeof CreateInvite> = {},
+    ) => {
+      ({ unmount } = render(<CreateInvite {...props} />));
+      const trigger = byText('Invite').closest('button')!;
+      trigger.focus();
+      click(trigger);
+      await nextFrame();
+    };
+
+    const send = async () => {
+      byText('Send').closest('button')!.focus();
+      click(byText('Send').closest('button')!);
+      await nextFrame();
+    };
+
+    it('gives the focus back to the button that opened the first one', async () => {
+      await openForm();
+      expect(focusedName()).toBe('Email');
+      await send();
+      expect(focusedName()).toBe('Close');
+
+      press(document.activeElement!, 'Escape');
+      expect(byRole('dialog')).toBeNull();
+      expect(focusedName()).toBe('Invite');
+    });
+
+    it('leaves the focus on the field of the second one that asked for it', async () => {
+      await openForm({ hasResultField: true });
+      await send();
+      expect(focusedName()).toBe('Link');
+
+      press(document.activeElement!, 'Escape');
+      expect(focusedName()).toBe('Invite');
+    });
+
+    it('knows that button also when nothing had the focus in the first one', async () => {
+      await openForm();
+      (document.activeElement as HTMLElement).blur();
+      expect(document.activeElement).toBe(document.body);
+      click(byText('Send').closest('button')!);
+      await nextFrame();
+
+      press(document.activeElement!, 'Escape');
+      expect(focusedName()).toBe('Invite');
+    });
+
+    it('doesn’t give it to the first one while that one still plays its exit animation', async () => {
+      await openForm();
+      const { getComputedStyle } = window;
+      vi.spyOn(window, 'getComputedStyle').mockImplementation((node) =>
+        Object.create(getComputedStyle(node), {
+          animationName: { value: 'fade-out' },
+        }),
+      );
+      await send();
+      // The first one is still on the page, closing
+      expect(document.querySelectorAll('[role="dialog"]')).toHaveLength(2);
+
+      press(document.activeElement!, 'Escape');
+      expect(focusedName()).toBe('Invite');
+    });
+
+    it('keeps the focus in the one on top when the one below closes first', async () => {
+      let setSteps: (steps: Step[]) => void = () => undefined;
+      await openForm({
+        onForm(set) {
+          setSteps = set;
+        },
+      });
+      React.act(() => setSteps(['form', 'result']));
+      await nextFrame();
+      expect(focusedName()).toBe('Close');
+
+      React.act(() => setSteps(['result']));
+      expect(focusedName()).toBe('Close');
+
+      press(document.activeElement!, 'Escape');
+      expect(focusedName()).toBe('Invite');
+    });
+  });
+
   it('closes on a backdrop click and with useDialog().dismiss', async () => {
     ({ unmount } = render(<App />));
     click(byText('Open settings').closest('button')!);
@@ -166,6 +306,36 @@ describe('Dialog', () => {
     const event = press(cancel, 'Tab');
     expect(event.defaultPrevented).toBe(true);
     expect(document.activeElement!.getAttribute('aria-label')).toBe('Close');
+
+    // Backwards from the first one to the last
+    press(document.activeElement!, 'Tab', { shiftKey: true });
+    expect(document.activeElement).toBe(cancel);
+
+    // In between the browser moves it, and other keys are left alone
+    byText('Reset').closest('button')!.focus();
+    for (const key of ['Tab', 'a']) {
+      expect(press(document.activeElement!, key).defaultPrevented).toBe(false);
+    }
+
+    expect(
+      press(document.activeElement!, 'Tab', { shiftKey: true })
+        .defaultPrevented,
+    ).toBe(false);
+  });
+
+  it('has the focus itself when there’s nothing in it to focus, and Tab stays there', async () => {
+    ({ unmount } = render(
+      <MainSetProvider>
+        <Dialog dlgIsOpen aria-label="Saving">
+          <Dialog.Body>Wait a moment.</Dialog.Body>
+        </Dialog>
+      </MainSetProvider>,
+    ));
+    await nextFrame();
+    expect(focusedName()).toBe('Saving');
+
+    expect(press(document.activeElement!, 'Tab').defaultPrevented).toBe(true);
+    expect(focusedName()).toBe('Saving');
   });
 
   it('is controlled with dlgIsOpen / dlgOnOpenChange', () => {
