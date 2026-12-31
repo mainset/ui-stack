@@ -93,31 +93,70 @@ const useFocusTrap = (
   }, [isActive, ref]);
 };
 
+interface FocusReturn {
+  /** What had the focus when the overlay opened */
+  node: HTMLElement | null;
+  /** The overlay that was on top then: {node} is inside it, unless nothing had the focus */
+  below: FocusReturn | undefined;
+}
+
+// Of the open overlays, in the order they opened.
+// NOTE: the page's, not a provider's: a page has one focus
+const openFocusReturns: FocusReturn[] = [];
+
+const isOpenedOver = (focusReturn: FocusReturn, other: FocusReturn): boolean =>
+  focusReturn.below !== undefined &&
+  (focusReturn.below === other || isOpenedOver(focusReturn.below, other));
+
+// An overlay that closed takes what it held with it: the focus goes where that one would give it
+const getReturnNode = ({ node, below }: FocusReturn): HTMLElement | null =>
+  below && !openFocusReturns.includes(below) ? getReturnNode(below) : node;
+
 /**
  * Gives the focus back on close to what had it when {isOpen} turned true (the trigger), as the
- * WAI-ARIA dialog pattern asks.
+ * WAI-ARIA dialog pattern asks. When that was in an overlay that is closed by now (a form that
+ * gave way to its result), to what opened that one.
  */
 const useFocusReturn = (isOpen: boolean) => {
-  const returnNodeRef = React.useRef<HTMLElement | null>(null);
-  const wasOpenRef = React.useRef(false);
+  const focusReturnRef = React.useRef<FocusReturn | null>(null);
 
   // !IMPORTANT: noted while rendering the opening, not in an effect — a child's `autoFocus` is
   // applied as the children mount, before this component's effects run, and would be noted
-  // instead of the trigger (then gone on close, so the focus fell to <body>)
-  if (isOpen && !wasOpenRef.current && typeof document !== 'undefined') {
-    returnNodeRef.current = document.activeElement as HTMLElement | null;
+  // instead of the trigger (then gone on close, so the focus fell to <body>). An overlay that
+  // closes in the same render is still open here, too
+  if (!isOpen) {
+    focusReturnRef.current = null;
+  } else if (!focusReturnRef.current && typeof document !== 'undefined') {
+    focusReturnRef.current = {
+      node: document.activeElement as HTMLElement | null,
+      below: openFocusReturns[openFocusReturns.length - 1],
+    };
   }
 
-  wasOpenRef.current = isOpen;
+  // NOTE: a layout effect, so an overlay that closes in the same render finds this one open
+  React.useLayoutEffect(() => {
+    const focusReturn = focusReturnRef.current;
+    if (!isOpen || !focusReturn) return;
 
-  React.useEffect(() => {
-    if (!isOpen) return;
-
-    const previouslyFocusedNode = returnNodeRef.current;
+    openFocusReturns.push(focusReturn);
 
     return () => {
+      openFocusReturns.splice(openFocusReturns.indexOf(focusReturn), 1);
+    };
+  }, [isOpen]);
+
+  React.useEffect(() => {
+    const focusReturn = focusReturnRef.current;
+    if (!isOpen || !focusReturn) return;
+
+    return () => {
+      // The focus is in the one that opened over it, which gives it back when it closes
+      if (openFocusReturns.some((other) => isOpenedOver(other, focusReturn)))
+        return;
+
+      const node = getReturnNode(focusReturn);
       // NOTE: not when the node is gone, or focus would jump to <body>
-      if (previouslyFocusedNode?.isConnected) previouslyFocusedNode.focus();
+      if (node?.isConnected) node.focus();
     };
   }, [isOpen]);
 };

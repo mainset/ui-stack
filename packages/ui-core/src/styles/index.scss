@@ -115,7 +115,8 @@
 @use '../elements/steps/steps';
 @use '../elements/surface/surface';
 
-// NOTE: the card after the surface, so its radius wins on an element that is both
+// NOTE: the card after the surface, so its radius wins on an element that is both; the alert after
+// the code, whose long words it breaks
 @use '../elements/alert/alert-normalize';
 @use '../elements/alert/alert';
 @use '../elements/badge/badge-normalize';

@@ -980,7 +980,8 @@ rendered until its `animationend`.
 
 - `ms-overlay` is the fixed positioner above the backdrop: `--placement-center` (with a
   gutter), `start` / `end` (inline edges: they follow `dir`), `top` / `bottom`.
-- `ms-dialog--size-{xs|sm|base|lg|xl|full}`; the body scrolls, header and footer stay.
+- `ms-dialog--size-{xs|sm|base|lg|xl|full}`; the body scrolls, header and footer stay. A long name in
+  the title or the body breaks.
 - A drawer is `ms-dialog--drawer` in an edge placement: full height at `start` / `end`, full
   width at `top` / `bottom`; the size is its depth. It slides in from its own edge, in RTL too.
 - A form around the parts is `form.ms-dialog__form` (header, body and footer inside it): it lays
@@ -1213,7 +1214,8 @@ Colors come from the surface + tone (`surfaceRecipe({ srfTheme, srfVariant })`):
 icon take the tone, the text stays dark. Give every alert an icon (or say the kind in words), so
 the tone isn't told by color alone. Use `role="alert"` for urgent messages, `role="status"` for the
 rest. Where the alert is narrow — on a phone, in a dialog or a card — the actions go under the text;
-that's what `ms-alert__body` is for.
+that's what `ms-alert__body` is for. A long name in `ms-alert__content` breaks, in `ms-code` too: the
+alert is never wider than its place.
 
 Toasts are alerts with `ms-toast` (a raised panel with a shadow, enter / exit animations) in an
 `<ol class="ms-toast-region">`, fixed in the block-end / inline-end corner. Announce them through

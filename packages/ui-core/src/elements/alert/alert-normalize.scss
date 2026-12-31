@@ -46,8 +46,17 @@ $content-min-width: 16rem;
 #{options.where('#{$alert}__content')} {
   display: grid;
   flex: 1 1 $content-min-width;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--ms-spacing-scale-element-xs);
   min-inline-size: 0;
+}
+
+// A long name, address or key in the message breaks; it doesn't make the alert wider than its place.
+// NOTE: inline code and a paragraph (`reset.css`) set a wrapping of their own, so they're named.
+// `anywhere` (Safari 15.4) also lets a row or a grid in the message shrink below the word
+#{options.where('#{$alert}__content, #{$alert}__content p, #{$alert}__content .ms-code')} {
+  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
 }
 
 #{options.where('#{$alert}__title, #{$alert}__description')} {

@@ -133,7 +133,7 @@ const SHOTS = [
     },
     isViewportOnly: true,
   },
-  ...['Dialog', 'Confirm', 'Menu', 'Popover', 'Toast'].map((name) => ({
+  ...['Dialog', 'Form', 'Confirm', 'Menu', 'Popover', 'Toast'].map((name) => ({
     name: `overlay-${name.toLowerCase()}`,
     route: 'gallery/overlays',
     prepare: openWith(name),

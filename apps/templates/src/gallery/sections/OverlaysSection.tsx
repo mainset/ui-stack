@@ -21,6 +21,7 @@ import { Ellipsis } from 'lucide-react';
 import React from 'react';
 
 import { Example } from '../Example';
+import { FormDialogExample } from './FormDialogExample';
 
 const RENAME__DIALOG_ID = 'gallery-rename';
 
@@ -77,6 +78,7 @@ const OverlaysSection = () => {
       <Example title="Open them from here">
         <Cluster layGapSize="sm">
           <Button onClick={renameDialog.open}>Dialog</Button>
+          <FormDialogExample />
           <Button onClick={() => setIsVoiding(true)}>Confirm</Button>
           <Menu>
             <Menu.Trigger>
