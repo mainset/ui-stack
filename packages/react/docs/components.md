@@ -664,6 +664,7 @@ function KitControls() {
 
 An `Alert` has the icon of its tone; `alrtIcon` replaces it, `alrtIcon={null}` leaves it out. Its
 actions are beside the text, and under it where the alert is narrow: on a phone, in a dialog or a card.
+A long name in it breaks, inline `Code` too, so it's never wider than its place.
 Keep them plain: a `solid` button in an alert takes the alert's tone.
 
 ### Cards

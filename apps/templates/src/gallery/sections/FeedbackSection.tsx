@@ -2,6 +2,7 @@ import { Alert, Button, EmptyState } from '@mainset/react/components';
 import {
   CardBasic,
   Cluster,
+  Code,
   Grid,
   Progress,
   Skeleton,
@@ -54,6 +55,13 @@ const FeedbackSection = () => (
           alrtOnDismiss={() => undefined}
         >
           The actions go under the text where there is no room beside it.
+        </Alert>
+        <Alert srfTheme="error" alrtTitle="A long name breaks">
+          <Code>
+            KOLVANE_STOREFRONT_PRODUCTION_EUROPE_FRANKFURT_DATABASE_URL
+          </Code>{' '}
+          is set twice: in the environment and in
+          kolvane_storefront_production_europe_frankfurt_shared.
         </Alert>
       </Grid>
       <Alert

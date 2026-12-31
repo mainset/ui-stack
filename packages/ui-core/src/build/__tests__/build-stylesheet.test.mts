@@ -97,6 +97,28 @@ describe('buildStylesheet()', () => {
     expect(defaults).not.toContain('@font-face');
   });
 
+  it('breaks a long word in an alert, whichever text it is in, instead of making it wider', () => {
+    // Inline code and (with reset.css) a paragraph have a wrapping of their own: named here too
+    const body = ruleBody(
+      defaults,
+      ':where(.ms-alert__content, .ms-alert__content p, .ms-alert__content .ms-code)',
+    ).replace(/\s+/g, ' ');
+
+    // NOTE: both, in this order: Safari before 15.4 knows only the first
+    expect(body).toContain(
+      'overflow-wrap: break-word; overflow-wrap: anywhere;',
+    );
+    expect(ruleBody(defaults, ':where(.ms-alert__content)')).toContain(
+      'grid-template-columns: minmax(0, 1fr)',
+    );
+  });
+
+  it('breaks a long word in the title and the text of a dialog, which would scroll sideways', () => {
+    expect(
+      ruleBody(defaults, ':where(.ms-dialog__title, .ms-dialog__body)'),
+    ).toContain('overflow-wrap: break-word');
+  });
+
   it('keeps to the supported browsers by default', () => {
     // the deny-list of `scripts/check-browser-support.mjs`, the features most likely to appear
     for (const feature of [
