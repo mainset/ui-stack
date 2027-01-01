@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import React from 'react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {
   byRole,
@@ -114,6 +114,71 @@ describe('Tooltip', () => {
 
     React.act(() => button.blur());
     expect(tooltip.hidden).toBe(true);
+  });
+
+  it('other keys leave it where it is', () => {
+    ({ unmount } = render(<CopyButton />));
+    const button = byText('⧉').closest('button')!;
+    React.act(() => button.focus());
+
+    expect(press(button, 'a').defaultPrevented).toBe(false);
+    expect(byRole('tooltip')!.hidden).toBe(false);
+  });
+
+  describe('with a pointer', () => {
+    beforeEach(() => {
+      vi.useFakeTimers();
+    });
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+
+    const wait = (ms: number) => React.act(() => vi.advanceTimersByTime(ms));
+    /** React's `onPointerEnter` and `onPointerLeave` come from these two */
+    const movePointer = (from: Element, to: Element) =>
+      React.act(() => {
+        from.dispatchEvent(
+          new MouseEvent('pointerout', { bubbles: true, relatedTarget: to }),
+        );
+        to.dispatchEvent(
+          new MouseEvent('pointerover', { bubbles: true, relatedTarget: from }),
+        );
+      });
+
+    it('shows after its delay, not when the pointer only passes by', () => {
+      ({ unmount } = render(<CopyButton />));
+      const button = byText('⧉').closest('button')!;
+      const tooltip = byRole('tooltip')!;
+
+      movePointer(document.body, button);
+      wait(399);
+      movePointer(button, document.body);
+      wait(1000);
+      expect(tooltip.hidden).toBe(true);
+
+      movePointer(document.body, button);
+      wait(400);
+      expect(tooltip.hidden).toBe(false);
+    });
+
+    it('stays while the pointer is on it, and hides once it has left both', () => {
+      ({ unmount } = render(<CopyButton />));
+      const button = byText('⧉').closest('button')!;
+      const tooltip = byRole('tooltip')!;
+      movePointer(document.body, button);
+      wait(400);
+
+      // On its way from one to the other it is over neither for a moment
+      movePointer(button, document.body);
+      wait(50);
+      movePointer(document.body, tooltip);
+      wait(1000);
+      expect(tooltip.hidden).toBe(false);
+
+      movePointer(tooltip, document.body);
+      wait(100);
+      expect(tooltip.hidden).toBe(true);
+    });
   });
 
   it('Escape hides it, keeping the focus, before a dialog sees the key', () => {

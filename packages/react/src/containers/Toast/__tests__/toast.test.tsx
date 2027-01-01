@@ -88,6 +88,29 @@ describe('useToast', () => {
     expect(toasts()).toHaveLength(0);
   });
 
+  it('waits while the focus is in the list, also on its way to the next button', () => {
+    React.act(() => {
+      api.toast({
+        tstTitle: 'Deleted',
+        tstAction: { label: 'Undo', onClick: () => undefined },
+      });
+    });
+    const undo = byText('Undo').closest('button')!;
+    const close = document.querySelector<HTMLElement>(
+      '[aria-label="Dismiss"]',
+    )!;
+
+    React.act(() => undo.focus());
+    advance(10_000);
+    React.act(() => close.focus());
+    advance(10_000);
+    expect(toasts()).toHaveLength(1);
+
+    React.act(() => close.blur());
+    advance(5000);
+    expect(toasts()).toHaveLength(0);
+  });
+
   it('action and close button dismiss it; Infinity stays', () => {
     const onUndo = vi.fn();
     React.act(() => {

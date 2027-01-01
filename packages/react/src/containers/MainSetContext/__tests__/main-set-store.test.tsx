@@ -370,6 +370,25 @@ describe('MainSet hooks', () => {
     expect(api.theme).toEqual({ tones: { primary: '#0f766e' } });
   });
 
+  it('another `theme` prop replaces the theme, an equal one keeps what was set since', () => {
+    const store = createMainSetStore();
+    const element = (primary: string) => (
+      <MainSetProvider store={store} theme={{ tones: { primary } }} />
+    );
+    const view = render(element('#0f766e'));
+    ({ unmount } = view);
+
+    const picked = { tones: { primary: '#b51a50' } };
+    React.act(() => store.theme.set(picked));
+    view.rerender(element('#0f766e'));
+    expect(store.getState().ui.theme).toEqual(picked);
+
+    view.rerender(element('#145ccd'));
+    expect(store.getState().ui.theme).toEqual({
+      tones: { primary: '#145ccd' },
+    });
+  });
+
   it('a provider given a store uses it, so code outside React reaches the same state', () => {
     const store = createMainSetStore();
     function Toasts() {

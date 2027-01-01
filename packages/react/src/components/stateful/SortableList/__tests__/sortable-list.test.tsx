@@ -210,6 +210,53 @@ describe('SortableList', () => {
     expect(onReorder).not.toHaveBeenCalled();
   });
 
+  it('nothing moves when it is dropped before it was over an item', () => {
+    ({ unmount } = render(<Stages />));
+
+    drag('dragstart', at(rows(), 0));
+    drag('drop', byRole('list')!);
+    expect(onReorder).not.toHaveBeenCalled();
+    expect(at(rows(), 0).hasAttribute('data-state')).toBe(false);
+  });
+
+  it('scrolls a moved item into view, as it may have left the box', () => {
+    const scrollIntoView = vi.fn();
+    // NOTE: jsdom has no layout, so no such method
+    Object.assign(Element.prototype, { scrollIntoView });
+    try {
+      ({ unmount } = render(<Stages />));
+      press(handleOf('Draft'), 'ArrowDown');
+      expect(scrollIntoView).toHaveBeenCalledExactlyOnceWith({
+        block: 'nearest',
+      });
+      expect(scrollIntoView.mock.contexts[0]).toBe(handleOf('Draft'));
+    } finally {
+      Reflect.deleteProperty(Element.prototype, 'scrollIntoView');
+    }
+  });
+
+  it('a handle that handles an event itself keeps the list out of it', () => {
+    const prevent = (event: React.SyntheticEvent) => event.preventDefault();
+    ({ unmount } = render(
+      <SortableList
+        aria-label="Stages"
+        srtItems={STAGES}
+        srtGetId={(stage) => stage.id}
+        srtGetLabel={(stage) => stage.name}
+        srtOnReorder={onReorder}
+      >
+        {() => (
+          <SortableList.Handle onKeyDown={prevent} onPointerDown={prevent} />
+        )}
+      </SortableList>,
+    ));
+
+    press(handleOf('Draft'), 'ArrowDown');
+    expect(onReorder).not.toHaveBeenCalled();
+    pointerDown(handleOf('Draft'));
+    expect(at(rows(), 0).draggable).toBe(false);
+  });
+
   it('something else dragged over it is not its business', () => {
     ({ unmount } = render(<Stages />));
 
