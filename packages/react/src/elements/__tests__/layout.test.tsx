@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { Box } from '../Box/index.mjs';
 import { Container } from '../Container/index.mjs';
 import { Grid } from '../Grid/index.mjs';
+import { ScrollArea } from '../ScrollArea/index.mjs';
 import { Cluster, HStack, Stack } from '../Stack/index.mjs';
 
 const html = (element: React.ReactElement) => renderToStaticMarkup(element);
@@ -95,6 +96,32 @@ describe('Container', () => {
       ),
     ).toBe(
       '<main class="ms-container ms-container--size-full ms-container--gutterless ms-spacing--pv-section-sm"></main>',
+    );
+  });
+});
+
+describe('ScrollArea', () => {
+  it('scrolls down by default, with the browser’s own scrollbar', () => {
+    expect(html(<ScrollArea />)).toBe(
+      '<div class="ms-scroll-area ms-scroll-area--axis-block ms-scroll-area--scrollbar-auto"></div>',
+    );
+  });
+
+  it('takes a tag, an axis per breakpoint, a scrollbar and spacing', () => {
+    expect(
+      html(
+        <ScrollArea
+          scrAs="main"
+          scrAxis={{ base: 'none', lg: 'both' }}
+          scrScrollbar="hover"
+          spcType="p"
+          spcScale="component"
+          spcSize="sm"
+          tabIndex={0}
+        />,
+      ),
+    ).toBe(
+      '<main class="ms-scroll-area ms-scroll-area--axis-none ms-scroll-area--axis-both@lg ms-scroll-area--scrollbar-hover ms-spacing--p-component-sm" tabindex="0"></main>',
     );
   });
 });

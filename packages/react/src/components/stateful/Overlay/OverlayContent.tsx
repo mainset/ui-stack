@@ -18,9 +18,7 @@ import { mergeRefs } from '../../../elements/utils/index.mjs';
 import { useIsClient } from '../../../hooks/useIsClient.mjs';
 import { usePresence } from '../../../hooks/usePresence.mjs';
 import { useFocusReturn, useFocusTrap } from './overlay-hooks/index.mjs';
-
-// Where overlays portal to: the root `MainSetProvider` renders (its `OverlayContainer`)
-const OVERLAY_CONTAINER_ID = 'ms-overlay__root';
+import { OVERLAY_CONTAINER_ID } from './overlay.constants.mjs';
 
 type OverlayContentProps = Omit<React.ComponentPropsWithRef<'div'>, 'role'> &
   OverlayStyleProps & {
@@ -126,5 +124,5 @@ function OverlayContent({
   );
 }
 
-export { OVERLAY_CONTAINER_ID, OverlayContent };
+export { OverlayContent };
 export type { OverlayContentProps };

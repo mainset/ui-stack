@@ -1,0 +1,61 @@
+// Component tokens: data read by both layers, overridable like every token
+@forward './sortable-list.tokens';
+@use '../../styles/options';
+
+// Normalize layer: items below each other, a handle to move one, a line where it lands
+$list: '.ms-sortable-list';
+$drop-line-offset: calc(
+  (var(--ms-sortable-list-gap) + var(--ms-sortable-list-drop-line-size)) / -2
+);
+
+#{options.where('#{$list}__items')} {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ms-sortable-list-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#{options.where('#{$list}__item')} {
+  position: relative;
+  min-inline-size: 0;
+}
+
+#{options.where('#{$list}__handle')} {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  inline-size: var(--ms-sortable-list-handle-size);
+  block-size: var(--ms-sortable-list-handle-size);
+  cursor: grab;
+  user-select: none;
+}
+
+#{options.where('#{$list}__handle:active')} {
+  cursor: grabbing;
+}
+
+#{options.where('#{$list}__handle > svg')} {
+  inline-size: 1em;
+  block-size: 1em;
+}
+
+// In the middle of the gap. NOTE: a pseudo-element can't be inside `:where()`
+#{options.where('#{$list}__item[data-drop]')}::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  block-size: var(--ms-sortable-list-drop-line-size);
+  pointer-events: none;
+}
+
+#{options.where('#{$list}__item[data-drop="before"]')}::after {
+  inset-block-start: $drop-line-offset;
+}
+
+#{options.where('#{$list}__item[data-drop="after"]')}::after {
+  inset-block-end: $drop-line-offset;
+}

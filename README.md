@@ -59,5 +59,22 @@ pnpm --filter @mainset/templates dev          # the templates and the gallery
 pnpm run codegen:check && pnpm run lint && pnpm run test
 ```
 
+### Try it in an app before a release
+
+```sh
+pnpm dev                          # in one terminal
+pnpm link:app ../my-app           # in another: the folder with the app's package.json
+```
+
+The app runs on the packages as they are here, and its dev server reloads a moment after every change. It has to have
+`@mainset/ui-core` and `@mainset/react` installed already: the link replaces the files of the installed copies (they are
+copies, not symlinks, so the app keeps its one React, and an app on Windows works with this repository in WSL).
+
+- `pnpm link:app ../my-app --once` copies once and stops, before a production build of the app, for example.
+- `pnpm link:app ../my-app --unlink` puts the published copies back.
+- An install in the app may put them back too: run the link again after it.
+
+### Tokens and new parts
+
 After a change to a token or an option: `pnpm --filter @mainset/ui-core codegen`. Before you add a part, read
 [where it goes](./docs/architecture/layers.md#where-does-my-part-go).

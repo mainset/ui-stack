@@ -88,6 +88,29 @@ describe('useToast', () => {
     expect(toasts()).toHaveLength(0);
   });
 
+  it('waits while the focus is in the list, also on its way to the next button', () => {
+    React.act(() => {
+      api.toast({
+        tstTitle: 'Deleted',
+        tstAction: { label: 'Undo', onClick: () => undefined },
+      });
+    });
+    const undo = byText('Undo').closest('button')!;
+    const close = document.querySelector<HTMLElement>(
+      '[aria-label="Dismiss"]',
+    )!;
+
+    React.act(() => undo.focus());
+    advance(10_000);
+    React.act(() => close.focus());
+    advance(10_000);
+    expect(toasts()).toHaveLength(1);
+
+    React.act(() => close.blur());
+    advance(5000);
+    expect(toasts()).toHaveLength(0);
+  });
+
   it('action and close button dismiss it; Infinity stays', () => {
     const onUndo = vi.fn();
     React.act(() => {
@@ -127,6 +150,29 @@ describe('useToast', () => {
         (toast) => toast.querySelector('.ms-alert__title')!.textContent,
       ),
     ).toEqual(['#1', '#2', '#3', '#4', '#5']);
+  });
+});
+
+describe('MainSetProvider', () => {
+  it('names the toast list and the close button in the language of the page', () => {
+    unmount();
+    ({ unmount } = render(
+      <MainSetProvider
+        toastRegionLabel="Сповіщення"
+        toastDismissLabel="Закрити сповіщення"
+      >
+        <Capture />
+      </MainSetProvider>,
+    ));
+    React.act(() => {
+      api.toast({ tstTitle: 'Збережено' });
+    });
+
+    expect(
+      document.querySelector('.ms-toast-region')!.getAttribute('aria-label'),
+    ).toBe('Сповіщення');
+    click(at(toasts(), 0).querySelector('[aria-label="Закрити сповіщення"]')!);
+    expect(toasts()).toHaveLength(0);
   });
 });
 

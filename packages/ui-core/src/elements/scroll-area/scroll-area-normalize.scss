@@ -1,0 +1,35 @@
+// Component tokens: data read by the theme layer, overridable like every token
+@forward './scroll-area.tokens';
+@use 'sass:list';
+@use '../../styles/options';
+
+// Normalize layer: a box that scrolls along one axis, or both
+$base-class: 'ms-scroll-area';
+
+// Along the lines, across them
+$overflow-by-axis: (
+  none: visible visible,
+  block: hidden auto,
+  inline: auto hidden,
+  both: auto auto,
+);
+
+// NOTE: the box of what's positioned in it: an input hidden behind its own drawing (a checkbox) would
+// make the page longer from a scrolled-out part, and scroll it there when focused
+#{options.where('.#{$base-class}')} {
+  position: relative;
+}
+
+// NOTE: longhands, the two-value `overflow` needs Safari 15; physical, the logical ones are newer
+@include options.each-class($base-class, 'scrAxis', $overflow-by-axis) using
+  ($axis, $overflow) {
+  /* stylelint-disable-next-line declaration-block-no-redundant-longhand-properties */
+  overflow-x: list.nth($overflow, 1);
+  overflow-y: list.nth($overflow, 2);
+
+  // A swipe past the end doesn't go back a page. NOTE: along the lines only: a browser applies it
+  // to an area whose content fits too, and the wheel over a short one would no longer move the page
+  @if list.nth($overflow, 1) == auto {
+    overscroll-behavior-x: contain;
+  }
+}

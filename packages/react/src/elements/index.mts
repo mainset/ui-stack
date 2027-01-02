@@ -38,6 +38,8 @@ export { Progress } from './Progress/index.mjs';
 export type { ProgressProps } from './Progress/index.mjs';
 export { Prose } from './Prose/index.mjs';
 export type { ProseElementType, ProseProps } from './Prose/index.mjs';
+export { ScrollArea } from './ScrollArea/index.mjs';
+export type { ScrollAreaProps } from './ScrollArea/index.mjs';
 export { Section } from './Section/index.mjs';
 export { Skeleton } from './Skeleton/index.mjs';
 export type { SkeletonProps } from './Skeleton/index.mjs';

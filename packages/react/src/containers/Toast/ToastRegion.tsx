@@ -20,11 +20,18 @@ const TOAST__DEFAULT_DURATION = 5000;
 interface ToastItemProps {
   entry: ToastEntry;
   isPaused: boolean;
+  dismissLabel: string | undefined;
   onDismiss: (id: string) => void;
   onRemove: (id: string) => void;
 }
 
-function ToastItem({ entry, isPaused, onDismiss, onRemove }: ToastItemProps) {
+function ToastItem({
+  entry,
+  isPaused,
+  dismissLabel,
+  onDismiss,
+  onRemove,
+}: ToastItemProps) {
   const {
     tstId,
     tstTitle,
@@ -91,6 +98,7 @@ function ToastItem({ entry, isPaused, onDismiss, onRemove }: ToastItemProps) {
         )
       }
       alrtOnDismiss={() => onDismiss(tstId)}
+      alrtDismissLabel={dismissLabel}
     >
       {tstDescription}
     </Alert>
@@ -100,6 +108,8 @@ function ToastItem({ entry, isPaused, onDismiss, onRemove }: ToastItemProps) {
 interface ToastRegionProps {
   /** The name of the toast list for assistive tech @default 'Notifications' */
   toastRegionLabel?: string | undefined;
+  /** The name of a toast's close button @default 'Dismiss' */
+  toastDismissLabel?: string | undefined;
 }
 
 /**
@@ -108,7 +118,10 @@ interface ToastRegionProps {
  * that is always in the page (`assertive` for errors), as a region added along with its content
  * may not be read.
  */
-function ToastRegion({ toastRegionLabel = 'Notifications' }: ToastRegionProps) {
+function ToastRegion({
+  toastRegionLabel = 'Notifications',
+  toastDismissLabel,
+}: ToastRegionProps) {
   const store = useMainSetStore();
   const { byId, ids, announcement } = useMainSetState(
     (state) => state.ui.toast,
@@ -156,6 +169,7 @@ function ToastRegion({ toastRegionLabel = 'Notifications' }: ToastRegionProps) {
                   key={id}
                   entry={entry}
                   isPaused={isPaused}
+                  dismissLabel={toastDismissLabel}
                   onDismiss={store.toast.dismiss}
                   onRemove={store.toast.remove}
                 />
